@@ -65,3 +65,4 @@
 - **`768px` (Tablet):** `viewport-768.png`, `full-768.png`, `viewport-768-en-dark.png`, `viewport-768-es-light.png`, `viewport-768-es-dark.png` — balanced 2-column splits across all sections.
 - **`1024px` (Laptop):** `viewport-1024.png`, `full-1024.png`, `viewport-1024-en-dark.png`, `viewport-1024-es-light.png`, `viewport-1024-es-dark.png`.
 - **`1440px` (Desktop):** `viewport-1440.png`, `full-1440.png`, `viewport-1440-en-dark.png`, `viewport-1440-es-light.png`, `viewport-1440-es-dark.png`.
+
