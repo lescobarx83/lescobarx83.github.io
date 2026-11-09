@@ -1,0 +1,31 @@
+{
+  "phase": "after",
+  "htmlBytes": 55666,
+  "lhMobile": {
+    "performance": 98,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "fcp": "1.2 s",
+    "lcp": "2.4 s",
+    "tbt": "0 ms",
+    "cls": "0"
+  },
+  "lhDesktop": {
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "fcp": "0.3 s",
+    "lcp": "0.5 s",
+    "tbt": "0 ms",
+    "cls": "0"
+  },
+  "axeViolationsCount": 0,
+  "axeViolations": [],
+  "htmlValidateErrors": 0,
+  "htmlValidateWarnings": 0,
+  "htmlValidateSample": [],
+  "brokenLinks": [],
+  "consoleErrors": []
+}

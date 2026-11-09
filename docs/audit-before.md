@@ -76,3 +76,4 @@ Saved in `docs/screenshots/before/` and `.taste-skill/before/`:
 - `docs/screenshots/before/viewport-768.png` & `full-768.png`
 - `docs/screenshots/before/viewport-1024.png` & `full-1024.png`
 - `docs/screenshots/before/viewport-1440.png` & `full-1440.png`
+

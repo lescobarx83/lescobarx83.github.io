@@ -5,6 +5,7 @@ import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 import { HtmlValidate } from 'html-validate';
 import lighthouse from 'lighthouse';
+import desktopConfig from 'lighthouse/core/config/desktop-config.js';
 import { spawn } from 'node:child_process';
 
 const phase = process.argv[2] || 'before';
@@ -92,6 +93,27 @@ for (const w of widths) {
       if (!resp.ok) brokenLinks.push({ href: h, status: resp.status });
     }
   }
+
+  if (phase === 'after') {
+    await page.goto(`${baseUrl}?lang=es`, { waitUntil: 'domcontentloaded', timeout: 25000 }).catch(() => {});
+    await page.waitForTimeout(400);
+    await page.screenshot({ path: path.join(outDir, `viewport-${w}-es-light.png`), fullPage: false });
+
+    await page.evaluate(() => {
+      localStorage.setItem('portfolio_theme', 'dark');
+      document.documentElement.setAttribute('data-theme', 'dark');
+    });
+    await page.waitForTimeout(300);
+    await page.screenshot({ path: path.join(outDir, `viewport-${w}-es-dark.png`), fullPage: false });
+
+    await page.goto(`${baseUrl}?lang=en`, { waitUntil: 'domcontentloaded', timeout: 25000 }).catch(() => {});
+    await page.evaluate(() => {
+      localStorage.setItem('portfolio_theme', 'dark');
+      document.documentElement.setAttribute('data-theme', 'dark');
+    });
+    await page.waitForTimeout(300);
+    await page.screenshot({ path: path.join(outDir, `viewport-${w}-en-dark.png`), fullPage: false });
+  }
   await context.close();
 }
 
@@ -134,15 +156,16 @@ try {
     cls: resMobile.lhr.audits['cumulative-layout-shift']?.displayValue
   };
 
-  const resDesktop = await lighthouse(baseUrl, {
-    port: debugPort,
-    output: 'json',
-    logLevel: 'error',
-    onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'],
-    formFactor: 'desktop',
-    screenEmulation: { mobile: false, width: 1440, height: 900, deviceScaleFactor: 1, disabled: false },
-    throttlingMethod: 'simulate'
-  });
+  const resDesktop = await lighthouse(
+    baseUrl,
+    {
+      port: debugPort,
+      output: 'json',
+      logLevel: 'error',
+      onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo']
+    },
+    desktopConfig
+  );
   lhDesktop = {
     performance: Math.round(resDesktop.lhr.categories.performance.score * 100),
     accessibility: Math.round(resDesktop.lhr.categories.accessibility.score * 100),

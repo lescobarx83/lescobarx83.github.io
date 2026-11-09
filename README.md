@@ -1,80 +1,66 @@
-# 🦥 ArenAI: Educación a tu Propio Ritmo
+# Leonardo Josué Escobar Solís — Engineering Portfolio
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Status-Prototipo-brightgreen?style=for-the-badge" alt="Status">
-  <img src="https://img.shields.io/badge/Sector-EdTech-blue?style=for-the-badge" alt="Sector">
-  <img src="https://img.shields.io/badge/Region-Costa%20Rica-red?style=for-the-badge" alt="Region">
-  <img src="https://img.shields.io/badge/Tech-AI%20Neural%20Network-orange?style=for-the-badge" alt="Tech">
-</p>
+Professional portfolio published at [lescobarx83.github.io](https://lescobarx83.github.io/), designed for technical recruiters and hiring managers across **AI/ML Engineering**, **Database & Data Engineering**, and **ICT Systems Architecture** roles.
 
-<p align="center">
-  <b>"Transformando la educación: de un monólogo a un diálogo."</b>
-</p>
+## Profile Summary
 
----
-
-## 🌟 La Visión: Enseñar a Pensar, no a Copiar
-En **ArenAI**, creemos que la inteligencia artificial no debe ser un atajo, sino un puente hacia el conocimiento. Mientras otras herramientas se limitan a entregar resultados, nuestro agente está programado con una regla de oro:
-
-> **"Nunca damos la respuesta final. Guiamos al estudiante para que descubra cómo llegar a ella."**
-
-Transformamos el aprendizaje pasivo en un proceso activo de descubrimiento, asegurando que el estudiante realmente comprenda los conceptos subyacentes.
+- **Current Role:** ICT Infrastructure, Architecture & Software (A&S) / OSS Systems Engineer at **Huawei Technologies** (`Jan 2026 – Present`; previously Data Analytics & Service Assurance Engineer `Apr 2025 – Jan 2026`, A&S Engineering Intern `Apr 2024 – Apr 2025`).
+- **Production Impact:** Administers **~5 Oracle HA clusters**, **3 GaussDB distributed clusters** (totaling **hundreds of TB**), and **2 PostgreSQL HA clusters** (~10 HA clusters total) supporting nearly all core network traffic, maintaining **~100% SLA with zero financial penalties** under direct responsibility, alongside **Apache Spark** pipelines processing a mirrored copy of network traffic.
+- **Featured Project — ArenAI:** Adaptive EdTech platform combining guided Socratic AI tutoring (`Gemini API`, local `Ollama` with `Qwen` and `Gemma`) and real-time 1v1 multiplayer academic battles (`Socket.IO`, `React 19`, `Ionic 8`, `Capacitor 7`, `Node.js/Express/TypeScript`, `MySQL 8 / openGauss`).
+  - **Standalone Browser Demo:** [`/arenai/Demo/dist/`](./arenai/Demo/dist/)
+  - **Technical Architecture & Audit:** [`/arenai/`](./arenai/)
+- **International Honors:**
+  - **3rd Place Worldwide**, Huawei ICT Competition Global Final — Computing Track (9th Edition, Shenzhen).
+  - **Global Semifinalist**, Huawei ICT Innovation Competition (10th Edition) with **ArenAI**.
+- **Academic Background (ULACIT):**
+  - *Master of Information Technology with emphasis in Project Management* (`2026 – 2027`, in progress).
+  - *B.Sc. Computer Engineering* (`2021 – 2024`, graduated with honors).
 
 ---
 
-## 🚀 Propuesta de Valor
+## Repository Structure
 
-### 🧠 El Tutor Socrático Digital
-Nuestra **red neuronal** actúa como un mentor personal. Si un estudiante se equivoca, la IA no lo corrige directamente; le hace la pregunta correcta para que él mismo identifique el error y desarrolle el pensamiento crítico.
-
-### 🔌 Conectividad Sin Barreras (Offline First)
-Diseñado para la realidad latinoamericana. ArenAI puede funcionar en **redes locales sin acceso a internet**, permitiendo que la potencia de la IA llegue a las aulas más remotas sin depender de una conexión estable.
-
-### 📊 Analítica de Procesos, no solo de Resultados
-Para los docentes, ArenAI no solo muestra "quién aprobó", sino **cómo piensan sus alumnos**. Reportamos las rutas de razonamiento y los puntos de bloqueo específicos de cada estudiante.
-
----
-
-## 🛠️ Stack Tecnológico
-* **IA de Acompañamiento:** Redes neuronales optimizadas para tutoría guiada (no generativa directa).
-* **Arquitectura Local:** Capacidad de despliegue en servidores de aula para funcionamiento 100% offline.
-* **Analítica Predictiva:** Identificación temprana de rezago educativo mediante patrones de interacción.
-
----
-
-## 💎 Diferenciación Competitiva
-
-| Característica | ArenAI 🦥 | Chatbots Comunes | Sistemas Tradicionales |
-| :--- | :---: | :---: | :---: |
-| **Objetivo Final** | **Aprender el proceso** | Obtener la respuesta | Cumplir tareas |
-| **Método** | Guía Socrática | Generación de texto | Repetición |
-| **Independencia de Red** | ✅ **Funciona Offline** | ❌ Requiere WiFi | ❌ Requiere WiFi |
-| **Impacto Pedagógico** | Construcción de criterio | Dependencia tecnológica | Evaluación estática |
-
----
-
-## 📈 Modelo de Negocio (SaaS Híbrido)
-* **B2C:** Empoderamiento para padres y estudiantes que buscan excelencia académica.
-* **B2B:** Herramientas de vanguardia para instituciones educativas privadas.
-* **B2G:** Alianzas de impacto nacional para reducir la brecha educativa en el sector público.
+```text
+├── index.html                  # Semantic HTML5 portfolio (EN default + complete ES toggle, Light/Dark, 2-page @media print CV)
+├── Leonardo-Escobar-CV.pdf     # Generated 2-page PDF CV rendered directly from index.html print styles
+├── assets/
+│   ├── portfolio.js            # Progressive enhancement: persistent EN/ES i18n, Light/Dark theme, HA table filter, obfuscated email
+│   ├── fonts/                  # Self-hosted Latin subset WOFF2 fonts (Inter & JetBrains Mono)
+│   ├── fig-*.avif / .webp      # Responsive architectural diagrams & summary plates
+│   └── og-image.png            # 1200x630 Open Graph / social preview card
+├── data/
+│   ├── publications.json       # Bilingual static manifest of technical manuscripts (replaces legacy Drive proxy)
+│   └── articles.json           # Original publication records
+├── arenai/                     # Standalone ArenAI technical showcase & interactive app (/arenai/Demo/dist/)
+├── docs/
+│   ├── audit-before.md         # Baseline Lighthouse, axe-core, HTML validation & visual audit
+│   ├── audit-after.md          # Post-redesign verification report & before/after metrics comparison
+│   ├── screenshots/            # Automated Playwright screenshots across 375, 768, 1024, and 1440 px
+│   └── archive/                # Archived pre-redesign files (preserved under the anti-loss rule)
+├── scripts/
+│   ├── run-audit.mjs           # End-to-end Lighthouse, axe-core, html-validate, broken-link & console audit runner
+│   ├── generate-assets.mjs     # Reproducible SVG/AVIF/WebP asset and icon pipeline
+│   └── generate-cv-pdf.mjs     # Automated 2-page Letter PDF generator from index.html
+├── GEMINI.md                   # Single-source-of-truth rules, factual guardrails, and QA standards
+├── robots.txt                  # Search engine crawler directives
+├── sitemap.xml                 # Canonical sitemap
+└── site.webmanifest            # Web app manifest
+```
 
 ---
 
-## 👥 El Equipo
-* **Yereth Soto** – CEO & Visión Estratégica
-* **Reishell Fernández** – CTO & Arquitectura de IA
-* **Leonardo Escobar** – CFO & Estrategia Financiera
+## Quality Assurance & Verification Commands
 
----
+All quality gates run locally with zero external runtime dependencies shipped to production:
 
-## 📩 Contacto
-¿Listo para evolucionar del monólogo al diálogo?
+```bash
+# 1. Run full Lighthouse (Mobile & Desktop), @axe-core/playwright, HTML validation, and link/console audit
+node scripts/run-audit.mjs after
 
-* 📫 **Email:** [yerethfsz@gmail.com](mailto:yerethfsz@gmail.com)
-* 📞 **WhatsApp:** [+506 8670-6548](https://wa.me/50686706548)
-* 📍 **Sede:** Costa Rica
+# 2. Regenerate the 2-page executive CV PDF from index.html @media print styles
+node scripts/generate-cv-pdf.mjs
 
----
-<p align="center">
-  <i>Desarrollado con ❤️ en Costa Rica para el futuro de la educación.</i>
-</p>
+# 3. Run static anti-slop & typography/layout inspection
+node .agents/skills/design-taste-frontend/scripts/lint.mjs index.html assets/portfolio.js
+node .agents/skills/design-taste-frontend/scripts/inspect.mjs index.html --out .taste-skill/after
+```

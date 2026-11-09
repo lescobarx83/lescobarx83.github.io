@@ -52,3 +52,4 @@ Only the following verified facts may appear as claims on the portfolio. If any 
 - **Design System:** CSS custom properties for color, typography, spacing, and surfaces; automatic `prefers-color-scheme` support plus manual Light/Dark toggle; max 2 self-hosted `.woff2` font families (`font-display: swap`); `<= 70ch` reading measure; strict WCAG AA/AAA contrast; respects `prefers-reduced-motion`.
 - **Resilience & Performance:** Static `data/publications.json` with progressive enhancement (essential content rendered in HTML without requiring JS); total home page weight `< 500 KB`; dedicated `@media print` stylesheet producing a clean 2-page CV + downloadable `Leonardo-Escobar-CV.pdf`.
 - **Archive Policy:** Never delete legacy files or content without archiving a copy in `docs/archive/`.
+
