@@ -1,0 +1,563 @@
+/**
+ * Portfolio Interactive Module (assets/portfolio.js)
+ * Progressive enhancement: Language toggle (EN/ES), Theme toggle (Light/Dark),
+ * Interactive HA cluster filter, Obfuscated email assembly, and subtle scroll reveals.
+ */
+
+const TRANSLATIONS = {
+  en: {
+    page_title: 'Leonardo Escobar | AI, Database & Infrastructure Engineer',
+    skip_link: 'Skip to main content',
+    nav_impact: 'Impact',
+    nav_experience: 'Experience',
+    nav_arenai: 'ArenAI',
+    nav_stack: 'Stack',
+    nav_research: 'Research',
+    nav_contact: 'Contact',
+    theme_toggle_label: 'Switch color theme',
+    theme_light: 'Light',
+    theme_dark: 'Dark',
+    lang_toggle_label: 'Cambiar idioma a Español',
+    hero_meta: 'Leonardo Josué Escobar Solís · Alajuela, Costa Rica',
+    hero_h1: 'AI, Database & Infrastructure Engineer',
+    hero_lead:
+      'At Huawei Technologies, I administer high-availability relational and distributed database clusters, Apache Spark pipelines, and hybrid cloud infrastructure supporting core network operations.',
+    cta_arenai: 'View ArenAI',
+    cta_contact: 'Contact',
+    cta_cv: 'Download CV (PDF)',
+    kpi_1_val: '3rd Worldwide',
+    kpi_1_label: 'Huawei ICT Competition Global Final (Computing Track, 9th Ed.)',
+    kpi_2_val: '~100% SLA',
+    kpi_2_label: 'Sustained production availability with zero SLA penalties under my responsibility',
+    kpi_3_val: '10 HA Clusters · 100s TB',
+    kpi_3_label: '~5 Oracle, 3 GaussDB & 2 PostgreSQL clusters + Apache Spark network analytics',
+
+    impact_h2: 'Production Impact',
+    impact_lead:
+      'Quantifiable operational scope across high-availability database clusters and real-time network data processing pipelines in enterprise telecommunications.',
+    filter_all: 'All Systems',
+    filter_oracle: 'Oracle HA (~5)',
+    filter_gauss: 'GaussDB (3)',
+    filter_pg: 'PostgreSQL (2)',
+    filter_spark: 'Apache Spark',
+    impact_table_caption: 'Production database and analytics footprint administered at Huawei Technologies',
+    th_system: 'Platform / Engine',
+    th_scale: 'Production Scale',
+    th_role: 'Operational Role & Workload',
+    th_sla: 'Reliability Outcome',
+    td_oracle_sys: 'Oracle Database HA',
+    td_oracle_scale: '~5 HA Clusters',
+    td_oracle_role: 'Supports core transactional OSS workloads and network state persistence',
+    td_oracle_sla: '~100% SLA · Zero penalties',
+    td_gauss_sys: 'GaussDB / openGauss',
+    td_gauss_scale: '3 Clusters · Hundreds of TB',
+    td_gauss_role: 'Distributed high-volume storage and analytical query processing across network nodes',
+    td_gauss_sla: '~100% SLA · Zero penalties',
+    td_pg_sys: 'PostgreSQL HA',
+    td_pg_scale: '2 HA Clusters',
+    td_pg_role: 'Service metadata, configuration registries, and relational reporting pipelines',
+    td_pg_sla: '~100% SLA · Zero penalties',
+    td_spark_sys: 'Apache Spark',
+    td_spark_scale: 'Mirrored Network Traffic',
+    td_spark_role: 'Processes a continuous copy of core network traffic for service assurance',
+    td_spark_sla: 'Continuous stream processing',
+    fig_ha_caption: 'High-availability database topology (~5 Oracle, 3 GaussDB, 2 PostgreSQL clusters) and Apache Spark traffic pipeline.',
+
+    exp_h2: 'Professional Experience',
+    exp_lead:
+      'Progression across infrastructure engineering, distributed database administration, and data analytics in telecommunications and public education.',
+    exp_role1_title: 'ICT Infrastructure, Architecture & Software (A&S) / OSS Systems Engineer',
+    exp_role1_meta: 'Huawei Technologies · Jan 2026 – Present',
+    exp_role1_b1:
+      'Administer ~5 Oracle HA clusters, 3 distributed GaussDB clusters totaling hundreds of TB, and 2 PostgreSQL clusters that together support nearly all core network traffic.',
+    exp_role1_b2:
+      'Maintain near-100% service-level availability (SLA) with zero financial penalties under direct operational responsibility through proactive failover testing and query optimization.',
+    exp_role1_b3:
+      'Operate enterprise Linux environments (openEuler, EulerOS, RHEL) on Kunpeng ARM64 and x86 servers across Huawei Cloud (ECS, VPC, OBS, EVS).',
+    exp_role2_title: 'Data Analytics & Service Assurance Engineer',
+    exp_role2_meta: 'Huawei Technologies · Apr 2025 – Jan 2026',
+    exp_role2_b1:
+      'Operated Apache Spark pipelines processing a mirrored copy of network traffic to monitor service quality indicators and detect operational anomalies.',
+    exp_role2_b2:
+      'Developed SQL and Python diagnostic workflows consolidating telemetry across Oracle SQL, GaussDB, and PostgreSQL production instances.',
+    exp_role3_title: 'A&S Engineering Intern',
+    exp_role3_meta: 'Huawei Technologies · Apr 2024 – Apr 2025',
+    exp_role3_b1:
+      'Automated database health checks, log collection, and capacity reporting scripts using Python and SQL across Linux server fleets.',
+    exp_role3_b2:
+      'Supported Docker containerization and virtualized cloud deployments within isolated VPC environments.',
+    exp_role4_title: 'Data Consultant',
+    exp_role4_meta: 'Ministerio de Educación Pública (MEP), Costa Rica · 2023',
+    exp_role4_b1:
+      'Normalized the institutional agreements inventory, eliminating duplicate records and standardizing relational data definitions.',
+    exp_role4_b2:
+      'Built an executive business intelligence pipeline in Power BI and authored the technical migration strategy toward SQL and PostgreSQL.',
+
+    arenai_h2: 'Featured Project: ArenAI',
+    arenai_lead:
+      'Adaptive EdTech platform combining guided Socratic AI tutoring with synchronous 1v1 academic battles and topic-level analytics for educators.',
+    arenai_prob_h3: 'Problem & Engineering Architecture',
+    arenai_prob_p1:
+      'Conventional AI chat tools give students direct answers rather than building reasoning skills. ArenAI constrains LLM agents (via Gemini API and local Ollama models with Qwen and Gemma) using dynamic system prompts adapted to each student’s diagnosed cognitive profile, guiding learners through Socratic questioning without revealing solutions.',
+    arenai_prob_p2:
+      'Built with React 19, Ionic 8, and Capacitor 7 on the client and Node.js, Express, TypeScript, and Socket.IO on the backend over an 18+ entity MySQL 8 / openGauss schema. Features a race-condition-safe 1v1 multiplayer engine with an 8-second Sudden Death timer and a self-contained browser demo.',
+    arenai_recognition:
+      'Recognition: Global Semifinalist at the Huawei ICT Innovation Competition (10th Edition) and demonstrated before the Ministry of Public Education (MEP) of Costa Rica.',
+    arenai_cta_demo: 'Launch Standalone App (/arenai/Demo/dist/)',
+    arenai_cta_arch: 'Read Technical Audit (/arenai/)',
+    arenai_note:
+      'Note: Demo test accounts exist exclusively inside the /arenai/ sandbox environment and are isolated from production systems.',
+    fig_arenai_caption: 'ArenAI multi-role client-server architecture and standalone browser execution layer.',
+
+    stack_h2: 'AI, Data & Infrastructure Stack',
+    stack_lead:
+      'Production technologies organized by architectural responsibility, from bare-metal Linux and distributed databases to LLM orchestration.',
+    stack_layer1_h3: 'Databases & Big Data Processing',
+    stack_layer1_p:
+      'Oracle SQL (HA clustering, tuning), GaussDB / openGauss (distributed multi-TB clusters), PostgreSQL, MySQL 8, Apache Spark (mirrored network traffic analytics), Power BI.',
+    stack_layer2_h3: 'Linux Systems, Compute & Hybrid Cloud',
+    stack_layer2_p:
+      'openEuler, EulerOS, Red Hat Enterprise Linux (RHEL), Kunpeng ARM64 architecture, Docker, Huawei Cloud (ECS, VPC, OBS, EVS), Google Cloud (Cloud Run, Cloud SQL, Cloud Storage).',
+    stack_layer3_h3: 'AI Engineering & Full-Stack Software',
+    stack_layer3_p:
+      'Gemini API, Ollama (local inference with Qwen and Gemma), Python (Flask), Node.js, TypeScript, React 19, Ionic 8, Capacitor 7, Socket.IO (WebSockets).',
+    stack_layer4_h3: 'Languages & Communication',
+    stack_layer4_p:
+      'Spanish (Native), English (Advanced, C1). Technical documentation, cross-regional engineering collaboration, and executive reporting.',
+    lab_summary: 'Lab: Jonsbo N4 Local AI Infrastructure Testbed (View Hardware & Roadmap)',
+    lab_intro:
+      'Personal bare-metal homelab built to test local LLM inference, container orchestration, and storage-backed retrieval pipelines outside production environments.',
+    lab_completed_h4: 'Operational & Completed',
+    lab_completed_li1: 'Chassis & Compute: Jonsbo N4 Micro-ATX NAS with AMD Ryzen 7 5700G (8C/16T), ASUS B550M, 32 GB DDR4 RAM, and Agiler 600W SFX PSU.',
+    lab_completed_li2: 'Storage Array (12.5 TB Total): 500 GB SATA SSD (boot and active services) + 4 TB HDD + 8 TB HDD.',
+    lab_completed_li3: 'Hypervisor: Proxmox VE deployed and operational for virtual machines and LXC containers.',
+    lab_planned_h4: 'Planned AI Roadmap (In Progress)',
+    lab_planned_li1: 'Ollama LXC Integration: Deploying containerized local LLM inference on Proxmox VE.',
+    lab_planned_li2: 'Distributed Inference Pipeline: Connecting NAS storage with a desktop workstation (AMD Radeon RX 7800 XT) for heavy local AI workloads.',
+    lab_planned_li3: 'RAG Knowledge Mounts: Configuring dataset directories on the 8 TB and 4 TB arrays for local embeddings and retrieval-augmented generation.',
+
+    research_h2: 'Research & Technical Writing',
+    research_lead:
+      'Independent theoretical explorations and technical manuscripts hosted in Google Drive, examining photonic computing, molecular data storage, and neuromorphic wireless systems.',
+    research_repo_link: 'Open Google Drive Research Folder',
+    pub_doc_link: 'Read Manuscript (Google Docs)',
+    pub_folder_link: 'Drive Folder',
+
+    edu_h2: 'Awards & Academic Background',
+    edu_lead:
+      'Global competition honors and university degrees in computer engineering and IT project management.',
+    awards_h3: 'International Awards',
+    award1_title: '3rd Place Worldwide · Huawei ICT Competition Global Final',
+    award1_meta: 'Computing Track · 9th Edition (Shenzhen, China)',
+    award1_desc:
+      'Ranked 3rd globally after national and regional qualifiers, evaluated on enterprise Linux (openEuler), Kunpeng ARM64 architecture, and distributed openGauss databases.',
+    award2_title: 'Global Semifinalist · Huawei ICT Innovation Competition',
+    award2_meta: '10th Edition · Lead Architect of ArenAI',
+    award2_desc:
+      'Selected as a global semifinalist for designing and building the ArenAI adaptive Socratic EdTech platform.',
+    degrees_h3: 'University Education (ULACIT)',
+    deg1_title: 'Master of Information Technology with emphasis in Project Management',
+    deg1_meta: 'ULACIT · 2026 – 2027 (In Progress)',
+    deg1_desc: 'Graduate studies focused on IT governance, enterprise project execution, risk management, and service delivery.',
+    deg2_title: 'B.Sc. Computer Engineering',
+    deg2_meta: 'ULACIT · 2021 – 2024 (Graduated with Honors)',
+    deg2_desc: 'Undergraduate degree completed with academic honors, specializing in software architecture, database systems, and computer networks.',
+
+    contact_h2: 'Contact & Direct Links',
+    contact_lead:
+      'Available for discussions regarding AI/ML Engineering, Database & Data Engineering, and ICT Systems Architecture roles.',
+    contact_loc_label: 'Location',
+    contact_loc_val: 'Alajuela, Costa Rica',
+    contact_email_label: 'Email (Obfuscated against scrapers)',
+    contact_copy_btn: 'Copy Email',
+    contact_copied_msg: 'Copied lescobar2004@gmail.com to clipboard',
+    contact_github_label: 'GitHub',
+    contact_linkedin_label: 'LinkedIn',
+    contact_cv_label: 'Curriculum Vitae',
+    contact_print_btn: 'Print 2-Page CV',
+    footer_copy: 'Leonardo Josué Escobar Solís · Alajuela, Costa Rica · Built with semantic HTML, CSS tokens, and zero external runtime dependencies.'
+  },
+  es: {
+    page_title: 'Leonardo Escobar | Ingeniero de IA, Bases de Datos e Infraestructura',
+    skip_link: 'Saltar al contenido principal',
+    nav_impact: 'Impacto',
+    nav_experience: 'Experiencia',
+    nav_arenai: 'ArenAI',
+    nav_stack: 'Stack',
+    nav_research: 'Investigación',
+    nav_contact: 'Contacto',
+    theme_toggle_label: 'Cambiar tema de color',
+    theme_light: 'Claro',
+    theme_dark: 'Oscuro',
+    lang_toggle_label: 'Switch language to English',
+    hero_meta: 'Leonardo Josué Escobar Solís · Alajuela, Costa Rica',
+    hero_h1: 'Ingeniero de IA, Datos e Infraestructura',
+    hero_lead:
+      'En Huawei Technologies, administro clústeres de bases de datos relacionales y distribuidas en alta disponibilidad, pipelines de Apache Spark e infraestructura de nube híbrida que soportan la operación de red.',
+    cta_arenai: 'Ver ArenAI',
+    cta_contact: 'Contacto',
+    cta_cv: 'Descargar CV (PDF)',
+    kpi_1_val: '3.º a Nivel Mundial',
+    kpi_1_label: 'Final Global de Huawei ICT Competition (Computing Track, 9.ª Ed.)',
+    kpi_2_val: '~100% SLA',
+    kpi_2_label: 'Disponibilidad sostenida en producción con cero multas bajo mi responsabilidad',
+    kpi_3_val: '10 Clústeres HA · 100s TB',
+    kpi_3_label: '~5 clústeres Oracle, 3 GaussDB y 2 PostgreSQL + analítica en Apache Spark',
+
+    impact_h2: 'Impacto en Producción',
+    impact_lead:
+      'Alcance operativo cuantificable en clústeres de bases de datos en alta disponibilidad y procesamiento de tráfico de red en telecomunicaciones empresariales.',
+    filter_all: 'Todos los Sistemas',
+    filter_oracle: 'Oracle HA (~5)',
+    filter_gauss: 'GaussDB (3)',
+    filter_pg: 'PostgreSQL (2)',
+    filter_spark: 'Apache Spark',
+    impact_table_caption: 'Huella de bases de datos y analítica en producción administrada en Huawei Technologies',
+    th_system: 'Plataforma / Motor',
+    th_scale: 'Escala en Producción',
+    th_role: 'Rol Operativo y Carga de Trabajo',
+    th_sla: 'Resultado de Confiabilidad',
+    td_oracle_sys: 'Oracle Database HA',
+    td_oracle_scale: '~5 Clústeres HA',
+    td_oracle_role: 'Soporta cargas transaccionales OSS críticas y persistencia de estado de red',
+    td_oracle_sla: '~100% SLA · Cero multas',
+    td_gauss_sys: 'GaussDB / openGauss',
+    td_gauss_scale: '3 Clústeres · Cientos de TB',
+    td_gauss_role: 'Almacenamiento distribuido de alto volumen y consultas analíticas en nodos de red',
+    td_gauss_sla: '~100% SLA · Cero multas',
+    td_pg_sys: 'PostgreSQL HA',
+    td_pg_scale: '2 Clústeres HA',
+    td_pg_role: 'Metadatos de servicios, registros de configuración y reportes relacionales',
+    td_pg_sla: '~100% SLA · Cero multas',
+    td_spark_sys: 'Apache Spark',
+    td_spark_scale: 'Copia del Tráfico de Red',
+    td_spark_role: 'Procesa una copia continua del tráfico de red para aseguramiento de calidad',
+    td_spark_sla: 'Procesamiento continuo',
+    fig_ha_caption: 'Topología de bases de datos en alta disponibilidad (~5 Oracle, 3 GaussDB, 2 PostgreSQL) y pipeline de tráfico en Apache Spark.',
+
+    exp_h2: 'Experiencia Profesional',
+    exp_lead:
+      'Trayectoria en ingeniería de infraestructura, administración de bases de datos distribuidas y analítica de datos en telecomunicaciones y educación pública.',
+    exp_role1_title: 'ICT Infrastructure, Architecture & Software (A&S) / OSS Systems Engineer',
+    exp_role1_meta: 'Huawei Technologies · Ene 2026 – Presente',
+    exp_role1_b1:
+      'Administro ~5 clústeres HA de Oracle, 3 clústeres distribuidos de GaussDB que suman cientos de TB y 2 clústeres de PostgreSQL que soportan casi todo el tráfico de la red.',
+    exp_role1_b2:
+      'Mantengo un cumplimiento de SLA cercano al 100% sin multas bajo mi responsabilidad operativa mediante pruebas preventivas de conmutación y optimización de consultas.',
+    exp_role1_b3:
+      'Opero entornos Linux empresariales (openEuler, EulerOS, RHEL) sobre arquitecturas Kunpeng ARM64 y x86 en Huawei Cloud (ECS, VPC, OBS, EVS).',
+    exp_role2_title: 'Data Analytics & Service Assurance Engineer',
+    exp_role2_meta: 'Huawei Technologies · Abr 2025 – Ene 2026',
+    exp_role2_b1:
+      'Mantuve pipelines de datos en Apache Spark que procesan una copia del tráfico de la red para monitorear indicadores de calidad de servicio y detectar anomalías.',
+    exp_role2_b2:
+      'Desarrollé flujos de diagnóstico automatizados en SQL y Python integrando telemetría OSS entre instancias de Oracle SQL, GaussDB y PostgreSQL.',
+    exp_role3_title: 'A&S Engineering Intern',
+    exp_role3_meta: 'Huawei Technologies · Abr 2024 – Abr 2025',
+    exp_role3_b1:
+      'Automaticé verificaciones de salud de bases de datos, recolección de logs y reportes de capacidad utilizando Python y SQL en flotas de servidores Linux.',
+    exp_role3_b2:
+      'Apoyé el despliegue de servicios en contenedores Docker e infraestructura virtualizada dentro de entornos VPC aislados.',
+    exp_role4_title: 'Consultor de Datos',
+    exp_role4_meta: 'Ministerio de Educación Pública (MEP), Costa Rica · 2023',
+    exp_role4_b1:
+      'Normalicé el inventario institucional de convenios, eliminando duplicidades y estandarizando las definiciones relacionales de datos.',
+    exp_role4_b2:
+      'Construí un pipeline de inteligencia de negocios en Power BI y diseñé la estrategia técnica de migración hacia SQL y PostgreSQL.',
+
+    arenai_h2: 'Proyecto Destacado: ArenAI',
+    arenai_lead:
+      'Plataforma EdTech adaptativa que combina tutoría socrática guiada por IA con duelos académicos 1v1 en tiempo real y analítica por tema para docentes.',
+    arenai_prob_h3: 'Problema y Arquitectura de Ingeniería',
+    arenai_prob_p1:
+      'Los chats de IA convencionales entregan respuestas directas en lugar de desarrollar el razonamiento del alumno. ArenAI restringe los agentes LLM (mediante Gemini API y modelos locales en Ollama con Qwen y Gemma) usando prompts dinámicos adaptados al perfil cognitivo diagnosticado del estudiante, guiándolo mediante preguntas socráticas.',
+    arenai_prob_p2:
+      'Construida con React 19, Ionic 8 y Capacitor 7 en el cliente y Node.js, Express, TypeScript y Socket.IO en el servidor sobre un esquema de 18+ entidades en MySQL 8 / openGauss. Incluye un motor multijugador 1v1 con temporizador Sudden Death de 8 segundos y una demo autónoma en navegador.',
+    arenai_recognition:
+      'Reconocimiento: Semifinalista Global en Huawei ICT Innovation Competition (10.ª Edición) y presentada ante el Ministerio de Educación Pública (MEP) de Costa Rica.',
+    arenai_cta_demo: 'Abrir App Autónoma (/arenai/Demo/dist/)',
+    arenai_cta_arch: 'Ver Auditoría Técnica (/arenai/)',
+    arenai_note:
+      'Nota: Las cuentas de prueba de demostración se encuentran únicamente dentro del entorno /arenai/ y son exclusivas para fines de demo.',
+    fig_arenai_caption: 'Arquitectura cliente-servidor multi-rol de ArenAI y capa de ejecución autónoma en navegador.',
+
+    stack_h2: 'Stack de IA, Datos e Infraestructura',
+    stack_lead:
+      'Tecnologías de producción organizadas por capa arquitectónica, desde sistemas Linux y bases de datos distribuidas hasta orquestación de modelos de lenguaje.',
+    stack_layer1_h3: 'Bases de Datos y Procesamiento Big Data',
+    stack_layer1_p:
+      'Oracle SQL (clústeres HA, optimización), GaussDB / openGauss (clústeres distribuidos de cientos de TB), PostgreSQL, MySQL 8, Apache Spark (analítica sobre copia de tráfico de red), Power BI.',
+    stack_layer2_h3: 'Sistemas Linux, Cómputo y Nube Híbrida',
+    stack_layer2_p:
+      'openEuler, EulerOS, Red Hat Enterprise Linux (RHEL), arquitectura Kunpeng ARM64, Docker, Huawei Cloud (ECS, VPC, OBS, EVS), Google Cloud (Cloud Run, Cloud SQL, Cloud Storage).',
+    stack_layer3_h3: 'Ingeniería de IA y Desarrollo de Software',
+    stack_layer3_p:
+      'Gemini API, Ollama (inferencia local con Qwen y Gemma), Python (Flask), Node.js, TypeScript, React 19, Ionic 8, Capacitor 7, Socket.IO (WebSockets).',
+    stack_layer4_h3: 'Idiomas y Comunicación Técnica',
+    stack_layer4_p:
+      'Español (Nativo), Inglés (Avanzado, C1). Documentación de arquitectura, coordinación técnica interregional y presentación de resultados.',
+    lab_summary: 'Laboratorio: Banco de Pruebas Local de IA en Jonsbo N4 (Ver Hardware y Estado Real)',
+    lab_intro:
+      'Servidor doméstico bare-metal ensamblado para evaluar inferencia local de LLMs, contenedores y almacenamiento para recuperación de conocimiento (RAG) fuera de entornos productivos.',
+    lab_completed_h4: 'Operativo y Completado',
+    lab_completed_li1: 'Chasis y Cómputo: NAS Jonsbo N4 Micro-ATX con APU AMD Ryzen 7 5700G (8C/16T), placa ASUS B550M, 32 GB RAM DDR4 y fuente Agiler 600W SFX.',
+    lab_completed_li2: 'Arreglo de Almacenamiento (12.5 TB Totales): 500 GB SSD SATA (sistema y servicios activos) + 4 TB HDD + 8 TB HDD.',
+    lab_completed_li3: 'Hipervisor: Proxmox VE instalado y operativo para máquinas virtuales y contenedores LXC.',
+    lab_planned_h4: 'Hoja de Ruta de IA (Pendiente / En Progreso)',
+    lab_planned_li1: 'Integración de Ollama en LXC: Despliegue de contenedor en Proxmox VE para servir modelos locales.',
+    lab_planned_li2: 'Pipeline de Inferencia Distribuida: Conexión del almacenamiento NAS con estación de trabajo de escritorio (AMD Radeon RX 7800 XT) para cargas pesadas de IA.',
+    lab_planned_li3: 'Montaje de Datos RAG: Configuración de directorios de datasets en los discos de 8 TB y 4 TB para almacenamiento local de embeddings.',
+
+    research_h2: 'Investigación y Publicaciones',
+    research_lead:
+      'Exploraciones teóricas independientes y manuscritos técnicos alojados en Google Drive sobre computación fotónica, almacenamiento molecular en ADN y sistemas inalámbricos neuromórficos.',
+    research_repo_link: 'Abrir Carpeta de Investigación en Google Drive',
+    pub_doc_link: 'Leer Manuscrito (Google Docs)',
+    pub_folder_link: 'Carpeta en Drive',
+
+    edu_h2: 'Premios y Formación Académica',
+    edu_lead:
+      'Reconocimientos en competencias globales y títulos universitarios en ingeniería informática y administración de proyectos de TI.',
+    awards_h3: 'Premios Internacionales',
+    award1_title: '3rd Place Worldwide · Huawei ICT Competition Global Final',
+    award1_meta: 'Computing Track · 9.ª Edición (Shenzhen, China)',
+    award1_desc:
+      'Tercer lugar mundial tras superar las fases nacional y regional, evaluado en Linux empresarial (openEuler), arquitectura Kunpeng ARM64 y bases de datos distribuidas openGauss.',
+    award2_title: 'Global Semifinalist · Huawei ICT Innovation Competition',
+    award2_meta: '10.ª Edición · Arquitecto Líder de ArenAI',
+    award2_desc:
+      'Clasificado como semifinalista global por el diseño e implementación de la plataforma educativa adaptativa ArenAI.',
+    degrees_h3: 'Educación Universitaria (ULACIT)',
+    deg1_title: 'Master of Information Technology with emphasis in Project Management',
+    deg1_meta: 'ULACIT · 2026 – 2027 (En curso)',
+    deg1_desc: 'Estudios de posgrado enfocados en gobernanza de TI, ejecución de proyectos empresariales, gestión de riesgos y continuidad del servicio.',
+    deg2_title: 'B.Sc. Computer Engineering',
+    deg2_meta: 'ULACIT · 2021 – 2024 (Graduado con Honores)',
+    deg2_desc: 'Bachillerato universitario en Ingeniería Informática graduado con honores académicos, con énfasis en arquitectura de software, bases de datos y redes.',
+
+    contact_h2: 'Contacto y Enlaces Directos',
+    contact_lead:
+      'Disponible para conversar sobre oportunidades como AI/ML Engineer, Database/Data Engineer e ICT Systems Architect.',
+    contact_loc_label: 'Ubicación',
+    contact_loc_val: 'Alajuela, Costa Rica',
+    contact_email_label: 'Correo Electrónico (Protegido contra scrapers)',
+    contact_copy_btn: 'Copiar Correo',
+    contact_copied_msg: 'Correo lescobar2004@gmail.com copiado al portapapeles',
+    contact_github_label: 'GitHub',
+    contact_linkedin_label: 'LinkedIn',
+    contact_cv_label: 'Curriculum Vitae',
+    contact_print_btn: 'Imprimir CV (2 Páginas)',
+    footer_copy: 'Leonardo Josué Escobar Solís · Alajuela, Costa Rica · Construido con HTML semántico, tokens CSS y cero dependencias externas.'
+  }
+};
+
+(function initPortfolio() {
+  const root = document.documentElement;
+  const announcer = document.getElementById('live-announcer');
+
+  function announce(msg) {
+    if (!announcer) return;
+    announcer.textContent = '';
+    setTimeout(() => {
+      announcer.textContent = msg;
+    }, 40);
+  }
+
+  // 1. Theme Management (prefers-color-scheme + persistent manual override)
+  const themeBtn = document.getElementById('theme-toggle');
+  const themeText = document.getElementById('theme-toggle-text');
+  const mediaDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+  function getEffectiveTheme() {
+    const saved = localStorage.getItem('portfolio_theme');
+    if (saved === 'light' || saved === 'dark') return saved;
+    return mediaDark.matches ? 'dark' : 'light';
+  }
+
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    root.style.colorScheme = theme;
+    const lang = root.getAttribute('lang') === 'es' ? 'es' : 'en';
+    const dict = TRANSLATIONS[lang];
+    if (themeText) {
+      themeText.textContent = theme === 'dark' ? dict.theme_light : dict.theme_dark;
+    }
+    if (themeBtn) {
+      themeBtn.setAttribute('aria-pressed', String(theme === 'dark'));
+    }
+  }
+
+  applyTheme(getEffectiveTheme());
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('portfolio_theme', next);
+      applyTheme(next);
+    });
+  }
+
+  mediaDark.addEventListener('change', (e) => {
+    if (!localStorage.getItem('portfolio_theme')) {
+      applyTheme(e.matches ? 'dark' : 'light');
+    }
+  });
+
+  // 2. Language Management (Default EN, persistent EN/ES toggle + URL param support)
+  const langBtn = document.getElementById('lang-toggle');
+  const urlParams = new URLSearchParams(window.location.search);
+  const paramLang = urlParams.get('lang');
+  let currentLang = 'en';
+
+  if (paramLang === 'es' || paramLang === 'en') {
+    currentLang = paramLang;
+    localStorage.setItem('portfolio_lang', currentLang);
+  } else {
+    const savedLang = localStorage.getItem('portfolio_lang');
+    if (savedLang === 'es' || savedLang === 'en') {
+      currentLang = savedLang;
+    }
+  }
+
+  let cachedPublications = null;
+
+  function renderLocalizedPublications(lang) {
+    if (!cachedPublications || !Array.isArray(cachedPublications.publications)) return;
+    const dict = TRANSLATIONS[lang];
+    const items = cachedPublications.publications;
+    items.forEach((pub) => {
+      const card = document.querySelector(`[data-pub-id="${pub.id}"]`);
+      if (!card) return;
+      const catEl = card.querySelector('[data-pub-field="category"]');
+      const titleEl = card.querySelector('[data-pub-field="title"]');
+      const sumEl = card.querySelector('[data-pub-field="summary"]');
+      const docLink = card.querySelector('[data-pub-field="docLink"]');
+      const folderLink = card.querySelector('[data-pub-field="folderLink"]');
+      if (catEl && pub.category) catEl.textContent = `${pub.date} · ${pub.category[lang] || pub.category.en}`;
+      if (titleEl && pub.title) titleEl.textContent = pub.title[lang] || pub.title.en;
+      if (sumEl && pub.summary) sumEl.textContent = pub.summary[lang] || pub.summary.en;
+      if (docLink) docLink.textContent = dict.pub_doc_link;
+      if (folderLink) folderLink.textContent = dict.pub_folder_link;
+    });
+  }
+
+  function applyLanguage(lang) {
+    currentLang = lang === 'es' ? 'es' : 'en';
+    const dict = TRANSLATIONS[currentLang];
+    root.setAttribute('lang', currentLang);
+    document.title = dict.page_title;
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key]) {
+        el.textContent = dict[key];
+      }
+    });
+
+    const langCode = document.getElementById('lang-toggle-code');
+    if (langCode) {
+      langCode.textContent = currentLang === 'en' ? 'ES' : 'EN';
+    }
+
+    applyTheme(root.getAttribute('data-theme') || getEffectiveTheme());
+    renderLocalizedPublications(currentLang);
+  }
+
+  applyLanguage(currentLang);
+
+  if (langBtn) {
+    langBtn.addEventListener('click', () => {
+      const nextLang = currentLang === 'en' ? 'es' : 'en';
+      localStorage.setItem('portfolio_lang', nextLang);
+      applyLanguage(nextLang);
+    });
+  }
+
+  // Load static manifest data/publications.json for bilingual switching
+  fetch('./data/publications.json')
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => {
+      if (data) {
+        cachedPublications = data;
+        renderLocalizedPublications(currentLang);
+      }
+    })
+    .catch(() => {
+      // Progressive enhancement: static HTML is already rendered in the DOM
+    });
+
+  // 3. Interactive Production Impact Filter
+  const filterBtns = document.querySelectorAll('[data-cluster-filter]');
+  const clusterRows = document.querySelectorAll('[data-cluster-row]');
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-cluster-filter');
+      filterBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      clusterRows.forEach((row) => {
+        const rowType = row.getAttribute('data-cluster-row');
+        const match = target === 'all' || rowType === target;
+        row.hidden = !match;
+      });
+    });
+  });
+
+  // 4. Scraper-Resistant Email Obfuscation & Copy Action
+  const emailLink = document.getElementById('obfuscated-email-link');
+  const copyEmailBtn = document.getElementById('copy-email-btn');
+
+  function getAssembledEmail() {
+    const u = emailLink?.getAttribute('data-u') || 'lescobar2004';
+    const d = emailLink?.getAttribute('data-d') || 'gmail.com';
+    return `${u}@${d}`;
+  }
+
+  if (emailLink) {
+    const addr = getAssembledEmail();
+    emailLink.textContent = addr;
+    emailLink.setAttribute('href', `mailto:${addr}`);
+  }
+
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener('click', () => {
+      const addr = getAssembledEmail();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).then(() => {
+          announce(TRANSLATIONS[currentLang].contact_copied_msg);
+        });
+      }
+    });
+  }
+
+  // 5. Print CV Button
+  const printBtn = document.getElementById('print-cv-btn');
+  if (printBtn) {
+    printBtn.addEventListener('click', () => {
+      window.print();
+    });
+  }
+
+  // 6. Subtle Entrance Motion (only when prefers-reduced-motion: no-preference)
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReduced && 'IntersectionObserver' in window) {
+    const animatedEls = document.querySelectorAll('.reveal-item');
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+    );
+    animatedEls.forEach((el) => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal-item').forEach((el) => el.classList.add('is-visible'));
+  }
+})();
