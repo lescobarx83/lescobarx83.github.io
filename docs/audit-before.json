@@ -1,0 +1,272 @@
+{
+  "phase": "before",
+  "htmlBytes": 356599,
+  "lhMobile": {
+    "performance": 71,
+    "accessibility": 88,
+    "bestPractices": 96,
+    "seo": 100,
+    "fcp": "4.2 s",
+    "lcp": "5.1 s",
+    "tbt": "0 ms",
+    "cls": "0"
+  },
+  "lhDesktop": {
+    "performance": 52,
+    "accessibility": 88,
+    "bestPractices": 96,
+    "seo": 100,
+    "fcp": "4.1 s",
+    "lcp": "4.5 s",
+    "tbt": "0 ms",
+    "cls": "0.161"
+  },
+  "axeViolationsCount": 6,
+  "axeViolations": [
+    {
+      "id": "aria-required-children",
+      "impact": "critical",
+      "description": "Ensure elements with an ARIA role that require child roles contain them",
+      "nodes": 3
+    },
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+      "nodes": 8
+    },
+    {
+      "id": "landmark-one-main",
+      "impact": "moderate",
+      "description": "Ensure the document has a main landmark",
+      "nodes": 1
+    },
+    {
+      "id": "link-in-text-block",
+      "impact": "serious",
+      "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+      "nodes": 1
+    },
+    {
+      "id": "region",
+      "impact": "moderate",
+      "description": "Ensure all page content is contained by landmarks",
+      "nodes": 37
+    },
+    {
+      "id": "role-img-alt",
+      "impact": "serious",
+      "description": "Ensure [role=\"img\"] and [role=\"image\"] elements have alternative text",
+      "nodes": 94
+    }
+  ],
+  "htmlValidateErrors": 146,
+  "htmlValidateWarnings": 0,
+  "htmlValidateSample": [
+    {
+      "ruleId": "void-style",
+      "severity": 2,
+      "message": "Expected omitted end tag <meta> instead of self-closing element <meta/>",
+      "offset": 85,
+      "line": 5,
+      "column": 27,
+      "size": 2,
+      "selector": "html > head > meta:nth-child(1)",
+      "ruleUrl": "https://html-validate.org/rules/void-style.html",
+      "context": {
+        "style": 1,
+        "tagName": "meta"
+      }
+    },
+    {
+      "ruleId": "void-style",
+      "severity": 2,
+      "message": "Expected omitted end tag <meta> instead of self-closing element <meta/>",
+      "offset": 162,
+      "line": 6,
+      "column": 75,
+      "size": 2,
+      "selector": "html > head > meta:nth-child(2)",
+      "ruleUrl": "https://html-validate.org/rules/void-style.html",
+      "context": {
+        "style": 1,
+        "tagName": "meta"
+      }
+    },
+    {
+      "ruleId": "no-raw-characters",
+      "severity": 2,
+      "message": "Raw \"&\" must be encoded as \"&amp;\"",
+      "offset": 242,
+      "line": 7,
+      "column": 78,
+      "size": 1,
+      "selector": "html > head > title",
+      "ruleUrl": "https://html-validate.org/rules/no-raw-characters.html"
+    },
+    {
+      "ruleId": "long-title",
+      "severity": 2,
+      "message": "title text cannot be longer than 70 characters",
+      "offset": 262,
+      "line": 7,
+      "column": 98,
+      "size": 1,
+      "selector": "html > head > title",
+      "ruleUrl": "https://html-validate.org/rules/long-title.html"
+    },
+    {
+      "ruleId": "void-style",
+      "severity": 2,
+      "message": "Expected omitted end tag <meta> instead of self-closing element <meta/>",
+      "offset": 467,
+      "line": 9,
+      "column": 175,
+      "size": 2,
+      "selector": "html > head > meta:nth-child(4)",
+      "ruleUrl": "https://html-validate.org/rules/void-style.html",
+      "context": {
+        "style": 1,
+        "tagName": "meta"
+      }
+    },
+    {
+      "ruleId": "void-style",
+      "severity": 2,
+      "message": "Expected omitted end tag <link> instead of self-closing element <link/>",
+      "offset": 533,
+      "line": 10,
+      "column": 64,
+      "size": 2,
+      "selector": "html > head > link:nth-child(5)",
+      "ruleUrl": "https://html-validate.org/rules/void-style.html",
+      "context": {
+        "style": 1,
+        "tagName": "link"
+      }
+    },
+    {
+      "ruleId": "void-style",
+      "severity": 2,
+      "message": "Expected omitted end tag <link> instead of self-closing element <link/>",
+      "offset": 608,
+      "line": 11,
+      "column": 73,
+      "size": 2,
+      "selector": "html > head > link:nth-child(6)",
+      "ruleUrl": "https://html-validate.org/rules/void-style.html",
+      "context": {
+        "style": 1,
+        "tagName": "link"
+      }
+    },
+    {
+      "ruleId": "void-style",
+      "severity": 2,
+      "message": "Expected omitted end tag <link> instead of self-closing element <link/>",
+      "offset": 889,
+      "line": 14,
+      "column": 26,
+      "size": 2,
+      "selector": "html > head > link:nth-child(7)",
+      "ruleUrl": "https://html-validate.org/rules/void-style.html",
+      "context": {
+        "style": 1,
+        "tagName": "link"
+      }
+    },
+    {
+      "ruleId": "void-style",
+      "severity": 2,
+      "message": "Expected omitted end tag <link> instead of self-closing element <link/>",
+      "offset": 953,
+      "line": 15,
+      "column": 62,
+      "size": 2,
+      "selector": "html > head > link:nth-child(8)",
+      "ruleUrl": "https://html-validate.org/rules/void-style.html",
+      "context": {
+        "style": 1,
+        "tagName": "link"
+      }
+    },
+    {
+      "ruleId": "no-implicit-button-type",
+      "severity": 2,
+      "message": "<button> is missing recommended \"type\" attribute",
+      "offset": 133815,
+      "line": 4289,
+      "column": 10,
+      "size": 6,
+      "selector": "#liveSandboxBanner > button",
+      "ruleUrl": "https://html-validate.org/rules/no-implicit-button-type.html"
+    },
+    {
+      "ruleId": "no-inline-style",
+      "severity": 2,
+      "message": "Inline style is not allowed",
+      "offset": 134396,
+      "line": 4301,
+      "column": 17,
+      "size": 117,
+      "selector": "html > body > div:nth-child(3) > div:nth-child(1) > a",
+      "ruleUrl": "https://html-validate.org/rules/no-inline-style.html"
+    },
+    {
+      "ruleId": "unique-landmark",
+      "severity": 2,
+      "message": "Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby)",
+      "offset": 136764,
+      "line": 4348,
+      "column": 6,
+      "size": 3,
+      "selector": "#mainNavbar",
+      "ruleUrl": "https://html-validate.org/rules/unique-landmark.html"
+    },
+    {
+      "ruleId": "no-raw-characters",
+      "severity": 2,
+      "message": "Raw \"&\" must be encoded as \"&amp;\"",
+      "offset": 137409,
+      "line": 4358,
+      "column": 80,
+      "size": 1,
+      "selector": "#mainNavbar > div > ul > li:nth-child(4) > a",
+      "ruleUrl": "https://html-validate.org/rules/no-raw-characters.html"
+    },
+    {
+      "ruleId": "no-raw-characters",
+      "severity": 2,
+      "message": "Raw \"&\" must be encoded as \"&amp;\"",
+      "offset": 137662,
+      "line": 4361,
+      "column": 70,
+      "size": 1,
+      "selector": "#mainNavbar > div > ul > li:nth-child(7) > a",
+      "ruleUrl": "https://html-validate.org/rules/no-raw-characters.html"
+    },
+    {
+      "ruleId": "no-implicit-button-type",
+      "severity": 2,
+      "message": "<button> is missing recommended \"type\" attribute",
+      "offset": 138131,
+      "line": 4369,
+      "column": 18,
+      "size": 6,
+      "selector": "#langToggle",
+      "ruleUrl": "https://html-validate.org/rules/no-implicit-button-type.html"
+    }
+  ],
+  "brokenLinks": [],
+  "consoleErrors": [
+    "Access to fetch at 'https://unpkg.com/ionicons@7.1.0/dist/ionicons/svg/columns-outline.svg' from origin 'http://127.0.0.1:12670' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to fetch",
+    "Failed to fetch",
+    "Failed to fetch",
+    "Failed to fetch",
+    "Access to fetch at 'https://unpkg.com/ionicons@7.1.0/dist/ionicons/svg/cloud-sync-outline.svg' from origin 'http://127.0.0.1:12670' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to fetch"
+  ]
+}
