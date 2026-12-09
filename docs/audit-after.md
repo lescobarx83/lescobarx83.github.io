@@ -1,8 +1,8 @@
 # Phase 7 — Post-Redesign Audit & Verification Report (`audit-after.md`)
 
-**Date:** 2026-11-09  
-**Target:** `https://lescobarx83.github.io/` (`index.html` on branch `redesign/pro-portfolio`)  
-**Tooling:** Lighthouse (Mobile & Desktop), `@axe-core/playwright`, `html-validate`, `design-taste-frontend` (`lint.mjs` & `inspect.mjs`), Playwright multi-viewport screenshot verification (`375px`, `768px`, `1024px`, `1440px` in Light/Dark and EN/ES).
+**Date:** 2026-12-09  
+**Target:** `https://lescobarx83.github.io/` (`index.html` and `arenai/index.html` on branch `redesign/pro-portfolio`)  
+**Tooling:** Lighthouse (Mobile & Desktop), `@axe-core/playwright` (8-combination matrix: `1440px`/`375px` × `EN`/`ES` × `Light`/`Dark`), Playwright E2E verification (`6` functional suites), `html-validate`, `linkinator` (`npm run check:links`), `design-taste-frontend` (`lint.mjs`).
 
 ---
 
@@ -14,55 +14,53 @@
 | **Lighthouse Mobile — Accessibility** | `88` | **`100`** | `100` | PASS |
 | **Lighthouse Mobile — Best Practices** | `96` | **`100`** | `>= 95` | PASS |
 | **Lighthouse Mobile — SEO** | `100` | **`100`** | `100` | PASS |
-| **Lighthouse Mobile — FCP / LCP / CLS** | `4.2 s` / `5.1 s` / `0.029` | **`1.2 s` / `2.3 s` / `0`** | `< 1.8 s` / `< 2.5 s` / `< 0.1` | PASS |
+| **Lighthouse Mobile — FCP / LCP / TBT / CLS** | `4.2 s` / `5.1 s` / — / `0.029` | **`1.2 s` / `2.3 s` / `0 ms` / `0`** | `< 1.8 s` / `< 2.5 s` / `< 0.1` | PASS |
 | **Lighthouse Desktop — Performance** | `52` | **`100`** | `>= 95` | PASS |
 | **Lighthouse Desktop — Accessibility** | `88` | **`100`** | `100` | PASS |
 | **Lighthouse Desktop — Best Practices** | `96` | **`100`** | `>= 95` | PASS |
 | **Lighthouse Desktop — SEO** | `100` | **`100`** | `100` | PASS |
-| **Lighthouse Desktop — FCP / LCP / CLS** | `4.1 s` / `4.5 s` / `0.161` | **`0.3 s` / `0.5 s` / `0`** | `< 1.0 s` / `< 1.2 s` / `< 0.1` | PASS |
-| **`@axe-core/playwright` Violations** | `6` rules (`144` DOM nodes) | **`0` rules (`0` DOM nodes)** | `0` serious/critical | PASS |
+| **Lighthouse Desktop — FCP / LCP / TBT / CLS** | `4.1 s` / `4.5 s` / — / `0.161` | **`0.3 s` / `0.5 s` / `0 ms` / `0`** | `< 1.0 s` / `< 1.2 s` / `< 0.1` | PASS |
+| **`@axe-core/playwright` (8-Combo Matrix)** | `6` rules (`144` DOM nodes) | **`0` rules across all 8 combos** | `0` serious/critical | PASS |
+| **Playwright E2E Interactive Suite** | Not present | **`6 / 6` passed** | All pass | PASS |
 | **HTML Validation (`html-validate`)** | `146` errors, `13` warnings | **`0` errors, `0` warnings** | `0` errors | PASS |
-| **Broken Internal Links** | `0` | **`0`** | `0` | PASS |
+| **Internal Links (`npm run check:links`)** | `0` broken (root only) | **`0` broken (`24` checked across `/` & `/arenai/`)** | `0` broken | PASS |
 | **Browser Console Errors** | `9` CORS errors (`unpkg.com`) | **`0`** | `0` | PASS |
-| **`lint.mjs` (Static Anti-Slop Scan)** | `303 FAIL, 112 WARN` | **`0 FAIL, 0 WARN`** | `0 FAIL` | PASS |
-| **`inspect.mjs` (Rendered Layout Scan)** | `20 FAIL, 10 WARN` | **`0 FAIL`** (`1` defended `no-footage` WARN) | `0 FAIL` | PASS |
+| **`lint:taste` (`lint.mjs`)** | `303 FAIL, 112 WARN` | **`0 FAIL, 0 WARN`** | `0 FAIL` | PASS |
 
 ---
 
 ## 2. Page Weight & Performance Budget (`< 500 KB` Target)
 
-| Asset Category | Files | Transfer Size |
+| Asset Category | Files | Transfer Size (`bytes` / `KB`) |
 |---|---|---|
-| **Document + Inlined Critical CSS** | `index.html` | `54.3 KB` (`~14 KB` gzipped) |
-| **Interactive Progressive Enhancement** | `assets/portfolio.js` + `data/publications.json` | `26.8 KB` (`~8 KB` gzipped) |
-| **Self-Hosted WOFF2 Fonts (Latin Subset)** | `inter-latin.woff2` (`73.4 KB`) + `jetbrains-mono-latin.woff2` (`31.0 KB`) | `104.4 KB` |
-| **Responsive AVIF Architecture Plates (4×)** | `fig-ha-topology.avif`, `fig-arenai-architecture.avif`, `fig-stack-layers.avif`, `fig-credentials.avif` | `61.1 KB` |
-| **Favicon & Web App Manifest** | `favicon.svg` + `site.webmanifest` | `1.5 KB` |
-| **Total Home Page Weight** | **Zero third-party CDNs or external runtime scripts** | **`248.1 KB` (`< 500 KB` budget)** |
+| **Document + Inlined Critical CSS** | `index.html` | `60,344 B` (`58.9 KB`) |
+| **Interactive Progressive Enhancement** | `assets/portfolio.js` + `data/publications.json` | `42,619 B` (`41.6 KB`) |
+| **Self-Hosted WOFF2 Fonts (Latin Subset)** | `inter-latin.woff2` (`73,080 B`) + `jetbrains-mono-latin.woff2` (`31,432 B`) | `104,512 B` (`102.1 KB`) |
+| **Responsive AVIF Architecture Plates (4×)** | `fig-ha-topology.avif`, `fig-arenai-architecture.avif`, `fig-stack-layers.avif`, `fig-credentials.avif` | `61,514 B` (`60.1 KB`) |
+| **Favicon & Web App Manifest** | `favicon.svg` + `site.webmanifest` | `932 B` (`0.9 KB`) |
+| **Total Home Page Weight** | **Zero third-party CDNs or external runtime scripts** | **`269,921 B` (`263.59 KB` < `500 KB` budget)** |
+
+*(WebP fallback path weight: `302,963 B` / `295.86 KB`, also well under `500 KB`.)*
 
 ---
 
-## 3. Accessibility & Technical SEO Verification
+## 3. Accessibility, E2E & Bilingual Coverage
 
-1. **Landmarks & Keyboard Navigation:**
-   - Explicit `<a href="#main-content" class="skip-link">Skip to main content</a>` as the first focusable element.
-   - Semantic `<header>`, `<nav aria-label="Primary">`, `<main id="main-content">`, `<section aria-labelledby="...">` for all 8 sections, and `<footer>`.
-   - High-contrast `:focus-visible` ring (`2.5px solid var(--focus-ring)` with `3px` offset) across all interactive controls.
-2. **Color Contrast (WCAG AA / AAA):**
-   - Light mode: `#141918` primary ink on `#f4f5f4` page ground (`15.8:1`, AAA) and `#eaedea` surface (`14.4:1`, AAA); `#394441` secondary ink (`8.9:1`, AAA); `#0f5449` mineral teal accent with `#ffffff` button text (`8.7:1`, AAA).
-   - Dark mode: `#eef2f0` primary ink on `#111615` page ground (`16.1:1`, AAA) and `#19211f` surface (`14.5:1`, AAA); `#b8c4c0` secondary ink (`9.4:1`, AAA); `#5ce1ca` mineral teal accent with `#0c1715` button text (`11.2:1`, AAA).
-3. **Bilingual Persistence (`EN` Default + Complete `ES` Toggle):**
-   - Default `lang="en"` with instant synchronization across `localStorage.getItem('portfolio_lang')`, `?lang=en|es` URL parameter, `<html lang="...">`, `document.title`, all `[data-i18n]` nodes, and the static publication manifest `/data/publications.json`.
-4. **Print Stylesheet & Generated 2-Page PDF CV:**
-   - Dedicated `@media print` ruleset formats the page into a clean 2-page Letter CV.
-   - `/Leonardo-Escobar-CV.pdf` (`2 pages`) generated directly from `index.html` via Playwright (`scripts/generate-cv-pdf.mjs`).
+1. **8-Combination `@axe-core/playwright` Matrix (`0` Violations):**
+   - Verified `1440px-en-light`, `1440px-en-dark`, `1440px-es-light`, `1440px-es-dark`, `375px-en-light`, `375px-en-dark`, `375px-es-light`, and `375px-es-dark` (`0` violations on every combination, including keyboard-focusable `.table-wrap` at `375px`).
+2. **Playwright E2E Verification (`6 / 6` Passed):**
+   - `lang_toggle_and_cv_sync`: EN ↔ ES switching, document title, localized publications, and dynamic `Leonardo-Escobar-CV.pdf` / `Leonardo-Escobar-CV-ES.pdf` link updates across all 3 CV links.
+   - `theme_toggle`: Light ↔ Dark toggle, `aria-pressed`, and `localStorage` persistence.
+   - `ha_cluster_filters`: All 5 HA cluster filter buttons and `aria-label` localization.
+   - `lab_details_toggle`: Native `<details>` homelab section expansion/collapse.
+   - `email_obfuscation_and_copy`: Dynamic email reconstruction, clipboard copy, and `#live-announcer` live region output.
+   - `role_focus_filter`: `?focus=ai|data|infra` query parameter handling, interactive role-focus selector (`all`, `ai`, `data`, `infra`), non-destructive highlighting, and hiding in `@media print`.
+3. **Bilingual 2-Page PDF CVs (`npm run pdf`):**
+   - `Leonardo-Escobar-CV.pdf`: **2 pages** (`387 KB`), rendered from `index.html?lang=en`.
+   - `Leonardo-Escobar-CV-ES.pdf`: **2 pages** (`401 KB`), rendered from `index.html?lang=es`.
 
 ---
 
 ## 4. Multi-Viewport Visual Inspection (`docs/screenshots/after/`)
 
-- **`375px` (Mobile):** `viewport-375.png`, `full-375.png`, `viewport-375-en-dark.png`, `viewport-375-es-light.png`, `viewport-375-es-dark.png` — 2-line hero `<h1>`, single-row compact navigation, zero horizontal overflow.
-- **`768px` (Tablet):** `viewport-768.png`, `full-768.png`, `viewport-768-en-dark.png`, `viewport-768-es-light.png`, `viewport-768-es-dark.png` — balanced 2-column splits across all sections.
-- **`1024px` (Laptop):** `viewport-1024.png`, `full-1024.png`, `viewport-1024-en-dark.png`, `viewport-1024-es-light.png`, `viewport-1024-es-dark.png`.
-- **`1440px` (Desktop):** `viewport-1440.png`, `full-1440.png`, `viewport-1440-en-dark.png`, `viewport-1440-es-light.png`, `viewport-1440-es-dark.png`.
-
+- **Representative screenshots inspected:** `viewport-375-en-light.png`, `viewport-375-es-dark.png`, `viewport-1440-en-light.png`, `viewport-1440-es-dark.png` — crisp typography, balanced spacing, readable `Role focus` / `Enfoque de rol` controls, zero horizontal overflow, and complete EN/ES localization across Light and Dark modes.

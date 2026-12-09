@@ -1,13 +1,69 @@
 {
   "phase": "after",
-  "htmlBytes": 55666,
+  "mode": "full",
+  "htmlBytes": 60344,
+  "homeWeight": {
+    "bytes": 269921,
+    "kb": 263.59,
+    "webpFallbackBytes": 302963,
+    "webpFallbackKb": 295.86,
+    "budgetBytes": 512000,
+    "budgetKb": 500,
+    "passed": true,
+    "resources": [
+      {
+        "path": "/assets/fig-arenai-architecture.avif",
+        "bytes": 14602
+      },
+      {
+        "path": "/assets/fig-credentials.avif",
+        "bytes": 14932
+      },
+      {
+        "path": "/assets/fig-ha-topology.avif",
+        "bytes": 16666
+      },
+      {
+        "path": "/assets/fig-stack-layers.avif",
+        "bytes": 15314
+      },
+      {
+        "path": "/assets/fonts/inter-latin.woff2",
+        "bytes": 73080
+      },
+      {
+        "path": "/assets/fonts/jetbrains-mono-latin.woff2",
+        "bytes": 31432
+      },
+      {
+        "path": "/assets/portfolio.js",
+        "bytes": 37327
+      },
+      {
+        "path": "/data/publications.json",
+        "bytes": 5292
+      },
+      {
+        "path": "/favicon.svg",
+        "bytes": 232
+      },
+      {
+        "path": "/index.html",
+        "bytes": 60344
+      },
+      {
+        "path": "/site.webmanifest",
+        "bytes": 700
+      }
+    ]
+  },
   "lhMobile": {
     "performance": 98,
     "accessibility": 100,
     "bestPractices": 100,
     "seo": 100,
     "fcp": "1.2 s",
-    "lcp": "2.4 s",
+    "lcp": "2.3 s",
     "tbt": "0 ms",
     "cls": "0"
   },
@@ -23,9 +79,112 @@
   },
   "axeViolationsCount": 0,
   "axeViolations": [],
+  "axeMatrix": [
+    {
+      "combo": "1440px-en-light",
+      "width": 1440,
+      "lang": "en",
+      "theme": "light",
+      "violationsCount": 0,
+      "violations": []
+    },
+    {
+      "combo": "1440px-en-dark",
+      "width": 1440,
+      "lang": "en",
+      "theme": "dark",
+      "violationsCount": 0,
+      "violations": []
+    },
+    {
+      "combo": "1440px-es-light",
+      "width": 1440,
+      "lang": "es",
+      "theme": "light",
+      "violationsCount": 0,
+      "violations": []
+    },
+    {
+      "combo": "1440px-es-dark",
+      "width": 1440,
+      "lang": "es",
+      "theme": "dark",
+      "violationsCount": 0,
+      "violations": []
+    },
+    {
+      "combo": "375px-en-light",
+      "width": 375,
+      "lang": "en",
+      "theme": "light",
+      "violationsCount": 0,
+      "violations": []
+    },
+    {
+      "combo": "375px-en-dark",
+      "width": 375,
+      "lang": "en",
+      "theme": "dark",
+      "violationsCount": 0,
+      "violations": []
+    },
+    {
+      "combo": "375px-es-light",
+      "width": 375,
+      "lang": "es",
+      "theme": "light",
+      "violationsCount": 0,
+      "violations": []
+    },
+    {
+      "combo": "375px-es-dark",
+      "width": 375,
+      "lang": "es",
+      "theme": "dark",
+      "violationsCount": 0,
+      "violations": []
+    }
+  ],
   "htmlValidateErrors": 0,
   "htmlValidateWarnings": 0,
   "htmlValidateSample": [],
   "brokenLinks": [],
-  "consoleErrors": []
+  "consoleErrors": [],
+  "e2e": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "lang_toggle_and_cv_sync",
+        "passed": true,
+        "detail": "EN <-> ES toggle, title, publications, and 3 CV links verified"
+      },
+      {
+        "name": "theme_toggle",
+        "passed": true,
+        "detail": "Light <-> Dark toggle, aria-pressed, and localStorage verified"
+      },
+      {
+        "name": "ha_cluster_filters",
+        "passed": true,
+        "detail": "All 5 HA cluster filters and filter_bar_label verified"
+      },
+      {
+        "name": "lab_details_toggle",
+        "passed": true,
+        "detail": "Lab <details> open/close toggle verified"
+      },
+      {
+        "name": "email_obfuscation_and_copy",
+        "passed": true,
+        "detail": "Email assembly, clipboard write, and #live-announcer verified"
+      },
+      {
+        "name": "role_focus_filter",
+        "passed": true,
+        "detail": "?focus=ai, data/infra/all selector switching, non-hiding highlight, and @media print hiding verified"
+      }
+    ]
+  },
+  "failures": [],
+  "passed": true
 }
