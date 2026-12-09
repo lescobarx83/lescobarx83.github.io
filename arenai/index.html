@@ -2,22 +2,29 @@
 <html lang="es">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ArenAI — Plataforma EdTech Adaptativa con Tutoría Socrática por IA y Gamificación en Tiempo Real</title>
-
-    <!-- Tipografías del Portafolio + Tipografía Retro/Pixel de la Arena Original -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Press+Start+2P&display=swap"
-        rel="stylesheet" />
-
-    <!-- Ionicons -->
-    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
-    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArenAI — Plataforma EdTech Adaptativa &amp; Auditoría Técnica</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 
     <style>
+        @font-face {
+            font-family: 'Inter';
+            font-style: normal;
+            font-weight: 400 700;
+            font-display: swap;
+            src: url('../assets/fonts/inter-latin.woff2') format('woff2');
+        }
+
+        @font-face {
+            font-family: 'JetBrains Mono';
+            font-style: normal;
+            font-weight: 400 600;
+            font-display: swap;
+            src: url('../assets/fonts/jetbrains-mono-latin.woff2') format('woff2');
+        }
+
         :root {
             /* ZONA 1: Paleta NOC / Portafolio Principal */
             --noc-bg: #050914;
@@ -44,9 +51,9 @@
 
             --text-main: #f8fafc;
             --text-dim: #94a3b8;
-            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            --font-mono: 'JetBrains Mono', monospace;
-            --font-pixel: 'Press Start 2P', monospace;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            --font-pixel: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         }
 
         * {
@@ -57,14 +64,62 @@
 
         html {
             scroll-behavior: smooth;
+            scroll-padding-top: 170px;
+        }
+
+        #main-content,
+        main section[id] {
+            scroll-margin-top: 170px;
         }
 
         body {
             background-color: var(--noc-bg);
             color: var(--text-main);
             font-family: var(--font-sans);
+            font-size-adjust: from-font;
             line-height: 1.65;
             overflow-x: hidden;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -120px;
+            left: 1rem;
+            z-index: 2000;
+            background: var(--noc-cyan);
+            color: #02050b;
+            padding: 0.75rem 1.25rem;
+            border-radius: 6px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .skip-link:focus {
+            top: 1rem;
+        }
+
+        :focus-visible {
+            outline: 2.5px solid var(--noc-cyan);
+            outline-offset: 3px;
+        }
+
+        .ui-icon {
+            width: 1em;
+            height: 1em;
+            flex-shrink: 0;
+            vertical-align: -0.125em;
         }
 
         /* =====================================================================
@@ -112,15 +167,16 @@
         .nav-container {
             max-width: 1320px;
             margin: 0 auto;
-            padding: 0.85rem 1.5rem;
+            padding: 0.65rem 1.5rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 1rem;
+            gap: 0.55rem 1rem;
             flex-wrap: wrap;
         }
 
         .brand {
+            order: 1;
             display: flex;
             align-items: center;
             gap: 0.75rem;
@@ -128,6 +184,19 @@
             color: var(--text-main);
             font-weight: 800;
             font-size: 1.05rem;
+        }
+
+        .brand-sub {
+            font-weight: 400;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+        }
+
+        .nav-actions {
+            order: 2;
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
         }
 
         .brand img {
@@ -139,8 +208,12 @@
         }
 
         .nav-links {
+            order: 3;
+            flex-basis: 100%;
+            padding-top: 0.45rem;
+            border-top: 1px solid rgba(148, 163, 184, 0.12);
             display: flex;
-            gap: 1.25rem;
+            gap: 0.45rem 1.25rem;
             list-style: none;
             flex-wrap: wrap;
         }
@@ -160,7 +233,9 @@
         .btn {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 0.5rem;
+            min-height: 44px;
             padding: 0.6rem 1.15rem;
             border-radius: 8px;
             font-weight: 700;
@@ -170,6 +245,11 @@
             transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
             border: 1px solid transparent;
             font-family: var(--font-sans);
+        }
+
+        .btn-demo-tab {
+            padding: 0.4rem 0.85rem;
+            font-size: 0.75rem;
         }
 
         .btn-noc {
@@ -230,6 +310,20 @@
             align-items: center;
         }
 
+        .hero-split > div {
+            min-width: 0;
+        }
+
+        .hero-accent {
+            color: var(--capy-gold);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
         .noc-tag {
             display: inline-block;
             font-family: var(--font-mono);
@@ -256,6 +350,7 @@
         }
 
         .noc-rack-card {
+            min-width: 0;
             background: var(--noc-surface);
             border: 1px solid var(--noc-border);
             border-left: 4px solid var(--noc-cyan);
@@ -330,6 +425,14 @@
             gap: 0.85rem;
         }
 
+        .demo-toolbar-left {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            flex-wrap: wrap;
+            max-width: 100%;
+        }
+
         .demo-window-dots {
             display: flex;
             align-items: center;
@@ -340,6 +443,18 @@
             width: 11px;
             height: 11px;
             border-radius: 50%;
+        }
+
+        .demo-dot--rose {
+            background: #f43f5e;
+        }
+
+        .demo-dot--amber {
+            background: #f59e0b;
+        }
+
+        .demo-dot--emerald {
+            background: #10b981;
         }
 
         .demo-url-bar {
@@ -353,6 +468,8 @@
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
+            max-width: 100%;
+            overflow-wrap: anywhere;
         }
 
         .demo-viewport-controls {
@@ -364,6 +481,10 @@
 
         .vp-btn,
         .preset-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            min-height: 40px;
             background: rgba(15, 23, 42, 0.9);
             color: #cbd5e1;
             border: 1px solid rgba(148, 163, 184, 0.24);
@@ -400,6 +521,9 @@
         }
 
         .demo-presets-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
             font-family: var(--font-mono);
             font-size: 0.72rem;
             color: var(--capy-gold);
@@ -462,6 +586,11 @@
             border-top: 1px solid rgba(148, 163, 184, 0.16);
         }
 
+        .credentials-strip--top {
+            border-top: 0;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+        }
+
         .cred-card {
             background: rgba(15, 23, 42, 0.75);
             border: 1px solid rgba(148, 163, 184, 0.16);
@@ -480,7 +609,9 @@
         }
 
         .cred-card strong {
-            display: block;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
             color: var(--text-main);
             font-size: 0.82rem;
             margin-bottom: 0.2rem;
@@ -518,6 +649,7 @@
         }
 
         .bento-card {
+            min-width: 0;
             background: var(--noc-surface);
             border: 1px solid rgba(148, 163, 184, 0.16);
             border-top: 3px solid var(--noc-cyan);
@@ -615,10 +747,25 @@
 
         .pixel-title {
             font-family: var(--font-pixel);
-            font-size: clamp(0.9rem, 1.8vw, 1.25rem);
+            font-size: clamp(0.95rem, 1.8vw, 1.3rem);
+            letter-spacing: 0.04em;
             color: var(--capy-gold);
             margin-bottom: 0.45rem;
             line-height: 1.4;
+        }
+
+        .arena-subtitle {
+            color: var(--capy-cream);
+            font-size: 0.9rem;
+        }
+
+        .capy-profile-thumb {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            border: 2px solid var(--capy-gold);
+            object-fit: cover;
+            flex-shrink: 0;
         }
 
         .retro-battle-frame {
@@ -637,7 +784,8 @@
             color: var(--capy-cream);
             padding: 0.75rem 1.25rem;
             font-family: var(--font-pixel);
-            font-size: 0.66rem;
+            font-size: 0.74rem;
+            letter-spacing: 0.02em;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -646,12 +794,17 @@
         }
 
         .retro-audio-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            min-height: 44px;
             background: var(--capy-gold);
             color: var(--capy-brown);
             border: 2px solid var(--capy-cream);
             padding: 0.45rem 0.85rem;
             font-family: var(--font-pixel);
-            font-size: 0.6rem;
+            font-size: 0.72rem;
+            font-weight: 700;
             cursor: pointer;
             border-radius: 4px;
         }
@@ -696,10 +849,12 @@
 
         .retro-stat-header {
             font-family: var(--font-pixel);
-            font-size: 0.66rem;
+            font-size: 0.74rem;
+            letter-spacing: 0.02em;
             color: var(--capy-brown);
             display: flex;
             justify-content: space-between;
+            gap: 0.5rem;
             margin-bottom: 0.45rem;
         }
 
@@ -715,6 +870,15 @@
             background: #2ec4b6;
             width: 100%;
             transition: width 0.35s ease, background-color 0.3s ease;
+        }
+
+        .retro-hp-fill--boss {
+            width: 85%;
+        }
+
+        .retro-hp-fill--player {
+            width: 100%;
+            background: #52b788;
         }
 
         .retro-telemetry-meta {
@@ -767,6 +931,10 @@
         }
 
         .retro-choice-btn {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            min-height: 44px;
             background: var(--capy-cream);
             color: var(--capy-brown);
             border: 3px solid var(--capy-gold);
@@ -831,8 +999,16 @@
             border-bottom: 1px solid rgba(148, 163, 184, 0.15);
         }
 
+        .deep-dive-section--audit {
+            background: #050914;
+        }
+
         .section-head {
             margin-bottom: 2.5rem;
+        }
+
+        .section-head--compact {
+            margin-bottom: 1.75rem;
         }
 
         .section-head .eyebrow {
@@ -864,6 +1040,7 @@
         }
 
         .spec-module {
+            min-width: 0;
             background: var(--noc-surface);
             border: 1px solid rgba(148, 163, 184, 0.16);
             border-top: 3px solid var(--noc-cyan);
@@ -966,7 +1143,9 @@
         }
 
         .status-badge-fixed {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
             font-family: var(--font-mono);
             font-size: 0.68rem;
             font-weight: 700;
@@ -975,6 +1154,7 @@
             background: rgba(16, 185, 129, 0.14);
             color: #34d399;
             border: 1px solid rgba(16, 185, 129, 0.35);
+            white-space: nowrap;
         }
 
         footer {
@@ -983,9 +1163,55 @@
             text-align: center;
             font-size: 0.86rem;
             color: var(--text-dim);
+            border-top: 1px solid rgba(148, 163, 184, 0.16);
+        }
+
+        .footer-title {
+            color: var(--text-main);
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+
+        .footer-awards {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-stack {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            color: var(--capy-gold);
+        }
+
+        .footer-nav {
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
         }
 
         @media (max-width: 960px) {
+            html {
+                scroll-padding-top: 16px;
+            }
+
+            #main-content,
+            main section[id] {
+                scroll-margin-top: 16px;
+            }
+
+            .navbar {
+                position: static;
+            }
+
+            .nav-links {
+                order: 0;
+                flex-basis: auto;
+                padding-top: 0;
+                border-top: 0;
+            }
+
             .hero-split,
             .specs-grid,
             .retro-dialog-box,
@@ -993,43 +1219,136 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            .noc-telemetry-bar {
+                padding: 0.5rem 1rem;
+                font-size: 0.68rem;
+            }
+
+            .nav-container {
+                padding: 0.75rem 1rem;
+            }
+
+            .nav-links {
+                gap: 0.65rem 1rem;
+            }
+
+            .rack-line {
+                flex-direction: column;
+                gap: 0.2rem;
+            }
+
+            .rack-line span:last-child {
+                text-align: left;
+            }
+
+            .demo-stage-wrapper {
+                padding: 0.75rem;
+                min-height: 620px;
+            }
+
+            .demo-iframe-frame {
+                height: 620px;
+            }
+
+            .retro-meadow {
+                padding: 1.25rem 1rem;
+                gap: 1.25rem;
+            }
+
+            .battle-row,
+            .battle-row.bottom {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 1rem;
+            }
+
+            .retro-stat-box {
+                min-width: 0;
+                width: 100%;
+            }
+
+            .pixel-sprite-platform {
+                margin: 0 auto;
+            }
+
+            .retro-dialog-box {
+                padding: 1rem;
+            }
+
+            .footer-nav {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+            }
+        }
     </style>
 </head>
 
 <body>
-
-    <!-- BARRA SUPERIOR NOC -->
-    <div class="noc-telemetry-bar">
-        <div>
-            <span class="noc-status-pill"><span class="pulse-dot"></span>ARENAI STANDALONE BUILD // ESTADO: 100% AUTO-CONTENIDO EN GITHUB PAGES (ZERO CLOUD RUN DEPENDENCY)</span>
-        </div>
-        <div>
-            <span>REACT 19 • IONIC 8 • CAPACITOR 7 • SOCKET.IO 1V1 SUDDEN DEATH • VERTEX AI GEMINI 2.0 FLASH + OLLAMA DEEPSEEK-R1</span>
-        </div>
-    </div>
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
     <!-- NAVEGACIÓN -->
     <header class="navbar">
         <nav class="nav-container" aria-label="Navegación ArenAI">
             <a href="../index.html" class="brand">
-                <img src="./img/Capy_pfp.png" alt="ArenAI Capybara" width="38" height="38" />
-                <span>ArenAI <span style="font-weight: 400; font-size: 0.8rem; color: var(--text-dim);">| Plataforma EdTech Adaptativa &amp; Auditoría Técnica</span></span>
+                <img src="./img/Capy_pfp.png" alt="" width="38" height="38">
+                <span>ArenAI <span class="brand-sub">| Plataforma EdTech Adaptativa &amp; Auditoría Técnica</span><span class="sr-only"> (Volver al portafolio principal)</span></span>
             </a>
             <ul class="nav-links">
                 <li><a href="#noc-overview">1. Arquitectura &amp; Stack</a></li>
                 <li><a href="#live-demo">2. App Interactiva (Demo/dist)</a></li>
                 <li><a href="#deep-engineering">3. Ingeniería &amp; Key Features</a></li>
-                <li><a href="#standalone-audit">4. Auditoría Cloud Run ➔ Standalone</a></li>
+                <li><a href="#standalone-audit">4. Auditoría Cloud Run &rarr; Standalone</a></li>
                 <li><a href="#original-arena">5. Arena Pixel-Art</a></li>
             </ul>
-            <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
-                <a href="./Demo/dist/index.html" target="_blank" rel="noopener" class="btn btn-arena">🚀 Abrir App en Pantalla Completa ↗</a>
-                <a href="../index.html" class="btn btn-noc">← Portafolio Principal</a>
+            <div class="nav-actions">
+                <a href="./Demo/dist/index.html" target="_blank" rel="noopener noreferrer" class="btn btn-arena">
+                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                        <polyline points="15 3 21 3 21 9" />
+                        <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                    <span>Abrir App en Pantalla Completa</span>
+                </a>
+                <a href="../index.html" class="btn btn-noc" aria-label="Portafolio Principal — Volver al portafolio de Leonardo Escobar">
+                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M19 12H5M12 19l-7-7 7-7" />
+                    </svg>
+                    <span>Portafolio Principal</span>
+                </a>
             </div>
         </nav>
     </header>
 
-    <main>
+    <main id="main-content">
+        <!-- BARRA SUPERIOR NOC -->
+        <div class="noc-telemetry-bar">
+            <div>
+                <span class="noc-status-pill"><span class="pulse-dot" aria-hidden="true"></span>ARENAI STANDALONE BUILD // ESTADO: 100% AUTO-CONTENIDO EN GITHUB PAGES (ZERO CLOUD RUN DEPENDENCY)</span>
+            </div>
+            <div>
+                <span>REACT 19 • IONIC 8 • CAPACITOR 7 • SOCKET.IO 1V1 SUDDEN DEATH • VERTEX AI GEMINI 2.0 FLASH + OLLAMA DEEPSEEK-R1</span>
+            </div>
+        </div>
+
         <!-- =====================================================================
            PARTE 1: PROPUESTA DE VALOR EJECUTIVA Y ARQUITECTURA AUDITADA (FASE 1)
            ===================================================================== -->
@@ -1038,15 +1357,35 @@
                 <div>
                     <span class="noc-tag">HUAWEI ICT INNOVATION SEMIFINALIST (10TH ED.) • AUDITADO END-TO-END</span>
                     <h1>
-                        ArenAI — Plataforma EdTech Adaptativa con <span style="color: var(--capy-gold);">Tutoría Socrática por IA y Gamificación en Tiempo Real</span>
+                        ArenAI — Plataforma EdTech Adaptativa con <span class="hero-accent">Tutoría Socrática por IA y Gamificación en Tiempo Real</span>
                     </h1>
                     <p class="lead">
                         Ecosistema educativo multiplataforma que transforma el aprendizaje escolar pasivo en una experiencia interactiva mediante <strong>tutores virtuales basados en LLMs adaptados al estilo cognitivo del alumno</strong>, <strong>duelos académicos multijugador 1v1 en tiempo real con Sudden Death</strong> y <strong>analítica predictiva por tema para docentes</strong>.
                     </p>
-                    <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
-                        <a href="#live-demo" class="btn btn-arena">🎮 Probar Demo Interactiva Integrada</a>
-                        <a href="./Demo/dist/index.html" target="_blank" rel="noopener" class="btn btn-emerald">🖥️ Lanzar Build Nativo (/Demo/dist) ↗</a>
-                        <a href="#standalone-audit" class="btn btn-noc">📋 Ver Auditoría Fase 1–3</a>
+                    <div class="hero-actions">
+                        <a href="#live-demo" class="btn btn-arena">
+                            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polygon points="5 3 19 12 5 21 5 3" />
+                            </svg>
+                            <span>Probar Demo Interactiva Integrada</span>
+                        </a>
+                        <a href="./Demo/dist/index.html" target="_blank" rel="noopener noreferrer" class="btn btn-emerald">
+                            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                                <line x1="8" y1="21" x2="16" y2="21" />
+                                <line x1="12" y1="17" x2="12" y2="21" />
+                            </svg>
+                            <span>Lanzar Build Nativo (/Demo/dist)</span>
+                        </a>
+                        <a href="#standalone-audit" class="btn btn-noc">
+                            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                <polyline points="14 2 14 8 20 8" />
+                                <line x1="16" y1="13" x2="8" y2="13" />
+                                <line x1="16" y1="17" x2="8" y2="17" />
+                            </svg>
+                            <span>Ver Auditoría Fase 1–3</span>
+                        </a>
                     </div>
                 </div>
 
@@ -1097,7 +1436,7 @@
            ===================================================================== -->
         <section class="bento-stack-section" aria-label="Stack Tecnológico Auditado">
             <div class="container">
-                <div class="section-head" style="margin-bottom: 1.75rem;">
+                <div class="section-head section-head--compact">
                     <span class="eyebrow">01 // STACK TECNOLÓGICO EXACTO (FASE 1 — AUDITORÍA DE REPOSITORIO)</span>
                     <h2>Arquitectura Cliente-Servidor Híbrida y Multi-Rol</h2>
                     <p>Inventario verificado de librerías, motores de tiempo real, proveedores de IA y herramientas de aseguramiento de calidad que componen el ecosistema ArenAI.</p>
@@ -1105,7 +1444,13 @@
 
                 <div class="bento-grid">
                     <article class="bento-card">
-                        <h3>📱 Frontend &amp; Mobile</h3>
+                        <h3>
+                            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+                                <line x1="12" y1="18" x2="12.01" y2="18" />
+                            </svg>
+                            <span>Frontend &amp; Mobile</span>
+                        </h3>
                         <p>SPA y aplicación móvil híbrida con enrutamiento protegido por rol (<code>student</code> / <code>professor</code>) en <code>App.tsx</code>.</p>
                         <div class="tag-cloud">
                             <span class="tech-pill">TypeScript</span>
@@ -1118,8 +1463,15 @@
                     </article>
 
                     <article class="bento-card gold">
-                        <h3>🎨 UI, Motion &amp; Data Viz</h3>
-                        <p>7 paletas dinámicas, interpolación cromática continua $\text{RGB}_{\text{Red}} \to \text{RGB}_{\text{Teal}}$, audio reactivo e inscripción QR.</p>
+                        <h3>
+                            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                                <polyline points="2 17 12 22 22 17" />
+                                <polyline points="2 12 12 17 22 12" />
+                            </svg>
+                            <span>UI, Motion &amp; Data Viz</span>
+                        </h3>
+                        <p>7 paletas dinámicas, interpolación cromática continua RGB<sub>Red</sub> &rarr; RGB<sub>Teal</sub>, audio reactivo e inscripción QR.</p>
                         <div class="tag-cloud">
                             <span class="tech-pill">Framer Motion</span>
                             <span class="tech-pill">Recharts</span>
@@ -1131,7 +1483,12 @@
                     </article>
 
                     <article class="bento-card emerald">
-                        <h3>⚡ Backend &amp; Real-Time</h3>
+                        <h3>
+                            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                            </svg>
+                            <span>Backend &amp; Real-Time</span>
+                        </h3>
                         <p>API RESTful y servidor de duelos síncronos con colas <code>waitingQueue</code>, salas <code>activeGames</code> y validación estricta.</p>
                         <div class="tag-cloud">
                             <span class="tech-pill">Node.js</span>
@@ -1144,7 +1501,21 @@
                     </article>
 
                     <article class="bento-card purple">
-                        <h3>🧠 AI &amp; Cloud Architecture</h3>
+                        <h3>
+                            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="4" y="4" width="16" height="16" rx="2" ry="2" />
+                                <rect x="9" y="9" width="6" height="6" />
+                                <line x1="9" y1="1" x2="9" y2="4" />
+                                <line x1="15" y1="1" x2="15" y2="4" />
+                                <line x1="9" y1="20" x2="9" y2="23" />
+                                <line x1="15" y1="20" x2="15" y2="23" />
+                                <line x1="20" y1="9" x2="23" y2="9" />
+                                <line x1="20" y1="14" x2="23" y2="14" />
+                                <line x1="1" y1="9" x2="4" y2="9" />
+                                <line x1="1" y1="14" x2="4" y2="14" />
+                            </svg>
+                            <span>AI &amp; Cloud Architecture</span>
+                        </h3>
                         <p>System Prompts dinámicos por perfil cognitivo y rol, con persistencia relacional normalizada de 18+ entidades con TLS.</p>
                         <div class="tag-cloud">
                             <span class="tech-pill">Google Cloud Run</span>
@@ -1156,7 +1527,13 @@
                     </article>
 
                     <article class="bento-card rose">
-                        <h3>🧪 Testing &amp; QA</h3>
+                        <h3>
+                            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                                <polyline points="22 4 12 14.01 9 11.01" />
+                            </svg>
+                            <span>Testing &amp; QA</span>
+                        </h3>
                         <p>Pruebas unitarias de componentes, flujos E2E de onboarding estudiantil/docente y verificación del motor de batallas.</p>
                         <div class="tag-cloud">
                             <span class="tech-pill">Vitest</span>
@@ -1184,57 +1561,173 @@
                 <div class="demo-shell">
                     <div class="demo-toolbar">
                         <div class="demo-toolbar-top">
-                            <div style="display:flex; align-items:center; gap:0.85rem; flex-wrap:wrap;">
+                            <div class="demo-toolbar-left">
                                 <div class="demo-window-dots" aria-hidden="true">
-                                    <span class="demo-dot" style="background:#f43f5e;"></span>
-                                    <span class="demo-dot" style="background:#f59e0b;"></span>
-                                    <span class="demo-dot" style="background:#10b981;"></span>
+                                    <span class="demo-dot demo-dot--rose"></span>
+                                    <span class="demo-dot demo-dot--amber"></span>
+                                    <span class="demo-dot demo-dot--emerald"></span>
                                 </div>
                                 <div class="demo-url-bar">
-                                    <span>🔒</span>
+                                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                                    </svg>
                                     <span id="demoCurrentRouteLabel">/arenai/Demo/dist/index.html#/login</span>
                                 </div>
                             </div>
 
                             <div class="demo-viewport-controls" role="group" aria-label="Selector de tamaño de pantalla">
-                                <button type="button" class="vp-btn" data-vp="mobile">📱 Móvil (430px)</button>
-                                <button type="button" class="vp-btn" data-vp="tablet">📟 Tablet (860px)</button>
-                                <button type="button" class="vp-btn active" data-vp="desktop">🖥️ Completo (100%)</button>
-                                <a href="./Demo/dist/index.html" target="_blank" rel="noopener" class="btn btn-arena" style="padding:0.4rem 0.85rem; font-size:0.75rem;">Abrir Pestaña ↗</a>
+                                <button type="button" class="vp-btn" data-vp="mobile" aria-pressed="false">
+                                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+                                        <line x1="12" y1="18" x2="12.01" y2="18" />
+                                    </svg>
+                                    <span>Móvil (430px)</span>
+                                </button>
+                                <button type="button" class="vp-btn" data-vp="tablet" aria-pressed="false">
+                                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="4" y="2" width="16" height="20" rx="2" ry="2" />
+                                        <line x1="12" y1="18" x2="12.01" y2="18" />
+                                    </svg>
+                                    <span>Tablet (860px)</span>
+                                </button>
+                                <button type="button" class="vp-btn active" data-vp="desktop" aria-pressed="true">
+                                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                                        <line x1="8" y1="21" x2="16" y2="21" />
+                                        <line x1="12" y1="17" x2="12" y2="21" />
+                                    </svg>
+                                    <span>Completo (100%)</span>
+                                </button>
+                                <a href="./Demo/dist/index.html" target="_blank" rel="noopener noreferrer" class="btn btn-arena btn-demo-tab">
+                                    <span>Abrir Pestaña</span>
+                                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                        <polyline points="15 3 21 3 21 9" />
+                                        <line x1="10" y1="14" x2="21" y2="3" />
+                                    </svg>
+                                </a>
                             </div>
                         </div>
 
                         <div class="demo-presets-row" role="group" aria-label="Lanzadores rápidos de rol y módulo">
-                            <span class="demo-presets-label">⚡ SALTOS DIRECTOS:</span>
-                            <button type="button" class="preset-btn active" data-preset="login">🔑 Login Manual</button>
-                            <button type="button" class="preset-btn" data-preset="student-home">🎓 Estudiante (leo)</button>
-                            <button type="button" class="preset-btn" data-preset="battle-lobby">⚔️ Duelo 1v1 Sudden Death</button>
-                            <button type="button" class="preset-btn" data-preset="socratic-chat">🧠 Tutor Socrático IA</button>
-                            <button type="button" class="preset-btn" data-preset="onboarding-quiz">🧬 Onboarding + Quiz Cognitivo (nuevo)</button>
-                            <button type="button" class="preset-btn" data-preset="professor-home">👨‍🏫 Panel Docente (professor)</button>
-                            <button type="button" class="preset-btn" data-preset="class-qr">📲 Crear Sección &amp; QR</button>
-                            <button type="button" class="preset-btn" data-preset="professor-ai">🤖 IA Curricular Docente</button>
+                            <span class="demo-presets-label">
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                                </svg>
+                                <span>SALTOS DIRECTOS:</span>
+                            </span>
+                            <button type="button" class="preset-btn active" data-preset="login" aria-pressed="true">
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" />
+                                </svg>
+                                <span>Login Manual</span>
+                            </button>
+                            <button type="button" class="preset-btn" data-preset="student-home" aria-pressed="false">
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                                    <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                                </svg>
+                                <span>Estudiante (leo)</span>
+                            </button>
+                            <button type="button" class="preset-btn" data-preset="battle-lobby" aria-pressed="false">
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                </svg>
+                                <span>Duelo 1v1 Sudden Death</span>
+                            </button>
+                            <button type="button" class="preset-btn" data-preset="socratic-chat" aria-pressed="false">
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                                </svg>
+                                <span>Tutor Socrático IA</span>
+                            </button>
+                            <button type="button" class="preset-btn" data-preset="onboarding-quiz" aria-pressed="false">
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <line x1="4" y1="21" x2="4" y2="14" />
+                                    <line x1="4" y1="10" x2="4" y2="3" />
+                                    <line x1="12" y1="21" x2="12" y2="12" />
+                                    <line x1="12" y1="8" x2="12" y2="3" />
+                                    <line x1="20" y1="21" x2="20" y2="16" />
+                                    <line x1="20" y1="12" x2="20" y2="3" />
+                                    <line x1="1" y1="14" x2="7" y2="14" />
+                                    <line x1="9" y1="8" x2="15" y2="8" />
+                                    <line x1="17" y1="16" x2="23" y2="16" />
+                                </svg>
+                                <span>Onboarding + Quiz Cognitivo (nuevo)</span>
+                            </button>
+                            <button type="button" class="preset-btn" data-preset="professor-home" aria-pressed="false">
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                                </svg>
+                                <span>Panel Docente (professor)</span>
+                            </button>
+                            <button type="button" class="preset-btn" data-preset="class-qr" aria-pressed="false">
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="3" y="3" width="7" height="7" />
+                                    <rect x="14" y="3" width="7" height="7" />
+                                    <rect x="3" y="14" width="7" height="7" />
+                                    <path d="M14 14h3v3h-3zM20 14v3h-3M14 20h7" />
+                                </svg>
+                                <span>Crear Sección &amp; QR</span>
+                            </button>
+                            <button type="button" class="preset-btn" data-preset="professor-ai" aria-pressed="false">
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="4" y="4" width="16" height="16" rx="2" ry="2" />
+                                    <rect x="9" y="9" width="6" height="6" />
+                                    <line x1="9" y1="1" x2="9" y2="4" />
+                                    <line x1="15" y1="1" x2="15" y2="4" />
+                                    <line x1="9" y1="20" x2="9" y2="23" />
+                                    <line x1="15" y1="20" x2="15" y2="23" />
+                                </svg>
+                                <span>IA Curricular Docente</span>
+                            </button>
                         </div>
                     </div>
 
-                    <div class="credentials-strip" style="border-top:0; border-bottom:1px solid rgba(148, 163, 184, 0.16);">
+                    <div class="credentials-strip credentials-strip--top">
                         <div class="cred-card">
-                            <strong>🎓 Estudiante con Progreso</strong>
+                            <strong>
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                                    <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                                </svg>
+                                <span>Estudiante con Progreso</span>
+                            </strong>
                             <code>leo</code> / <code>ArenAI123</code> · <code>student</code> / <code>test</code>
-                            <p>Dashboard con interpolación $\text{RGB}_{\text{Red}} \to \text{RGB}_{\text{Teal}}$, mascota reactiva, Tutor Socrático y Arena 1v1.</p>
+                            <p>Dashboard con interpolación RGB<sub>Red</sub> &rarr; RGB<sub>Teal</sub>, mascota reactiva, Tutor Socrático y Arena 1v1.</p>
                         </div>
                         <div class="cred-card emerald">
-                            <strong>🧬 Estudiante Nuevo (Onboarding)</strong>
+                            <strong>
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <line x1="12" y1="8" x2="12" y2="16" />
+                                    <line x1="8" y1="12" x2="16" y2="12" />
+                                </svg>
+                                <span>Estudiante Nuevo (Onboarding)</span>
+                            </strong>
                             <code>nuevo</code> / <code>ArenAI123</code>
-                            <p>Dispara el modal de selección de las 7 paletas cromáticas y redirige a <code>/personality-quiz</code> (umbral $\ge 25\%$).</p>
+                            <p>Dispara el modal de selección de las 7 paletas cromáticas y redirige a <code>/personality-quiz</code> (umbral &ge; 25%).</p>
                         </div>
                         <div class="cred-card cyan">
-                            <strong>👨‍🏫 Docente &amp; Analítica</strong>
+                            <strong>
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                                </svg>
+                                <span>Docente &amp; Analítica</span>
+                            </strong>
                             <code>professor</code> / <code>test</code> · <code>admin</code> / <code>ArenAIAdmin123</code>
                             <p>Analítica predictiva por tema, generador de secciones con código QR (<code>/class-creation</code>) y asistente curricular IA.</p>
                         </div>
                         <div class="cred-card">
-                            <strong>✨ Auto-Provisión Dinámica</strong>
+                            <strong>
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                                </svg>
+                                <span>Auto-Provisión Dinámica</span>
+                            </strong>
                             <code>cualquier_usuario</code> / <code>cualquier_clave</code>
                             <p>Si el usuario contiene <code>prof</code> o <code>@mep.go.cr</code> crea rol docente; si contiene <code>nuevo</code> activa <code>first_login</code>.</p>
                         </div>
@@ -1322,7 +1815,7 @@ questions tailored to a ${learningType} learner with step-by-step hints.`;
                                 Personalización psicométrica desde el primer inicio de sesión combinada con aprovisionamiento institucional automatizado.
                             </p>
                             <ul class="tech-bullet-list">
-                                <li><strong>Vectores de Afinidad Cognitiva ($\ge 25\%$):</strong> Cuestionario psicométrico multilingüe (ES/EN/ZH) que pondera las respuestas mediante vectores de afinidad (<code>learningType</code>), determinando el perfil dominante con umbrales de significancia $\ge 25\%$ y persistiéndolo para el tutor IA.</li>
+                                <li><strong>Vectores de Afinidad Cognitiva (&ge; 25%):</strong> Cuestionario psicométrico multilingüe (ES/EN/ZH) que pondera las respuestas mediante vectores de afinidad (<code>learningType</code>), determinando el perfil dominante con umbrales de significancia &ge; 25% y persistiéndolo para el tutor IA.</li>
                                 <li><strong>Detección Institucional por Dominio:</strong> Parsing inteligente de correos (<code>@mep.go.cr</code>, <code>@ucr.ac.cr</code>, <code>@itcr.ac.cr</code>) con autocompletado y bloqueo de seguridad en <code>Register.tsx</code>.</li>
                                 <li><strong>Inscripción Instantánea por QR:</strong> Generación en cliente de códigos QR vectoriales/DataURL en <code>Class_Creation.tsx</code> para unir alumnos a secciones vía <code>/join/:code</code>.</li>
                             </ul>
@@ -1344,9 +1837,9 @@ const DOMAIN_MAP = { "mep.go.cr": "Ministerio de Educación Pública (MEP)" };</
                                 Arquitectura visual reactiva respaldada por un esquema relacional normalizado sobre <strong>MySQL 8 / openGauss con TLS</strong>.
                             </p>
                             <ul class="tech-bullet-list">
-                                <li><strong>7 Paletas en Caliente + Interpolación $\text{RGB}_{\text{Red}} \to \text{RGB}_{\text{Teal}}$:</strong> <code>ThemeProvider</code> alterna instantáneamente entre 7 temas completos mientras <code>Main_Student.tsx</code> interpola continuamente el color de cada tema según el porcentaje de dominio.</li>
+                                <li><strong>7 Paletas en Caliente + Interpolación RGB<sub>Red</sub> &rarr; RGB<sub>Teal</sub>:</strong> <code>ThemeProvider</code> alterna instantáneamente entre 7 temas completos mientras <code>Main_Student.tsx</code> interpola continuamente el color de cada tema según el porcentaje de dominio.</li>
                                 <li><strong>Motor de Sprites Estocástico (<code>AnimatedMascot.tsx</code>):</strong> Ciclos de parpadeo aleatorios cada <code>4–6s</code> y respuesta táctil/hover sincronizada con <code>Howler.js</code>.</li>
-                                <li><strong>18+ Entidades y Prerrequisitos Curriculares:</strong> Flujo <code>institution → section → user → subject → topic → class → quiz / battle_minigame / assignment</code> con tabla jerárquica <code>topic_father_son_relation</code> y coeficientes de correlación.</li>
+                                <li><strong>18+ Entidades y Prerrequisitos Curriculares:</strong> Flujo <code>institution &rarr; section &rarr; user &rarr; subject &rarr; topic &rarr; class &rarr; quiz / battle_minigame / assignment</code> con tabla jerárquica <code>topic_father_son_relation</code> y coeficientes de correlación.</li>
                             </ul>
                         </div>
                         <pre class="code-block" tabindex="0"><code>-- Relaciones jerárquicas de prerrequisitos curriculares (database/schema.sql)
@@ -1364,7 +1857,7 @@ CREATE TABLE topic_father_son_relation (
         <!-- =====================================================================
            PARTE 4: AUDITORÍA DE DEPENDENCIAS CLOUD RUN Y REFACTORIZACIÓN STANDALONE (FASE 2 & 3)
            ===================================================================== -->
-        <section class="deep-dive-section" id="standalone-audit" style="background:#050914;">
+        <section class="deep-dive-section deep-dive-section--audit" id="standalone-audit">
             <div class="container">
                 <div class="section-head">
                     <span class="eyebrow">04 // DIAGNÓSTICO DE DEPENDENCIAS CLOUD RUN &amp; ARQUITECTURA STANDALONE (FASES 2 Y 3)</span>
@@ -1374,15 +1867,16 @@ CREATE TABLE topic_father_son_relation (
                     </p>
                 </div>
 
-                <div class="audit-table-wrap">
+                <section class="audit-table-wrap" tabindex="0" aria-label="Tabla de auditoría de dependencias Cloud Run y migración standalone">
                     <table class="audit-table">
+                        <caption class="sr-only">Auditoría de dependencias originales de Cloud Run y su reemplazo autónomo en /arenai/Demo/dist/</caption>
                         <thead>
                             <tr>
-                                <th>Archivo / Capa Auditada</th>
-                                <th>Dependencia Original Detectada</th>
-                                <th>Contrato / Endpoint</th>
-                                <th>Solución Standalone en <code>/arenai/Demo/dist/</code></th>
-                                <th>Estado</th>
+                                <th scope="col">Archivo / Capa Auditada</th>
+                                <th scope="col">Dependencia Original Detectada</th>
+                                <th scope="col">Contrato / Endpoint</th>
+                                <th scope="col">Solución Standalone en <code>/arenai/Demo/dist/</code></th>
+                                <th scope="col">Estado</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -1391,46 +1885,46 @@ CREATE TABLE topic_father_son_relation (
                                 <td><code>https://arenai-backend-271931294892.us-central1.run.app</code></td>
                                 <td>Resolver central <code>getApiUrl()</code></td>
                                 <td>Interceptado en cliente por <code>mockHttpInterceptor.ts</code> antes de salir a la red; cero tráfico externo.</td>
-                                <td><span class="status-badge-fixed">✔ AUTÓNOMO</span></td>
+                                <td><span class="status-badge-fixed"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg><span>AUTÓNOMO</span></span></td>
                             </tr>
                             <tr>
                                 <td><code>Login.tsx</code> &amp; <code>Register*.tsx</code></td>
                                 <td>REST Auth &amp; Onboarding contra Cloud Run + MySQL</td>
-                                <td><code>POST /api/auth/login</code><br /><code>PUT /api/students/:id/onboarding</code><br /><code>POST /api/auth/register*</code></td>
+                                <td><code>POST /api/auth/login</code><br><code>PUT /api/students/:id/onboarding</code><br><code>POST /api/auth/register*</code></td>
                                 <td>Resuelto por <code>localDb.ts</code> en <code>localStorage</code> (<code>arenai_standalone_db_v1</code>) con 5 cuentas semilla y creación al vuelo.</td>
-                                <td><span class="status-badge-fixed">✔ AUTÓNOMO</span></td>
+                                <td><span class="status-badge-fixed"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg><span>AUTÓNOMO</span></span></td>
                             </tr>
                             <tr>
                                 <td><code>Class_Creation.tsx</code> &amp; <code>Class_Join.tsx</code></td>
                                 <td>Creación e inscripción QR de secciones (<code>/api/sections/join</code>)</td>
-                                <td><code>POST /api/sections</code><br /><code>POST /api/sections/join</code></td>
+                                <td><code>POST /api/sections</code><br><code>POST /api/sections/join</code></td>
                                 <td>Generación de código alfanumérico de 6 caracteres + QR local e inscripción persistente en <code>localDb.ts</code>.</td>
-                                <td><span class="status-badge-fixed">✔ AUTÓNOMO</span></td>
+                                <td><span class="status-badge-fixed"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg><span>AUTÓNOMO</span></span></td>
                             </tr>
                             <tr>
                                 <td><code>Chatbot.tsx</code> &amp; <code>ProfessorChat.tsx</code></td>
                                 <td>Vertex AI (<code>gemini-2.0-flash-lite-001</code>) y URL hardcodeada <code>localhost:3002/ai/chat</code></td>
                                 <td><code>POST /ai/chat</code></td>
                                 <td>Motor <code>localAiEngine.ts</code> que analiza el prompt, materia y rol para generar respuestas socráticas guiadas o planes docentes.</td>
-                                <td><span class="status-badge-fixed">✔ AUTÓNOMO</span></td>
+                                <td><span class="status-badge-fixed"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg><span>AUTÓNOMO</span></span></td>
                             </tr>
                             <tr>
                                 <td><code>src/services/socket.ts</code> &amp; <code>BattleMinigame.tsx</code></td>
                                 <td>Cliente <code>socket.io-client</code> hacia Cloud Run</td>
-                                <td><code>join_queue</code>, <code>submit_answer</code> ↔ <code>match_found</code>, <code>round_start</code>, <code>opponent_answered</code>, <code>round_result</code>, <code>game_over</code></td>
+                                <td><code>join_queue</code>, <code>submit_answer</code> &harr; <code>match_found</code>, <code>round_start</code>, <code>opponent_answered</code>, <code>round_result</code>, <code>game_over</code></td>
                                 <td>Clase <code>StandaloneBattleSocket</code> que emula matchmaking en <code>1.2s</code>, bot rival en <code>3.5–6.5s</code> y barra Sudden Death de <code>8s</code>.</td>
-                                <td><span class="status-badge-fixed">✔ AUTÓNOMO</span></td>
+                                <td><span class="status-badge-fixed"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg><span>AUTÓNOMO</span></span></td>
                             </tr>
                             <tr>
                                 <td><code>App.tsx</code> &amp; <code>Demo/dist/index.html</code></td>
                                 <td><code>IonReactRouter</code> (History API) + <code>&lt;base href="/" /&gt;</code></td>
                                 <td>Rutas <code>/login</code>, <code>/page/student</code>, <code>/page/professor</code>, <code>/battleminigame</code></td>
                                 <td>Migrado a <code>IonReactHashRouter</code> (<code>#/ruta</code>) y rutas relativas para evitar errores 404 al recargar en GitHub Pages.</td>
-                                <td><span class="status-badge-fixed">✔ AUTÓNOMO</span></td>
+                                <td><span class="status-badge-fixed"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg><span>AUTÓNOMO</span></span></td>
                             </tr>
                         </tbody>
                     </table>
-                </div>
+                </section>
             </div>
         </section>
 
@@ -1441,23 +1935,26 @@ CREATE TABLE topic_father_son_relation (
             <div class="container">
                 <div class="arena-Identity-header">
                     <div class="capy-avatar-showcase">
-                        <img src="./img/Capy_pfp.png" alt="Avatar Original ArenAI" width="84" height="84" />
+                        <img src="./img/Capy_pfp.png" alt="Avatar Original ArenAI" width="84" height="84">
                         <div>
-                            <div class="pixel-title">ARENAI // CAPYBARA SOCRATIC BATTLE ARENA &amp; ASSETS</div>
-                            <p style="color: var(--capy-cream); font-size: 0.9rem;">
+                            <h2 class="pixel-title">ARENAI // CAPYBARA SOCRATIC BATTLE ARENA &amp; ASSETS</h2>
+                            <p class="arena-subtitle">
                                 Demostración interactiva de los sprites pixel-art originales (<code>/arenai/img/</code>), banda sonora (<code>battlesong.mp3</code>) y deducción socrática en combate.
                             </p>
                         </div>
                     </div>
-                    <img src="./img/Capybara profile picture.png" alt="Capybara Profile Picture" width="68" height="68"
-                        style="width: 68px; height: 68px; border-radius: 50%; border: 2px solid var(--capy-gold); object-fit: cover;" />
+                    <img src="./img/Capybara profile picture.png" alt="Capybara Profile Picture" width="68" height="68" class="capy-profile-thumb">
                 </div>
 
                 <div class="retro-battle-frame">
                     <div class="retro-topbar">
                         <span>SOCKET ROOM: #MEP-SEC-101 • SUDDEN DEATH: 8.0s • HEARTBEAT: 2000ms</span>
-                        <button type="button" class="retro-audio-btn" id="audioBtn">
-                            ▶ ESCUCHAR TEMA ORIGINAL (battlesong.mp3)
+                        <button type="button" class="retro-audio-btn" id="audioBtn" aria-pressed="false">
+                            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                            </svg>
+                            <span id="audioBtnLabel">ESCUCHAR TEMA ORIGINAL (battlesong.mp3)</span>
                         </button>
                         <audio id="arenaAudio" src="./img/battlesong.mp3" loop preload="none"></audio>
                     </div>
@@ -1470,7 +1967,7 @@ CREATE TABLE topic_father_son_relation (
                                     <span>SUDDEN DEATH</span>
                                 </div>
                                 <div class="retro-hp-container">
-                                    <div class="retro-hp-fill" id="bossHpBar" style="width: 85%;"></div>
+                                    <div class="retro-hp-fill retro-hp-fill--boss" id="bossHpBar"></div>
                                 </div>
                                 <div class="retro-telemetry-meta" id="bossMeta">
                                     HP: 85/100 | Delta Velocidad: +420ms | Estado: Esperando turno
@@ -1478,7 +1975,7 @@ CREATE TABLE topic_father_son_relation (
                             </div>
 
                             <div class="pixel-sprite-platform">
-                                <img src="./img/battle_sprite_front_capybara.png" alt="Sprite Frontal Original Capybara" width="135" height="135" />
+                                <img src="./img/battle_sprite_front_capybara.png" alt="Sprite Frontal Original Capybara" width="135" height="135">
                             </div>
                         </div>
 
@@ -1486,33 +1983,39 @@ CREATE TABLE topic_father_son_relation (
                             <div class="retro-stat-box">
                                 <div class="retro-stat-header">
                                     <span>ESTUDIANTE (LEO)</span>
-                                    <span>RACHA: 🔥 4</span>
+                                    <span>RACHA: 4</span>
                                 </div>
                                 <div class="retro-hp-container">
-                                    <div class="retro-hp-fill" style="width: 100%; background: #52b788;"></div>
+                                    <div class="retro-hp-fill retro-hp-fill--player"></div>
                                 </div>
                                 <div class="retro-telemetry-meta" id="studentVectorMeta">
-                                    Perfil: Visual/Lógico (≥25%) | Dominio Tema: 88% (RGB Teal)
+                                    Perfil: Visual/Lógico (&ge;25%) | Dominio Tema: 88% (RGB Teal)
                                 </div>
                             </div>
 
                             <div class="pixel-sprite-platform">
-                                <img src="./img/battle_sprite_back_capybara.png" alt="Sprite Espalda Original Capybara" width="135" height="135" />
+                                <img src="./img/battle_sprite_back_capybara.png" alt="Sprite Espalda Original Capybara" width="135" height="135">
                             </div>
                         </div>
                     </div>
 
                     <div class="retro-dialog-box">
                         <div class="dialog-text" id="dialogConsole">
-                            <strong>[TUTOR SOCRÁTICO — GEMINI 2.0 FLASH / DEEPSEEK-R1]:</strong><br />
+                            <strong>[TUTOR SOCRÁTICO — GEMINI 2.0 FLASH / DEEPSEEK-R1]:</strong><br>
                             "Tu oponente acaba de responder y activó la barra de Sudden Death de 8 segundos. Pista Socrática: si dos jugadores envían <code>submit_answer</code> casi al mismo instante, ¿cómo calcula <code>socketService.ts</code> quién recibe daño normal (5–8% HP) o golpe crítico (25–30% HP)?"
                         </div>
                         <div class="dialog-actions">
                             <button type="button" class="retro-choice-btn" id="choiceCorrectBtn">
-                                ► 1. Evaluando el delta en milisegundos desde roundStartTime y aplicando 25–30% HP crítico si el rival falla.
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="9 18 15 12 9 6" />
+                                </svg>
+                                <span>1. Evaluando el delta en milisegundos desde roundStartTime y aplicando 25–30% HP crítico si el rival falla.</span>
                             </button>
                             <button type="button" class="retro-choice-btn" id="choiceWrongBtn">
-                                ► 2. Reiniciando la base de datos MySQL en cada pregunta sin usar timestamps.
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="9 18 15 12 9 6" />
+                                </svg>
+                                <span>2. Reiniciando la base de datos MySQL en cada pregunta sin usar timestamps.</span>
                             </button>
                         </div>
                     </div>
@@ -1520,22 +2023,22 @@ CREATE TABLE topic_father_son_relation (
 
                 <div class="assets-strip">
                     <div class="asset-box">
-                        <img src="./img/Capy_pfp.png" alt="Capy_pfp.png" width="85" height="85" loading="lazy" />
+                        <img src="./img/Capy_pfp.png" alt="Capy_pfp.png" width="85" height="85" loading="lazy">
                         <code>/arenai/img/Capy_pfp.png</code>
                         <span>Avatar competitivo principal</span>
                     </div>
                     <div class="asset-box">
-                        <img src="./img/battle_sprite_front_capybara.png" alt="battle_sprite_front_capybara.png" width="85" height="85" loading="lazy" />
+                        <img src="./img/battle_sprite_front_capybara.png" alt="battle_sprite_front_capybara.png" width="85" height="85" loading="lazy">
                         <code>battle_sprite_front_capybara.png</code>
                         <span>Sprite frontal pixel-art nativo</span>
                     </div>
                     <div class="asset-box">
-                        <img src="./img/battle_sprite_back_capybara.png" alt="battle_sprite_back_capybara.png" width="85" height="85" loading="lazy" />
+                        <img src="./img/battle_sprite_back_capybara.png" alt="battle_sprite_back_capybara.png" width="85" height="85" loading="lazy">
                         <code>battle_sprite_back_capybara.png</code>
                         <span>Sprite de jugador en perspectiva</span>
                     </div>
                     <div class="asset-box">
-                        <img src="./img/Capybara profile picture.png" alt="Capybara profile picture.png" width="85" height="85" loading="lazy" />
+                        <img src="./img/Capybara profile picture.png" alt="Capybara profile picture.png" width="85" height="85" loading="lazy">
                         <code>Capybara profile picture.png</code>
                         <span>Arte de perfil + battlesong.mp3</span>
                     </div>
@@ -1547,15 +2050,37 @@ CREATE TABLE topic_father_son_relation (
     <!-- FOOTER -->
     <footer>
         <div class="container">
-            <p style="color: var(--text-main); font-weight: 700; margin-bottom: 0.4rem;">
+            <p class="footer-title">
                 ArenAI — Arquitecto Líder y Desarrollador: Leonardo Josué Escobar Solís
             </p>
-            <p style="margin-bottom: 0.8rem;">
+            <p class="footer-awards">
                 Semifinalista Global en Huawei ICT Innovation Competition (10.ª Edición) • Demostrado ante el Ministerio de Educación Pública (MEP) de Costa Rica
             </p>
-            <p style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--capy-gold);">
+            <p class="footer-stack">
                 REACT 19 • IONIC 8 • CAPACITOR 7 • NODE.JS + EXPRESS • SOCKET.IO • VERTEX AI (GEMINI 2.0 FLASH) • OLLAMA (DEEPSEEK-R1) • MYSQL 8 / OPENGAUSS
             </p>
+            <nav class="footer-nav" aria-label="Navegación de retorno">
+                <a href="../index.html" class="btn btn-noc" aria-label="Volver al Portafolio Principal de Leonardo Escobar">
+                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M19 12H5M12 19l-7-7 7-7" />
+                    </svg>
+                    <span>Volver al Portafolio Principal</span>
+                </a>
+                <a href="#noc-overview" class="btn btn-noc">
+                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 19V5M5 12l7-7 7 7" />
+                    </svg>
+                    <span>Subir al inicio</span>
+                </a>
+                <a href="./Demo/dist/index.html" target="_blank" rel="noopener noreferrer" class="btn btn-emerald">
+                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                        <polyline points="15 3 21 3 21 9" />
+                        <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                    <span>Abrir Demo Standalone</span>
+                </a>
+            </nav>
         </div>
     </footer>
 
@@ -1624,8 +2149,12 @@ CREATE TABLE topic_father_son_relation (
 
             vpButtons.forEach(function (btn) {
                 btn.addEventListener('click', function () {
-                    vpButtons.forEach(function (b) { b.classList.remove('active'); });
+                    vpButtons.forEach(function (b) {
+                        b.classList.remove('active');
+                        b.setAttribute('aria-pressed', 'false');
+                    });
                     btn.classList.add('active');
+                    btn.setAttribute('aria-pressed', 'true');
                     const mode = btn.getAttribute('data-vp');
                     if (vpContainer) {
                         vpContainer.className = 'demo-iframe-frame vp-' + mode;
@@ -1636,8 +2165,12 @@ CREATE TABLE topic_father_son_relation (
             presetButtons.forEach(function (btn) {
                 btn.addEventListener('click', function () {
                     const preset = btn.getAttribute('data-preset');
-                    presetButtons.forEach(function (b) { b.classList.remove('active'); });
+                    presetButtons.forEach(function (b) {
+                        b.classList.remove('active');
+                        b.setAttribute('aria-pressed', 'false');
+                    });
                     btn.classList.add('active');
+                    btn.setAttribute('aria-pressed', 'true');
 
                     switch (preset) {
                         case 'login':
@@ -1671,20 +2204,36 @@ CREATE TABLE topic_father_son_relation (
             // 2. Control del Audio Original y Simulación Retro (/arenai/img/battlesong.mp3)
             let playingAudio = false;
             const audioBtn = document.getElementById('audioBtn');
+            const audioBtnLabel = document.getElementById('audioBtnLabel');
             const arenaAudio = document.getElementById('arenaAudio');
             if (audioBtn && arenaAudio) {
                 audioBtn.addEventListener('click', function () {
                     if (!playingAudio) {
                         arenaAudio.play().then(function () {
                             playingAudio = true;
-                            audioBtn.textContent = '⏸ PAUSAR TEMA ORIGINAL (battlesong.mp3)';
+                            audioBtn.setAttribute('aria-pressed', 'true');
+                            if (audioBtnLabel) {
+                                audioBtnLabel.textContent = 'PAUSAR TEMA ORIGINAL (battlesong.mp3)';
+                            } else {
+                                audioBtn.textContent = 'PAUSAR TEMA ORIGINAL (battlesong.mp3)';
+                            }
                         }).catch(function () {
-                            audioBtn.textContent = '⚠ AUDIO NO DISPONIBLE EN ESTE NAVEGADOR';
+                            audioBtn.setAttribute('aria-pressed', 'false');
+                            if (audioBtnLabel) {
+                                audioBtnLabel.textContent = 'AUDIO NO DISPONIBLE EN ESTE NAVEGADOR';
+                            } else {
+                                audioBtn.textContent = 'AUDIO NO DISPONIBLE EN ESTE NAVEGADOR';
+                            }
                         });
                     } else {
                         arenaAudio.pause();
                         playingAudio = false;
-                        audioBtn.textContent = '▶ ESCUCHAR TEMA ORIGINAL (battlesong.mp3)';
+                        audioBtn.setAttribute('aria-pressed', 'false');
+                        if (audioBtnLabel) {
+                            audioBtnLabel.textContent = 'ESCUCHAR TEMA ORIGINAL (battlesong.mp3)';
+                        } else {
+                            audioBtn.textContent = 'ESCUCHAR TEMA ORIGINAL (battlesong.mp3)';
+                        }
                     }
                 });
             }
@@ -1702,13 +2251,14 @@ CREATE TABLE topic_father_son_relation (
                     bossHpBar.style.width = '55%';
                     bossHpBar.style.backgroundColor = '#f4a261';
                     bossMeta.textContent = 'HP: 55/100 (-30% HP GOLPE CRÍTICO) | Sudden Death Resuelto';
-                    studentMeta.textContent = 'winStreak: 🔥 5 | utilizationIndex: +12.4% | Dominio: 94%';
-                    dialogConsole.innerHTML = '<strong>[ROUND_RESULT — IMPACTO CRÍTICO 30% HP]:</strong><br />"¡Exacto! El motor evalúa el delta en milisegundos desde <code>roundStartTime</code> y castiga los fallos rivales con golpes críticos de 25–30% HP, actualizando tu racha en tiempo real."';
+                    studentMeta.textContent = 'winStreak: 5 | utilizationIndex: +12.4% | Dominio: 94%';
+                    dialogConsole.innerHTML = '<strong>[ROUND_RESULT — IMPACTO CRÍTICO 30% HP]:</strong><br>"¡Exacto! El motor evalúa el delta en milisegundos desde <code>roundStartTime</code> y castiga los fallos rivales con golpes críticos de 25–30% HP, actualizando tu racha en tiempo real."';
                 } else {
                     bossHpBar.style.width = '85%';
                     bossHpBar.style.backgroundColor = '#e63946';
+                    bossMeta.textContent = 'HP: 85/100 | Delta Velocidad: +420ms | Estado: Turno en disputa';
                     studentMeta.textContent = 'Alerta Socrática: Revisa la máquina de estados en socketService.ts';
-                    dialogConsole.innerHTML = '<strong>[PISTA SOCRÁTICA — DESCUBRIMIENTO GUIADO]:</strong><br />"Recuerda que las partidas activas viven en memoria dentro de <code>activeGames</code> en el servidor Socket.IO para lograr latencia de milisegundos. ¿Qué propiedad registra el instante exacto en que inicia cada ronda?"';
+                    dialogConsole.innerHTML = '<strong>[PISTA SOCRÁTICA — DESCUBRIMIENTO GUIADO]:</strong><br>"Recuerda que las partidas activas viven en memoria dentro de <code>activeGames</code> en el servidor Socket.IO para lograr latencia de milisegundos. ¿Qué propiedad registra el instante exacto en que inicia cada ronda?"';
                 }
             }
 

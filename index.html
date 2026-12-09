@@ -102,13 +102,24 @@
 
   <script>
     (function () {
+      function readStorage(key) {
+        try {
+          return localStorage.getItem(key);
+        } catch (e) {
+          return null;
+        }
+      }
       try {
         var params = new URLSearchParams(window.location.search);
         var pLang = params.get('lang');
-        var savedLang = localStorage.getItem('portfolio_lang');
+        var savedLang = readStorage('portfolio_lang');
         var lang = (pLang === 'es' || pLang === 'en') ? pLang : ((savedLang === 'es' || savedLang === 'en') ? savedLang : 'en');
         document.documentElement.setAttribute('lang', lang);
-        var savedTheme = localStorage.getItem('portfolio_theme');
+        var pFocus = params.get('focus');
+        if (pFocus === 'ai' || pFocus === 'data' || pFocus === 'infra') {
+          document.documentElement.dataset.focus = pFocus;
+        }
+        var savedTheme = readStorage('portfolio_theme');
         var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
         var theme = (savedTheme === 'dark' || savedTheme === 'light') ? savedTheme : (prefersDark ? 'dark' : 'light');
         document.documentElement.setAttribute('data-theme', theme);
@@ -512,6 +523,11 @@
       align-items: start;
     }
 
+    .split-grid > *,
+    .split-sidebar > * {
+      min-width: 0;
+    }
+
     /* Filter Controls & Data Tables */
     .filter-bar {
       display: flex;
@@ -540,6 +556,81 @@
     .filter-btn:hover {
       background-color: var(--accent);
       color: var(--accent-contrast);
+    }
+
+    /* Role Focus Selector & Non-Destructive Highlighting */
+    .focus-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: var(--space-3);
+    }
+
+    .focus-bar-prefix {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-inline-end: 0.25rem;
+    }
+
+    .focus-btn {
+      appearance: none;
+      border: none;
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 600;
+      min-height: 40px;
+      padding: 0.375rem 0.875rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background-color 0.18s ease-out, color 0.18s ease-out;
+    }
+
+    .focus-btn.is-active,
+    .focus-btn:hover {
+      background-color: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    tr[data-cluster-row] td:first-child {
+      border-inline-start: 4px solid transparent;
+    }
+
+    #arenai,
+    .stack-block,
+    .lab-details {
+      border-inline-start: 4px solid transparent;
+    }
+
+    .is-focus-match {
+      border-inline-start: 4px solid var(--accent);
+    }
+
+    tr[data-cluster-row].is-focus-match {
+      border-inline-start: none;
+      background-color: var(--bg-surface-strong);
+    }
+
+    tr[data-cluster-row].is-focus-match td:first-child {
+      border-inline-start: 4px solid var(--accent);
+    }
+
+    .role-item.is-focus-match {
+      background-color: var(--bg-surface);
+    }
+
+    #arenai.is-focus-match,
+    .stack-block.is-focus-match,
+    .lab-details.is-focus-match,
+    .pub-item.is-focus-match {
+      background-color: var(--bg-surface-strong);
+    }
+
+    .is-focus-muted {
+      opacity: 0.85;
     }
 
     .table-wrap {
@@ -612,7 +703,9 @@
     }
 
     .role-item {
-      padding: 0;
+      padding: var(--space-2) var(--space-3);
+      border-inline-start: 4px solid transparent;
+      border-radius: var(--radius-md);
     }
 
     .role-item ul {
@@ -681,7 +774,9 @@
     }
 
     .pub-item {
-      padding: 0;
+      padding: var(--space-2) var(--space-3);
+      border-inline-start: 4px solid transparent;
+      border-radius: var(--radius-md);
     }
 
     .pub-links {
@@ -850,6 +945,10 @@
       .reveal-item.is-visible {
         transform: translateY(0);
       }
+
+      .is-focus-muted {
+        transition: opacity 0.18s ease-out;
+      }
     }
 
     /* 2-Page Executive CV Print Layout */
@@ -870,6 +969,7 @@
       .skip-link,
       .cta-row,
       .filter-bar,
+      .focus-bar,
       figure,
       .arch-svg,
       .lab-details,
@@ -966,7 +1066,33 @@
       .pub-item {
         padding: 1pt 0;
         background: transparent;
+        border-inline-start: none;
         page-break-inside: avoid;
+      }
+
+      #arenai,
+      .lab-details {
+        border-inline-start: none;
+      }
+
+      .is-focus-match,
+      .is-focus-muted,
+      tr[data-cluster-row] td:first-child,
+      tr[data-cluster-row].is-focus-match,
+      tr[data-cluster-row].is-focus-match td:first-child,
+      .role-item.is-focus-match,
+      #arenai.is-focus-match,
+      .stack-block.is-focus-match,
+      .lab-details.is-focus-match,
+      .pub-item.is-focus-match {
+        background: transparent;
+        border-inline-start: none;
+        opacity: 1;
+      }
+
+      .role-item.is-focus-match,
+      .pub-item.is-focus-match {
+        padding: 1pt 0;
       }
 
       .role-item ul {
@@ -992,7 +1118,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="#hero" class="brand-link">Leonardo Escobar</a>
-      <nav class="primary-nav" aria-label="Primary">
+      <nav class="primary-nav" aria-label="Primary" data-i18n-aria="nav_primary_label">
         <ul>
           <li><a href="#impact" data-i18n="nav_impact">Impact</a></li>
           <li><a href="#experience" data-i18n="nav_experience">Experience</a></li>
@@ -1009,7 +1135,7 @@
         <button type="button" id="theme-toggle" class="control-btn" aria-pressed="false">
           <span class="sr-only" data-i18n="theme_toggle_label">Switch color theme: </span><span id="theme-toggle-text" data-i18n="theme_dark">Dark</span>
         </button>
-        <a href="./Leonardo-Escobar-CV.pdf" class="btn-primary header-cv-btn" download data-i18n="cta_cv">Download CV (PDF)</a>
+        <a href="./Leonardo-Escobar-CV.pdf" class="btn-primary header-cv-btn" download="Leonardo-Escobar-CV.pdf" data-cv-link data-i18n="cta_cv">Download CV (PDF)</a>
       </div>
     </div>
   </header>
@@ -1028,7 +1154,7 @@
             <div class="cta-row hero-animate-2">
               <a href="#arenai" class="btn-primary" data-i18n="cta_arenai">View ArenAI</a>
               <a href="#contact" class="btn-secondary" data-i18n="cta_contact">Contact</a>
-              <a href="./Leonardo-Escobar-CV.pdf" class="btn-secondary" download data-i18n="cta_cv">Download CV (PDF)</a>
+              <a href="./Leonardo-Escobar-CV.pdf" class="btn-secondary" download="Leonardo-Escobar-CV.pdf" data-cv-link data-i18n="cta_cv">Download CV (PDF)</a>
             </div>
           </div>
 
@@ -1047,6 +1173,14 @@
             </div>
           </dl>
         </div>
+
+        <div id="focus-bar" class="focus-bar" role="group" aria-label="Highlight experience by role focus" data-i18n-aria="focus_bar_label">
+          <span class="focus-bar-prefix" data-i18n="focus_prefix">Role focus:</span>
+          <button type="button" class="focus-btn is-active" data-focus-filter="all" aria-pressed="true" data-i18n="focus_all">All Roles</button>
+          <button type="button" class="focus-btn" data-focus-filter="ai" aria-pressed="false" data-i18n="focus_ai">AI / ML Engineer</button>
+          <button type="button" class="focus-btn" data-focus-filter="data" aria-pressed="false" data-i18n="focus_data">Data &amp; DB Engineer</button>
+          <button type="button" class="focus-btn" data-focus-filter="infra" aria-pressed="false" data-i18n="focus_infra">ICT Systems Architect</button>
+        </div>
       </div>
     </section>
 
@@ -1060,7 +1194,7 @@
               Quantifiable operational scope across high-availability database clusters and real-time network data processing pipelines in enterprise telecommunications.
             </p>
 
-            <div class="filter-bar" role="group" aria-label="Filter production platforms">
+            <div class="filter-bar" role="group" aria-label="Filter production platforms" data-i18n-aria="filter_bar_label">
               <button type="button" class="filter-btn is-active" data-cluster-filter="all" aria-pressed="true" data-i18n="filter_all">All Systems</button>
               <button type="button" class="filter-btn" data-cluster-filter="oracle" aria-pressed="false" data-i18n="filter_oracle">Oracle HA (~5)</button>
               <button type="button" class="filter-btn" data-cluster-filter="gauss" aria-pressed="false" data-i18n="filter_gauss">GaussDB (3)</button>
@@ -1080,25 +1214,25 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr data-cluster-row="oracle">
+                  <tr data-cluster-row="oracle" data-focus-tags="infra data">
                     <td><strong data-i18n="td_oracle_sys">Oracle Database HA</strong></td>
                     <td data-i18n="td_oracle_scale">~5 HA Clusters</td>
                     <td data-i18n="td_oracle_role">Supports core transactional OSS workloads and network state persistence</td>
                     <td data-i18n="td_oracle_sla">~100% SLA · Zero penalties</td>
                   </tr>
-                  <tr data-cluster-row="gauss">
+                  <tr data-cluster-row="gauss" data-focus-tags="data infra">
                     <td><strong data-i18n="td_gauss_sys">GaussDB / openGauss</strong></td>
                     <td data-i18n="td_gauss_scale">3 Clusters · Hundreds of TB</td>
                     <td data-i18n="td_gauss_role">Distributed high-volume storage and analytical query processing across network nodes</td>
                     <td data-i18n="td_gauss_sla">~100% SLA · Zero penalties</td>
                   </tr>
-                  <tr data-cluster-row="pg">
+                  <tr data-cluster-row="pg" data-focus-tags="data infra">
                     <td><strong data-i18n="td_pg_sys">PostgreSQL HA</strong></td>
                     <td data-i18n="td_pg_scale">2 HA Clusters</td>
                     <td data-i18n="td_pg_role">Service metadata, configuration registries, and relational reporting pipelines</td>
                     <td data-i18n="td_pg_sla">~100% SLA · Zero penalties</td>
                   </tr>
-                  <tr data-cluster-row="spark">
+                  <tr data-cluster-row="spark" data-focus-tags="data ai">
                     <td><strong data-i18n="td_spark_sys">Apache Spark</strong></td>
                     <td data-i18n="td_spark_scale">Mirrored Network Traffic</td>
                     <td data-i18n="td_spark_role">Processes a continuous copy of core network traffic for service assurance</td>
@@ -1133,7 +1267,7 @@
           </div>
 
           <div class="role-list">
-            <article class="role-item reveal-item">
+            <article class="role-item reveal-item" data-focus-tags="infra data">
               <h3 data-i18n="exp_role1_title">ICT Infrastructure, Architecture &amp; Software (A&amp;S) / OSS Systems Engineer</h3>
               <p class="meta-text" data-i18n="exp_role1_meta">Huawei Technologies · Jan 2026 – Present</p>
               <ul>
@@ -1143,7 +1277,7 @@
               </ul>
             </article>
 
-            <article class="role-item reveal-item">
+            <article class="role-item reveal-item" data-focus-tags="data">
               <h3 data-i18n="exp_role2_title">Data Analytics &amp; Service Assurance Engineer</h3>
               <p class="meta-text" data-i18n="exp_role2_meta">Huawei Technologies · Apr 2025 – Jan 2026</p>
               <ul>
@@ -1152,7 +1286,7 @@
               </ul>
             </article>
 
-            <article class="role-item reveal-item">
+            <article class="role-item reveal-item" data-focus-tags="infra data">
               <h3 data-i18n="exp_role3_title">A&amp;S Engineering Intern</h3>
               <p class="meta-text" data-i18n="exp_role3_meta">Huawei Technologies · Apr 2024 – Apr 2025</p>
               <ul>
@@ -1161,7 +1295,7 @@
               </ul>
             </article>
 
-            <article class="role-item reveal-item">
+            <article class="role-item reveal-item" data-focus-tags="data">
               <h3 data-i18n="exp_role4_title">Data Consultant</h3>
               <p class="meta-text" data-i18n="exp_role4_meta">Ministerio de Educación Pública (MEP), Costa Rica · 2023</p>
               <ul>
@@ -1175,7 +1309,7 @@
     </section>
 
     <!-- 4. FEATURED PROJECT: ARENAI -->
-    <section id="arenai" class="section-surface" aria-labelledby="arenai-heading">
+    <section id="arenai" class="section-surface" aria-labelledby="arenai-heading" data-focus-tags="ai data">
       <div class="container">
         <div class="split-grid">
           <div class="reveal-item">
@@ -1260,14 +1394,14 @@
         </div>
 
         <div class="stack-pair">
-          <article class="stack-block reveal-item">
+          <article class="stack-block reveal-item" data-focus-tags="data infra">
             <h3 data-i18n="stack_layer1_h3">Databases &amp; Big Data Processing</h3>
             <p data-i18n="stack_layer1_p">
               Oracle SQL (HA clustering, tuning), GaussDB / openGauss (distributed multi-TB clusters), PostgreSQL, MySQL 8, Apache Spark (mirrored network traffic analytics), Power BI.
             </p>
           </article>
 
-          <article class="stack-block reveal-item">
+          <article class="stack-block reveal-item" data-focus-tags="infra">
             <h3 data-i18n="stack_layer2_h3">Linux Systems, Compute &amp; Hybrid Cloud</h3>
             <p data-i18n="stack_layer2_p">
               openEuler, EulerOS, Red Hat Enterprise Linux (RHEL), Kunpeng ARM64 architecture, Docker, Huawei Cloud (ECS, VPC, OBS, EVS), Google Cloud (Cloud Run, Cloud SQL, Cloud Storage).
@@ -1276,14 +1410,14 @@
         </div>
 
         <div class="stack-pair">
-          <article class="stack-block reveal-item">
+          <article class="stack-block reveal-item" data-focus-tags="ai">
             <h3 data-i18n="stack_layer3_h3">AI Engineering &amp; Full-Stack Software</h3>
             <p data-i18n="stack_layer3_p">
               Gemini API, Ollama (local inference with Qwen and Gemma), Python (Flask), Node.js, TypeScript, React 19, Ionic 8, Capacitor 7, Socket.IO (WebSockets).
             </p>
           </article>
 
-          <article class="stack-block reveal-item">
+          <article class="stack-block reveal-item" data-focus-tags="ai data infra">
             <h3 data-i18n="stack_layer4_h3">Languages &amp; Communication</h3>
             <p data-i18n="stack_layer4_p">
               Spanish (Native), English (Advanced, C1). Technical documentation, cross-regional engineering collaboration, and executive reporting.
@@ -1291,7 +1425,7 @@
           </article>
         </div>
 
-        <details class="lab-details reveal-item">
+        <details class="lab-details reveal-item" data-focus-tags="ai infra">
           <summary data-i18n="lab_summary">Lab: Jonsbo N4 Local AI Infrastructure Testbed (View Hardware &amp; Roadmap)</summary>
           <p class="lab-intro-text" data-i18n="lab_intro">
             Personal bare-metal homelab built to test local LLM inference, container orchestration, and storage-backed retrieval pipelines outside production environments.
@@ -1331,7 +1465,7 @@
           </div>
 
           <div class="pub-list">
-            <article class="pub-item reveal-item" data-pub-id="6g-diffractive-photonics-2026">
+            <article class="pub-item reveal-item" data-pub-id="6g-diffractive-photonics-2026" data-focus-tags="ai infra">
               <p class="meta-text" data-pub-field="category">2026-10-18 · Telecommunications &amp; 6G Photonics</p>
               <h3 data-pub-field="title">Diffractive Photonic Computing and Light-Speed Optical Inference in Zero-Latency 6G Terahertz Networks</h3>
               <p data-pub-field="summary">
@@ -1343,7 +1477,7 @@
               </div>
             </article>
 
-            <article class="pub-item reveal-item" data-pub-id="iobnt-molecular-dna-2026">
+            <article class="pub-item reveal-item" data-pub-id="iobnt-molecular-dna-2026" data-focus-tags="ai data">
               <p class="meta-text" data-pub-field="category">2026-10-17 · Molecular Computing &amp; Data Storage</p>
               <h3 data-pub-field="title">Semantic Diffusive Molecular Communications and DNA Data Storage Assisted by Biochemical Neural Networks for the Zero-Energy Internet of Bio-Nano-Things</h3>
               <p data-pub-field="summary">
@@ -1355,7 +1489,7 @@
               </div>
             </article>
 
-            <article class="pub-item reveal-item" data-pub-id="6g-neuromorphic-isac-2026">
+            <article class="pub-item reveal-item" data-pub-id="6g-neuromorphic-isac-2026" data-focus-tags="ai infra">
               <p class="meta-text" data-pub-field="category">2026-10-13 · Neuromorphic AI &amp; 6G-IoT Systems</p>
               <h3 data-pub-field="title">Over-the-Air Neuromorphic Inference and Goal-Oriented Semantic Communications in Dispersive Metasurface-Assisted ISAC Systems for Zero-Energy 6G-IoT Networks</h3>
               <p data-pub-field="summary">
@@ -1386,7 +1520,7 @@
             <div class="cred-group">
               <article class="cred-item reveal-item">
                 <h3 data-i18n="award1_title">3rd Place Worldwide · Huawei ICT Competition Global Final</h3>
-                <p class="meta-text" data-i18n="award1_meta">Computing Track · 9th Edition (Shenzhen, China)</p>
+                <p class="meta-text" data-i18n="award1_meta">Computing Track · 9th Edition</p>
                 <p data-i18n="award1_desc">
                   Ranked 3rd globally after national and regional qualifiers, evaluated on enterprise Linux (openEuler), Kunpeng ARM64 architecture, and distributed openGauss databases.
                 </p>
@@ -1442,7 +1576,7 @@
             </p>
             <div class="cta-row">
               <button type="button" id="copy-email-btn" class="btn-primary" data-i18n="contact_copy_btn">Copy Email</button>
-              <a href="./Leonardo-Escobar-CV.pdf" class="btn-secondary" download data-i18n="cta_cv">Download CV (PDF)</a>
+              <a href="./Leonardo-Escobar-CV.pdf" class="btn-secondary" download="Leonardo-Escobar-CV.pdf" data-cv-link data-i18n="cta_cv">Download CV (PDF)</a>
               <button type="button" id="print-cv-btn" class="btn-secondary" data-i18n="contact_print_btn">Print 2-Page CV</button>
             </div>
           </div>
@@ -1479,7 +1613,7 @@
       <p class="meta-text footer-meta" data-i18n="footer_copy">
         Leonardo Josué Escobar Solís · Alajuela, Costa Rica · Built with semantic HTML, CSS tokens, and zero external runtime dependencies.
       </p>
-      <a href="#hero" class="meta-text">Top</a>
+      <a href="#hero" class="meta-text" data-i18n="footer_top">Top</a>
     </div>
   </footer>
 

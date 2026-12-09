@@ -11,4 +11,6 @@ All legacy files from the initial NOC-themed portfolio have been preserved here 
 | `papers-data.before.js` | `/papers-data.js` | Legacy global script wrapper for articles. Replaced by bilingual static manifest `/data/publications.json`. |
 | `README.before.md` | `/README.md` | Legacy README containing a decorative terminal prompt and an unverified homelab section. Replaced by updated `/README.md`. |
 | `cv.before/` | `/cv/` | Legacy static CV template (`cv/cv.html`, `cv/cv.css`) that contained an exposed phone number and unverified metrics. Replaced by the unified `@media print` 2-page CV stylesheet in `/index.html` and generated `/Leonardo-Escobar-CV.pdf`. |
+| `google-apps-script.before.js` | `/google-apps-script.js` | Legacy Google Apps Script Web App (`doGet`) bridge for dynamic Drive JSON sync referenced by `drive-sync.js`. Replaced by the static bilingual manifest `/data/publications.json`. |
+| `notes.before/` | `/notes/` | Legacy Spanish-only NOC "Notas Técnicas" hub (`index.html`, `script.js`, `style.css`) with Google Fonts/Ionicons CDNs, broken links to `/cv/index.html` and `/papers-data.js`, decorative terminal, and unverified metrics. Replaced by `/index.html#research` and `/data/publications.json`. |
 

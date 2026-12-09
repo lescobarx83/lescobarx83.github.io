@@ -14,10 +14,22 @@ const TRANSLATIONS = {
     nav_stack: 'Stack',
     nav_research: 'Research',
     nav_contact: 'Contact',
+    nav_primary_label: 'Primary',
     theme_toggle_label: 'Switch color theme',
     theme_light: 'Light',
     theme_dark: 'Dark',
     lang_toggle_label: 'Cambiar idioma a Español',
+    focus_bar_label: 'Highlight experience by role focus',
+    focus_prefix: 'Role focus:',
+    focus_all: 'All Roles',
+    focus_ai: 'AI / ML Engineer',
+    focus_data: 'Data & DB Engineer',
+    focus_infra: 'ICT Systems Architect',
+    focus_announce_all: 'Showing all portfolio sections without role highlight',
+    focus_announce_ai: 'Highlighting experience and stack for AI / ML Engineer',
+    focus_announce_data: 'Highlighting experience and stack for Data & DB Engineer',
+    focus_announce_infra: 'Highlighting experience and stack for ICT Systems Architect',
+    filter_bar_label: 'Filter production platforms',
     hero_meta: 'Leonardo Josué Escobar Solís · Alajuela, Costa Rica',
     hero_h1: 'AI, Database & Infrastructure Engineer',
     hero_lead:
@@ -148,7 +160,7 @@ const TRANSLATIONS = {
       'Global competition honors and university degrees in computer engineering and IT project management.',
     awards_h3: 'International Awards',
     award1_title: '3rd Place Worldwide · Huawei ICT Competition Global Final',
-    award1_meta: 'Computing Track · 9th Edition (Shenzhen, China)',
+    award1_meta: 'Computing Track · 9th Edition',
     award1_desc:
       'Ranked 3rd globally after national and regional qualifiers, evaluated on enterprise Linux (openEuler), Kunpeng ARM64 architecture, and distributed openGauss databases.',
     award2_title: 'Global Semifinalist · Huawei ICT Innovation Competition',
@@ -170,12 +182,14 @@ const TRANSLATIONS = {
     contact_loc_val: 'Alajuela, Costa Rica',
     contact_email_label: 'Email (Obfuscated against scrapers)',
     contact_copy_btn: 'Copy Email',
-    contact_copied_msg: 'Copied lescobar2004@gmail.com to clipboard',
+    contact_copied_msg: 'Copied {email} to clipboard',
+    contact_copy_fallback_msg: 'Email ready to copy: {email}',
     contact_github_label: 'GitHub',
     contact_linkedin_label: 'LinkedIn',
     contact_cv_label: 'Curriculum Vitae',
     contact_print_btn: 'Print 2-Page CV',
-    footer_copy: 'Leonardo Josué Escobar Solís · Alajuela, Costa Rica · Built with semantic HTML, CSS tokens, and zero external runtime dependencies.'
+    footer_copy: 'Leonardo Josué Escobar Solís · Alajuela, Costa Rica · Built with semantic HTML, CSS tokens, and zero external runtime dependencies.',
+    footer_top: 'Top'
   },
   es: {
     page_title: 'Leonardo Escobar | Ingeniero de IA, Bases de Datos e Infraestructura',
@@ -186,10 +200,22 @@ const TRANSLATIONS = {
     nav_stack: 'Stack',
     nav_research: 'Investigación',
     nav_contact: 'Contacto',
+    nav_primary_label: 'Navegación principal',
     theme_toggle_label: 'Cambiar tema de color',
     theme_light: 'Claro',
     theme_dark: 'Oscuro',
     lang_toggle_label: 'Switch language to English',
+    focus_bar_label: 'Resaltar experiencia según perfil del rol',
+    focus_prefix: 'Enfoque de rol:',
+    focus_all: 'Todos los Roles',
+    focus_ai: 'Ingeniero IA / ML',
+    focus_data: 'Ingeniero de Datos y BD',
+    focus_infra: 'Arquitecto de Sistemas TIC',
+    focus_announce_all: 'Mostrando todas las secciones sin resaltado por rol',
+    focus_announce_ai: 'Resaltando experiencia y stack para Ingeniero IA / ML',
+    focus_announce_data: 'Resaltando experiencia y stack para Ingeniero de Datos y BD',
+    focus_announce_infra: 'Resaltando experiencia y stack para Arquitecto de Sistemas TIC',
+    filter_bar_label: 'Filtrar plataformas en producción',
     hero_meta: 'Leonardo Josué Escobar Solís · Alajuela, Costa Rica',
     hero_h1: 'Ingeniero de IA, Datos e Infraestructura',
     hero_lead:
@@ -320,7 +346,7 @@ const TRANSLATIONS = {
       'Reconocimientos en competencias globales y títulos universitarios en ingeniería informática y administración de proyectos de TI.',
     awards_h3: 'Premios Internacionales',
     award1_title: '3rd Place Worldwide · Huawei ICT Competition Global Final',
-    award1_meta: 'Computing Track · 9.ª Edición (Shenzhen, China)',
+    award1_meta: 'Computing Track · 9.ª Edición',
     award1_desc:
       'Tercer lugar mundial tras superar las fases nacional y regional, evaluado en Linux empresarial (openEuler), arquitectura Kunpeng ARM64 y bases de datos distribuidas openGauss.',
     award2_title: 'Global Semifinalist · Huawei ICT Innovation Competition',
@@ -342,12 +368,14 @@ const TRANSLATIONS = {
     contact_loc_val: 'Alajuela, Costa Rica',
     contact_email_label: 'Correo Electrónico (Protegido contra scrapers)',
     contact_copy_btn: 'Copiar Correo',
-    contact_copied_msg: 'Correo lescobar2004@gmail.com copiado al portapapeles',
+    contact_copied_msg: 'Correo {email} copiado al portapapeles',
+    contact_copy_fallback_msg: 'Correo listo para copiar: {email}',
     contact_github_label: 'GitHub',
     contact_linkedin_label: 'LinkedIn',
     contact_cv_label: 'Curriculum Vitae',
     contact_print_btn: 'Imprimir CV (2 Páginas)',
-    footer_copy: 'Leonardo Josué Escobar Solís · Alajuela, Costa Rica · Construido con HTML semántico, tokens CSS y cero dependencias externas.'
+    footer_copy: 'Leonardo Josué Escobar Solís · Alajuela, Costa Rica · Construido con HTML semántico, tokens CSS y cero dependencias externas.',
+    footer_top: 'Inicio'
   }
 };
 
@@ -363,13 +391,29 @@ const TRANSLATIONS = {
     }, 40);
   }
 
+  function safeGetStorage(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  }
+
+  function safeSetStorage(key, val) {
+    try {
+      window.localStorage.setItem(key, val);
+    } catch {
+      // Ignore storage access errors in restricted/sandboxed contexts
+    }
+  }
+
   // 1. Theme Management (prefers-color-scheme + persistent manual override)
   const themeBtn = document.getElementById('theme-toggle');
   const themeText = document.getElementById('theme-toggle-text');
   const mediaDark = window.matchMedia('(prefers-color-scheme: dark)');
 
   function getEffectiveTheme() {
-    const saved = localStorage.getItem('portfolio_theme');
+    const saved = safeGetStorage('portfolio_theme');
     if (saved === 'light' || saved === 'dark') return saved;
     return mediaDark.matches ? 'dark' : 'light';
   }
@@ -392,13 +436,13 @@ const TRANSLATIONS = {
   if (themeBtn) {
     themeBtn.addEventListener('click', () => {
       const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      localStorage.setItem('portfolio_theme', next);
+      safeSetStorage('portfolio_theme', next);
       applyTheme(next);
     });
   }
 
   mediaDark.addEventListener('change', (e) => {
-    if (!localStorage.getItem('portfolio_theme')) {
+    if (!safeGetStorage('portfolio_theme')) {
       applyTheme(e.matches ? 'dark' : 'light');
     }
   });
@@ -411,9 +455,9 @@ const TRANSLATIONS = {
 
   if (paramLang === 'es' || paramLang === 'en') {
     currentLang = paramLang;
-    localStorage.setItem('portfolio_lang', currentLang);
+    safeSetStorage('portfolio_lang', currentLang);
   } else {
-    const savedLang = localStorage.getItem('portfolio_lang');
+    const savedLang = safeGetStorage('portfolio_lang');
     if (savedLang === 'es' || savedLang === 'en') {
       currentLang = savedLang;
     }
@@ -454,6 +498,19 @@ const TRANSLATIONS = {
       }
     });
 
+    document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-aria');
+      if (dict[key]) {
+        el.setAttribute('aria-label', dict[key]);
+      }
+    });
+
+    const cvFilename = currentLang === 'es' ? 'Leonardo-Escobar-CV-ES.pdf' : 'Leonardo-Escobar-CV.pdf';
+    document.querySelectorAll('[data-cv-link]').forEach((link) => {
+      link.setAttribute('href', `./${cvFilename}`);
+      link.setAttribute('download', cvFilename);
+    });
+
     const langCode = document.getElementById('lang-toggle-code');
     if (langCode) {
       langCode.textContent = currentLang === 'en' ? 'ES' : 'EN';
@@ -468,7 +525,14 @@ const TRANSLATIONS = {
   if (langBtn) {
     langBtn.addEventListener('click', () => {
       const nextLang = currentLang === 'en' ? 'es' : 'en';
-      localStorage.setItem('portfolio_lang', nextLang);
+      safeSetStorage('portfolio_lang', nextLang);
+      if (window.history && window.history.replaceState) {
+        const nextUrl = new URL(window.location.href);
+        if (nextUrl.searchParams.has('lang')) {
+          nextUrl.searchParams.set('lang', nextLang);
+          window.history.replaceState(null, '', nextUrl.pathname + nextUrl.search + nextUrl.hash);
+        }
+      }
       applyLanguage(nextLang);
     });
   }
@@ -506,6 +570,67 @@ const TRANSLATIONS = {
     });
   });
 
+  // 3b. Role Focus Highlighting (?focus=ai|data|infra)
+  const VALID_FOCUS = new Set(['ai', 'data', 'infra']);
+  const focusBtns = document.querySelectorAll('[data-focus-filter]');
+  const focusTargets = document.querySelectorAll('[data-focus-tags]');
+  const rawFocus = urlParams.get('focus');
+  let currentFocus = VALID_FOCUS.has(rawFocus) ? rawFocus : 'all';
+
+  function applyFocus(focus, options = {}) {
+    const normalized = VALID_FOCUS.has(focus) ? focus : 'all';
+    currentFocus = normalized;
+
+    if (normalized === 'all') {
+      delete root.dataset.focus;
+    } else {
+      root.dataset.focus = normalized;
+    }
+
+    focusBtns.forEach((b) => {
+      const active = b.getAttribute('data-focus-filter') === normalized;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', String(active));
+    });
+
+    focusTargets.forEach((el) => {
+      if (normalized === 'all') {
+        el.classList.remove('is-focus-match', 'is-focus-muted');
+        return;
+      }
+      const tags = (el.getAttribute('data-focus-tags') || '').trim().split(/\s+/);
+      const isMatch = tags.includes(normalized);
+      el.classList.toggle('is-focus-match', isMatch);
+      el.classList.toggle('is-focus-muted', !isMatch);
+    });
+
+    if (options.syncUrl && window.history && window.history.replaceState) {
+      const nextUrl = new URL(window.location.href);
+      if (normalized === 'all') {
+        nextUrl.searchParams.delete('focus');
+      } else {
+        nextUrl.searchParams.set('focus', normalized);
+      }
+      window.history.replaceState(null, '', nextUrl.pathname + nextUrl.search + nextUrl.hash);
+    }
+
+    if (options.announceChange) {
+      const msgKey = `focus_announce_${normalized}`;
+      if (TRANSLATIONS[currentLang][msgKey]) {
+        announce(TRANSLATIONS[currentLang][msgKey]);
+      }
+    }
+  }
+
+  applyFocus(currentFocus, { syncUrl: false, announceChange: false });
+
+  focusBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-focus-filter');
+      applyFocus(target, { syncUrl: true, announceChange: true });
+    });
+  });
+
   // 4. Scraper-Resistant Email Obfuscation & Copy Action
   const emailLink = document.getElementById('obfuscated-email-link');
   const copyEmailBtn = document.getElementById('copy-email-btn');
@@ -522,13 +647,44 @@ const TRANSLATIONS = {
     emailLink.setAttribute('href', `mailto:${addr}`);
   }
 
+  function fallbackCopyText(text) {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.top = '-9999px';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    let copied = false;
+    try {
+      copied = document.execCommand('copy');
+    } catch {
+      copied = false;
+    }
+    document.body.removeChild(textarea);
+    return copied;
+  }
+
   if (copyEmailBtn) {
     copyEmailBtn.addEventListener('click', () => {
       const addr = getAssembledEmail();
+      const dict = TRANSLATIONS[currentLang];
+      const copiedMsg = dict.contact_copied_msg.replace('{email}', addr);
+      const fallbackMsg = dict.contact_copy_fallback_msg.replace('{email}', addr);
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(addr).then(() => {
-          announce(TRANSLATIONS[currentLang].contact_copied_msg);
-        });
+        navigator.clipboard
+          .writeText(addr)
+          .then(() => {
+            announce(copiedMsg);
+          })
+          .catch(() => {
+            const ok = fallbackCopyText(addr);
+            announce(ok ? copiedMsg : fallbackMsg);
+          });
+      } else {
+        const ok = fallbackCopyText(addr);
+        announce(ok ? copiedMsg : fallbackMsg);
       }
     });
   }
