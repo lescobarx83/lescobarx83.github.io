@@ -16,7 +16,7 @@ Only the following verified facts may appear as claims on the portfolio. If any 
   - **Location:** Alajuela, Costa Rica
   - **Email:** `lescobar2004@gmail.com` (must be obfuscated against scrapers in HTML/JS; no phone number on public pages)
   - **GitHub:** `https://github.com/lescobarx83` (`lescobarx83`)
-  - **LinkedIn:** `TODO(Leonardo): Add official LinkedIn profile URL`
+  - **LinkedIn:** `https://www.linkedin.com/in/leonardo-escobar-a4441a228`
 - **Experience — Huawei Technologies:**
   - **ICT Infrastructure, Architecture & Software (A&S) / OSS Systems Engineer** (`Jan 2026 – Present`)
   - **Data Analytics & Service Assurance Engineer** (`Apr 2025 – Jan 2026`)
