@@ -1,0 +1,27 @@
+{
+  "name": "lescobarx83-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Executive engineering portfolio of Leonardo Josué Escobar Solís",
+  "scripts": {
+    "format": "prettier --write \"index.html\" \"assets/**/*.{css,js}\" \"data/*.json\"",
+    "validate:html": "html-validate index.html",
+    "pdf": "node scripts/generate-cv-pdf.mjs",
+    "audit": "node scripts/run-audit.mjs after",
+    "lint:taste": "node .agents/skills/design-taste-frontend/scripts/lint.mjs index.html assets/portfolio.js",
+    "check:links": "node -e \"const http=require('node:http'),fs=require('node:fs'),path=require('node:path');(async()=>{const {LinkChecker}=await import('linkinator');const root=path.resolve('.');const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'application/javascript','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.avif':'image/avif','.woff2':'font/woff2','.pdf':'application/pdf','.mp3':'audio/mpeg'};const srv=http.createServer((req,res)=>{try{const u=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);let fp=path.resolve(root,...u.split('/').filter(Boolean));if(fp!==root&&!fp.startsWith(root+path.sep)){res.writeHead(403);return res.end();}if(fs.existsSync(fp)&&fs.statSync(fp).isDirectory())fp=path.join(fp,'index.html');if(!fs.existsSync(fp)||!fs.statSync(fp).isFile()){res.writeHead(404);return res.end('Not Found');}res.writeHead(200,{'Content-Type':mime[path.extname(fp).toLowerCase()]||'application/octet-stream'});if(req.method==='HEAD')return res.end();fs.createReadStream(fp).pipe(res);}catch{res.writeHead(500);res.end();}});await new Promise(r=>srv.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+srv.address().port;let res;try{res=await new LinkChecker().check({path:[origin+'/index.html',origin+'/arenai/index.html'],linksToSkip:async u=>!u.startsWith(origin+'/')});}finally{srv.close();if(srv.closeAllConnections)srv.closeAllConnections();}const broken=res.links.filter(l=>l.state==='BROKEN');if(broken.length){console.error('Broken local links:',broken.map(b=>b.status+' '+b.url+' (from '+b.parent+')'));process.exit(1);}console.log('check:links OK ('+res.links.filter(l=>l.state==='OK').length+' checked, '+res.links.filter(l=>l.state==='SKIPPED').length+' skipped)');})().catch(e=>{console.error(e);process.exit(1);});\"",
+    "test": "npm run validate:html && npm run lint:taste && npm run check:links && node scripts/run-audit.mjs after --e2e"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.1",
+    "html-validate": "^9.0.0",
+    "lighthouse": "^12.2.1",
+    "linkinator": "^6.1.2",
+    "pa11y-ci": "^4.0.0",
+    "playwright": "^1.49.0",
+    "prettier": "^3.4.2",
+    "sharp": "^0.33.5",
+    "stylelint": "^16.11.0"
+  }
+}
+

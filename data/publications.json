@@ -1,0 +1,66 @@
+{
+  "repositoryUrl": "https://drive.google.com/drive/folders/1AFnB0awOPpeSgigx5uD_qPeJJF53mXXK?usp=sharing",
+  "publications": [
+    {
+      "id": "6g-diffractive-photonics-2026",
+      "year": 2026,
+      "date": "2026-10-18",
+      "categoryId": "telecom-photonics",
+      "category": {
+        "en": "Telecommunications & 6G Photonics",
+        "es": "Telecomunicaciones y Fotónica 6G"
+      },
+      "title": {
+        "en": "Diffractive Photonic Computing and Light-Speed Optical Inference in Zero-Latency 6G Terahertz Networks",
+        "es": "Computación Fotónica Difractiva e Inferencia Óptica a la Velocidad de la Luz en Redes 6G Terahercios de Cero Latencia"
+      },
+      "summary": {
+        "en": "Investigates how analog photonic computing and Stacked Intelligent Metasurfaces (SIM) based on Diffractive Deep Neural Networks (D²NN) overcome the Von Neumann bottleneck in 0.1–1.0 THz 6G channels. Formulates three falsifiable hypotheses for 3D spin-multiplexed aperture orthogonalization, FBG-assisted optical LTI equalization, and saturable-graphene all-optical nonlinear activation.",
+        "es": "Investiga cómo la computación fotónica analógica y las metasuperficies inteligentes apiladas (SIM) basadas en Redes Neuronales Profundas Difractivas (D²NN) superan el cuello de botella de Von Neumann en canales 6G de 0.1–1.0 THz. Formula tres hipótesis falsables para ortogonalización de apertura 3D espín-multiplexada, ecualización óptica LTI asistida por FBG y activación no lineal todo-óptica en grafeno saturable."
+      },
+      "documentUrl": "https://docs.google.com/document/d/1CAkAw_223rDgMFlersWF9INxxyQnSqOlm_-6MzoBaY8/edit",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1E6xgJYMVnD-DWEK93rDwHs0-EtVC-T8q"
+    },
+    {
+      "id": "iobnt-molecular-dna-2026",
+      "year": 2026,
+      "date": "2026-10-17",
+      "categoryId": "molecular-computing",
+      "category": {
+        "en": "Molecular Computing & Data Storage",
+        "es": "Computación Molecular y Almacenamiento de Datos"
+      },
+      "title": {
+        "en": "Semantic Diffusive Molecular Communications and DNA Data Storage Assisted by Biochemical Neural Networks for the Zero-Energy Internet of Bio-Nano-Things",
+        "es": "Comunicaciones Moleculares Difusivas Semánticas y Almacenamiento en ADN Asistidos por Redes Neuronales Bioquímicas para el Internet de las Bio-Nano-Cosas de Cero Energía"
+      },
+      "summary": {
+        "en": "Unifies identification theory over diffusive Poisson channels, semantic biomedical sensing, and error-correcting coding over insertion-deletion-substitution (IDS) DNA storage channels. Proposes analytical models and experimental falsification thresholds for closed-loop intersymbol interference mitigation and mass-action Chemical Reaction Network (CRN) decoders.",
+        "es": "Unifica la teoría de identificación sobre canales difusivos de Poisson, el aprendizaje semántico orientado a diagnóstico biomédico y la codificación correctora sobre canales de almacenamiento en ADN sujetos a errores de inserción, deleción y sustitución (IDS). Propone modelos analíticos y umbrales de falsación experimental para mitigación de interferencia intersímbolo y decodificadores basados en redes de reacciones químicas (CRN)."
+      },
+      "documentUrl": "https://docs.google.com/document/d/1XsZOLf1TPywao3vuRJ5gzS4leEe7itKOZVfk0kbgvvc/edit",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/14XTygIFMGywMFCQRVK88jL9w-Y49RgWk"
+    },
+    {
+      "id": "6g-neuromorphic-isac-2026",
+      "year": 2026,
+      "date": "2026-10-13",
+      "categoryId": "neuromorphic-wireless",
+      "category": {
+        "en": "Neuromorphic AI & 6G-IoT Systems",
+        "es": "IA Neuromórfica y Sistemas 6G-IoT"
+      },
+      "title": {
+        "en": "Over-the-Air Neuromorphic Inference and Goal-Oriented Semantic Communications in Dispersive Metasurface-Assisted ISAC Systems for Zero-Energy 6G-IoT Networks",
+        "es": "Inferencia Neuromórfica Over-the-Air y Comunicaciones Semánticas Orientadas a Objetivos en Sistemas ISAC Asistidos por Metasuperficies Dispersivas para Redes 6G-IoT de Cero Energía"
+      },
+      "summary": {
+        "en": "Examines the convergence of Neuromorphic Integrated Sensing and Communications (N-ISAC), Reconfigurable Intelligent Surface (RIS)-assisted Over-the-Air Computation (OAC), and goal-oriented semantic spike streams under microjoule energy budgets. Addresses Lorentzian chromatic dispersion, Cramér-Rao Bound (CRB) degradation under symbol uncertainty, and non-stationary channel phase drift.",
+        "es": "Examina la convergencia entre el sensado y comunicación integrados neuromórficos (N-ISAC), la computación analógica en el aire (OAC) asistida por superficies inteligentes reconfigurables (RIS) y los trenes de impulsos semánticos bajo presupuestos de microjulios. Aborda la dispersión cromática Lorentziana, la degradación de la cota de Cramér-Rao (CRB) y la deriva de fase en canales no estacionarios."
+      },
+      "documentUrl": "https://docs.google.com/document/d/1MCYnEXRSIyqof3ozUV6SzMhN2EvjJ2lQIiTt6l90hG4/edit",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1GuH6Op6iSUKXhKaBDLBmGamLg-bVXFua"
+    }
+  ]
+}
+

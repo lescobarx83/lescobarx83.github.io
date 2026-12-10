@@ -1,0 +1,1091 @@
+import http from 'node:http';
+import fs from 'node:fs';
+import net from 'node:net';
+import os from 'node:os';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { chromium } from 'playwright';
+import AxeBuilder from '@axe-core/playwright';
+import { HtmlValidate } from 'html-validate';
+import lighthouse from 'lighthouse';
+import desktopConfig from 'lighthouse/core/config/desktop-config.js';
+
+const rawArgs = process.argv.slice(2);
+const e2eOnly = rawArgs.includes('--e2e');
+const rootFlag = rawArgs.find((arg) => arg.startsWith('--root='));
+const unknownFlags = rawArgs.filter((arg) => arg.startsWith('--') && arg !== '--e2e' && !arg.startsWith('--root='));
+if (unknownFlags.length > 0) {
+  console.error(`Unknown flag(s): ${unknownFlags.join(', ')}`);
+  process.exit(1);
+}
+
+const positional = rawArgs.filter((arg) => !arg.startsWith('--'));
+if (positional.length > 1) {
+  console.error(`Unexpected extra positional arguments: ${positional.slice(1).join(', ')}`);
+  process.exit(1);
+}
+const phase = positional[0] || 'after';
+if (!['before', 'after'].includes(phase)) {
+  console.error(`Invalid phase "${phase}". Expected "before" or "after".`);
+  process.exit(1);
+}
+
+const rootDir = path.resolve(rootFlag ? rootFlag.slice('--root='.length) : process.env.AUDIT_ROOT || process.cwd());
+const outDir = path.join(rootDir, 'docs', 'screenshots', phase);
+const outJson = path.join(rootDir, 'docs', `audit-${phase}.json`);
+fs.mkdirSync(outDir, { recursive: true });
+fs.mkdirSync(path.dirname(outJson), { recursive: true });
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.mjs': 'application/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.avif': 'image/avif',
+  '.woff2': 'font/woff2',
+  '.pdf': 'application/pdf',
+  '.xml': 'application/xml',
+  '.txt': 'text/plain; charset=utf-8',
+  '.ico': 'image/x-icon',
+  '.mp3': 'audio/mpeg'
+};
+
+function resolveBrowserExecutable() {
+  if (process.env.CHROME_PATH) {
+    if (fs.existsSync(process.env.CHROME_PATH)) {
+      return process.env.CHROME_PATH;
+    }
+    throw new Error(`CHROME_PATH does not exist: ${process.env.CHROME_PATH}`);
+  }
+
+  const byPlatform = {
+    win32: [
+      'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+      'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+      'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+      'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe'
+    ],
+    linux: [
+      '/usr/bin/google-chrome',
+      '/usr/bin/google-chrome-stable',
+      '/usr/bin/chromium',
+      '/usr/bin/chromium-browser',
+      '/usr/bin/microsoft-edge'
+    ],
+    darwin: [
+      '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+      '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
+      '/Applications/Chromium.app/Contents/MacOS/Chromium'
+    ]
+  };
+
+  const systemMatch = (byPlatform[process.platform] || []).find((candidate) => fs.existsSync(candidate));
+  if (systemMatch) {
+    return systemMatch;
+  }
+
+  const pwPath = chromium.executablePath();
+  if (pwPath && fs.existsSync(pwPath)) {
+    return pwPath;
+  }
+
+  throw new Error(
+    'No Chromium/Chrome executable found. Set CHROME_PATH or run "npx playwright install chromium".'
+  );
+}
+
+async function getFreePort() {
+  return new Promise((resolve, reject) => {
+    const srv = net.createServer();
+    srv.unref();
+    srv.on('error', reject);
+    srv.listen(0, '127.0.0.1', () => {
+      const addr = srv.address();
+      const port = typeof addr === 'object' && addr ? addr.port : 0;
+      srv.close((err) => (err ? reject(err) : resolve(port)));
+    });
+  });
+}
+
+async function waitForDevTools(port, proc, timeoutMs = 15000) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    if (proc.exitCode !== null) {
+      throw new Error(`Browser exited prematurely with code ${proc.exitCode}`);
+    }
+    try {
+      const res = await fetch(`http://127.0.0.1:${port}/json/version`);
+      if (res.ok) return;
+    } catch {
+      // Retry until DevTools HTTP endpoint is listening
+    }
+    await new Promise((resolve) => setTimeout(resolve, 150));
+  }
+  throw new Error(`Timed out waiting for Chrome DevTools on port ${port}`);
+}
+
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function createStaticServer(dir) {
+  const resolvedRoot = path.resolve(dir);
+  return http.createServer((req, res) => {
+    let urlPath;
+    try {
+      urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
+    } catch {
+      res.writeHead(400);
+      res.end('Bad request');
+      return;
+    }
+
+    const relPath = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
+    let filePath = path.resolve(resolvedRoot, relPath);
+    if (filePath !== resolvedRoot && !filePath.startsWith(resolvedRoot + path.sep)) {
+      res.writeHead(403);
+      res.end('Forbidden');
+      return;
+    }
+
+    if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
+      filePath = path.join(filePath, 'index.html');
+    }
+
+    if (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
+      res.writeHead(404);
+      res.end('Not found');
+      return;
+    }
+
+    const ext = path.extname(filePath).toLowerCase();
+    const stat = fs.statSync(filePath);
+    res.writeHead(200, {
+      'Content-Type': MIME[ext] || 'application/octet-stream',
+      'Content-Length': stat.size
+    });
+    if (req.method === 'HEAD') {
+      res.end();
+      return;
+    }
+    fs.createReadStream(filePath).pipe(res);
+  });
+}
+
+function attachErrorListeners(page, consoleErrors, label) {
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') {
+      consoleErrors.push(`[${label}] console.error: ${msg.text()}`);
+    }
+  });
+  page.on('pageerror', (err) => {
+    consoleErrors.push(`[${label}] pageerror: ${err.message}`);
+  });
+}
+
+async function scrollThroughPage(page) {
+  await page.evaluate(async () => {
+    const step = Math.max(300, Math.floor(window.innerHeight * 0.75));
+    const maxY = document.documentElement.scrollHeight;
+    for (let y = 0; y <= maxY; y += step) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 110));
+    }
+    window.scrollTo(0, maxY);
+    await new Promise((r) => setTimeout(r, 200));
+    await Promise.race([
+      Promise.all(
+        Array.from(document.images).map((img) =>
+          img.complete
+            ? Promise.resolve()
+            : new Promise((resolve) => {
+                img.addEventListener('load', resolve, { once: true });
+                img.addEventListener('error', resolve, { once: true });
+              })
+        )
+      ),
+      new Promise((r) => setTimeout(r, 4000))
+    ]);
+    window.scrollTo(0, 0);
+  });
+  await page.waitForTimeout(350);
+}
+
+async function measureHomeWeight(browser, baseUrl, consoleErrors) {
+  const observedLocalPaths = new Set();
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: 'light' });
+  try {
+    await context.addInitScript(() => {
+      localStorage.setItem('portfolio_theme', 'light');
+    });
+    const page = await context.newPage();
+    attachErrorListeners(page, consoleErrors, 'home-weight');
+
+    const localOrigin = new URL(baseUrl).origin;
+    page.on('response', (resp) => {
+      try {
+        const u = new URL(resp.url());
+        if (u.origin === localOrigin && resp.status() >= 200 && resp.status() < 400) {
+          const p = decodeURIComponent(u.pathname);
+          if (!p.toLowerCase().endsWith('.pdf')) {
+            observedLocalPaths.add(p === '/' ? '/index.html' : p);
+          }
+        }
+      } catch {
+        // Ignore invalid URLs
+      }
+    });
+
+    await page.goto(`${baseUrl}?lang=en`, { waitUntil: 'networkidle', timeout: 25000 });
+    await page.evaluate(() => document.fonts.ready);
+    await scrollThroughPage(page);
+    await page.waitForLoadState('networkidle').catch(() => {});
+
+    // Ensure essential runtime files referenced by index.html are always counted even if browser defers/caches icon/manifest
+    const baselineCandidates = [
+      '/index.html',
+      '/assets/portfolio.js',
+      '/data/publications.json',
+      '/favicon.svg',
+      '/site.webmanifest',
+      '/assets/fonts/inter-latin.woff2',
+      '/assets/fonts/jetbrains-mono-latin.woff2'
+    ];
+    for (const rel of baselineCandidates) {
+      const diskPath = path.join(rootDir, rel.replace(/^\/+/, ''));
+      if (fs.existsSync(diskPath) && fs.statSync(diskPath).isFile()) {
+        observedLocalPaths.add(rel);
+      }
+    }
+
+    const resources = [];
+    let totalBytes = 0;
+    let webpFallbackBytes = 0;
+    for (const rel of [...observedLocalPaths].sort()) {
+      const diskPath = path.join(rootDir, rel.replace(/^\/+/, ''));
+      if (!fs.existsSync(diskPath) || !fs.statSync(diskPath).isFile()) continue;
+      const bytes = fs.statSync(diskPath).size;
+      totalBytes += bytes;
+      resources.push({ path: rel, bytes });
+
+      if (rel.toLowerCase().endsWith('.avif')) {
+        const webpDisk = diskPath.replace(/\.avif$/i, '.webp');
+        webpFallbackBytes += fs.existsSync(webpDisk) ? fs.statSync(webpDisk).size : bytes;
+      } else {
+        webpFallbackBytes += bytes;
+      }
+    }
+
+    const budgetBytes = 500 * 1024;
+    return {
+      bytes: totalBytes,
+      kb: Number((totalBytes / 1024).toFixed(2)),
+      webpFallbackBytes,
+      webpFallbackKb: Number((webpFallbackBytes / 1024).toFixed(2)),
+      budgetBytes,
+      budgetKb: 500,
+      passed: totalBytes < budgetBytes,
+      resources
+    };
+  } finally {
+    await context.close();
+  }
+}
+
+async function checkInternalLinksAndAnchors(browser, origin, pagesToCheck, consoleErrors) {
+  const brokenLinks = [];
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const htmlCache = new Map();
+
+  try {
+    for (const pagePath of pagesToCheck) {
+      const pageUrl = `${origin}${pagePath}`;
+      const page = await context.newPage();
+      attachErrorListeners(page, consoleErrors, `links:${pagePath}`);
+
+      const resp = await page.goto(pageUrl, { waitUntil: 'networkidle', timeout: 25000 });
+      if (!resp || !resp.ok()) {
+        brokenLinks.push({ page: pagePath, href: pagePath, status: resp ? resp.status() : 0, reason: 'Page failed to load' });
+        await page.close();
+        continue;
+      }
+      await page.evaluate(() => document.fonts.ready);
+
+      const refs = await page.evaluate(() => {
+        const items = [];
+        document.querySelectorAll('a[href]').forEach((el) => {
+          items.push({ tag: 'a', attr: 'href', raw: el.getAttribute('href') || '' });
+        });
+        document.querySelectorAll('link[href]').forEach((el) => {
+          const rel = (el.getAttribute('rel') || '').toLowerCase();
+          if (['icon', 'apple-touch-icon', 'manifest', 'preload', 'stylesheet'].some((r) => rel.includes(r))) {
+            items.push({ tag: 'link', attr: 'href', raw: el.getAttribute('href') || '' });
+          }
+        });
+        document.querySelectorAll('script[src]').forEach((el) => {
+          items.push({ tag: 'script', attr: 'src', raw: el.getAttribute('src') || '' });
+        });
+        document.querySelectorAll('img[src]').forEach((el) => {
+          items.push({ tag: 'img', attr: 'src', raw: el.getAttribute('src') || '' });
+        });
+        document.querySelectorAll('source[srcset]').forEach((el) => {
+          const srcset = el.getAttribute('srcset') || '';
+          for (const part of srcset.split(',')) {
+            const candidate = part.trim().split(/\s+/)[0];
+            if (candidate) items.push({ tag: 'source', attr: 'srcset', raw: candidate });
+          }
+        });
+        document.querySelectorAll('iframe[src], audio[src]').forEach((el) => {
+          items.push({ tag: el.tagName.toLowerCase(), attr: 'src', raw: el.getAttribute('src') || '' });
+        });
+        return items;
+      });
+
+      const currentUrl = new URL(pageUrl);
+      const existingIds = new Set(
+        await page.evaluate(() =>
+          Array.from(document.querySelectorAll('[id]'))
+            .map((el) => el.id)
+            .filter(Boolean)
+        )
+      );
+
+      const seen = new Set();
+      for (const item of refs) {
+        const raw = item.raw.trim();
+        if (!raw || raw.startsWith('mailto:') || raw.startsWith('tel:') || raw.startsWith('javascript:') || raw.startsWith('data:')) {
+          continue;
+        }
+        const dedupeKey = `${item.tag}:${raw}`;
+        if (seen.has(dedupeKey)) continue;
+        seen.add(dedupeKey);
+
+        let targetUrl;
+        try {
+          targetUrl = new URL(raw, pageUrl);
+        } catch {
+          brokenLinks.push({ page: pagePath, href: raw, status: 0, reason: 'Malformed URL' });
+          continue;
+        }
+
+        if (targetUrl.origin !== currentUrl.origin) {
+          continue; // Skip external origins for deterministic offline/CI execution
+        }
+
+        // Same-page hash check
+        if (item.tag === 'a' && targetUrl.pathname === currentUrl.pathname && targetUrl.hash) {
+          if (targetUrl.hash.length > 1 && !targetUrl.hash.startsWith('#/')) {
+            const targetId = decodeURIComponent(targetUrl.hash.slice(1));
+            if (!existingIds.has(targetId)) {
+              brokenLinks.push({ page: pagePath, href: raw, status: 200, reason: `Missing anchor #${targetId}` });
+            }
+          }
+          continue;
+        }
+
+        const targetPath = targetUrl.origin + targetUrl.pathname;
+        let fetched = htmlCache.get(targetPath);
+        if (!fetched) {
+          try {
+            const r = await fetch(targetPath);
+            const ct = r.headers.get('content-type') || '';
+            const body = r.ok && ct.includes('text/html') ? await r.text() : null;
+            fetched = { ok: r.ok, status: r.status, contentType: ct, body };
+          } catch {
+            fetched = { ok: false, status: 0, contentType: '', body: null };
+          }
+          htmlCache.set(targetPath, fetched);
+        }
+
+        if (!fetched.ok) {
+          brokenLinks.push({ page: pagePath, href: raw, status: fetched.status, reason: `Local ${item.tag} returned ${fetched.status}` });
+          continue;
+        }
+
+        if (item.tag === 'a' && targetUrl.hash && targetUrl.hash.length > 1 && !targetUrl.hash.startsWith('#/') && fetched.body) {
+          const targetId = decodeURIComponent(targetUrl.hash.slice(1));
+          const idPattern = new RegExp(`\\bid=["']${escapeRegExp(targetId)}["']`);
+          if (!idPattern.test(fetched.body)) {
+            brokenLinks.push({
+              page: pagePath,
+              href: raw,
+              status: fetched.status,
+              reason: `Missing anchor #${targetId} on ${targetUrl.pathname}`
+            });
+          }
+        }
+      }
+
+      await page.close();
+    }
+  } finally {
+    await context.close();
+  }
+
+  return brokenLinks;
+}
+
+async function runAxeAndScreenshots(browser, baseUrl, consoleErrors) {
+  const axeMatrix = [];
+  const allViolations = [];
+  const matrixWidths = [1440, 375];
+  const langs = ['en', 'es'];
+  const themes = ['light', 'dark'];
+
+  for (const width of matrixWidths) {
+    for (const lang of langs) {
+      for (const theme of themes) {
+        const combo = `${width}px-${lang}-${theme}`;
+        const context = await browser.newContext({
+          viewport: { width, height: 900 },
+          colorScheme: theme
+        });
+        try {
+          await context.addInitScript((t) => {
+            localStorage.setItem('portfolio_theme', t);
+          }, theme);
+          const page = await context.newPage();
+          attachErrorListeners(page, consoleErrors, `axe:${combo}`);
+
+          await page.goto(`${baseUrl}?lang=${lang}`, { waitUntil: 'networkidle', timeout: 25000 });
+          await page.evaluate(() => document.fonts.ready);
+          await page.waitForTimeout(450);
+
+          const actualLang = await page.getAttribute('html', 'lang');
+          const actualTheme = await page.getAttribute('html', 'data-theme');
+          if (actualLang !== lang || actualTheme !== theme) {
+            throw new Error(
+              `State mismatch for ${combo}: expected lang="${lang}", theme="${theme}", got lang="${actualLang}", theme="${actualTheme}"`
+            );
+          }
+
+          await page.screenshot({ path: path.join(outDir, `viewport-${width}-${lang}-${theme}.png`), fullPage: false });
+          if (lang === 'en' && theme === 'light') {
+            await page.screenshot({ path: path.join(outDir, `viewport-${width}.png`), fullPage: false });
+          }
+
+          await scrollThroughPage(page);
+          await page.screenshot({ path: path.join(outDir, `full-${width}-${lang}-${theme}.png`), fullPage: true });
+          if (lang === 'en' && theme === 'light') {
+            await page.screenshot({ path: path.join(outDir, `full-${width}.png`), fullPage: true });
+          }
+
+          const axe = await new AxeBuilder({ page }).analyze();
+          const mapped = axe.violations.map((v) => ({
+            combo,
+            id: v.id,
+            impact: v.impact,
+            description: v.description,
+            nodes: v.nodes.length
+          }));
+          axeMatrix.push({
+            combo,
+            width,
+            lang,
+            theme,
+            violationsCount: mapped.length,
+            violations: mapped
+          });
+          allViolations.push(...mapped);
+        } finally {
+          await context.close();
+        }
+      }
+    }
+  }
+
+  // Additional EN-Light tablet/small-desktop viewport & full captures (768px, 1024px)
+  for (const width of [768, 1024]) {
+    const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: 'light' });
+    try {
+      await context.addInitScript(() => {
+        localStorage.setItem('portfolio_theme', 'light');
+      });
+      const page = await context.newPage();
+      attachErrorListeners(page, consoleErrors, `screenshot:${width}`);
+      await page.goto(`${baseUrl}?lang=en`, { waitUntil: 'networkidle', timeout: 25000 });
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(450);
+      await page.screenshot({ path: path.join(outDir, `viewport-${width}.png`), fullPage: false });
+      await scrollThroughPage(page);
+      await page.screenshot({ path: path.join(outDir, `full-${width}.png`), fullPage: true });
+    } finally {
+      await context.close();
+    }
+  }
+
+  return { axeMatrix, allViolations };
+}
+
+function assertCondition(cond, msg) {
+  if (!cond) {
+    throw new Error(msg);
+  }
+}
+
+async function runE2ESuite(browser, baseUrl, consoleErrors) {
+  const checks = [];
+  const context = await browser.newContext({
+    viewport: { width: 1440, height: 900 },
+    colorScheme: 'light',
+    permissions: ['clipboard-read', 'clipboard-write']
+  });
+
+  async function runCheck(name, fn) {
+    const page = await context.newPage();
+    attachErrorListeners(page, consoleErrors, `e2e:${name}`);
+    try {
+      const detail = await fn(page);
+      checks.push({ name, passed: true, detail: detail || 'OK' });
+    } catch (err) {
+      checks.push({ name, passed: false, detail: err instanceof Error ? err.message : String(err) });
+    } finally {
+      await page.close();
+    }
+  }
+
+  try {
+    await context.addInitScript(() => {
+      localStorage.removeItem('portfolio_lang');
+      localStorage.removeItem('portfolio_theme');
+    });
+
+    // 1. EN/ES toggle (#lang-toggle) + dynamic CV download sync + localized publications & aria-label
+    await runCheck('lang_toggle_and_cv_sync', async (page) => {
+      await page.goto(baseUrl, { waitUntil: 'networkidle', timeout: 25000 });
+      await page.evaluate(() => document.fonts.ready);
+
+      const enState = await page.evaluate(() => {
+        const cvLinks = Array.from(document.querySelectorAll('a[data-cv-link]'));
+        const ctaCvLinks = Array.from(document.querySelectorAll('a[data-i18n="cta_cv"]'));
+        const filterBar = document.querySelector('.filter-bar');
+        const pubLink = document.querySelector('[data-pub-id="6g-diffractive-photonics-2026"] [data-pub-field="docLink"]');
+        return {
+          lang: document.documentElement.getAttribute('lang'),
+          title: document.title,
+          heroH1: document.querySelector('[data-i18n="hero_h1"]')?.textContent?.trim(),
+          langCode: document.getElementById('lang-toggle-code')?.textContent?.trim(),
+          cvCount: cvLinks.length,
+          ctaCvCount: ctaCvLinks.length,
+          cvAttrs: cvLinks.map((a) => ({ href: a.getAttribute('href'), download: a.getAttribute('download') })),
+          filterAria: filterBar?.getAttribute('aria-label'),
+          filterI18nAria: filterBar?.getAttribute('data-i18n-aria'),
+          pubDocText: pubLink?.textContent?.trim()
+        };
+      });
+
+      assertCondition(enState.lang === 'en', `Expected initial lang="en", got "${enState.lang}"`);
+      assertCondition(enState.langCode === 'ES', `Expected initial #lang-toggle-code="ES", got "${enState.langCode}"`);
+      assertCondition(
+        enState.cvCount === 3,
+        `Expected 3 a[data-cv-link] elements (Contract 3), found ${enState.cvCount} (cta_cv count: ${enState.ctaCvCount})`
+      );
+      assertCondition(
+        enState.cvAttrs.every((a) => a.href === './Leonardo-Escobar-CV.pdf' && a.download === 'Leonardo-Escobar-CV.pdf'),
+        `EN CV links mismatch: ${JSON.stringify(enState.cvAttrs)}`
+      );
+
+      await page.click('#lang-toggle');
+      await page.waitForFunction(() => document.documentElement.getAttribute('lang') === 'es', { timeout: 3000 });
+
+      const esState = await page.evaluate(async () => {
+        const cvLinks = Array.from(document.querySelectorAll('a[data-cv-link]'));
+        const filterBar = document.querySelector('.filter-bar');
+        const pubLink = document.querySelector('[data-pub-id="6g-diffractive-photonics-2026"] [data-pub-field="docLink"]');
+        const esPdfResp = await fetch('./Leonardo-Escobar-CV-ES.pdf');
+        return {
+          lang: document.documentElement.getAttribute('lang'),
+          title: document.title,
+          heroH1: document.querySelector('[data-i18n="hero_h1"]')?.textContent?.trim(),
+          langCode: document.getElementById('lang-toggle-code')?.textContent?.trim(),
+          storedLang: localStorage.getItem('portfolio_lang'),
+          cvAttrs: cvLinks.map((a) => ({ href: a.getAttribute('href'), download: a.getAttribute('download') })),
+          filterAria: filterBar?.getAttribute('aria-label'),
+          pubDocText: pubLink?.textContent?.trim(),
+          esPdfStatus: esPdfResp.status
+        };
+      });
+
+      assertCondition(esState.lang === 'es', `Expected lang="es", got "${esState.lang}"`);
+      assertCondition(esState.storedLang === 'es', `Expected localStorage.portfolio_lang="es", got "${esState.storedLang}"`);
+      assertCondition(esState.langCode === 'EN', `Expected #lang-toggle-code="EN", got "${esState.langCode}"`);
+      assertCondition(esState.title && esState.title !== enState.title, 'document.title did not translate to ES');
+      assertCondition(esState.heroH1 && esState.heroH1 !== enState.heroH1, '[data-i18n="hero_h1"] did not translate to ES');
+      assertCondition(
+        esState.pubDocText && esState.pubDocText !== enState.pubDocText,
+        'Localized publication link text did not update from EN to ES'
+      );
+      if (enState.filterI18nAria) {
+        assertCondition(
+          esState.filterAria && esState.filterAria !== enState.filterAria,
+          `.filter-bar[data-i18n-aria="${enState.filterI18nAria}"] aria-label did not update to ES`
+        );
+      }
+      assertCondition(
+        esState.cvAttrs.every((a) => a.href === './Leonardo-Escobar-CV-ES.pdf' && a.download === 'Leonardo-Escobar-CV-ES.pdf'),
+        `ES CV links did not switch to Leonardo-Escobar-CV-ES.pdf: ${JSON.stringify(esState.cvAttrs)}`
+      );
+      assertCondition(esState.esPdfStatus === 200, `Expected ./Leonardo-Escobar-CV-ES.pdf HTTP 200, got ${esState.esPdfStatus}`);
+
+      await page.click('#lang-toggle');
+      await page.waitForFunction(() => document.documentElement.getAttribute('lang') === 'en', { timeout: 3000 });
+
+      const restoredState = await page.evaluate(() => ({
+        title: document.title,
+        storedLang: localStorage.getItem('portfolio_lang'),
+        cvAttrs: Array.from(document.querySelectorAll('a[data-cv-link]')).map((a) => ({
+          href: a.getAttribute('href'),
+          download: a.getAttribute('download')
+        }))
+      }));
+      assertCondition(restoredState.title === enState.title, 'document.title did not revert to EN');
+      assertCondition(restoredState.storedLang === 'en', `Expected localStorage.portfolio_lang="en", got "${restoredState.storedLang}"`);
+      assertCondition(
+        restoredState.cvAttrs.every((a) => a.href === './Leonardo-Escobar-CV.pdf' && a.download === 'Leonardo-Escobar-CV.pdf'),
+        `Restored EN CV links mismatch: ${JSON.stringify(restoredState.cvAttrs)}`
+      );
+
+      return 'EN <-> ES toggle, title, publications, and 3 CV links verified';
+    });
+
+    // 2. Light/Dark toggle (#theme-toggle)
+    await runCheck('theme_toggle', async (page) => {
+      await page.goto(baseUrl, { waitUntil: 'networkidle', timeout: 25000 });
+      const initial = await page.evaluate(() => ({
+        theme: document.documentElement.getAttribute('data-theme'),
+        pressed: document.getElementById('theme-toggle')?.getAttribute('aria-pressed')
+      }));
+      assertCondition(initial.theme === 'light', `Expected initial data-theme="light", got "${initial.theme}"`);
+      assertCondition(initial.pressed === 'false', `Expected initial aria-pressed="false", got "${initial.pressed}"`);
+
+      await page.click('#theme-toggle');
+      const darkState = await page.evaluate(() => ({
+        theme: document.documentElement.getAttribute('data-theme'),
+        pressed: document.getElementById('theme-toggle')?.getAttribute('aria-pressed'),
+        stored: localStorage.getItem('portfolio_theme')
+      }));
+      assertCondition(darkState.theme === 'dark', `Expected dark theme after click, got "${darkState.theme}"`);
+      assertCondition(darkState.pressed === 'true', `Expected aria-pressed="true", got "${darkState.pressed}"`);
+      assertCondition(darkState.stored === 'dark', `Expected localStorage.portfolio_theme="dark", got "${darkState.stored}"`);
+
+      await page.click('#theme-toggle');
+      const lightState = await page.evaluate(() => ({
+        theme: document.documentElement.getAttribute('data-theme'),
+        pressed: document.getElementById('theme-toggle')?.getAttribute('aria-pressed'),
+        stored: localStorage.getItem('portfolio_theme')
+      }));
+      assertCondition(lightState.theme === 'light', `Expected light theme after second click, got "${lightState.theme}"`);
+      assertCondition(lightState.pressed === 'false', `Expected aria-pressed="false", got "${lightState.pressed}"`);
+      assertCondition(lightState.stored === 'light', `Expected localStorage.portfolio_theme="light", got "${lightState.stored}"`);
+
+      return 'Light <-> Dark toggle, aria-pressed, and localStorage verified';
+    });
+
+    // 3. HA Cluster Filters (.filter-btn[data-cluster-filter])
+    await runCheck('ha_cluster_filters', async (page) => {
+      await page.goto(baseUrl, { waitUntil: 'networkidle', timeout: 25000 });
+
+      const filterBarCheck = await page.evaluate(() => {
+        const bar = document.querySelector('.filter-bar');
+        return {
+          exists: Boolean(bar),
+          i18nAria: bar?.getAttribute('data-i18n-aria'),
+          ariaLabel: bar?.getAttribute('aria-label')
+        };
+      });
+      assertCondition(filterBarCheck.exists, 'Missing .filter-bar');
+      assertCondition(
+        filterBarCheck.i18nAria === 'filter_bar_label',
+        `Expected .filter-bar[data-i18n-aria="filter_bar_label"], got "${filterBarCheck.i18nAria}"`
+      );
+      assertCondition(Boolean(filterBarCheck.ariaLabel), 'Expected non-empty .filter-bar aria-label');
+
+      for (const filter of ['oracle', 'gauss', 'pg', 'spark', 'all']) {
+        await page.click(`.filter-btn[data-cluster-filter="${filter}"]`);
+        const state = await page.evaluate((target) => {
+          const btns = Array.from(document.querySelectorAll('.filter-btn[data-cluster-filter]')).map((b) => ({
+            filter: b.getAttribute('data-cluster-filter'),
+            pressed: b.getAttribute('aria-pressed'),
+            active: b.classList.contains('is-active')
+          }));
+          const rows = Array.from(document.querySelectorAll('tr[data-cluster-row]')).map((r) => ({
+            row: r.getAttribute('data-cluster-row'),
+            hidden: r.hidden
+          }));
+          return { target, btns, rows };
+        }, filter);
+
+        assertCondition(state.btns.length === 5, `Expected 5 .filter-btn buttons, got ${state.btns.length}`);
+        assertCondition(state.rows.length === 4, `Expected 4 tr[data-cluster-row] rows, got ${state.rows.length}`);
+
+        for (const b of state.btns) {
+          const shouldBeActive = b.filter === filter;
+          assertCondition(
+            b.pressed === String(shouldBeActive) && b.active === shouldBeActive,
+            `Filter button "${b.filter}" mismatch on "${filter}": ${JSON.stringify(b)}`
+          );
+        }
+        for (const r of state.rows) {
+          const expectedHidden = filter !== 'all' && r.row !== filter;
+          assertCondition(
+            r.hidden === expectedHidden,
+            `Row "${r.row}" hidden=${r.hidden}, expected ${expectedHidden} for filter "${filter}"`
+          );
+        }
+      }
+
+      return 'All 5 HA cluster filters and filter_bar_label verified';
+    });
+
+    // 4. Lab <details> toggle
+    await runCheck('lab_details_toggle', async (page) => {
+      await page.goto(baseUrl, { waitUntil: 'networkidle', timeout: 25000 });
+      const initialOpen = await page.$eval('details.lab-details', (el) => el.open);
+      assertCondition(initialOpen === false, `Expected details.lab-details initially closed, got open=${initialOpen}`);
+
+      await page.click('details.lab-details > summary');
+      const opened = await page.$eval('details.lab-details', (el) => el.open);
+      assertCondition(opened === true, 'Expected details.lab-details open=true after clicking summary');
+
+      await page.click('details.lab-details > summary');
+      const closed = await page.$eval('details.lab-details', (el) => el.open);
+      assertCondition(closed === false, 'Expected details.lab-details open=false after second click');
+
+      return 'Lab <details> open/close toggle verified';
+    });
+
+    // 5. Email obfuscation & copy (#obfuscated-email-link, #copy-email-btn, #live-announcer)
+    await runCheck('email_obfuscation_and_copy', async (page) => {
+      await page.goto(baseUrl, { waitUntil: 'networkidle', timeout: 25000 });
+      const emailCheck = await page.evaluate(() => {
+        const link = document.getElementById('obfuscated-email-link');
+        return {
+          text: link?.textContent?.trim(),
+          href: link?.getAttribute('href')
+        };
+      });
+      assertCondition(
+        emailCheck.text === 'lescobar2004@gmail.com' && emailCheck.href === 'mailto:lescobar2004@gmail.com',
+        `Obfuscated email assembly mismatch: ${JSON.stringify(emailCheck)}`
+      );
+
+      await page.click('#copy-email-btn');
+      await page.waitForFunction(
+        () => (document.getElementById('live-announcer')?.textContent || '').trim().length > 0,
+        { timeout: 3000 }
+      );
+      const clipboardAndLive = await page.evaluate(async () => ({
+        clipboard: await navigator.clipboard.readText(),
+        liveText: document.getElementById('live-announcer')?.textContent?.trim()
+      }));
+      assertCondition(
+        clipboardAndLive.clipboard === 'lescobar2004@gmail.com',
+        `Expected clipboard "lescobar2004@gmail.com", got "${clipboardAndLive.clipboard}"`
+      );
+      assertCondition(
+        Boolean(clipboardAndLive.liveText && clipboardAndLive.liveText.includes('lescobar2004@gmail.com')),
+        `Expected #live-announcer confirmation, got "${clipboardAndLive.liveText}"`
+      );
+
+      return 'Email assembly, clipboard write, and #live-announcer verified';
+    });
+
+    // 6. Role focus (?focus=ai|data|infra and #focus-bar [data-focus-filter])
+    await runCheck('role_focus_filter', async (page) => {
+      await page.goto(`${baseUrl}?focus=ai`, { waitUntil: 'networkidle', timeout: 25000 });
+      await page.evaluate(() => document.fonts.ready);
+
+      async function verifyFocusState(expectedFocus) {
+        const state = await page.evaluate((target) => {
+          const bar = document.getElementById('focus-bar');
+          const buttons = Array.from(document.querySelectorAll('#focus-bar button[data-focus-filter]')).map((b) => ({
+            filter: b.getAttribute('data-focus-filter'),
+            pressed: b.getAttribute('aria-pressed'),
+            active: b.classList.contains('is-active')
+          }));
+          const tagged = Array.from(document.querySelectorAll('[data-focus-tags]')).map((el) => ({
+            tag: el.tagName.toLowerCase(),
+            tags: (el.getAttribute('data-focus-tags') || '').trim().split(/\s+/).filter(Boolean),
+            isMatch: el.classList.contains('is-focus-match'),
+            isMuted: el.classList.contains('is-focus-muted'),
+            hidden: el.hidden,
+            display: getComputedStyle(el).display
+          }));
+          return {
+            barExists: Boolean(bar),
+            barRole: bar?.getAttribute('role'),
+            barI18nAria: bar?.getAttribute('data-i18n-aria'),
+            datasetFocus: document.documentElement.dataset.focus || null,
+            buttons,
+            tagged
+          };
+        }, expectedFocus);
+
+        assertCondition(state.barExists, 'Missing #focus-bar selector group');
+        assertCondition(state.barRole === 'group', `Expected #focus-bar role="group", got "${state.barRole}"`);
+        assertCondition(
+          state.barI18nAria === 'focus_bar_label',
+          `Expected #focus-bar[data-i18n-aria="focus_bar_label"], got "${state.barI18nAria}"`
+        );
+        assertCondition(state.tagged.length > 0, 'Expected at least 1 [data-focus-tags] element');
+
+        const expectedDataset = expectedFocus === 'all' ? null : expectedFocus;
+        assertCondition(
+          state.datasetFocus === expectedDataset,
+          `Expected html[data-focus]=${expectedDataset}, got ${state.datasetFocus}`
+        );
+
+        for (const btn of state.buttons) {
+          const shouldActive = btn.filter === expectedFocus;
+          assertCondition(
+            btn.pressed === String(shouldActive) && btn.active === shouldActive,
+            `Focus button "${btn.filter}" mismatch on "${expectedFocus}": ${JSON.stringify(btn)}`
+          );
+        }
+
+        for (const el of state.tagged) {
+          assertCondition(el.hidden === false && el.display !== 'none', `Element hidden under focus "${expectedFocus}": ${JSON.stringify(el)}`);
+          if (expectedFocus === 'all') {
+            assertCondition(!el.isMatch && !el.isMuted, `Focus classes remained under "all": ${JSON.stringify(el)}`);
+          } else {
+            const matches = el.tags.includes(expectedFocus);
+            assertCondition(
+              el.isMatch === matches && el.isMuted === !matches,
+              `Focus class mismatch on "${expectedFocus}" for ${JSON.stringify(el)}`
+            );
+          }
+        }
+      }
+
+      await verifyFocusState('ai');
+      for (const nextFocus of ['data', 'infra', 'all']) {
+        await page.click(`#focus-bar button[data-focus-filter="${nextFocus}"]`);
+        await verifyFocusState(nextFocus);
+      }
+
+      await page.emulateMedia({ media: 'print' });
+      const printDisplay = await page.$eval('#focus-bar', (el) => getComputedStyle(el).display);
+      await page.emulateMedia({ media: 'screen' });
+      assertCondition(printDisplay === 'none', `Expected #focus-bar display:none under @media print, got "${printDisplay}"`);
+
+      return '?focus=ai, data/infra/all selector switching, non-hiding highlight, and @media print hiding verified';
+    });
+  } finally {
+    await context.close();
+  }
+
+  return {
+    passed: checks.every((c) => c.passed),
+    checks
+  };
+}
+
+async function runLighthouseSuite(executablePath, baseUrl) {
+  const debugPort = await getFreePort();
+  const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'lh-profile-'));
+  const chromeArgs = [
+    `--remote-debugging-port=${debugPort}`,
+    `--user-data-dir=${userDataDir}`,
+    '--headless=new',
+    '--no-first-run',
+    '--no-default-browser-check',
+    '--disable-gpu'
+  ];
+  if (process.platform === 'linux') {
+    chromeArgs.push('--no-sandbox', '--disable-dev-shm-usage');
+  }
+
+  const chromeProc = spawn(executablePath, chromeArgs, { stdio: 'ignore' });
+  let lhMobile = null;
+  let lhDesktop = null;
+  let lhError = null;
+
+  try {
+    await waitForDevTools(debugPort, chromeProc);
+
+    const resMobile = await lighthouse(baseUrl, {
+      port: debugPort,
+      output: 'json',
+      logLevel: 'error',
+      onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'],
+      formFactor: 'mobile',
+      screenEmulation: { mobile: true, width: 375, height: 812, deviceScaleFactor: 2, disabled: false }
+    });
+    lhMobile = {
+      performance: Math.round(resMobile.lhr.categories.performance.score * 100),
+      accessibility: Math.round(resMobile.lhr.categories.accessibility.score * 100),
+      bestPractices: Math.round(resMobile.lhr.categories['best-practices'].score * 100),
+      seo: Math.round(resMobile.lhr.categories.seo.score * 100),
+      fcp: resMobile.lhr.audits['first-contentful-paint']?.displayValue,
+      lcp: resMobile.lhr.audits['largest-contentful-paint']?.displayValue,
+      tbt: resMobile.lhr.audits['total-blocking-time']?.displayValue,
+      cls: resMobile.lhr.audits['cumulative-layout-shift']?.displayValue
+    };
+
+    const resDesktop = await lighthouse(
+      baseUrl,
+      {
+        port: debugPort,
+        output: 'json',
+        logLevel: 'error',
+        onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo']
+      },
+      desktopConfig
+    );
+    lhDesktop = {
+      performance: Math.round(resDesktop.lhr.categories.performance.score * 100),
+      accessibility: Math.round(resDesktop.lhr.categories.accessibility.score * 100),
+      bestPractices: Math.round(resDesktop.lhr.categories['best-practices'].score * 100),
+      seo: Math.round(resDesktop.lhr.categories.seo.score * 100),
+      fcp: resDesktop.lhr.audits['first-contentful-paint']?.displayValue,
+      lcp: resDesktop.lhr.audits['largest-contentful-paint']?.displayValue,
+      tbt: resDesktop.lhr.audits['total-blocking-time']?.displayValue,
+      cls: resDesktop.lhr.audits['cumulative-layout-shift']?.displayValue
+    };
+  } catch (err) {
+    lhError = err instanceof Error ? err.message : String(err);
+    console.error('Lighthouse error:', lhError);
+  } finally {
+    if (chromeProc.exitCode === null) {
+      chromeProc.kill();
+      await new Promise((resolve) => {
+        const timer = setTimeout(() => {
+          try {
+            chromeProc.kill('SIGKILL');
+          } catch {
+            // ignore
+          }
+          resolve();
+        }, 2000);
+        chromeProc.once('exit', () => {
+          clearTimeout(timer);
+          resolve();
+        });
+      });
+    }
+    fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  }
+
+  return { lhMobile, lhDesktop, lhError };
+}
+
+const server = createStaticServer(rootDir);
+let browser = null;
+
+try {
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const addr = server.address();
+  const port = typeof addr === 'object' && addr ? addr.port : 0;
+  const origin = `http://127.0.0.1:${port}`;
+  const baseUrl = `${origin}/index.html`;
+  console.log(`Serving ${rootDir} at ${baseUrl} (mode=${e2eOnly ? 'e2e' : 'full'}, phase=${phase})`);
+
+  const executablePath = resolveBrowserExecutable();
+  console.log('Using browser:', executablePath);
+
+  const launchArgs = process.platform === 'linux' ? ['--no-sandbox', '--disable-dev-shm-usage'] : [];
+  browser = await chromium.launch({ executablePath, headless: true, args: launchArgs });
+
+  const consoleErrors = [];
+  const homeWeight = await measureHomeWeight(browser, baseUrl, consoleErrors);
+  const pagesToCheck = ['/index.html'];
+  if (fs.existsSync(path.join(rootDir, 'arenai', 'index.html'))) {
+    pagesToCheck.push('/arenai/index.html');
+  }
+  const brokenLinks = await checkInternalLinksAndAnchors(browser, origin, pagesToCheck, consoleErrors);
+  const { axeMatrix, allViolations } = await runAxeAndScreenshots(browser, baseUrl, consoleErrors);
+  const e2e = await runE2ESuite(browser, baseUrl, consoleErrors);
+
+  await browser.close();
+  browser = null;
+
+  const htmlvalidate = new HtmlValidate({ extends: ['html-validate:recommended'] });
+  const htmlReport = await htmlvalidate.validateFile(path.join(rootDir, 'index.html'));
+
+  let lhMobile = null;
+  let lhDesktop = null;
+  let lhError = null;
+  if (!e2eOnly) {
+    const lhResult = await runLighthouseSuite(executablePath, baseUrl);
+    lhMobile = lhResult.lhMobile;
+    lhDesktop = lhResult.lhDesktop;
+    lhError = lhResult.lhError;
+  }
+
+  const failures = [];
+  if (htmlReport.errorCount > 0) {
+    failures.push(`html-validate reported ${htmlReport.errorCount} error(s)`);
+  }
+  if (!homeWeight.passed) {
+    failures.push(`Home weight ${homeWeight.kb} KB exceeds ${homeWeight.budgetKb} KB budget`);
+  }
+  if (brokenLinks.length > 0) {
+    failures.push(`Found ${brokenLinks.length} broken internal link(s)/anchor(s)`);
+  }
+  if (consoleErrors.length > 0) {
+    failures.push(`Captured ${consoleErrors.length} console/page error(s)`);
+  }
+  if (allViolations.length > 0) {
+    failures.push(`@axe-core/playwright reported ${allViolations.length} violation(s) across 8-combo matrix`);
+  }
+  for (const check of e2e.checks) {
+    if (!check.passed) {
+      failures.push(`E2E [${check.name}]: ${check.detail}`);
+    }
+  }
+  if (!e2eOnly) {
+    if (lhError || !lhMobile || !lhDesktop) {
+      failures.push(`Lighthouse failed to complete: ${lhError || 'missing results'}`);
+    } else {
+      if (lhMobile.performance < 95) failures.push(`Lighthouse mobile performance ${lhMobile.performance} < 95`);
+      if (lhMobile.accessibility < 100) failures.push(`Lighthouse mobile accessibility ${lhMobile.accessibility} < 100`);
+      if (lhMobile.seo < 100) failures.push(`Lighthouse mobile seo ${lhMobile.seo} < 100`);
+      if (lhDesktop.performance < 95) failures.push(`Lighthouse desktop performance ${lhDesktop.performance} < 95`);
+      if (lhDesktop.accessibility < 100) failures.push(`Lighthouse desktop accessibility ${lhDesktop.accessibility} < 100`);
+      if (lhDesktop.seo < 100) failures.push(`Lighthouse desktop seo ${lhDesktop.seo} < 100`);
+    }
+  }
+
+  const summary = {
+    phase,
+    mode: e2eOnly ? 'e2e' : 'full',
+    htmlBytes: fs.statSync(path.join(rootDir, 'index.html')).size,
+    homeWeight,
+    lhMobile,
+    lhDesktop,
+    axeViolationsCount: allViolations.length,
+    axeViolations: allViolations,
+    axeMatrix,
+    htmlValidateErrors: htmlReport.errorCount,
+    htmlValidateWarnings: htmlReport.warningCount,
+    htmlValidateSample: (htmlReport.results[0]?.messages || []).slice(0, 15),
+    brokenLinks,
+    consoleErrors,
+    e2e,
+    failures,
+    passed: failures.length === 0
+  };
+
+  fs.writeFileSync(outJson, JSON.stringify(summary, null, 2));
+  console.log(JSON.stringify(summary, null, 2));
+
+  if (failures.length > 0) {
+    console.error(`\nAUDIT FAILED (${failures.length} failure(s)):`);
+    for (const f of failures) {
+      console.error(` - ${f}`);
+    }
+    process.exitCode = 1;
+  }
+} finally {
+  if (browser) {
+    await browser.close().catch(() => {});
+  }
+  await new Promise((resolve) => server.close(() => resolve()));
+}
