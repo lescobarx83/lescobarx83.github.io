@@ -572,6 +572,11 @@
       color: var(--accent-contrast);
     }
 
+    .focus-copy-btn {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+    }
+
     tr[data-cluster-row] td:first-child {
       border-inline-start: 4px solid transparent;
     }
@@ -1192,6 +1197,7 @@
           <button type="button" class="focus-btn" data-focus-filter="ai" aria-pressed="false" data-i18n="focus_ai">AI / ML Engineer</button>
           <button type="button" class="focus-btn" data-focus-filter="data" aria-pressed="false" data-i18n="focus_data">Data &amp; DB Engineer</button>
           <button type="button" class="focus-btn" data-focus-filter="infra" aria-pressed="false" data-i18n="focus_infra">ICT Systems Architect</button>
+          <button type="button" id="copy-focus-link-btn" class="focus-btn focus-copy-btn" data-i18n="focus_copy_btn">Copy view link</button>
         </div>
       </div>
     </section>

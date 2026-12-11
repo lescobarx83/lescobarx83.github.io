@@ -1,12 +1,12 @@
 {
   "phase": "after",
   "mode": "e2e",
-  "htmlBytes": 62775,
+  "htmlBytes": 63025,
   "homeWeight": {
-    "bytes": 276422,
-    "kb": 269.94,
-    "webpFallbackBytes": 309464,
-    "webpFallbackKb": 302.21,
+    "bytes": 277916,
+    "kb": 271.4,
+    "webpFallbackBytes": 310958,
+    "webpFallbackKb": 303.67,
     "budgetBytes": 512000,
     "budgetKb": 500,
     "passed": true,
@@ -41,7 +41,7 @@
       },
       {
         "path": "/assets/portfolio.js",
-        "bytes": 40238
+        "bytes": 41482
       },
       {
         "path": "/data/publications.json",
@@ -53,7 +53,7 @@
       },
       {
         "path": "/index.html",
-        "bytes": 62775
+        "bytes": 63025
       },
       {
         "path": "/site.webmanifest",

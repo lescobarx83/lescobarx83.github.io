@@ -29,6 +29,9 @@ const TRANSLATIONS = {
     focus_announce_ai: 'Highlighting experience and stack for AI / ML Engineer',
     focus_announce_data: 'Highlighting experience and stack for Data & DB Engineer',
     focus_announce_infra: 'Highlighting experience and stack for ICT Systems Architect',
+    focus_copy_btn: 'Copy view link',
+    focus_copied_msg: 'Copied shareable link: {url}',
+    focus_copy_fallback_msg: 'Shareable link ready in address bar: {url}',
     filter_bar_label: 'Filter production platforms',
     hero_meta: 'Leonardo Josué Escobar Solís · Alajuela, Costa Rica',
     hero_h1: 'AI, Database & Infrastructure Engineer',
@@ -217,6 +220,9 @@ const TRANSLATIONS = {
     focus_announce_ai: 'Resaltando experiencia y stack para Ingeniero IA / ML',
     focus_announce_data: 'Resaltando experiencia y stack para Ingeniero de Datos y BD',
     focus_announce_infra: 'Resaltando experiencia y stack para Arquitecto de Sistemas TIC',
+    focus_copy_btn: 'Copiar enlace de vista',
+    focus_copied_msg: 'Enlace copiado: {url}',
+    focus_copy_fallback_msg: 'Enlace disponible en la barra de direcciones: {url}',
     filter_bar_label: 'Filtrar plataformas en producción',
     hero_meta: 'Leonardo Josué Escobar Solís · Alajuela, Costa Rica',
     hero_h1: 'Ingeniero de IA, Datos e Infraestructura',
@@ -694,26 +700,56 @@ const TRANSLATIONS = {
     return copied;
   }
 
+  function copyTextAndAnnounce(text, copiedMsg, fallbackMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard
+        .writeText(text)
+        .then(() => {
+          announce(copiedMsg);
+        })
+        .catch(() => {
+          const ok = fallbackCopyText(text);
+          announce(ok ? copiedMsg : fallbackMsg);
+        });
+    } else {
+      const ok = fallbackCopyText(text);
+      announce(ok ? copiedMsg : fallbackMsg);
+    }
+  }
+
+  const copyFocusLinkBtn = document.getElementById('copy-focus-link-btn');
+  if (copyFocusLinkBtn) {
+    copyFocusLinkBtn.addEventListener('click', () => {
+      const shareUrl = new URL(window.location.href);
+      if (currentFocus === 'all') {
+        shareUrl.searchParams.delete('focus');
+      } else {
+        shareUrl.searchParams.set('focus', currentFocus);
+      }
+      if (currentLang === 'es') {
+        shareUrl.searchParams.set('lang', 'es');
+      } else {
+        shareUrl.searchParams.delete('lang');
+      }
+      const targetUrl = shareUrl.toString();
+      const dict = TRANSLATIONS[currentLang];
+      copyTextAndAnnounce(
+        targetUrl,
+        dict.focus_copied_msg.replace('{url}', targetUrl),
+        dict.focus_copy_fallback_msg.replace('{url}', targetUrl)
+      );
+    });
+  }
+
   if (copyEmailBtn) {
     copyEmailBtn.addEventListener('click', () => {
       const addr = getAssembledEmail();
       const dict = TRANSLATIONS[currentLang];
-      const copiedMsg = dict.contact_copied_msg.replace('{email}', addr);
-      const fallbackMsg = dict.contact_copy_fallback_msg.replace('{email}', addr);
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard
-          .writeText(addr)
-          .then(() => {
-            announce(copiedMsg);
-          })
-          .catch(() => {
-            const ok = fallbackCopyText(addr);
-            announce(ok ? copiedMsg : fallbackMsg);
-          });
-      } else {
-        const ok = fallbackCopyText(addr);
-        announce(ok ? copiedMsg : fallbackMsg);
-      }
+      copyTextAndAnnounce(
+        addr,
+        dict.contact_copied_msg.replace('{email}', addr),
+        dict.contact_copy_fallback_msg.replace('{email}', addr)
+      );
     });
   }
 

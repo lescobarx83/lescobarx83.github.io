@@ -875,6 +875,11 @@ async function runE2ESuite(browser, baseUrl, consoleErrors) {
       }
 
       await verifyFocusState('ai');
+      await page.click('#copy-focus-link-btn');
+      await page.waitForFunction(() => {
+        const txt = document.getElementById('live-announcer')?.textContent || '';
+        return txt.includes('focus=ai');
+      });
       for (const nextFocus of ['data', 'infra', 'all']) {
         await page.click(`#focus-bar button[data-focus-filter="${nextFocus}"]`);
         await verifyFocusState(nextFocus);
