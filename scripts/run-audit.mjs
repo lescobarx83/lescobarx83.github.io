@@ -167,9 +167,19 @@ function createStaticServer(dir) {
 
     const ext = path.extname(filePath).toLowerCase();
     const stat = fs.statSync(filePath);
+    const cacheMap = {
+      '.woff2': 'public, max-age=31536000, immutable',
+      '.avif': 'public, max-age=31536000, immutable',
+      '.webp': 'public, max-age=31536000, immutable',
+      '.png': 'public, max-age=31536000, immutable',
+      '.js': 'public, max-age=86400',
+      '.css': 'public, max-age=86400',
+      '.html': 'no-cache, must-revalidate'
+    };
     res.writeHead(200, {
       'Content-Type': MIME[ext] || 'application/octet-stream',
-      'Content-Length': stat.size
+      'Content-Length': stat.size,
+      'Cache-Control': cacheMap[ext] || 'public, max-age=3600'
     });
     if (req.method === 'HEAD') {
       res.end();

@@ -1,12 +1,12 @@
 {
   "phase": "after",
-  "mode": "full",
-  "htmlBytes": 60344,
+  "mode": "e2e",
+  "htmlBytes": 62775,
   "homeWeight": {
-    "bytes": 269921,
-    "kb": 263.59,
-    "webpFallbackBytes": 302963,
-    "webpFallbackKb": 295.86,
+    "bytes": 276422,
+    "kb": 269.94,
+    "webpFallbackBytes": 309464,
+    "webpFallbackKb": 302.21,
     "budgetBytes": 512000,
     "budgetKb": 500,
     "passed": true,
@@ -36,47 +36,33 @@
         "bytes": 31432
       },
       {
+        "path": "/assets/init.js",
+        "bytes": 1063
+      },
+      {
         "path": "/assets/portfolio.js",
-        "bytes": 37327
+        "bytes": 40238
       },
       {
         "path": "/data/publications.json",
-        "bytes": 5292
+        "bytes": 5358
       },
       {
         "path": "/favicon.svg",
-        "bytes": 232
+        "bytes": 235
       },
       {
         "path": "/index.html",
-        "bytes": 60344
+        "bytes": 62775
       },
       {
         "path": "/site.webmanifest",
-        "bytes": 700
+        "bytes": 727
       }
     ]
   },
-  "lhMobile": {
-    "performance": 98,
-    "accessibility": 100,
-    "bestPractices": 100,
-    "seo": 100,
-    "fcp": "1.2 s",
-    "lcp": "2.3 s",
-    "tbt": "0 ms",
-    "cls": "0"
-  },
-  "lhDesktop": {
-    "performance": 100,
-    "accessibility": 100,
-    "bestPractices": 100,
-    "seo": 100,
-    "fcp": "0.3 s",
-    "lcp": "0.5 s",
-    "tbt": "0 ms",
-    "cls": "0"
-  },
+  "lhMobile": null,
+  "lhDesktop": null,
   "axeViolationsCount": 0,
   "axeViolations": [],
   "axeMatrix": [

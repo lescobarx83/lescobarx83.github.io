@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
+Allow: /arenai/
 
 Sitemap: https://lescobarx83.github.io/sitemap.xml
-

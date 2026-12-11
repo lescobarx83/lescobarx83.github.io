@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self' mailto:; base-uri 'self';">
   <title>Leonardo Escobar | AI, Database &amp; Infrastructure Engineer</title>
   <meta name="description" content="Portfolio of Leonardo Josué Escobar Solís — AI, Database &amp; ICT Infrastructure Engineer at Huawei Technologies. Administers ~10 HA Oracle, GaussDB &amp; PostgreSQL clusters (100s of TB, ~100% SLA), Apache Spark pipelines, and creator of ArenAI.">
   <meta name="author" content="Leonardo Josué Escobar Solís">
@@ -101,33 +103,7 @@
   }
   </script>
 
-  <script>
-    (function () {
-      function readStorage(key) {
-        try {
-          return localStorage.getItem(key);
-        } catch (e) {
-          return null;
-        }
-      }
-      try {
-        var params = new URLSearchParams(window.location.search);
-        var pLang = params.get('lang');
-        var savedLang = readStorage('portfolio_lang');
-        var lang = (pLang === 'es' || pLang === 'en') ? pLang : ((savedLang === 'es' || savedLang === 'en') ? savedLang : 'en');
-        document.documentElement.setAttribute('lang', lang);
-        var pFocus = params.get('focus');
-        if (pFocus === 'ai' || pFocus === 'data' || pFocus === 'infra') {
-          document.documentElement.dataset.focus = pFocus;
-        }
-        var savedTheme = readStorage('portfolio_theme');
-        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var theme = (savedTheme === 'dark' || savedTheme === 'light') ? savedTheme : (prefersDark ? 'dark' : 'light');
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.style.colorScheme = theme;
-      } catch (e) {}
-    })();
-  </script>
+  <script src="./assets/init.js"></script>
 
   <style>
     @font-face {
@@ -952,6 +928,40 @@
       }
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    .back-to-top {
+      position: fixed;
+      right: clamp(1rem, 3vw, 2rem);
+      bottom: clamp(1rem, 3vw, 2rem);
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0.625rem;
+      border: none;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent);
+      color: var(--accent-contrast);
+      cursor: pointer;
+    }
+
+    .back-to-top:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .back-to-top[hidden] {
+      display: none;
+    }
+
     /* 2-Page Executive CV Print Layout */
     @media print {
       @page {
@@ -979,6 +989,7 @@
       section:not(#hero) .lead-copy,
       #copy-email-btn,
       #print-cv-btn,
+      .back-to-top,
       .site-footer {
         display: none;
       }
@@ -1240,6 +1251,11 @@
                     <td data-i18n="td_spark_sla">Continuous stream processing</td>
                   </tr>
                 </tbody>
+                <tfoot id="cluster-empty-foot" hidden>
+                  <tr>
+                    <td colspan="4" data-i18n="filter_empty">No clusters match this filter.</td>
+                  </tr>
+                </tfoot>
               </table>
             </div>
           </div>
@@ -1619,6 +1635,13 @@
       <a href="#hero" class="meta-text" data-i18n="footer_top">Top</a>
     </div>
   </footer>
+
+  <button type="button" id="back-to-top" class="back-to-top" hidden>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7" />
+    </svg>
+    <span class="sr-only" data-i18n="back_to_top">Back to top</span>
+  </button>
 
   <script src="./assets/portfolio.js" defer></script>
 </body>

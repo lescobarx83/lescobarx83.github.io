@@ -52,6 +52,7 @@ const TRANSLATIONS = {
     filter_gauss: 'GaussDB (3)',
     filter_pg: 'PostgreSQL (2)',
     filter_spark: 'Apache Spark',
+    filter_empty: 'No clusters match this filter.',
     impact_table_caption: 'Production database and analytics footprint administered at Huawei Technologies',
     th_system: 'Platform / Engine',
     th_scale: 'Production Scale',
@@ -189,7 +190,8 @@ const TRANSLATIONS = {
     contact_cv_label: 'Curriculum Vitae',
     contact_print_btn: 'Print 2-Page CV',
     footer_copy: 'Leonardo Josué Escobar Solís · Alajuela, Costa Rica · Built with semantic HTML, CSS tokens, and zero external runtime dependencies.',
-    footer_top: 'Top'
+    footer_top: 'Top',
+    back_to_top: 'Back to top'
   },
   es: {
     page_title: 'Leonardo Escobar | Ingeniero de IA, Bases de Datos e Infraestructura',
@@ -238,6 +240,7 @@ const TRANSLATIONS = {
     filter_gauss: 'GaussDB (3)',
     filter_pg: 'PostgreSQL (2)',
     filter_spark: 'Apache Spark',
+    filter_empty: 'Ningún clúster coincide con este filtro.',
     impact_table_caption: 'Huella de bases de datos y analítica en producción administrada en Huawei Technologies',
     th_system: 'Plataforma / Motor',
     th_scale: 'Escala en Producción',
@@ -375,7 +378,8 @@ const TRANSLATIONS = {
     contact_cv_label: 'Curriculum Vitae',
     contact_print_btn: 'Imprimir CV (2 Páginas)',
     footer_copy: 'Leonardo Josué Escobar Solís · Alajuela, Costa Rica · Construido con HTML semántico, tokens CSS y cero dependencias externas.',
-    footer_top: 'Inicio'
+    footer_top: 'Inicio',
+    back_to_top: 'Volver arriba'
   }
 };
 
@@ -538,7 +542,9 @@ const TRANSLATIONS = {
   }
 
   // Load static manifest data/publications.json for bilingual switching
-  fetch('./data/publications.json')
+  const pubController = typeof AbortController === 'function' ? new AbortController() : null;
+  const pubTimeoutId = pubController ? setTimeout(() => pubController.abort(), 5000) : null;
+  fetch('./data/publications.json', pubController ? { signal: pubController.signal } : undefined)
     .then((res) => (res.ok ? res.json() : null))
     .then((data) => {
       if (data) {
@@ -548,11 +554,15 @@ const TRANSLATIONS = {
     })
     .catch(() => {
       // Progressive enhancement: static HTML is already rendered in the DOM
+    })
+    .finally(() => {
+      if (pubTimeoutId) clearTimeout(pubTimeoutId);
     });
 
   // 3. Interactive Production Impact Filter
   const filterBtns = document.querySelectorAll('[data-cluster-filter]');
   const clusterRows = document.querySelectorAll('[data-cluster-row]');
+  const clusterEmptyFoot = document.getElementById('cluster-empty-foot');
 
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -562,13 +572,31 @@ const TRANSLATIONS = {
         b.classList.toggle('is-active', active);
         b.setAttribute('aria-pressed', String(active));
       });
+      let visibleCount = 0;
       clusterRows.forEach((row) => {
         const rowType = row.getAttribute('data-cluster-row');
         const match = target === 'all' || rowType === target;
         row.hidden = !match;
+        if (match) visibleCount += 1;
       });
+      if (clusterEmptyFoot) {
+        clusterEmptyFoot.hidden = visibleCount > 0;
+      }
     });
   });
+
+  // 3a. Sync aria-expanded on native <details> Lab disclosure
+  const labDetails = document.querySelector('.lab-details');
+  if (labDetails) {
+    const labSummary = labDetails.querySelector('summary');
+    const syncLabExpanded = () => {
+      if (labSummary) {
+        labSummary.setAttribute('aria-expanded', String(labDetails.open));
+      }
+    };
+    syncLabExpanded();
+    labDetails.addEventListener('toggle', syncLabExpanded);
+  }
 
   // 3b. Role Focus Highlighting (?focus=ai|data|infra)
   const VALID_FOCUS = new Set(['ai', 'data', 'infra']);
@@ -715,5 +743,29 @@ const TRANSLATIONS = {
     animatedEls.forEach((el) => io.observe(el));
   } else {
     document.querySelectorAll('.reveal-item').forEach((el) => el.classList.add('is-visible'));
+  }
+
+  // 7. Back-to-Top Floating Button
+  const backToTopBtn = document.getElementById('back-to-top');
+  if (backToTopBtn) {
+    const updateBackToTop = () => {
+      backToTopBtn.hidden = window.scrollY <= window.innerHeight * 0.6;
+    };
+    updateBackToTop();
+    window.addEventListener('scroll', updateBackToTop, { passive: true });
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+    });
+  }
+
+  // 8. Lightweight Global Error Observability (dev diagnostics only)
+  const isLocalHost = window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost';
+  if (isLocalHost) {
+    window.addEventListener('error', (event) => {
+      if (event.error) console.error('[portfolio] Uncaught:', event.error);
+    });
+    window.addEventListener('unhandledrejection', (event) => {
+      console.error('[portfolio] Unhandled promise:', event.reason);
+    });
   }
 })();

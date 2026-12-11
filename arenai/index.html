@@ -4,7 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>ArenAI — Plataforma EdTech Adaptativa &amp; Auditoría Técnica</title>
+    <link rel="canonical" href="https://lescobarx83.github.io/arenai/">
     <link rel="icon" type="image/svg+xml" href="../favicon.svg">
     <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 
@@ -1299,6 +1301,37 @@
                 animation-duration: 0.01ms !important;
             }
         }
+
+        .breadcrumb-nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.65rem 1.5rem 0;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+        }
+
+        .breadcrumb-nav ol {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            align-items: center;
+        }
+
+        .breadcrumb-nav li + li::before {
+            content: "/";
+            margin-right: 0.45rem;
+            opacity: 0.6;
+        }
+
+        .breadcrumb-nav a {
+            color: var(--noc-cyan);
+            text-decoration: none;
+        }
+
+        .breadcrumb-nav a:hover {
+            text-decoration: underline;
+        }
     </style>
 </head>
 
@@ -1339,6 +1372,12 @@
     </header>
 
     <main id="main-content">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <ol>
+                <li><a href="../index.html">Portfolio</a></li>
+                <li aria-current="page">ArenAI Technical Audit</li>
+            </ol>
+        </nav>
         <!-- BARRA SUPERIOR NOC -->
         <div class="noc-telemetry-bar">
             <div>
