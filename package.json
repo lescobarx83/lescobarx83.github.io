@@ -13,7 +13,7 @@
     "test": "npm run validate:html && npm run lint:taste && npm run check:links && node scripts/run-audit.mjs after --e2e"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.10.1",
+    "@axe-core/playwright": "^4.14.1",
     "html-validate": "^9.0.0",
     "lighthouse": "^12.2.1",
     "linkinator": "^6.1.2",
