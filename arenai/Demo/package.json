@@ -1,0 +1,47 @@
+{
+  "name": "aren-ai-demo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build --mode production",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@ionic/react": "^8.5.0",
+    "@ionic/react-router": "^8.5.0",
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/howler": "^2.2.12",
+    "@types/react-router": "^5.1.20",
+    "@types/react-router-dom": "^5.3.3",
+    "canvas-confetti": "^1.9.4",
+    "framer-motion": "^12.23.25",
+    "howler": "^2.2.4",
+    "i18next": "^25.7.1",
+    "i18next-browser-languagedetector": "^8.2.0",
+    "ionicons": "^7.4.0",
+    "qrcode": "^1.5.4",
+    "qrcode.react": "^4.2.0",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "react-i18next": "^16.3.5",
+    "react-router": "^5.3.4",
+    "react-router-dom": "^5.3.4",
+    "recharts": "^3.5.1"
+  },
+  "devDependencies": {
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "19.0.10",
+    "@types/react-dom": "19.0.4",
+    "@vitejs/plugin-legacy": "^7.2.1",
+    "@vitejs/plugin-react": "^4.0.1",
+    "terser": "^5.4.0",
+    "typescript": "^5.1.6",
+    "vite": "^7.3.0"
+  },
+  "overrides": {
+    "rollup": "4.44.0"
+  },
+  "description": "ArenAI Standalone Interactive Demo"
+}

@@ -1,0 +1,314 @@
+/* BattleLobby.css */
+
+.battle-lobby-page {
+    /* No local overrides - inherits :root or body.theme-* */
+    font-family: 'Open Sans', sans-serif;
+}
+
+.battle-content {
+    /* Use the variable provided by ThemeContext */
+    --background: var(--ion-background-color);
+}
+
+.battle-container {
+    padding: 20px;
+    padding-bottom: 120px; /* Space for footer */
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    height: 100%;
+    margin-top: 10px;
+}
+
+/* --- Card Styles --- */
+.lobby-card {
+    /* Main Student uses primary/secondary tints. 
+       We use Secondary with low opacity for the background card feel. 
+       This matches the "Topics" container in Main. */
+    background: rgba(var(--ion-color-secondary-rgb), 0.15);
+    border-radius: 24px;
+    padding: 20px;
+    /* Remove heavy shadows for flatter, cleaner look like Main */
+    box-shadow: none;
+    border: 1px solid rgba(var(--ion-color-secondary-rgb), 0.3);
+}
+
+.avatar-section-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    min-height: 200px;
+}
+
+.opponent-section-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding-top: 35px; /* Space for "Contrincante" pill */
+}
+
+/* --- Avatar Section Internal --- */
+.avatar-info-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    padding-right: 15px;
+}
+
+/* Speech Bubble with Name on Top */
+.message-container {
+    position: relative;
+    margin-top: 15px;
+}
+
+.name-tag {
+    position: absolute;
+    top: -12px;
+    left: 15px;
+    /* Primary Pill */
+    background: var(--ion-color-primary);
+    color: var(--ion-color-primary-contrast);
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 14px;
+    border-radius: 12px;
+    z-index: 5;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.speech-bubble {
+    background: var(--ion-card-background); /* White */
+    border-radius: 18px;
+    border-top-left-radius: 4px;
+    padding: 16px;
+    font-size: 14px;
+    color: var(--ion-text-color);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05); /* Softer shadow */
+    line-height: 1.4;
+    font-weight: 600;
+}
+
+/* Stats */
+.stats-display {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-left: 5px;
+}
+
+.stat-unit {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-label {
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    font-size: 12px;
+    color: var(--ion-text-color-step-400); 
+    text-transform: uppercase;
+}
+
+.stat-val {
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 300; /* Ultra thin */
+    font-size: 20px; /* Reduced from 32px */
+    color: var(--ion-color-primary); 
+    line-height: 1;
+}
+
+/* Avatar Visual */
+.avatar-visual-col {
+    width: 45%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.mascot-img-lg {
+    width: 100%;
+    max-width: 220px; /* Increased from 170px */
+    filter: drop-shadow(0 8px 20px rgba(0,0,0,0.1));
+}
+
+.happiness-bar-container {
+    width: 90%;
+    height: 10px;
+    background: rgba(0,0,0,0.1);
+    border-radius: 5px;
+    margin-top: 10px;
+    overflow: hidden;
+}
+
+.happiness-fill {
+    height: 100%;
+    background: #FFD54F; 
+    border-radius: 5px;
+}
+
+/* --- Opponent Section Internal --- */
+.section-header-pill {
+    position: absolute;
+    top: -18px;
+    background: var(--ion-color-primary);
+    color: var(--ion-color-primary-contrast);
+    padding: 8px 30px;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 15px;
+    box-shadow: 0 4px 10px rgba(var(--ion-color-primary-rgb), 0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.battle-type-toggle {
+    background: rgba(var(--ion-color-primary-rgb), 0.08); /* Minimal tint */
+    padding: 10px 24px;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+}
+
+.toggle-opt {
+    background: transparent;
+    border: none;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--ion-color-medium);
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.toggle-opt.selected {
+    color: var(--ion-color-primary);
+    text-decoration: none;
+    border-bottom: 2px solid var(--ion-color-primary);
+}
+
+.toggle-sep {
+    color: var(--ion-color-medium);
+    opacity: 0.4;
+}
+
+.battle-options-area {
+    width: 100%;
+    min-height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Segments */
+.custom-segment {
+    background: transparent;
+    --background: transparent;
+}
+
+.custom-segment ion-segment-button {
+    --indicator-color: var(--ion-color-primary);
+    --color-checked: var(--ion-color-primary-contrast);
+    --color: var(--ion-text-color-step-150);
+}
+
+.seg-content {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Friend Input */
+.friend-input {
+    --background: var(--ion-item-background);
+    --padding-start: 20px;
+    border-radius: 25px;
+    border: 2px solid var(--ion-color-primary);
+    width: 100%;
+    max-width: 280px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* Reserved Status Bar */
+.status-bar-reserved {
+    height: 40px; /* Fixed height to prevent shift */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: -10px;
+}
+
+.active-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--ion-color-primary);
+    color: var(--ion-color-primary-contrast);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 4px 10px rgba(var(--ion-color-primary-rgb), 0.3);
+}
+
+.spinner-mini {
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top: 2px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+.cancel-link {
+    font-size: 11px;
+    text-decoration: underline;
+    opacity: 0.8;
+    margin-left: 8px;
+    cursor: pointer;
+}
+
+/* --- Bottom Nav Button --- */
+.battle-start-btn {
+    background: var(--ion-color-secondary) !important;
+    border: 5px solid var(--ion-color-primary) !important;
+    width: 78px !important;
+    height: 78px !important;
+    top: -38px !important;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.battle-start-btn:active {
+    transform: translateX(-50%) scale(0.95) !important;
+}
+
+.swords-icon {
+    font-size: 38px;
+    color: var(--ion-color-secondary-contrast);
+}
+
+/* Helpers */
+.fade-in {
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}

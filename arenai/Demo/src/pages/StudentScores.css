@@ -1,0 +1,215 @@
+/* StudentScores.css */
+
+.student-scores-content {
+  --background: var(--ion-background-color);
+}
+
+.dashboard-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  padding-bottom: 50px;
+}
+
+/* Header Styling (Shared) */
+ion-header {
+  --background: var(--ion-background-color) !important;
+  box-shadow: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+ion-toolbar {
+  --background: var(--ion-background-color) !important;
+  --border-width: 0 !important;
+}
+
+.header-brand {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  position: absolute;
+  left: 0;
+  pointer-events: none;
+}
+
+.brand-text {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ion-text-color);
+  pointer-events: auto;
+}
+
+/* Section Header */
+.section-header {
+  margin-bottom: 0px;
+}
+
+/* Header Controls (Dropdowns) */
+.header-controls {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.filter-item {
+  --background: var(--ion-card-background);
+  --border-radius: 12px;
+  --padding-start: 12px;
+  --min-height: 48px;
+  border-radius: 12px;
+  color: var(--ion-text-color);
+  font-weight: 600;
+  min-width: 150px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.filter-item ion-label {
+  color: var(--ion-color-primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+.filter-item ion-select {
+  color: var(--ion-text-color);
+  font-weight: 600;
+}
+
+/* Average Score */
+.average-score-bubble {
+  background: linear-gradient(135deg, var(--ion-color-secondary) 0%, var(--ion-color-primary) 100%);
+  border-radius: 24px;
+  padding: 24px;
+  text-align: center;
+  margin: 0 auto 32px auto;
+  max-width: 100%;
+  font-weight: 700;
+  color: white;
+  box-shadow: 0 8px 24px rgba(var(--ion-color-primary-rgb), 0.3);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.average-score-bubble h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: white;
+}
+
+.average-icon {
+  font-size: 1.6rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Student Cards */
+.student-score-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.student-bubble-card {
+  border-radius: 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 100%;
+  margin-bottom: 0;
+  background-color: var(--ion-card-background);
+  overflow: visible;
+  /* Allowing hover effects */
+}
+
+.student-bubble-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.student-bubble-card ion-card-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px !important;
+  width: 100%;
+}
+
+.student-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+}
+
+.student-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--ion-color-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ion-color-medium);
+  font-weight: 700;
+  font-size: 1.1rem;
+  border: 2px solid rgba(0, 0, 0, 0.05);
+}
+
+.student-name {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--ion-text-color);
+  margin: 0;
+}
+
+.student-score {
+  font-weight: 800;
+  font-size: 1.25rem;
+  margin: 0;
+  padding: 8px 16px;
+  border-radius: 12px;
+  min-width: 80px;
+  text-align: center;
+}
+
+/* Score color variations - Using CSS Vars where possible or consistent colors */
+.score-high {
+  color: #10b981;
+  /* Green */
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.score-medium {
+  color: #f59e0b;
+  /* Amber */
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.score-low {
+  color: #ef4444;
+  /* Red */
+  background: rgba(239, 68, 68, 0.12);
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .student-bubble-card ion-card-content {
+    padding: 16px !important;
+  }
+
+  .student-avatar {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+
+  .average-score-bubble h2 {
+    font-size: 1.2rem;
+  }
+}

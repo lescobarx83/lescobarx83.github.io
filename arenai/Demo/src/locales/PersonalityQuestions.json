@@ -1,0 +1,257 @@
+[
+  {
+    "type": "singleSelect",
+    "question": "¿Cómo prefieres aprender algo nuevo?",
+    "options": [
+      "Relacionando con experiencias que ya viví",
+      "Observando cómo otros lo hacen primero",
+      "Explorando y descubriendo por mi cuenta",
+      "Recibiendo explicaciones claras y directas"
+    ],
+    "hint": "Piensa en tu método favorito para aprender.",
+    "learningType": [
+      "experiential",
+      "observational",
+      "discovery",
+      "receptive"
+    ]
+  },
+  {
+    "type": "singleSelect",
+    "question": "Cuando aprendes algo nuevo, ¿qué pasa?",
+    "options": [
+      "Lo aprendo sin darme cuenta, automáticamente",
+      "Me enfoco conscientemente en entenderlo",
+      "Lo memorizo repitiéndolo muchas veces",
+      "Lo relaciono con lo que ya sé"
+    ],
+    "hint": "Considera cómo procesas la información nueva.",
+    "learningType": [
+      "implicit",
+      "explicit",
+      "memoristic",
+      "significant"
+    ]
+  },
+  {
+    "type": "singleSelect",
+    "question": "En un proyecto escolar, ¿qué prefieres hacer?",
+    "options": [
+      "Trabajar en equipo con roles asignados por el profesor",
+      "Colaborar con compañeros decidiendo juntos cómo hacerlo",
+      "Descubrir soluciones por mi cuenta",
+      "Seguir instrucciones claras paso a paso"
+    ],
+    "hint": "Piensa en cómo te gusta trabajar.",
+    "learningType": [
+      "cooperative",
+      "collaborative",
+      "discovery",
+      "receptive"
+    ]
+  },
+  {
+    "type": "singleSelect",
+    "question": "¿Cómo manejas tus emociones cuando estudias?",
+    "options": [
+      "Reconozco y gestiono mis emociones al estudiar",
+      "Aprendo de mis errores y experiencias pasadas",
+      "Observo cómo otros manejan situaciones similares",
+      "Memorizo técnicas y las aplico"
+    ],
+    "hint": "Reflexiona sobre tu inteligencia emocional.",
+    "learningType": [
+      "emotional",
+      "experiential",
+      "observational",
+      "memoristic"
+    ]
+  },
+  {
+    "type": "singleSelect",
+    "question": "Al estudiar un tema difícil:",
+    "options": [
+      "Busco activamente información adicional por mi cuenta",
+      "Espero que el profesor me lo explique completamente",
+      "Relaciono el tema con conocimientos previos",
+      "Lo memorizo aunque no lo entienda completamente"
+    ],
+    "hint": "Piensa en tu estrategia de estudio.",
+    "learningType": [
+      "discovery",
+      "receptive",
+      "significant",
+      "memoristic"
+    ]
+  },
+  {
+    "type": "singleSelect",
+    "question": "¿Qué te ayuda más a recordar información?",
+    "options": [
+      "Asociarlo con experiencias o situaciones",
+      "Repetirlo hasta memorizarlo",
+      "Relacionarlo con lo que ya sé",
+      "Observar ejemplos prácticos"
+    ],
+    "hint": "Recuerda tu técnica de memorización.",
+    "learningType": [
+      "associative",
+      "memoristic",
+      "significant",
+      "observational"
+    ]
+  },
+  {
+    "type": "singleSelect",
+    "question": "Cuando te acostumbras a un sonido repetitivo (como el aire acondicionado):",
+    "options": [
+      "Dejo de notarlo con el tiempo",
+      "Conscientemente decido ignorarlo",
+      "Lo asocio con concentración o estudio",
+      "Me sigue molestando siempre"
+    ],
+    "hint": "Piensa en tu adaptación a estímulos.",
+    "learningType": [
+      "nonAssociative",
+      "explicit",
+      "associative",
+      "emotional"
+    ]
+  },
+  {
+    "type": "singleSelect",
+    "question": "¿Prefieres trabajar en equipo o solo?",
+    "options": [
+      "En equipo con el profesor dirigiendo",
+      "En equipo decidiendo entre todos",
+      "Solo, explorando a mi manera",
+      "Solo, siguiendo una guía clara"
+    ],
+    "hint": "Piensa en tu estilo social de aprendizaje.",
+    "learningType": [
+      "cooperative",
+      "collaborative",
+      "discovery",
+      "receptive"
+    ]
+  },
+  {
+    "type": "singleSelect",
+    "question": "Al aprender una habilidad práctica (como cocinar o tocar un instrumento):",
+    "options": [
+      "Observo a alguien experto hacerlo primero",
+      "Experimento hasta descubrir cómo funciona",
+      "Sigo recetas o partituras exactamente",
+      "Aprendo haciéndolo, basado en experiencias previas"
+    ],
+    "hint": "Considera tu método preferido.",
+    "learningType": [
+      "observational",
+      "discovery",
+      "receptive",
+      "experiential"
+    ]
+  },
+  {
+    "type": "singleSelect",
+    "question": "¿Cómo construyes nuevo conocimiento?",
+    "options": [
+      "Conectándolo con lo que ya entiendo",
+      "Memorizando datos y hechos",
+      "Escuchando explicaciones del profesor",
+      "Descubriendo patrones por mi cuenta"
+    ],
+    "hint": "Piensa en cómo procesas información nueva.",
+    "learningType": [
+      "significant",
+      "memoristic",
+      "receptive",
+      "discovery"
+    ]
+  },
+  {
+    "type": "singleSelect",
+    "question": "Al resolver un problema complejo:",
+    "options": [
+      "Lo relaciono con problemas similares que resolví",
+      "Busco patrones y soluciones nuevas",
+      "Sigo métodos que memoricé",
+      "Pido ayuda y escucho consejos"
+    ],
+    "hint": "Recuerda tu estrategia de resolución.",
+    "learningType": [
+      "significant",
+      "discovery",
+      "memoristic",
+      "receptive"
+    ]
+  },
+  {
+    "type": "singleSelect",
+    "question": "¿Qué tipo de actividades prefieres en clase?",
+    "options": [
+      "Trabajo en equipo con roles definidos",
+      "Proyectos colaborativos con autonomía",
+      "Investigaciones independientes",
+      "Conferencias y exposiciones del profesor"
+    ],
+    "hint": "Selecciona tu actividad favorita.",
+    "learningType": [
+      "cooperative",
+      "collaborative",
+      "discovery",
+      "receptive"
+    ]
+  },
+  {
+    "type": "singleSelect",
+    "question": "Cuando aprendes de tus errores:",
+    "options": [
+      "Reflexiono sobre la experiencia y aprendo",
+      "Observo cómo otros evitan ese error",
+      "Memorizo qué no debo hacer",
+      "Investigo por qué ocurrió el error"
+    ],
+    "hint": "Piensa en cómo aprendes de los errores.",
+    "learningType": [
+      "experiential",
+      "observational",
+      "memoristic",
+      "discovery"
+    ]
+  },
+  {
+    "type": "singleSelect",
+    "question": "Al estudiar para un examen:",
+    "options": [
+      "Repito y memorizo la información",
+      "Relaciono conceptos con lo que ya sé",
+      "Investigo más allá de lo enseñado",
+      "Repaso exactamente lo que explicó el profesor"
+    ],
+    "hint": "Considera tu técnica de estudio para exámenes.",
+    "learningType": [
+      "memoristic",
+      "significant",
+      "discovery",
+      "receptive"
+    ]
+  },
+  {
+    "type": "singleSelect",
+    "question": "¿Cómo aprendes mejor habilidades sociales?",
+    "options": [
+      "Observando e imitando a otros",
+      "Reflejando sobre mis propias emociones",
+      "Trabajando en equipos estructurados",
+      "Colaborando libremente con compañeros"
+    ],
+    "hint": "Piensa en tu aprendizaje social.",
+    "learningType": [
+      "observational",
+      "emotional",
+      "cooperative",
+      "collaborative"
+    ]
+  }
+]

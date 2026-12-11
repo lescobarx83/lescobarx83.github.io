@@ -1,0 +1,285 @@
+/* Import Open Sans font */
+
+* {
+  font-family: 'Open Sans', sans-serif;
+}
+
+/* Background color */
+.login-content {
+  --background: #fff7dd;
+  --padding: 40px 16px 20px;
+}
+
+/* Login container */
+.login-container {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 0;
+}
+
+/* Brand section */
+.brand-section {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.brand-title {
+  font-size: 3rem;
+  font-weight: 300;
+  margin: 0 0 25px 0;
+  color: #8f6a56;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  letter-spacing: 3px;
+  font-family: sans-serif;
+}
+
+.logo-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.logo-image {
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  object-fit: contain;
+  object-position: center;
+  box-shadow: none; /* Remove halo */
+  border: none; /* Remove halo */
+  background: transparent;
+  animation: gentlePulse 4s ease-in-out infinite;
+}
+
+.brand-subtitle {
+  font-size: 1.3rem;
+  font-weight: 400;
+  margin: 0;
+  opacity: 0.8;
+  color: #8f6a56;
+  font-style: italic;
+  letter-spacing: 1px;
+}
+
+/* Login card */
+.login-card {
+  background: #8f6a56;
+  border-radius: 15px;
+  box-shadow: 0 8px 32px rgba(143, 106, 86, 0.3);
+  margin: 0 0 60px 0;
+  border: 2px solid #8f6a56;
+}
+
+.login-card ion-card-content {
+  padding: 30px 24px;
+}
+
+/* Input sections */
+.input-section {
+  margin-bottom: 25px;
+}
+
+.input-label {
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+  display: block;
+  color: white;
+  letter-spacing: 0.5px;
+}
+
+.input-item {
+  --background: white;
+  --border-radius: 12px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e0e0e0;
+}
+
+.input-icon {
+  color: #8f6a56;
+  font-size: 1.2rem;
+  margin-right: 12px;
+}
+
+.custom-input {
+  --color: #8f6a56;
+  --placeholder-color: #b8a399;
+  --placeholder-font-weight: 400;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* Fix input background to stay white on all states */
+.input-item::part(native) {
+  background: white !important;
+}
+
+.custom-input::part(native) {
+  color: #8f6a56 !important;
+}
+
+.custom-input::part(placeholder) {
+  color: #b8a399 !important;
+  font-style: italic;
+}
+
+.password-toggle {
+  --color: #8f6a56;
+  --padding-start: 8px;
+  --padding-end: 8px;
+}
+
+/* Forgot Password */
+.forgot-password-section {
+  text-align: center;
+  margin: 20px 0 0;
+}
+
+.forgot-password-link {
+  --color: white;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+.forgot-password-link:hover {
+  --color: rgba(255, 255, 255, 0.8);
+}
+
+/* Buttons container */
+.buttons-container {
+  width: 100%;
+  margin-top: 80px;
+  padding-bottom: 20px;
+}
+
+/* Login button */
+.login-button {
+  --background: #8f6a56;
+  --background-activated: #7a5a48;
+  --color: white;
+  --border-radius: 12px;
+  --box-shadow: 0 4px 16px rgba(143, 106, 86, 0.3);
+  font-weight: 600;
+  font-size: 1.1rem;
+  height: 55px;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+.login-button:disabled {
+  --background: #b8a399;
+  --color: #e0e0e0;
+  --box-shadow: none;
+}
+
+/* Teacher button */
+.teacher-button {
+  --background: transparent;
+  --color: #8f6a56;
+  --border-color: #8f6a56;
+  --border-width: 2px;
+  --border-radius: 12px;
+  font-weight: 500;
+  font-size: 1rem;
+  height: 50px;
+}
+
+.teacher-button:disabled {
+  --color: #b8a399;
+  --border-color: #b8a399;
+}
+
+/* Demo section */
+.demo-section {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.demo-section p {
+  font-size: 0.9rem;
+  color: #8f6a56;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.demo-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.demo-account-btn {
+  --background: #8f6a56;
+  --color: white;
+  --border-radius: 8px;
+  font-size: 0.8rem;
+  height: 32px;
+}
+
+/* Animation */
+@keyframes gentlePulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .login-content {
+    --padding: 30px 12px 20px;
+  }
+  
+  .brand-title {
+    font-size: 2.5rem;
+  }
+  
+  .logo-image {
+    width: 200px;
+    height: 200px;
+  }
+  
+  .login-card ion-card-content {
+    padding: 24px 20px;
+  }
+  
+  .buttons-container {
+    margin-top: 60px;
+  }
+  
+  .login-card {
+    margin: 0 0 50px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-title {
+    font-size: 2rem;
+  }
+  
+  .logo-image {
+    width: 180px;
+    height: 180px;
+  }
+  
+  .login-card ion-card-content {
+    padding: 20px 16px;
+  }
+  
+  .buttons-container {
+    margin-top: 50px;
+  }
+  
+  .login-content {
+    --padding-top: 20px;
+  }
+}

@@ -120,10 +120,85 @@
         html[data-theme="light"] .spec-module,
         html[data-theme="light"] .audit-table-wrap,
         html[data-theme="light"] .demo-shell,
-        html[data-theme="light"] .demo-toolbar {
+        html[data-theme="light"] .demo-toolbar,
+        html[data-theme="light"] .cred-card,
+        html[data-theme="light"] .inventory-summary-card {
             background: #ffffff;
             border-color: rgba(20, 25, 24, 0.14);
             color: var(--text-main);
+        }
+
+        html[data-theme="light"] .live-demo-section {
+            background: linear-gradient(180deg, #eaedea 0%, #f4f5f4 100%);
+        }
+
+        html[data-theme="light"] .demo-stage-wrapper {
+            background: radial-gradient(circle at center, rgba(15, 84, 73, 0.12) 0%, #dfe4e0 100%);
+        }
+
+        html[data-theme="light"] .credentials-strip,
+        html[data-theme="light"] .bento-stack-section,
+        html[data-theme="light"] .deep-dive-section--audit {
+            background: #f4f5f4;
+            border-color: rgba(20, 25, 24, 0.12);
+        }
+
+        html[data-theme="light"] .deep-dive-section {
+            background: #eaedea;
+            border-bottom-color: rgba(20, 25, 24, 0.12);
+        }
+
+        html[data-theme="light"] .section-head .eyebrow,
+        html[data-theme="light"] .demo-presets-label,
+        html[data-theme="light"] .hero-accent,
+        html[data-theme="light"] .footer-stack {
+            color: #7c3f00;
+        }
+
+        html[data-theme="light"] .tech-bullet-list,
+        html[data-theme="light"] .audit-table td {
+            color: #1e293b;
+            border-bottom-color: rgba(20, 25, 24, 0.12);
+        }
+
+        html[data-theme="light"] .audit-table th {
+            background: #eaedea;
+            color: #0f5449;
+            border-bottom-color: rgba(20, 25, 24, 0.18);
+        }
+
+        html[data-theme="light"] .cred-card code,
+        html[data-theme="light"] .audit-table code {
+            background: #fdf3e7;
+            color: #7c3f00;
+        }
+
+        html[data-theme="light"] .status-badge-fixed {
+            background: #dcfce7;
+            color: #065f46;
+            border-color: #6ee7b7;
+        }
+
+        html[data-theme="light"] .status-badge-adapted {
+            background: #e0f2fe;
+            color: #075985;
+            border-color: #7dd3fc;
+        }
+
+        html[data-theme="light"] .status-badge-excluded {
+            background: #fee2e2;
+            color: #991b1b;
+            border-color: #fca5a5;
+        }
+
+        html[data-theme="light"] .btn-emerald {
+            background: #dcfce7;
+            color: #065f46;
+            border-color: #34d399;
+        }
+
+        html[data-theme="light"] .btn-emerald:hover {
+            background: #bbf7d0;
         }
 
         html[data-theme="light"] .demo-url-bar,
@@ -1251,19 +1326,75 @@
             border-radius: 4px;
         }
 
-        .status-badge-fixed {
+        .status-badge-fixed,
+        .status-badge-adapted,
+        .status-badge-excluded {
             display: inline-flex;
             align-items: center;
             gap: 0.35rem;
             font-family: var(--font-mono);
             font-size: 0.68rem;
             font-weight: 700;
-            padding: 0.18rem 0.5rem;
+            padding: 0.18rem 0.55rem;
             border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .status-badge-fixed {
             background: rgba(16, 185, 129, 0.14);
             color: #34d399;
             border: 1px solid rgba(16, 185, 129, 0.35);
-            white-space: nowrap;
+        }
+
+        .status-badge-adapted {
+            background: rgba(0, 240, 255, 0.12);
+            color: #67e8f9;
+            border: 1px solid rgba(0, 240, 255, 0.35);
+        }
+
+        .status-badge-excluded {
+            background: rgba(244, 63, 94, 0.14);
+            color: #fda4af;
+            border: 1px solid rgba(244, 63, 94, 0.38);
+        }
+
+        .inventory-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 0.85rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .inventory-summary-card {
+            background: var(--noc-surface);
+            border: 1px solid var(--noc-border);
+            border-radius: 10px;
+            padding: 0.95rem 1.05rem;
+        }
+
+        .inventory-summary-val {
+            font-family: var(--font-mono);
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--noc-cyan);
+            display: block;
+            line-height: 1.2;
+            margin-bottom: 0.2rem;
+        }
+
+        .inventory-summary-lbl {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+        }
+
+        .inventory-group-title {
+            font-size: 1.02rem;
+            font-weight: 800;
+            margin: 1.6rem 0 0.75rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
         footer {
@@ -1629,7 +1760,7 @@
 
     <!-- NAVEGACIÓN -->
     <header class="navbar">
-        <nav class="nav-container" aria-label="Navegación ArenAI">
+        <nav class="nav-container" aria-label="ArenAI Navigation" data-i18n-aria="nav_aria">
             <a href="../index.html" class="brand">
                 <img src="./img/Capy_pfp.png" alt="" width="38" height="38">
                 <span>ArenAI <span class="brand-sub" data-i18n="brand_sub">| Adaptive EdTech Platform &amp; Technical Audit</span><span class="sr-only" data-i18n="brand_sr"> (Back to main portfolio)</span></span>
@@ -1639,8 +1770,9 @@
                 <li><a href="#live-demo" data-i18n="nav_demo">2. Interactive App (Demo/dist)</a></li>
                 <li><a href="#deep-engineering" data-i18n="nav_eng">3. Engineering &amp; Key Features</a></li>
                 <li><a href="#standalone-audit" data-i18n="nav_audit">4. Cloud Run &rarr; Standalone Audit</a></li>
-                <li><a href="#sqlite-workbench" data-i18n="nav_sqlite">5. Live SQLite DB</a></li>
-                <li><a href="#original-arena" data-i18n="nav_arena">6. Pixel-Art Arena</a></li>
+                <li><a href="#transfer-inventory" data-i18n="nav_inventory">5. Full Transfer Inventory</a></li>
+                <li><a href="#sqlite-workbench" data-i18n="nav_sqlite">6. Live SQLite DB</a></li>
+                <li><a href="#original-arena" data-i18n="nav_arena">7. Pixel-Art Arena</a></li>
             </ul>
             <div class="nav-actions">
                 <button type="button" id="arenai-lang-toggle" class="btn btn-noc btn-control">
@@ -1657,7 +1789,7 @@
                     </svg>
                     <span data-i18n="nav_open_full">Open Fullscreen App</span>
                 </a>
-                <a href="../index.html" class="btn btn-noc" aria-label="Main Portfolio — Back to Leonardo Escobar portfolio">
+                <a href="../index.html" class="btn btn-noc" aria-label="Main Portfolio — Back to Leonardo Escobar portfolio" data-i18n-aria="nav_back_aria">
                     <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M19 12H5M12 19l-7-7 7-7" />
                     </svg>
@@ -1668,19 +1800,19 @@
     </header>
 
     <main id="main-content">
-        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb" data-i18n-aria="breadcrumb_aria">
             <ol>
-                <li><a href="../index.html">Portfolio</a></li>
-                <li aria-current="page">ArenAI Technical Audit</li>
+                <li><a href="../index.html" data-i18n="breadcrumb_home">Portfolio</a></li>
+                <li aria-current="page" data-i18n="breadcrumb_current">ArenAI Technical Audit</li>
             </ol>
         </nav>
         <!-- BARRA SUPERIOR NOC -->
         <div class="noc-telemetry-bar">
             <div>
-                <span class="noc-status-pill"><span class="pulse-dot" aria-hidden="true"></span>ARENAI STANDALONE BUILD // ESTADO: 100% AUTO-CONTENIDO EN GITHUB PAGES (ZERO CLOUD RUN DEPENDENCY)</span>
+                <span class="noc-status-pill"><span class="pulse-dot" aria-hidden="true"></span><span data-i18n="telemetry_status">ARENAI STANDALONE BUILD // STATUS: 100% SELF-CONTAINED ON GITHUB PAGES (ZERO CLOUD RUN DEPENDENCY)</span></span>
             </div>
             <div>
-                <span>REACT 19 • IONIC 8 • CAPACITOR 7 • SOCKET.IO 1V1 SUDDEN DEATH • VERTEX AI GEMINI 2.0 FLASH + OLLAMA DEEPSEEK-R1</span>
+                <span data-i18n="telemetry_stack">REACT 19 • IONIC 8 • CAPACITOR 7 • SOCKET.IO 1V1 SUDDEN DEATH • VERTEX AI gemini-2.0-flash-lite-001 + OLLAMA deepseek-r1:latest</span>
             </div>
         </div>
 
@@ -1727,40 +1859,40 @@
                 <!-- FICHA TÉCNICA DE INFRAESTRUCTURA AUDITADA -->
                 <div class="noc-rack-card">
                     <div class="rack-header">
-                        <span>SYSTEM_AUDIT // ARENAI_FULLSTACK_SPEC.CONF</span>
-                        <span>[VERIFIED]</span>
+                        <span data-i18n="rack_title">SYSTEM_AUDIT // ARENAI_FULLSTACK_SPEC.CONF</span>
+                        <span data-i18n="rack_status">[VERIFIED]</span>
                     </div>
                     <div class="rack-line">
-                        <span>Frontend SPA &amp; Mobile (`aren-ai/`)</span>
-                        <span>React 19 + Ionic 8 + Capacitor 7 + Vite</span>
+                        <span><span data-i18n="rack_l1_k">Frontend SPA &amp; Mobile</span> (<code>aren-ai/</code>)</span>
+                        <span data-i18n="rack_l1_v">React 19 + Ionic 8 + Capacitor 7 + Vite</span>
                     </div>
                     <div class="rack-line">
-                        <span>Contextos Reactivos Globales</span>
-                        <span>ThemeProvider (7 Paletas) • AvatarProvider • SoundProvider</span>
+                        <span data-i18n="rack_l2_k">Global Reactive Contexts</span>
+                        <span data-i18n="rack_l2_v">ThemeProvider (7 Palettes) • AvatarProvider • SoundProvider</span>
                     </div>
                     <div class="rack-line">
-                        <span>Backend Original (`backend/`)</span>
-                        <span>Node.js + Express + TypeScript (Cloud Run)</span>
+                        <span><span data-i18n="rack_l3_k">Original Backend</span> (<code>backend/</code>)</span>
+                        <span data-i18n="rack_l3_v">Node.js + Express + TypeScript (Cloud Run)</span>
                     </div>
                     <div class="rack-line">
-                        <span>Orquestación IA (`geminiService.ts`)</span>
-                        <span>Vertex AI (gemini-2.0-flash-lite-001) + Ollama (DeepSeek-R1)</span>
+                        <span><span data-i18n="rack_l4_k">AI Orchestration</span> (<code>geminiService.ts</code>)</span>
+                        <span data-i18n="rack_l4_v">Vertex AI (gemini-2.0-flash-lite-001) + Ollama (deepseek-r1:latest)</span>
                     </div>
                     <div class="rack-line">
-                        <span>Motor Multijugador (`socketService.ts`)</span>
-                        <span>Socket.IO 1v1 • Sudden Death (8s) • Heartbeat (2s)</span>
+                        <span><span data-i18n="rack_l5_k">Multiplayer Engine</span> (<code>socketService.ts</code>)</span>
+                        <span data-i18n="rack_l5_v">Socket.IO 1v1 • Sudden Death (8s) • Heartbeat (2s)</span>
                     </div>
                     <div class="rack-line">
-                        <span>Seguridad &amp; Esquemas (`auth.ts`)</span>
-                        <span>JWT Stateless + bcryptjs + Validación Zod</span>
+                        <span><span data-i18n="rack_l6_k">Security &amp; Schemas</span> (<code>auth.ts</code>)</span>
+                        <span data-i18n="rack_l6_v">Stateless JWT + bcryptjs + Zod Validation</span>
                     </div>
                     <div class="rack-line">
-                        <span>Modelo Relacional (`database/`)</span>
-                        <span>MySQL 8 / openGauss TLS (18+ Entidades Normalizadas)</span>
+                        <span><span data-i18n="rack_l7_k">Relational Model</span> (<code>database/</code>)</span>
+                        <span data-i18n="rack_l7_v">MySQL 8 / openGauss TLS (18+ Normalized Entities)</span>
                     </div>
                     <div class="rack-line">
-                        <span>Modo Demo Estático (`Demo/dist/`)</span>
-                        <span>localDb.ts + localAiEngine.ts + StandaloneBattleSocket</span>
+                        <span><span data-i18n="rack_l8_k">Static Demo Mode</span> (<code>Demo/dist/</code>)</span>
+                        <span data-i18n="rack_l8_v">17-Table SQLite WASM + localAiEngine.ts + StandaloneBattleSocket</span>
                     </div>
                 </div>
             </div>
@@ -1769,12 +1901,12 @@
         <!-- =====================================================================
            BENTO GRID: STACK TECNOLÓGICO EXACTO (FASE 1.3)
            ===================================================================== -->
-        <section class="bento-stack-section" aria-label="Stack Tecnológico Auditado">
+        <section class="bento-stack-section" aria-label="Audited Technology Stack" data-i18n-aria="bento_aria">
             <div class="container">
                 <div class="section-head section-head--compact">
-                    <span class="eyebrow">01 // STACK TECNOLÓGICO EXACTO (FASE 1 — AUDITORÍA DE REPOSITORIO)</span>
-                    <h2>Arquitectura Cliente-Servidor Híbrida y Multi-Rol</h2>
-                    <p>Inventario verificado de librerías, motores de tiempo real, proveedores de IA y herramientas de aseguramiento de calidad que componen el ecosistema ArenAI.</p>
+                    <span class="eyebrow" data-i18n="bento_eyebrow">01 // EXACT TECHNOLOGY STACK (PHASE 1 — REPOSITORY AUDIT)</span>
+                    <h2 data-i18n="bento_h2">Hybrid Multi-Role Client-Server Architecture</h2>
+                    <p data-i18n="bento_lead">Verified inventory of libraries, real-time engines, AI providers, and quality assurance tools composing the ArenAI ecosystem.</p>
                 </div>
 
                 <div class="bento-grid">
@@ -1784,9 +1916,9 @@
                                 <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
                                 <line x1="12" y1="18" x2="12.01" y2="18" />
                             </svg>
-                            <span>Frontend &amp; Mobile</span>
+                            <span data-i18n="bento_c1_h3">Frontend &amp; Mobile</span>
                         </h3>
-                        <p>SPA y aplicación móvil híbrida con enrutamiento protegido por rol (<code>student</code> / <code>professor</code>) en <code>App.tsx</code>.</p>
+                        <p><span data-i18n="bento_c1_p1">SPA and hybrid mobile app with role-protected routing (</span><code>student</code> / <code>professor</code><span data-i18n="bento_c1_p2">) in </span><code>App.tsx</code>.</p>
                         <div class="tag-cloud">
                             <span class="tech-pill">TypeScript</span>
                             <span class="tech-pill">React 19</span>
@@ -1804,9 +1936,9 @@
                                 <polyline points="2 17 12 22 22 17" />
                                 <polyline points="2 12 12 17 22 12" />
                             </svg>
-                            <span>UI, Motion &amp; Data Viz</span>
+                            <span data-i18n="bento_c2_h3">UI, Motion &amp; Data Viz</span>
                         </h3>
-                        <p>7 paletas dinámicas, interpolación cromática continua RGB<sub>Red</sub> &rarr; RGB<sub>Teal</sub>, audio reactivo e inscripción QR.</p>
+                        <p><span data-i18n="bento_c2_p1">7 dynamic palettes, continuous RGB</span><sub>Red</sub> &rarr; RGB<sub>Teal</sub><span data-i18n="bento_c2_p2"> chromatic interpolation, reactive audio, and QR enrollment.</span></p>
                         <div class="tag-cloud">
                             <span class="tech-pill">Framer Motion</span>
                             <span class="tech-pill">Recharts</span>
@@ -1822,9 +1954,9 @@
                             <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
                             </svg>
-                            <span>Backend &amp; Real-Time</span>
+                            <span data-i18n="bento_c3_h3">Backend &amp; Real-Time</span>
                         </h3>
-                        <p>API RESTful y servidor de duelos síncronos con colas <code>waitingQueue</code>, salas <code>activeGames</code> y validación estricta.</p>
+                        <p><span data-i18n="bento_c3_p1">RESTful API and synchronous duel server with </span><code>waitingQueue</code><span data-i18n="bento_c3_p2"> matchmaking queues, </span><code>activeGames</code><span data-i18n="bento_c3_p3"> rooms, and strict schema validation.</span></p>
                         <div class="tag-cloud">
                             <span class="tech-pill">Node.js</span>
                             <span class="tech-pill">Express</span>
@@ -1849,13 +1981,13 @@
                                 <line x1="1" y1="9" x2="4" y2="9" />
                                 <line x1="1" y1="14" x2="4" y2="14" />
                             </svg>
-                            <span>AI &amp; Cloud Architecture</span>
+                            <span data-i18n="bento_c4_h3">AI &amp; Cloud Architecture</span>
                         </h3>
-                        <p>System Prompts dinámicos por perfil cognitivo y rol, con persistencia relacional normalizada de 18+ entidades con TLS.</p>
+                        <p data-i18n="bento_c4_p">Dynamic System Prompts tailored by cognitive profile and role, backed by an 18+ entity normalized relational schema over TLS.</p>
                         <div class="tag-cloud">
                             <span class="tech-pill">Google Cloud Run</span>
-                            <span class="tech-pill">Vertex AI (Gemini 2.0 Flash)</span>
-                            <span class="tech-pill">Ollama (DeepSeek-R1)</span>
+                            <span class="tech-pill">Vertex AI (gemini-2.0-flash-lite-001)</span>
+                            <span class="tech-pill">Ollama (deepseek-r1:latest)</span>
                             <span class="tech-pill">Docker</span>
                             <span class="tech-pill">MySQL 8 / openGauss</span>
                         </div>
@@ -1867,13 +1999,14 @@
                                 <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                                 <polyline points="22 4 12 14.01 9 11.01" />
                             </svg>
-                            <span>Testing &amp; QA</span>
+                            <span data-i18n="bento_c5_h3">Testing &amp; QA</span>
                         </h3>
-                        <p>Pruebas unitarias de componentes, flujos E2E de onboarding estudiantil/docente y verificación del motor de batallas.</p>
+                        <p data-i18n="bento_c5_p">Component unit tests, student/educator E2E onboarding flows, battle engine verification, and portfolio Playwright + Axe gates.</p>
                         <div class="tag-cloud">
                             <span class="tech-pill">Vitest</span>
                             <span class="tech-pill">Cypress (E2E)</span>
                             <span class="tech-pill">React Testing Library</span>
+                            <span class="tech-pill">Playwright + Axe</span>
                         </div>
                     </article>
                 </div>
@@ -1911,7 +2044,7 @@
                                 </div>
                             </div>
 
-                            <div class="demo-viewport-controls" role="group" aria-label="Selector de tamaño de pantalla">
+                            <div class="demo-viewport-controls" role="group" aria-label="Viewport size selector" data-i18n-aria="vp_group_aria">
                                 <button type="button" class="vp-btn" data-vp="mobile" aria-pressed="false">
                                     <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                         <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
@@ -1945,7 +2078,7 @@
                             </div>
                         </div>
 
-                        <div class="demo-presets-row" role="group" aria-label="Quick role and subsystem launchers">
+                        <div class="demo-presets-row" role="group" aria-label="Quick role and subsystem launchers" data-i18n-aria="presets_group_aria">
                             <span class="demo-presets-label">
                                 <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
@@ -1991,6 +2124,48 @@
                                 </svg>
                                 <span data-i18n="preset_quiz">Onboarding + Quiz (nuevo)</span>
                             </button>
+                            <button type="button" class="preset-btn" data-preset="shop" aria-pressed="false">
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                                    <line x1="3" y1="6" x2="21" y2="6" />
+                                    <path d="M16 10a4 4 0 0 1-8 0" />
+                                </svg>
+                                <span data-i18n="preset_shop">Avatar Shop</span>
+                            </button>
+                            <button type="button" class="preset-btn" data-preset="clan" aria-pressed="false">
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                    <circle cx="9" cy="7" r="4" />
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                                </svg>
+                                <span data-i18n="preset_clan">Cohort Clan</span>
+                            </button>
+                            <button type="button" class="preset-btn" data-preset="leaderboard" aria-pressed="false">
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                                    <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                                    <path d="M4 22h16" />
+                                    <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                                    <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                                    <path d="M18 2H6v7a6 6 0 0 0 12 0V2z" />
+                                </svg>
+                                <span data-i18n="preset_leaderboard">Leaderboard</span>
+                            </button>
+                            <button type="button" class="preset-btn" data-preset="achievements" aria-pressed="false">
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="8" r="7" />
+                                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
+                                </svg>
+                                <span data-i18n="preset_achievements">Achievements</span>
+                            </button>
+                            <button type="button" class="preset-btn" data-preset="subject-detail" aria-pressed="false">
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                                </svg>
+                                <span data-i18n="preset_subject">Subject Detail (Math)</span>
+                            </button>
                             <button type="button" class="preset-btn" data-preset="professor-home" aria-pressed="false">
                                 <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
@@ -2018,6 +2193,29 @@
                                 </svg>
                                 <span data-i18n="preset_prof_ai">Professor AI Assistant</span>
                             </button>
+                            <button type="button" class="preset-btn" data-preset="teacher-admin" aria-pressed="false">
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                                    <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+                                    <path d="M9 14l2 2 4-4" />
+                                </svg>
+                                <span data-i18n="preset_teacher_admin">Roster &amp; Attendance</span>
+                            </button>
+                            <button type="button" class="preset-btn" data-preset="student-scores" aria-pressed="false">
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <line x1="18" y1="20" x2="18" y2="10" />
+                                    <line x1="12" y1="20" x2="12" y2="4" />
+                                    <line x1="6" y1="20" x2="6" y2="14" />
+                                </svg>
+                                <span data-i18n="preset_student_scores">Student Scores</span>
+                            </button>
+                            <button type="button" class="preset-btn" data-preset="create-task" aria-pressed="false">
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                                </svg>
+                                <span data-i18n="preset_create_task">Assign Task / Quiz</span>
+                            </button>
                         </div>
                     </div>
 
@@ -2028,10 +2226,10 @@
                                     <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
                                     <path d="M6 12v5c3 3 9 3 12 0v-5" />
                                 </svg>
-                                <span>Estudiante con Progreso</span>
+                                <span data-i18n="cred1_title">Student with Progress</span>
                             </strong>
                             <code>leo</code> / <code>ArenAI123</code> · <code>student</code> / <code>test</code>
-                            <p>Dashboard con interpolación RGB<sub>Red</sub> &rarr; RGB<sub>Teal</sub>, mascota reactiva, Tutor Socrático y Arena 1v1.</p>
+                            <p><span data-i18n="cred1_p1">Dashboard with RGB</span><sub>Red</sub> &rarr; RGB<sub>Teal</sub><span data-i18n="cred1_p2"> interpolation, reactive mascot, Socratic Tutor, Shop, Clan, and 1v1 Arena.</span></p>
                         </div>
                         <div class="cred-card emerald">
                             <strong>
@@ -2040,10 +2238,10 @@
                                     <line x1="12" y1="8" x2="12" y2="16" />
                                     <line x1="8" y1="12" x2="16" y2="12" />
                                 </svg>
-                                <span>Estudiante Nuevo (Onboarding)</span>
+                                <span data-i18n="cred2_title">New Student (Onboarding)</span>
                             </strong>
                             <code>nuevo</code> / <code>ArenAI123</code>
-                            <p>Dispara el modal de selección de las 7 paletas cromáticas y redirige a <code>/personality-quiz</code> (umbral &ge; 25%).</p>
+                            <p><span data-i18n="cred2_p1">Triggers the 7-palette theme modal and redirects to </span><code>/personality-quiz</code><span data-i18n="cred2_p2"> (≥ 25% threshold).</span></p>
                         </div>
                         <div class="cred-card cyan">
                             <strong>
@@ -2051,20 +2249,20 @@
                                     <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
                                     <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
                                 </svg>
-                                <span>Docente &amp; Analítica</span>
+                                <span data-i18n="cred3_title">Educator &amp; Analytics</span>
                             </strong>
                             <code>professor</code> / <code>test</code> · <code>admin</code> / <code>ArenAIAdmin123</code>
-                            <p>Analítica predictiva por tema, generador de secciones con código QR (<code>/class-creation</code>) y asistente curricular IA.</p>
+                            <p><span data-i18n="cred3_p1">Topic analytics, QR section generator (</span><code>/class-creation</code><span data-i18n="cred3_p2">), roster admin, and curriculum AI assistant.</span></p>
                         </div>
                         <div class="cred-card">
                             <strong>
                                 <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
                                 </svg>
-                                <span>Auto-Provisión Dinámica</span>
+                                <span data-i18n="cred4_title">Dynamic Auto-Provisioning</span>
                             </strong>
-                            <code>cualquier_usuario</code> / <code>cualquier_clave</code>
-                            <p>Si el usuario contiene <code>prof</code> o <code>@mep.go.cr</code> crea rol docente; si contiene <code>nuevo</code> activa <code>first_login</code>.</p>
+                            <code data-i18n="cred4_user">any_username</code> / <code data-i18n="cred4_pass">any_password</code>
+                            <p><span data-i18n="cred4_p1">If username contains </span><code>prof</code> <span data-i18n="cred4_or">or</span> <code>@mep.go.cr</code><span data-i18n="cred4_p2"> creates educator role; if it contains </span><code>nuevo</code> <span data-i18n="cred4_p3">activates </span><code>first_login</code>.</p>
                         </div>
                     </div>
 
@@ -2073,7 +2271,8 @@
                             <iframe
                                 id="arenaiLiveIframe"
                                 src="./Demo/dist/index.html#/login"
-                                title="Aplicación Interactiva ArenAI Standalone (React 19 + Ionic 8)"
+                                title="ArenAI Standalone Interactive App (React 19 + Ionic 8)"
+                                data-i18n-title="demo_iframe_title"
                             ></iframe>
                         </div>
                     </div>
@@ -2098,22 +2297,22 @@
                     <!-- 1. MOTOR DE BATALLAS SÍNCRONO -->
                     <article class="spec-module">
                         <div>
-                            <h3>1. Motor de Batallas Síncrono con Resolución de Condiciones de Carrera (<code>socketService.ts</code> &amp; <code>BattleMinigame.tsx</code>)</h3>
+                            <h3><span data-i18n="spec1_h3">1. Synchronous Battle Engine with Race-Condition Resolution</span> (<code>socketService.ts</code> &amp; <code>BattleMinigame.tsx</code>)</h3>
                             <p>
-                                Implementa una máquina de estados distribuida por WebSockets para duelos académicos 1v1 en tiempo real con colas de matchmaking (<code>waitingQueue</code>) y gestión de salas activas (<code>activeGames</code>).
+                                <span data-i18n="spec1_p1">Implements a WebSocket-driven state machine for real-time 1v1 academic duels with matchmaking queues (</span><code>waitingQueue</code><span data-i18n="spec1_p2">) and active room tracking (</span><code>activeGames</code>).
                             </p>
                             <ul class="tech-bullet-list">
-                                <li><strong>Barra Sudden Death de 8 Segundos:</strong> Cuando el primer jugador responde una pregunta, dispara el evento <code>opponent_answered</code> que activa un temporizador implacable de 8 segundos para el rival.</li>
-                                <li><strong>Cálculo de Impactos por Delta en Milisegundos:</strong> Evalúa deltas de tiempo (<code>roundStartTime</code>) y exactitud para calcular impactos normales (<code>5–8% HP</code> por ventaja de velocidad) o golpes críticos (<code>25–30% HP</code> por fallo rival).</li>
-                                <li><strong>Heartbeat de 2s y Tolerancia a Fallos:</strong> Monitorea desconexiones abruptas otorgando victoria automática por abandono y actualizando rachas (<code>winStreak</code> y <code>utilizationIndex</code>).</li>
+                                <li><strong data-i18n="spec1_b1_t">8-Second Sudden Death Bar:</strong> <span data-i18n="spec1_b1_p1">When the first player answers a question, it emits </span><code>opponent_answered</code><span data-i18n="spec1_b1_p2">, triggering an unforgiving 8-second timer for the opponent.</span></li>
+                                <li><strong data-i18n="spec1_b2_t">Millisecond Delta Damage Calculation:</strong> <span data-i18n="spec1_b2_p1">Evaluates elapsed time deltas (</span><code>roundStartTime</code><span data-i18n="spec1_b2_p2">) and accuracy to apply speed hits (</span><code>12–15% HP</code><span data-i18n="spec1_b2_p3">) or critical strikes (</span><code>25–35% HP</code><span data-i18n="spec1_b2_p4"> on rival miss).</span></li>
+                                <li><strong data-i18n="spec1_b3_t">2s Heartbeat &amp; Fault Tolerance:</strong> <span data-i18n="spec1_b3_p1">Monitors abrupt disconnects, awarding automatic forfeit victory and updating streaks (</span><code>winStreak</code> &amp; <code>utilizationIndex</code>).</li>
                             </ul>
                         </div>
                         <pre class="code-block" tabindex="0"><code>// Máquina de estados 1v1 en socketService.ts / StandaloneBattleSocket
 socket.on("submit_answer", ({ questionIndex, answerIndex }) =&gt; {
   const elapsedMs = Date.now() - room.roundStartTime;
   socket.to(room.id).emit("opponent_answered", { suddenDeathSeconds: 8 });
-  // Impacto Normal: 5–8% HP (velocidad) | Golpe Crítico: 25–30% HP (fallo rival)
-  const damage = isRivalWrong ? calcCrit(25, 30) : calcSpeedDelta(elapsedMs, 5, 8);
+  // Speed Hit: 12–15% HP | Critical Strike: 25–35% HP (rival miss)
+  const damage = isRivalWrong ? calcCrit(25, 35) : calcSpeedDelta(elapsedMs, 12, 15);
   io.to(room.id).emit("round_result", { p1Health, p2Health, roundResult });
 });</code></pre>
                     </article>
@@ -2121,17 +2320,17 @@ socket.on("submit_answer", ({ questionIndex, answerIndex }) =&gt; {
                     <!-- 2. INGENIERÍA DE PROMPTS Y TUTORÍA SOCRÁTICA -->
                     <article class="spec-module warm">
                         <div>
-                            <h3>2. Ingeniería de Prompts Contextual y Tutoría Socrática Adaptativa (<code>ai.ts</code>, <code>prompts.ts</code> &amp; <code>Chatbot.tsx</code>)</h3>
+                            <h3><span data-i18n="spec2_h3">2. Contextual Prompt Engineering &amp; Adaptive Socratic Tutoring</span> (<code>ai.ts</code>, <code>prompts.ts</code> &amp; <code>Chatbot.tsx</code>)</h3>
                             <p>
-                                En lugar de un wrapper genérico de chat, el sistema construye dinámicamente un contexto pedagógico conectado con <strong>Google Cloud Vertex AI (<code>gemini-2.0-flash-lite-001</code>)</strong> y <strong>Ollama (<code>DeepSeek-R1</code>)</strong>.
+                                <span data-i18n="spec2_p1">Instead of a generic chat wrapper, the system dynamically builds pedagogical context connected to </span><strong>Vertex AI (<code>gemini-2.0-flash-lite-001</code>)</strong> <span data-i18n="spec2_p2">and</span> <strong>Ollama (<code>deepseek-r1:latest</code>)</strong>.
                             </p>
                             <ul class="tech-bullet-list">
-                                <li><strong>Inyección Multidimensional de Contexto:</strong> Combina el rol del usuario (Método Socrático guiado para estudiantes vs. Asistente de Planificación Curricular para profesores), el estilo cognitivo diagnosticado (<code>Visual</code>, <code>Lógico</code>, <code>Kinestésico</code>, <code>Significativo</code>), los temas activos y la personalidad de la mascota (<code>Capybara</code> o <code>Sloth</code>).</li>
-                                <li><strong>Restricción Pedagógica Anti-Spoiler:</strong> Prohíbe revelar respuestas directas al alumno, guiándolo mediante preguntas inductivas.</li>
-                                <li><strong>Motor Typewriter Asíncrono:</strong> Renderiza la salida caracter por caracter con soporte Markdown libre de bloqueos de UI.</li>
+                                <li><strong data-i18n="spec2_b1_t">Multidimensional Context Injection:</strong> <span data-i18n="spec2_b1_p1">Combines user role (guided Socratic Method for students vs. Curriculum Planning Assistant for educators), diagnosed cognitive style (</span><code>Visual</code>, <code data-i18n="style_logical">Logical</code>, <code data-i18n="style_kinesthetic">Kinesthetic</code>, <code data-i18n="style_meaningful">Meaningful</code><span data-i18n="spec2_b1_p2">), active topics, and mascot persona (</span><code>Capybara</code> / <code>Sloth</code>).</li>
+                                <li><strong data-i18n="spec2_b2_t">Anti-Spoiler Pedagogical Guardrail:</strong> <span data-i18n="spec2_b2_p">Prohibits revealing direct answers to students, guiding them via inductive questions.</span></li>
+                                <li><strong data-i18n="spec2_b3_t">Async Typewriter Engine:</strong> <span data-i18n="spec2_b3_p">Streams character-by-character output with Markdown support and zero UI blocking.</span></li>
                             </ul>
                         </div>
-                        <pre class="code-block" tabindex="0"><code>// Construcción de System Prompt adaptativo (prompts.ts / geminiService.ts)
+                        <pre class="code-block" tabindex="0"><code>// Adaptive System Prompt builder (prompts.ts / geminiService.ts)
 export function buildPedagogicalPrompt({ role, learningType, subject, mascot }) {
   if (role === "student") {
     return `[ROLE: SOCRATIC_TUTOR][PERSONA: ${mascot}][STYLE: ${learningType}]
@@ -2145,39 +2344,39 @@ questions tailored to a ${learningType} learner with step-by-step hints.`;
                     <!-- 3. DIAGNÓSTICO COGNITIVO Y ONBOARDING ALGORÍTMICO -->
                     <article class="spec-module emerald">
                         <div>
-                            <h3>3. Diagnóstico Cognitivo y Onboarding Algorítmico (<code>PersonalityQuiz.tsx</code>) + Dominio/QR (<code>Register.tsx</code>, <code>Class_Creation.tsx</code>)</h3>
-                            <p>
-                                Personalización psicométrica desde el primer inicio de sesión combinada con aprovisionamiento institucional automatizado.
+                            <h3><span data-i18n="spec3_h3">3. Cognitive Profiling &amp; Algorithmic Onboarding</span> (<code>PersonalityQuiz.tsx</code>) + <span data-i18n="spec3_h3_b">Domain/QR</span> (<code>Register.tsx</code>, <code>Class_Creation.tsx</code>)</h3>
+                            <p data-i18n="spec3_p">
+                                First-login psychometric personalization combined with automated institutional provisioning.
                             </p>
                             <ul class="tech-bullet-list">
-                                <li><strong>Vectores de Afinidad Cognitiva (&ge; 25%):</strong> Cuestionario psicométrico multilingüe (ES/EN/ZH) que pondera las respuestas mediante vectores de afinidad (<code>learningType</code>), determinando el perfil dominante con umbrales de significancia &ge; 25% y persistiéndolo para el tutor IA.</li>
-                                <li><strong>Detección Institucional por Dominio:</strong> Parsing inteligente de correos (<code>@mep.go.cr</code>, <code>@ucr.ac.cr</code>, <code>@itcr.ac.cr</code>) con autocompletado y bloqueo de seguridad en <code>Register.tsx</code>.</li>
-                                <li><strong>Inscripción Instantánea por QR:</strong> Generación en cliente de códigos QR vectoriales/DataURL en <code>Class_Creation.tsx</code> para unir alumnos a secciones vía <code>/join/:code</code>.</li>
+                                <li><strong data-i18n="spec3_b1_t">Cognitive Affinity Vectors (&ge; 25%):</strong> <span data-i18n="spec3_b1_p1">Multilingual psychometric quiz (ES/EN/ZH) weighting answers across affinity vectors (</span><code>learningType</code><span data-i18n="spec3_b1_p2">), resolving dominant styles at &ge; 25% significance and persisting them for the AI tutor.</span></li>
+                                <li><strong data-i18n="spec3_b2_t">Domain-Based Institutional Detection:</strong> <span data-i18n="spec3_b2_p1">Email domain parsing (</span><code>@mep.go.cr</code>, <code>@ucr.ac.cr</code>, <code>@itcr.ac.cr</code><span data-i18n="spec3_b2_p2">) with institution autofill and security lock in </span><code>Register.tsx</code>.</li>
+                                <li><strong data-i18n="spec3_b3_t">Instant QR Enrollment:</strong> <span data-i18n="spec3_b3_p1">Client-side vector/DataURL QR generation in </span><code>Class_Creation.tsx</code> <span data-i18n="spec3_b3_p2">to enroll students into sections via </span><code>/join/:code</code>.</li>
                             </ul>
                         </div>
-                        <pre class="code-block" tabindex="0"><code>// Ponderación psicométrica por umbral de significancia (PersonalityQuiz.tsx)
-const VECTORS = ["Visual", "Lógico", "Kinestésico", "Significativo"];
+                        <pre class="code-block" tabindex="0"><code>// Psychometric significance threshold weighting (PersonalityQuiz.tsx)
+const VECTORS = ["Visual", "Logical", "Kinesthetic", "Meaningful"];
 const dominantStyles = VECTORS.filter(
   (type) =&gt; (affinityScores[type] / totalWeight) * 100 &gt;= 25.0
 );
-// Detección de dominio institucional (Register.tsx)
+// Institutional domain detection (Register.tsx)
 const DOMAIN_MAP = { "mep.go.cr": "Ministerio de Educación Pública (MEP)" };</code></pre>
                     </article>
 
                     <!-- 4. SISTEMA DE DISEÑO REACTIVO Y MODELO RELACIONAL -->
                     <article class="spec-module purple">
                         <div>
-                            <h3>4. Sistema de Diseño Reactivo, Interpolación Cromática &amp; Modelo Relacional de 18+ Entidades (<code>ThemeContext.tsx</code>, <code>database/</code>)</h3>
+                            <h3><span data-i18n="spec4_h3">4. Reactive Design System, Chromatic Interpolation &amp; 18+ Entity Relational Model</span> (<code>ThemeContext.tsx</code>, <code>database/</code>)</h3>
                             <p>
-                                Arquitectura visual reactiva respaldada por un esquema relacional normalizado sobre <strong>MySQL 8 / openGauss con TLS</strong>.
+                                <span data-i18n="spec4_p1">Reactive visual architecture backed by a normalized relational schema on </span><strong data-i18n="spec4_p2">MySQL 8 / openGauss with TLS</strong>.
                             </p>
                             <ul class="tech-bullet-list">
-                                <li><strong>7 Paletas en Caliente + Interpolación RGB<sub>Red</sub> &rarr; RGB<sub>Teal</sub>:</strong> <code>ThemeProvider</code> alterna instantáneamente entre 7 temas completos mientras <code>Main_Student.tsx</code> interpola continuamente el color de cada tema según el porcentaje de dominio.</li>
-                                <li><strong>Motor de Sprites Estocástico (<code>AnimatedMascot.tsx</code>):</strong> Ciclos de parpadeo aleatorios cada <code>4–6s</code> y respuesta táctil/hover sincronizada con <code>Howler.js</code>.</li>
-                                <li><strong>18+ Entidades y Prerrequisitos Curriculares:</strong> Flujo <code>institution &rarr; section &rarr; user &rarr; subject &rarr; topic &rarr; class &rarr; quiz / battle_minigame / assignment</code> con tabla jerárquica <code>topic_father_son_relation</code> y coeficientes de correlación.</li>
+                                <li><strong data-i18n="spec4_b1_t">7 Hot-Swappable Palettes + RGB<sub>Red</sub> &rarr; RGB<sub>Teal</sub> Interpolation:</strong> <code>ThemeProvider</code> <span data-i18n="spec4_b1_p1">switches across 7 complete themes while </span><code>Main_Student.tsx</code> <span data-i18n="spec4_b1_p2">continuously interpolates topic card color based on mastery percentage.</span></li>
+                                <li><strong data-i18n="spec4_b2_t">Stochastic Sprite Engine (<code>AnimatedMascot.tsx</code>):</strong> <span data-i18n="spec4_b2_p1">Randomized blink cycles every </span><code>4–6s</code> <span data-i18n="spec4_b2_p2">and tactile/hover feedback synchronized with </span><code>Howler.js</code>.</li>
+                                <li><strong data-i18n="spec4_b3_t">18+ Entities &amp; Curriculum Prerequisites:</strong> <span data-i18n="spec4_b3_p1">Flow </span><code>institution &rarr; section &rarr; user &rarr; subject &rarr; topic &rarr; class &rarr; quiz / battle_minigame / assignment</code> <span data-i18n="spec4_b3_p2">with hierarchical </span><code>topic_father_son_relation</code> <span data-i18n="spec4_b3_p3">and </span><code>topic_resource</code> <span data-i18n="spec4_b3_p4">study links.</span></li>
                             </ul>
                         </div>
-                        <pre class="code-block" tabindex="0"><code>-- Relaciones jerárquicas de prerrequisitos curriculares (database/schema.sql)
+                        <pre class="code-block" tabindex="0"><code>-- Hierarchical curriculum prerequisite relations (database/schema.sql)
 CREATE TABLE topic_father_son_relation (
   id_father_topic INT NOT NULL REFERENCES topic(id_topic),
   id_son_topic    INT NOT NULL REFERENCES topic(id_topic),
@@ -2202,60 +2401,60 @@ CREATE TABLE topic_father_son_relation (
                     </p>
                 </div>
 
-                <section class="audit-table-wrap" tabindex="0" aria-label="Tabla de auditoría de dependencias Cloud Run y migración standalone">
+                <section class="audit-table-wrap" tabindex="0" aria-labelledby="audit-table-caption">
                     <table class="audit-table">
-                        <caption class="sr-only">Auditoría de dependencias originales de Cloud Run y su reemplazo autónomo en /arenai/Demo/dist/</caption>
+                        <caption id="audit-table-caption" class="sr-only" data-i18n="audit_caption">Audit of original Cloud Run dependencies and their standalone replacement in /arenai/Demo/dist/</caption>
                         <thead>
                             <tr>
-                                <th scope="col">Archivo / Capa Auditada</th>
-                                <th scope="col">Dependencia Original Detectada</th>
-                                <th scope="col">Contrato / Endpoint</th>
-                                <th scope="col">Solución Standalone en <code>/arenai/Demo/dist/</code></th>
-                                <th scope="col">Estado</th>
+                                <th scope="col" data-i18n="audit_th_layer">Audited File / Layer</th>
+                                <th scope="col" data-i18n="audit_th_dep">Original Dependency Detected</th>
+                                <th scope="col" data-i18n="audit_th_contract">Contract / Endpoint</th>
+                                <th scope="col"><span data-i18n="audit_th_sol">Standalone Solution in</span> <code>/arenai/Demo/dist/</code></th>
+                                <th scope="col" data-i18n="audit_th_status">Status</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
                                 <td><code>.env.production</code> &amp; <code>src/config/api.ts</code></td>
-                                <td><code>https://arenai-backend-271931294892.us-central1.run.app</code></td>
-                                <td>Resolver central <code>getApiUrl()</code></td>
-                                <td>Interceptado en cliente por <code>mockHttpInterceptor.ts</code> antes de salir a la red; cero tráfico externo.</td>
-                                <td><span class="status-badge-fixed"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg><span>AUTÓNOMO</span></span></td>
+                                <td><code>https://arenai-backend-*.run.app</code></td>
+                                <td><span data-i18n="audit_r1_c">Central resolver</span> <code>getApiUrl()</code></td>
+                                <td><span data-i18n="audit_r1_s1">Intercepted client-side by</span> <code>mockHttpInterceptor.ts</code> <span data-i18n="audit_r1_s2">before leaving the browser; zero external traffic.</span></td>
+                                <td><span class="status-badge-fixed"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg><span data-i18n="badge_autonomous">AUTONOMOUS</span></span></td>
                             </tr>
                             <tr>
                                 <td><code>Login.tsx</code> &amp; <code>Register*.tsx</code></td>
-                                <td>REST Auth &amp; Onboarding contra Cloud Run + MySQL</td>
+                                <td data-i18n="audit_r2_d">REST Auth &amp; Onboarding against Cloud Run + MySQL</td>
                                 <td><code>POST /api/auth/login</code><br><code>PUT /api/students/:id/onboarding</code><br><code>POST /api/auth/register*</code></td>
-                                <td>Resuelto por <code>localDb.ts</code> en <code>localStorage</code> (<code>arenai_standalone_db_v1</code>) con 5 cuentas semilla y creación al vuelo.</td>
-                                <td><span class="status-badge-fixed"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg><span>AUTÓNOMO</span></span></td>
+                                <td><span data-i18n="audit_r2_s1">Resolved by</span> <code>localDb.ts</code> <span data-i18n="audit_r2_s2">in</span> <code>localStorage</code> (<code>arenai_standalone_db_v1</code>) <span data-i18n="audit_r2_s3">hydrated from 20+ SQLite WASM accounts plus dynamic registration.</span></td>
+                                <td><span class="status-badge-fixed"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg><span data-i18n="badge_autonomous">AUTONOMOUS</span></span></td>
                             </tr>
                             <tr>
                                 <td><code>Class_Creation.tsx</code> &amp; <code>Class_Join.tsx</code></td>
-                                <td>Creación e inscripción QR de secciones (<code>/api/sections/join</code>)</td>
+                                <td><span data-i18n="audit_r3_d">QR section creation &amp; enrollment</span> (<code>/api/sections/join</code>)</td>
                                 <td><code>POST /api/sections</code><br><code>POST /api/sections/join</code></td>
-                                <td>Generación de código alfanumérico de 6 caracteres + QR local e inscripción persistente en <code>localDb.ts</code>.</td>
-                                <td><span class="status-badge-fixed"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg><span>AUTÓNOMO</span></span></td>
+                                <td><span data-i18n="audit_r3_s1">Alphanumeric join code generation + pure client-side</span> <code>QRCode.toDataURL</code> <span data-i18n="audit_r3_s2">(zero external QR API) and persistent enrollment in</span> <code>localDb.ts</code>.</td>
+                                <td><span class="status-badge-fixed"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg><span data-i18n="badge_autonomous">AUTONOMOUS</span></span></td>
                             </tr>
                             <tr>
                                 <td><code>Chatbot.tsx</code> &amp; <code>ProfessorChat.tsx</code></td>
-                                <td>Vertex AI (<code>gemini-2.0-flash-lite-001</code>) y URL hardcodeada <code>localhost:3002/ai/chat</code></td>
+                                <td>Vertex AI (<code>gemini-2.0-flash-lite-001</code>) &amp; <code>localhost:3002/ai/chat</code></td>
                                 <td><code>POST /ai/chat</code></td>
-                                <td>Motor <code>localAiEngine.ts</code> que analiza el prompt, materia y rol para generar respuestas socráticas guiadas o planes docentes.</td>
-                                <td><span class="status-badge-fixed"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg><span>AUTÓNOMO</span></span></td>
+                                <td><span data-i18n="audit_r4_s1">Engine</span> <code>localAiEngine.ts</code> + <code>arenai-bridge.js</code> <span data-i18n="audit_r4_s2">reading live SQLite telemetry, cognitive style, and role (plus optional opt-in Ollama/Gemini connector).</span></td>
+                                <td><span class="status-badge-fixed"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg><span data-i18n="badge_autonomous">AUTONOMOUS</span></span></td>
                             </tr>
                             <tr>
                                 <td><code>src/services/socket.ts</code> &amp; <code>BattleMinigame.tsx</code></td>
-                                <td>Cliente <code>socket.io-client</code> hacia Cloud Run</td>
+                                <td><span data-i18n="audit_r5_d">Client</span> <code>socket.io-client</code> <span data-i18n="audit_r5_d2">to Cloud Run</span></td>
                                 <td><code>join_queue</code>, <code>submit_answer</code> &harr; <code>match_found</code>, <code>round_start</code>, <code>opponent_answered</code>, <code>round_result</code>, <code>game_over</code></td>
-                                <td>Clase <code>StandaloneBattleSocket</code> que emula matchmaking en <code>1.2s</code>, bot rival en <code>3.5–6.5s</code> y barra Sudden Death de <code>8s</code>.</td>
-                                <td><span class="status-badge-fixed"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg><span>AUTÓNOMO</span></span></td>
+                                <td><span data-i18n="audit_r5_s1">Class</span> <code>StandaloneBattleSocket</code> <span data-i18n="audit_r5_s2">emulating 1.2s matchmaking, 4.2–7.2s rival bot turns, 8s Sudden Death bar, and SQLite</span> <code>battle_minigame</code> <span data-i18n="audit_r5_s3">recording.</span></td>
+                                <td><span class="status-badge-fixed"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg><span data-i18n="badge_autonomous">AUTONOMOUS</span></span></td>
                             </tr>
                             <tr>
                                 <td><code>App.tsx</code> &amp; <code>Demo/dist/index.html</code></td>
                                 <td><code>IonReactRouter</code> (History API) + <code>&lt;base href="/" /&gt;</code></td>
-                                <td>Rutas <code>/login</code>, <code>/page/student</code>, <code>/page/professor</code>, <code>/battleminigame</code></td>
-                                <td>Migrado a <code>IonReactHashRouter</code> (<code>#/ruta</code>) y rutas relativas para evitar errores 404 al recargar en GitHub Pages.</td>
-                                <td><span class="status-badge-fixed"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg><span>AUTÓNOMO</span></span></td>
+                                <td><span data-i18n="audit_r6_c">Routes</span> <code>/login</code>, <code>/page/student</code>, <code>/shop</code>, <code>/clan</code>, <code>/page/professor</code>, <code>/battleminigame</code></td>
+                                <td><span data-i18n="audit_r6_s1">Migrated to</span> <code>IonReactHashRouter</code> (<code>#/route</code>) <span data-i18n="audit_r6_s2">and relative</span> <code>./</code> <span data-i18n="audit_r6_s3">asset paths for subpath-safe GitHub Pages reloads.</span></td>
+                                <td><span class="status-badge-fixed"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg><span data-i18n="badge_autonomous">AUTONOMOUS</span></span></td>
                             </tr>
                         </tbody>
                     </table>
@@ -2264,15 +2463,229 @@ CREATE TABLE topic_father_son_relation (
         </section>
 
         <!-- =====================================================================
-           PARTE 4B: BASE DE DATOS RELACIONAL VIVA EN GIT (SQLITE WASM + INDEXEDDB)
+           PARTE 5: INVENTARIO COMPLETO DE TRANSFERENCIA Y EXCLUSIONES (#transfer-inventory)
+           ===================================================================== -->
+        <section class="deep-dive-section" id="transfer-inventory">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow" data-i18n="inv_eyebrow">05 // SOURCE-TO-PORTFOLIO TRANSFER INVENTORY &amp; DISPOSITION</span>
+                    <h2 data-i18n="inv_h2">Complete Audit of Transferred Pages, Adapted Engines &amp; Security Exclusions</h2>
+                    <p data-i18n="inv_lead">
+                        Every page, user role, backend route, WebSocket service, and infrastructure file in the original ArenAI repository is accounted for below: natively routed in Demo/dist/, adapted for static browser execution, or explicitly excluded due to private credentials or non-portable server runtimes.
+                    </p>
+                </div>
+
+                <div class="inventory-summary-grid">
+                    <div class="inventory-summary-card">
+                        <span class="inventory-summary-val">14 + 2</span>
+                        <span class="inventory-summary-lbl" data-i18n="inv_sum_stu">Student Views (+ /shop &amp; /clan routed, /help &amp; /join/:code shared)</span>
+                    </div>
+                    <div class="inventory-summary-card">
+                        <span class="inventory-summary-val">9 + /folder/*</span>
+                        <span class="inventory-summary-lbl" data-i18n="inv_sum_prof">Professor Views (including /professor-settings &amp; fixed /folder/*)</span>
+                    </div>
+                    <div class="inventory-summary-card">
+                        <span class="inventory-summary-val">4</span>
+                        <span class="inventory-summary-lbl" data-i18n="inv_sum_auth">Auth &amp; Onboarding Views (/login, /Register, /register-student, /join)</span>
+                    </div>
+                    <div class="inventory-summary-card">
+                        <span class="inventory-summary-val">8 / 5</span>
+                        <span class="inventory-summary-lbl" data-i18n="inv_sum_sys">Browser-Adapted Engines / Security &amp; Infra Exclusions</span>
+                    </div>
+                </div>
+
+                <h3 class="inventory-group-title" data-i18n="inv_g1_title">1. Frontend Views &amp; Role Routes (Student, Professor, Auth &amp; Shared)</h3>
+                <section class="audit-table-wrap" tabindex="0" aria-labelledby="inv-views-caption">
+                    <table class="audit-table">
+                        <caption id="inv-views-caption" class="sr-only" data-i18n="inv_views_caption">Inventory of transferred frontend routes and components in Demo/dist/</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col" data-i18n="inv_th_route">Route / Module</th>
+                                <th scope="col" data-i18n="inv_th_source">Source File</th>
+                                <th scope="col" data-i18n="inv_th_role">Role</th>
+                                <th scope="col" data-i18n="inv_th_status">Disposition</th>
+                                <th scope="col" data-i18n="inv_th_notes">Browser Implementation Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>/login</code>, <code>/Register</code>, <code>/register-student</code>, <code>/join/:code?</code></td>
+                                <td><code>Login.tsx</code>, <code>Register.tsx</code>, <code>RegisterStudent.tsx</code>, <code>Class_Join.tsx</code></td>
+                                <td data-i18n="inv_role_auth">Public / Auth (4)</td>
+                                <td><span class="status-badge-fixed" data-i18n="inv_badge_transferred">Transferred</span></td>
+                                <td data-i18n="inv_v_auth_desc">Supports 20+ seeded SQLite accounts, MEP/university domain auto-lock, dynamic registration persisted to SQLite/localStorage, and alphanumeric QR section join codes.</td>
+                            </tr>
+                            <tr>
+                                <td><code>/page/student</code>, <code>/page/student/main</code></td>
+                                <td><code>Main_Student.tsx</code></td>
+                                <td data-i18n="inv_role_stu">Student</td>
+                                <td><span class="status-badge-fixed" data-i18n="inv_badge_transferred">Transferred</span></td>
+                                <td data-i18n="inv_v_stu_main">Hydrates all 4 subjects (Math, Science, Social Studies, Spanish) on arenai-db-hydrated, drives RGB mastery interpolation, and binds CalendarSelector to class_session.</td>
+                            </tr>
+                            <tr>
+                                <td><code>/personality-quiz</code></td>
+                                <td><code>PersonalityQuiz.tsx</code></td>
+                                <td data-i18n="inv_role_stu">Student</td>
+                                <td><span class="status-badge-fixed" data-i18n="inv_badge_transferred">Transferred</span></td>
+                                <td data-i18n="inv_v_pquiz">15-question psychometric weighting (&ge; 25% threshold), ThemeSelectionModal on first_login, and two-way persistence of learningStyle into student_profile.</td>
+                            </tr>
+                            <tr>
+                                <td><code>/chat</code></td>
+                                <td><code>Chatbot.tsx</code></td>
+                                <td data-i18n="inv_role_stu_all">Student / All</td>
+                                <td><span class="status-badge-fixed" data-i18n="inv_badge_transferred">Transferred</span></td>
+                                <td data-i18n="inv_v_chat">Bilingual EN/ES Socratic tutor synced with active i18n language, learningStyle, mascot persona, SQLite telemetry, and persistent per-subject chatHistory.</td>
+                            </tr>
+                            <tr>
+                                <td><code>/quiz</code></td>
+                                <td><code>Quiz.tsx</code></td>
+                                <td data-i18n="inv_role_stu">Student</td>
+                                <td><span class="status-badge-fixed" data-i18n="inv_badge_transferred">Transferred</span></td>
+                                <td data-i18n="inv_v_quiz">Merges bilingual QuizQuestionBanks with SQLite quiz_question rows + Socratic hints; records completion accuracy and XP into studentProgressMap.</td>
+                            </tr>
+                            <tr>
+                                <td><code>/battlelobby</code>, <code>/battleminigame</code></td>
+                                <td><code>BattleLobby.tsx</code>, <code>BattleMinigame.tsx</code></td>
+                                <td data-i18n="inv_role_stu">Student</td>
+                                <td><span class="status-badge-fixed" data-i18n="inv_badge_transferred">Transferred</span></td>
+                                <td data-i18n="inv_v_battle">1v1 Sudden Death duels with SQLite friend roster lookup, verified local mascot sprites (zero 404s), bilingual questions, and battle_minigame history recording.</td>
+                            </tr>
+                            <tr>
+                                <td><code>/subject/:name</code></td>
+                                <td><code>SubjectDetail.tsx</code></td>
+                                <td data-i18n="inv_role_stu">Student</td>
+                                <td><span class="status-badge-fixed" data-i18n="inv_badge_transferred">Transferred</span></td>
+                                <td data-i18n="inv_v_subject">Displays topic mastery cards, topic_father_son_relation prerequisite graph, formulas, and in-app study resources from the SQLite topic_resource table.</td>
+                            </tr>
+                            <tr>
+                                <td><code>/profile</code>, <code>/character-detail</code>, <code>/achievements</code>, <code>/leaderboard</code>, <code>/settings</code></td>
+                                <td><code>StudentProfile.tsx</code>, <code>CharacterDetail.tsx</code>, <code>Achievements.tsx</code>, <code>Leaderboard.tsx</code>, <code>StudentSettings.tsx</code></td>
+                                <td data-i18n="inv_role_stu">Student</td>
+                                <td><span class="status-badge-fixed" data-i18n="inv_badge_transferred">Transferred</span></td>
+                                <td data-i18n="inv_v_stu_meta">Live SQLite stats, mascot equip sync (Capybara/Sloth), dynamic achievement unlocks, real cohort leaderboard (no mock names), and synced EN/ES + theme settings.</td>
+                            </tr>
+                            <tr>
+                                <td><code>/shop</code>, <code>/clan</code></td>
+                                <td><code>Shop.tsx</code>, <code>Clan.tsx</code></td>
+                                <td data-i18n="inv_role_stu_new">Student (Newly Routed)</td>
+                                <td><span class="status-badge-fixed" data-i18n="inv_badge_transferred">Transferred</span></td>
+                                <td data-i18n="inv_v_shop_clan">Wrapped in Ionic &lt;IonPage&gt; + &lt;StudentHeader&gt;, wired into App.tsx and StudentSidebar, with persisted gold/gems shopState, SQLite clan roster, and clan chat.</td>
+                            </tr>
+                            <tr>
+                                <td><code>/help</code></td>
+                                <td><code>Help.tsx</code></td>
+                                <td data-i18n="inv_role_both">Student &amp; Professor</td>
+                                <td><span class="status-badge-fixed" data-i18n="inv_badge_transferred">Transferred</span></td>
+                                <td data-i18n="inv_v_help">Unlocked for both roles with bilingual searchable FAQs and persistent local supportTickets storage.</td>
+                            </tr>
+                            <tr>
+                                <td><code>/page/professor</code>, <code>/class-creation</code>, <code>/create-task</code></td>
+                                <td><code>Main_Prof.tsx</code>, <code>Class_Creation.tsx</code>, <code>CreateTask.tsx</code></td>
+                                <td data-i18n="inv_role_prof">Professor</td>
+                                <td><span class="status-badge-fixed" data-i18n="inv_badge_transferred">Transferred</span></td>
+                                <td data-i18n="inv_v_prof_core">Live cohort topic averages from SQLite, pure client-side QRCode.toDataURL generation (no external qrserver API), and SQLite-backed task/quiz assignment creation.</td>
+                            </tr>
+                            <tr>
+                                <td><code>/student-section</code>, <code>/teacher-student-detail/:username/:subject</code>, <code>/teacher-admin</code></td>
+                                <td><code>StudentScores.tsx</code>, <code>StudentDetail.tsx</code>, <code>ProfessorAdmin.tsx</code></td>
+                                <td data-i18n="inv_role_prof">Professor</td>
+                                <td><span class="status-badge-fixed" data-i18n="inv_badge_transferred">Transferred</span></td>
+                                <td data-i18n="inv_v_prof_roster">Zero fake celebrity names; live SQLite section rosters across grades 7–11, Recharts analytics from real student scores, and persistent attendance/grade edits.</td>
+                            </tr>
+                            <tr>
+                                <td><code>/professor-profile</code>, <code>/professor-chat</code>, <code>/professor-settings</code>, <code>/folder/:name</code></td>
+                                <td><code>ProfessorProfile.tsx</code>, <code>ProfessorChat.tsx</code>, <code>ProfessorSettings.tsx</code>, <code>Page.tsx</code></td>
+                                <td data-i18n="inv_role_prof">Professor</td>
+                                <td><span class="status-badge-fixed" data-i18n="inv_badge_transferred">Transferred</span></td>
+                                <td data-i18n="inv_v_prof_ext">Live professor_profile metadata, local mascot assets (zero placehold.co URLs), synced language/theme controls, and repaired /folder/Students &amp; /folder/Help routing.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <h3 class="inventory-group-title" data-i18n="inv_g2_title">2. Backend, AI, Real-Time Engines &amp; Explicit Security/Infra Exclusions</h3>
+                <section class="audit-table-wrap" tabindex="0" aria-labelledby="inv-sys-caption">
+                    <table class="audit-table">
+                        <caption id="inv-sys-caption" class="sr-only" data-i18n="inv_sys_caption">Inventory of simulated backend engines and explicitly excluded private/server components</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col" data-i18n="inv_th_subsystem">Subsystem / Original Path</th>
+                                <th scope="col" data-i18n="inv_th_orig_dep">Original Runtime Dependency</th>
+                                <th scope="col" data-i18n="inv_th_status">Disposition</th>
+                                <th scope="col" data-i18n="inv_th_reason">Static Adaptation or Exclusion Reason</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>backend/src/routes/auth.ts</code>, <code>institutions.ts</code>, <code>sections.ts</code></td>
+                                <td data-i18n="inv_s1_dep">Express + bcryptjs + HMAC JWT + MySQL</td>
+                                <td><span class="status-badge-adapted" data-i18n="inv_badge_adapted">Browser-Adapted</span></td>
+                                <td data-i18n="inv_s1_desc">Replaced by mockHttpInterceptor.ts + localDb.ts + 17-table SQLite WASM without shipping JWT signing secrets or password hashes.</td>
+                            </tr>
+                            <tr>
+                                <td><code>backend/src/routes/students.ts</code>, <code>subjects.ts</code>, <code>topics.ts</code>, <code>classes.ts</code>, <code>quizRoutes.ts</code>, <code>assignmentRoutes.ts</code>, <code>battleRoutes.ts</code></td>
+                                <td data-i18n="inv_s2_dep">Express REST + MySQL / openGauss</td>
+                                <td><span class="status-badge-adapted" data-i18n="inv_badge_adapted">Browser-Adapted</span></td>
+                                <td data-i18n="inv_s2_desc">Hydrated from arenai.sqlite (including topic_father_son_relation &amp; topic_resource) with two-way IndexedDB &amp; localStorage reconciliation.</td>
+                            </tr>
+                            <tr>
+                                <td><code>backend/src/routes/chatRoutes.ts</code>, <code>chatbotRoutes.ts</code> &amp; <code>ADMIN</code> seed</td>
+                                <td data-i18n="inv_s3_dep">MySQL chat tables &amp; ADMIN SQL seed</td>
+                                <td><span class="status-badge-adapted" data-i18n="inv_badge_adapted">Browser-Adapted</span></td>
+                                <td data-i18n="inv_s3_desc">Persisted in browser chatHistory / clanState; SQL ADMIN account (id_user: 1) mapped cleanly into professor role per App.tsx.</td>
+                            </tr>
+                            <tr>
+                                <td><code>backend/src/services/socketService.ts</code></td>
+                                <td data-i18n="inv_s4_dep">Socket.IO server (waitingQueue, activeGames, 2s heartbeat)</td>
+                                <td><span class="status-badge-adapted" data-i18n="inv_badge_adapted">Browser-Adapted</span></td>
+                                <td data-i18n="inv_s4_desc">Emulated client-side by StandaloneBattleSocket (1.2s match, 4.2–7.2s bot turns, 8s Sudden Death, speed/crit damage, and battle_minigame sync).</td>
+                            </tr>
+                            <tr>
+                                <td><code>backend/src/routes/ai.ts</code>, <code>config/prompts.ts</code></td>
+                                <td data-i18n="inv_s5_dep">Express + Vertex AI gemini-2.0-flash-lite-001</td>
+                                <td><span class="status-badge-adapted" data-i18n="inv_badge_adapted">Browser-Adapted</span></td>
+                                <td data-i18n="inv_s5_desc">Simulated via localAiEngine.ts + arenai-bridge.js reading live SQLite mastery telemetry and cognitive style, plus opt-in sessionStorage Ollama/Gemini connector.</td>
+                            </tr>
+                            <tr>
+                                <td><code>geminiService.ts</code>, <code>verify_gemini_creds.ts</code>, <code>debugGemini.ts</code></td>
+                                <td data-i18n="inv_e1_dep">GCP Vertex AI Service Account JSON</td>
+                                <td><span class="status-badge-excluded" data-i18n="inv_badge_excluded">Excluded — Security/Infra</span></td>
+                                <td data-i18n="inv_e1_desc">Requires private GOOGLE_APPLICATION_CREDENTIALS service account keys that must never be exposed in a public static repository.</td>
+                            </tr>
+                            <tr>
+                                <td><code>backend/.env</code>, <code>aren-ai/.env*</code>, <code>env.ts</code>, <code>db/pool.ts</code>, <code>middleware/auth.ts</code></td>
+                                <td data-i18n="inv_e2_dep">MySQL/openGauss TLS certs, DB credentials, Cloud Run URL</td>
+                                <td><span class="status-badge-excluded" data-i18n="inv_badge_excluded">Excluded — Security/Infra</span></td>
+                                <td data-i18n="inv_e2_desc">Private environment secrets, JWT_SECRET, database TLS sockets, and billable Cloud Run endpoints cannot run or be stored in static GitHub Pages.</td>
+                            </tr>
+                            <tr>
+                                <td><code>AI/ArenModel.py</code> &amp; <code>API/src/**/*.pyc</code></td>
+                                <td data-i18n="inv_e3_dep">Python runtime, local Ollama daemon (deepseek-r1:latest), compiled bytecode</td>
+                                <td><span class="status-badge-excluded" data-i18n="inv_badge_excluded">Excluded — Security/Infra</span></td>
+                                <td data-i18n="inv_e3_desc">Local Python daemon and orphaned .pyc binary bytecode cannot execute in browser; replaced by localAiEngine.ts + opt-in browser Ollama URL connector.</td>
+                            </tr>
+                            <tr>
+                                <td><code>aren-ai/android/</code>, <code>backend/Dockerfile</code>, <code>deploy.yml</code>, <code>cypress/</code>, <code>*backup/</code></td>
+                                <td data-i18n="inv_e4_dep">Android native project, Docker/Cloud Run CD, Cypress E2E, legacy backups</td>
+                                <td><span class="status-badge-excluded" data-i18n="inv_badge_excluded">Excluded — Security/Infra</span></td>
+                                <td data-i18n="inv_e4_desc">Non-portable native/cloud deployment artifacts and obsolete backup folders; replaced by static Vite build and Playwright + Axe CI verification.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+           PARTE 6: BASE DE DATOS RELACIONAL VIVA EN GIT (SQLITE WASM + INDEXEDDB)
            ===================================================================== -->
         <section class="sqlite-section" id="sqlite-workbench">
             <div class="container">
                 <div class="section-head">
-                    <span class="eyebrow" data-i18n="sql_eyebrow">05 // PERSISTENCE &amp; RELATIONAL ENGINE — SQLITE WASM (IN GIT)</span>
+                    <span class="eyebrow" data-i18n="sql_eyebrow">06 // PERSISTENCE &amp; RELATIONAL ENGINE — SQLITE WASM (IN GIT)</span>
                     <h2 data-i18n="sql_h2">Live Seeded Relational Database (arenai/data/arenai.sqlite)</h2>
                     <p data-i18n="sql_lead">
-                        Real 16-table SQLite database stored in Git and executed client-side via WebAssembly (sql.js), pre-populated with Costa Rican institutions, classrooms, sections, professors, students, curriculum prerequisites, scheduled classes, quizzes, assignments, and 1v1 Sudden Death battle history. Mutations persist in IndexedDB and sync automatically with Demo/dist.
+                        Real 17-table SQLite database stored in Git and executed client-side via WebAssembly (sql.js), pre-populated with Costa Rican institutions, classrooms, sections, professors, students, curriculum prerequisites, study resources (topic_resource), scheduled classes, quizzes, assignments, and 1v1 Sudden Death battle history. Mutations persist in IndexedDB and sync automatically with Demo/dist.
                     </p>
                 </div>
 
@@ -2298,8 +2711,8 @@ CREATE TABLE topic_father_son_relation (
                     <form class="sqlite-form-card" id="sqliteAddStudentForm">
                         <h3 data-i18n="sql_form_stu_h3">Simulate Live Registration (Student &rarr; SQLite &amp; Demo/dist)</h3>
                         <div class="sqlite-form-row">
-                            <label class="sqlite-field"><span data-i18n="sql_lbl_username">Username</span><input id="sqlNewUsername" type="text" required placeholder="ana_cr" autocomplete="off"></label>
-                            <label class="sqlite-field"><span data-i18n="sql_lbl_fullname">Full Name</span><input id="sqlNewName" type="text" required placeholder="Ana Jiménez" autocomplete="off"></label>
+                            <label class="sqlite-field"><span data-i18n="sql_lbl_username">Username</span><input id="sqlNewUsername" type="text" required placeholder="ana_cr" data-i18n-placeholder="sql_ph_username" autocomplete="off"></label>
+                            <label class="sqlite-field"><span data-i18n="sql_lbl_fullname">Full Name</span><input id="sqlNewName" type="text" required placeholder="Ana Jiménez" data-i18n-placeholder="sql_ph_fullname" autocomplete="off"></label>
                             <label class="sqlite-field"><span data-i18n="sql_lbl_section">Section</span>
                                 <select id="sqlNewSection">
                                     <option value="1">7-1</option>
@@ -2326,13 +2739,13 @@ CREATE TABLE topic_father_son_relation (
                         <div class="sqlite-form-row">
                             <label class="sqlite-field"><span data-i18n="sql_lbl_grade">Grade</span><input id="sqlNewGrade" type="text" required value="10"></label>
                             <label class="sqlite-field"><span data-i18n="sql_lbl_secnum">Section #</span><input id="sqlNewSecNum" type="text" required value="3"></label>
-                            <label class="sqlite-field"><span data-i18n="sql_lbl_room">Classroom Name</span><input id="sqlNewRoomName" type="text" required placeholder="Lab IA D-201"></label>
+                            <label class="sqlite-field"><span data-i18n="sql_lbl_room">Classroom Name</span><input id="sqlNewRoomName" type="text" required placeholder="Lab IA D-201" data-i18n-placeholder="sql_ph_room"></label>
                         </div>
                         <button type="submit" class="btn btn-arena btn-demo-tab" data-i18n="sql_btn_add_sec">Add Section &amp; Classroom</button>
                     </form>
                 </div>
 
-                <div class="sqlite-tabs" role="group" aria-label="Preset relational SQL queries">
+                <div class="sqlite-tabs" role="group" aria-label="Preset relational SQL queries" data-i18n-aria="sql_tabs_aria">
                     <button type="button" class="preset-btn active" data-sql-preset="classes" aria-pressed="true" data-i18n="sql_tab_classes">Classes &amp; Classrooms</button>
                     <button type="button" class="preset-btn" data-sql-preset="students" aria-pressed="false" data-i18n="sql_tab_students">Students &amp; Profiles</button>
                     <button type="button" class="preset-btn" data-sql-preset="professors" aria-pressed="false" data-i18n="sql_tab_profs">Professors</button>
@@ -2342,7 +2755,7 @@ CREATE TABLE topic_father_son_relation (
                 </div>
 
                 <div class="sqlite-console">
-                    <label for="sqliteQueryInput" class="sr-only">SQL SELECT Query</label>
+                    <label for="sqliteQueryInput" class="sr-only" data-i18n="sql_query_label">SQL SELECT Query</label>
                     <textarea id="sqliteQueryInput" spellcheck="false"></textarea>
                     <div class="sqlite-console-actions">
                         <button type="button" class="btn btn-noc btn-demo-tab" id="sqliteRunBtn" data-i18n="sql_btn_run">Run SELECT Query</button>
@@ -2350,28 +2763,28 @@ CREATE TABLE topic_father_son_relation (
                     </div>
                 </div>
 
-                <div class="sqlite-table-wrap" tabindex="0">
+                <section class="sqlite-table-wrap" tabindex="0" aria-labelledby="sqlite-table-caption">
                     <table class="sqlite-table">
-                        <caption class="sr-only">ArenAI SQLite query output</caption>
+                        <caption id="sqlite-table-caption" class="sr-only" data-i18n="sql_table_caption">ArenAI SQLite query output</caption>
                         <thead id="sqliteResultHead"></thead>
                         <tbody id="sqliteResultBody"></tbody>
                     </table>
-                </div>
+                </section>
             </div>
         </section>
 
         <!-- =====================================================================
-           PARTE 5: ARENA RETRO PIXEL-ART Y ACTIVOS ORIGINALES (/arenai/img/)
+           PARTE 7: ARENA RETRO PIXEL-ART Y ACTIVOS ORIGINALES (/arenai/img/)
            ===================================================================== -->
         <section class="arenai-original-zone" id="original-arena">
             <div class="container">
                 <div class="arena-Identity-header">
                     <div class="capy-avatar-showcase">
-                        <img src="./img/Capy_pfp.png" alt="Avatar Original ArenAI" width="84" height="84">
+                        <img src="./img/Capy_pfp.png" alt="Original ArenAI Avatar" width="84" height="84">
                         <div>
-                            <h2 class="pixel-title">ARENAI // CAPYBARA SOCRATIC BATTLE ARENA &amp; ASSETS</h2>
+                            <h2 class="pixel-title" data-i18n="arena_title">ARENAI // CAPYBARA SOCRATIC BATTLE ARENA &amp; ASSETS</h2>
                             <p class="arena-subtitle">
-                                Demostración interactiva de los sprites pixel-art originales (<code>/arenai/img/</code>), banda sonora (<code>battlesong.mp3</code>) y deducción socrática en combate.
+                                <span data-i18n="arena_sub_1">Interactive demonstration of the original pixel-art sprites (</span><code>/arenai/img/</code><span data-i18n="arena_sub_2">), soundtrack (</span><code>battlesong.mp3</code><span data-i18n="arena_sub_3">), and Socratic deduction in combat.</span>
                             </p>
                         </div>
                     </div>
@@ -2380,13 +2793,13 @@ CREATE TABLE topic_father_son_relation (
 
                 <div class="retro-battle-frame">
                     <div class="retro-topbar">
-                        <span>SOCKET ROOM: #MEP-SEC-101 • SUDDEN DEATH: 8.0s • HEARTBEAT: 2000ms</span>
+                        <span data-i18n="arena_topbar">SOCKET ROOM: #MEP-SEC-101 • SUDDEN DEATH: 8.0s • HEARTBEAT: 2000ms</span>
                         <button type="button" class="retro-audio-btn" id="audioBtn" aria-pressed="false">
                             <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
                                 <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
                             </svg>
-                            <span id="audioBtnLabel">ESCUCHAR TEMA ORIGINAL (battlesong.mp3)</span>
+                            <span id="audioBtnLabel" data-i18n="arena_audio_play">PLAY ORIGINAL THEME (battlesong.mp3)</span>
                         </button>
                         <audio id="arenaAudio" src="./img/battlesong.mp3" loop preload="none"></audio>
                     </div>
@@ -2395,59 +2808,59 @@ CREATE TABLE topic_father_son_relation (
                         <div class="battle-row top">
                             <div class="retro-stat-box">
                                 <div class="retro-stat-header">
-                                    <span>RIVAL 1V1 (CAPY-BOT)</span>
-                                    <span>SUDDEN DEATH</span>
+                                    <span data-i18n="arena_boss_name">1V1 RIVAL (CAPY-BOT)</span>
+                                    <span data-i18n="arena_boss_tag">SUDDEN DEATH</span>
                                 </div>
                                 <div class="retro-hp-container">
                                     <div class="retro-hp-fill retro-hp-fill--boss" id="bossHpBar"></div>
                                 </div>
-                                <div class="retro-telemetry-meta" id="bossMeta">
-                                    HP: 85/100 | Delta Velocidad: +420ms | Estado: Esperando turno
+                                <div class="retro-telemetry-meta" id="bossMeta" data-i18n="arena_boss_meta_init">
+                                    HP: 85/100 | Speed Delta: +420ms | State: Awaiting turn
                                 </div>
                             </div>
 
                             <div class="pixel-sprite-platform">
-                                <img src="./img/battle_sprite_front_capybara.png" alt="Sprite Frontal Original Capybara" width="135" height="135">
+                                <img src="./img/battle_sprite_front_capybara.png" alt="Original Front Capybara Sprite" width="135" height="135">
                             </div>
                         </div>
 
                         <div class="battle-row bottom">
                             <div class="retro-stat-box">
                                 <div class="retro-stat-header">
-                                    <span>ESTUDIANTE (LEO)</span>
-                                    <span>RACHA: 4</span>
+                                    <span data-i18n="arena_stu_name">STUDENT (LEO)</span>
+                                    <span data-i18n="arena_stu_streak">STREAK: 4</span>
                                 </div>
                                 <div class="retro-hp-container">
                                     <div class="retro-hp-fill retro-hp-fill--player"></div>
                                 </div>
-                                <div class="retro-telemetry-meta" id="studentVectorMeta">
-                                    Perfil: Visual/Lógico (&ge;25%) | Dominio Tema: 88% (RGB Teal)
+                                <div class="retro-telemetry-meta" id="studentVectorMeta" data-i18n="arena_stu_meta_init">
+                                    Profile: Visual/Logical (&ge;25%) | Topic Mastery: 88% (RGB Teal)
                                 </div>
                             </div>
 
                             <div class="pixel-sprite-platform">
-                                <img src="./img/battle_sprite_back_capybara.png" alt="Sprite Espalda Original Capybara" width="135" height="135">
+                                <img src="./img/battle_sprite_back_capybara.png" alt="Original Back Capybara Sprite" width="135" height="135">
                             </div>
                         </div>
                     </div>
 
                     <div class="retro-dialog-box">
                         <div class="dialog-text" id="dialogConsole">
-                            <strong>[TUTOR SOCRÁTICO — GEMINI 2.0 FLASH / DEEPSEEK-R1]:</strong><br>
-                            "Tu oponente acaba de responder y activó la barra de Sudden Death de 8 segundos. Pista Socrática: si dos jugadores envían <code>submit_answer</code> casi al mismo instante, ¿cómo calcula <code>socketService.ts</code> quién recibe daño normal (5–8% HP) o golpe crítico (25–30% HP)?"
+                            <strong data-i18n="arena_dialog_hdr">[SOCRATIC TUTOR — gemini-2.0-flash-lite-001 / deepseek-r1:latest]:</strong><br>
+                            <span data-i18n="arena_dialog_p1">"Your opponent just answered and triggered the 8-second Sudden Death bar. Socratic hint: if two players emit </span><code>submit_answer</code><span data-i18n="arena_dialog_p2"> nearly simultaneously, how does </span><code>socketService.ts</code><span data-i18n="arena_dialog_p3"> calculate who receives speed damage (12–15% HP) or a critical strike (25–35% HP)?"</span>
                         </div>
                         <div class="dialog-actions">
                             <button type="button" class="retro-choice-btn" id="choiceCorrectBtn">
                                 <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <polyline points="9 18 15 12 9 6" />
                                 </svg>
-                                <span>1. Evaluando el delta en milisegundos desde roundStartTime y aplicando 25–30% HP crítico si el rival falla.</span>
+                                <span data-i18n="arena_choice_1">1. By evaluating the millisecond delta since roundStartTime and applying a 25–35% HP critical strike when the rival misses.</span>
                             </button>
                             <button type="button" class="retro-choice-btn" id="choiceWrongBtn">
                                 <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <polyline points="9 18 15 12 9 6" />
                                 </svg>
-                                <span>2. Reiniciando la base de datos MySQL en cada pregunta sin usar timestamps.</span>
+                                <span data-i18n="arena_choice_2">2. By restarting the MySQL database on every question without recording timestamps.</span>
                             </button>
                         </div>
                     </div>
@@ -2457,22 +2870,22 @@ CREATE TABLE topic_father_son_relation (
                     <div class="asset-box">
                         <img src="./img/Capy_pfp.png" alt="Capy_pfp.png" width="85" height="85" loading="lazy">
                         <code>/arenai/img/Capy_pfp.png</code>
-                        <span>Avatar competitivo principal</span>
+                        <span data-i18n="asset_1">Primary competitive avatar</span>
                     </div>
                     <div class="asset-box">
                         <img src="./img/battle_sprite_front_capybara.png" alt="battle_sprite_front_capybara.png" width="85" height="85" loading="lazy">
                         <code>battle_sprite_front_capybara.png</code>
-                        <span>Sprite frontal pixel-art nativo</span>
+                        <span data-i18n="asset_2">Native pixel-art front sprite</span>
                     </div>
                     <div class="asset-box">
                         <img src="./img/battle_sprite_back_capybara.png" alt="battle_sprite_back_capybara.png" width="85" height="85" loading="lazy">
                         <code>battle_sprite_back_capybara.png</code>
-                        <span>Sprite de jugador en perspectiva</span>
+                        <span data-i18n="asset_3">Perspective player sprite</span>
                     </div>
                     <div class="asset-box">
                         <img src="./img/Capybara profile picture.png" alt="Capybara profile picture.png" width="85" height="85" loading="lazy">
                         <code>Capybara profile picture.png</code>
-                        <span>Arte de perfil + battlesong.mp3</span>
+                        <span data-i18n="asset_4">Profile art + battlesong.mp3</span>
                     </div>
                 </div>
             </div>
@@ -2489,10 +2902,10 @@ CREATE TABLE topic_father_son_relation (
                 Global Semifinalist at Huawei ICT Innovation Competition (10th Ed.) • Demonstrated before the Ministry of Public Education (MEP) of Costa Rica
             </p>
             <p class="footer-stack">
-                REACT 19 • IONIC 8 • CAPACITOR 7 • NODE.JS + EXPRESS • SOCKET.IO • VERTEX AI (GEMINI 2.0 FLASH) • OLLAMA (DEEPSEEK-R1) • MYSQL 8 / OPENGAUSS
+                REACT 19 • IONIC 8 • CAPACITOR 7 • NODE.JS + EXPRESS • SOCKET.IO • VERTEX AI (gemini-2.0-flash-lite-001) • OLLAMA (deepseek-r1:latest) • MYSQL 8 / OPENGAUSS • 17-TABLE SQLITE WASM
             </p>
-            <nav class="footer-nav" aria-label="Navegación de retorno">
-                <a href="../index.html" class="btn btn-noc" aria-label="Back to Main Portfolio">
+            <nav class="footer-nav" aria-label="Return navigation" data-i18n-aria="footer_nav_aria">
+                <a href="../index.html" class="btn btn-noc" aria-label="Back to Main Portfolio" data-i18n-aria="footer_back_aria">
                     <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M19 12H5M12 19l-7-7 7-7" />
                     </svg>
@@ -2523,51 +2936,261 @@ CREATE TABLE topic_father_son_relation (
                 en: {
                     page_title: 'ArenAI — Adaptive EdTech Platform & Technical Audit',
                     skip_link: 'Skip to main content',
+                    nav_aria: 'ArenAI Navigation',
                     brand_sub: '| Adaptive EdTech Platform & Technical Audit',
                     brand_sr: ' (Back to main portfolio)',
                     nav_arch: '1. Architecture & Stack',
                     nav_demo: '2. Interactive App (Demo/dist)',
                     nav_eng: '3. Engineering & Key Features',
                     nav_audit: '4. Cloud Run → Standalone Audit',
-                    nav_sqlite: '5. Live SQLite DB',
-                    nav_arena: '6. Pixel-Art Arena',
+                    nav_inventory: '5. Full Transfer Inventory',
+                    nav_sqlite: '6. Live SQLite DB',
+                    nav_arena: '7. Pixel-Art Arena',
                     lang_toggle_sr: 'Switch language: ',
                     theme_toggle_sr: 'Switch color theme: ',
                     theme_light: 'Light',
                     theme_dark: 'Dark',
                     nav_open_full: 'Open Fullscreen App',
                     nav_back: 'Main Portfolio',
+                    nav_back_aria: 'Main Portfolio — Back to Leonardo Escobar portfolio',
+                    breadcrumb_aria: 'Breadcrumb',
+                    breadcrumb_home: 'Portfolio',
+                    breadcrumb_current: 'ArenAI Technical Audit',
+                    telemetry_status: 'ARENAI STANDALONE BUILD // STATUS: 100% SELF-CONTAINED ON GITHUB PAGES (ZERO CLOUD RUN DEPENDENCY)',
+                    telemetry_stack: 'REACT 19 • IONIC 8 • CAPACITOR 7 • SOCKET.IO 1V1 SUDDEN DEATH • VERTEX AI gemini-2.0-flash-lite-001 + OLLAMA deepseek-r1:latest',
                     hero_tag: 'HUAWEI ICT INNOVATION SEMIFINALIST (10TH ED.) • END-TO-END AUDITED',
                     hero_h1: 'ArenAI — Adaptive EdTech Platform with Socratic AI Tutoring & Real-Time Gamification',
                     hero_lead: 'Multi-platform educational ecosystem that transforms passive study into interactive learning via cognitive-profile-adapted LLM tutors, real-time 1v1 Sudden Death battles, and topic-level analytics for educators.',
                     hero_cta_demo: 'Try Embedded Interactive Demo',
                     hero_cta_native: 'Launch Native Build (/Demo/dist)',
                     hero_cta_audit: 'View Phase 1–3 Audit',
+                    rack_title: 'SYSTEM_AUDIT // ARENAI_FULLSTACK_SPEC.CONF',
+                    rack_status: '[VERIFIED]',
+                    rack_l1_k: 'Frontend SPA & Mobile',
+                    rack_l1_v: 'React 19 + Ionic 8 + Capacitor 7 + Vite',
+                    rack_l2_k: 'Global Reactive Contexts',
+                    rack_l2_v: 'ThemeProvider (7 Palettes) • AvatarProvider • SoundProvider',
+                    rack_l3_k: 'Original Backend',
+                    rack_l3_v: 'Node.js + Express + TypeScript (Cloud Run)',
+                    rack_l4_k: 'AI Orchestration',
+                    rack_l4_v: 'Vertex AI (gemini-2.0-flash-lite-001) + Ollama (deepseek-r1:latest)',
+                    rack_l5_k: 'Multiplayer Engine',
+                    rack_l5_v: 'Socket.IO 1v1 • Sudden Death (8s) • Heartbeat (2s)',
+                    rack_l6_k: 'Security & Schemas',
+                    rack_l6_v: 'Stateless JWT + bcryptjs + Zod Validation',
+                    rack_l7_k: 'Relational Model',
+                    rack_l7_v: 'MySQL 8 / openGauss TLS (18+ Normalized Entities)',
+                    rack_l8_k: 'Static Demo Mode',
+                    rack_l8_v: '17-Table SQLite WASM + localAiEngine.ts + StandaloneBattleSocket',
+                    bento_aria: 'Audited Technology Stack',
+                    bento_eyebrow: '01 // EXACT TECHNOLOGY STACK (PHASE 1 — REPOSITORY AUDIT)',
+                    bento_h2: 'Hybrid Multi-Role Client-Server Architecture',
+                    bento_lead: 'Verified inventory of libraries, real-time engines, AI providers, and quality assurance tools composing the ArenAI ecosystem.',
+                    bento_c1_h3: 'Frontend & Mobile',
+                    bento_c1_p1: 'SPA and hybrid mobile app with role-protected routing (',
+                    bento_c1_p2: ') in ',
+                    bento_c2_h3: 'UI, Motion & Data Viz',
+                    bento_c2_p1: '7 dynamic palettes, continuous RGB',
+                    bento_c2_p2: ' chromatic interpolation, reactive audio, and QR enrollment.',
+                    bento_c3_h3: 'Backend & Real-Time',
+                    bento_c3_p1: 'RESTful API and synchronous duel server with ',
+                    bento_c3_p2: ' matchmaking queues, ',
+                    bento_c3_p3: ' rooms, and strict schema validation.',
+                    bento_c4_h3: 'AI & Cloud Architecture',
+                    bento_c4_p: 'Dynamic System Prompts tailored by cognitive profile and role, backed by an 18+ entity normalized relational schema over TLS.',
+                    bento_c5_h3: 'Testing & QA',
+                    bento_c5_p: 'Component unit tests, student/educator E2E onboarding flows, battle engine verification, and portfolio Playwright + Axe gates.',
+                    vp_group_aria: 'Viewport size selector',
                     vp_mobile: 'Mobile (430px)',
                     vp_tablet: 'Tablet (860px)',
                     vp_desktop: 'Full (100%)',
                     vp_new_tab: 'Open Tab',
+                    presets_group_aria: 'Quick role and subsystem launchers',
                     presets_label: 'DIRECT LAUNCH:',
                     preset_login: 'Manual Login',
                     preset_student: 'Student (leo)',
                     preset_battle: '1v1 Sudden Death',
                     preset_chat: 'Socratic AI Tutor',
                     preset_quiz: 'Onboarding + Quiz (nuevo)',
+                    preset_shop: 'Avatar Shop',
+                    preset_clan: 'Cohort Clan',
+                    preset_leaderboard: 'Leaderboard',
+                    preset_achievements: 'Achievements',
+                    preset_subject: 'Subject Detail (Math)',
                     preset_prof: 'Professor Hub',
                     preset_qr: 'Create Section & QR',
                     preset_prof_ai: 'Professor AI Assistant',
+                    preset_teacher_admin: 'Roster & Attendance',
+                    preset_student_scores: 'Student Scores',
+                    preset_create_task: 'Assign Task / Quiz',
+                    cred1_title: 'Student with Progress',
+                    cred1_p1: 'Dashboard with RGB',
+                    cred1_p2: ' interpolation, reactive mascot, Socratic Tutor, Shop, Clan, and 1v1 Arena.',
+                    cred2_title: 'New Student (Onboarding)',
+                    cred2_p1: 'Triggers the 7-palette theme modal and redirects to ',
+                    cred2_p2: ' (≥ 25% threshold).',
+                    cred3_title: 'Educator & Analytics',
+                    cred3_p1: 'Topic analytics, QR section generator (',
+                    cred3_p2: '), roster admin, and curriculum AI assistant.',
+                    cred4_title: 'Dynamic Auto-Provisioning',
+                    cred4_user: 'any_username',
+                    cred4_pass: 'any_password',
+                    cred4_p1: 'If username contains ',
+                    cred4_or: 'or',
+                    cred4_p2: ' creates educator role; if it contains ',
+                    cred4_p3: 'activates ',
+                    demo_iframe_title: 'ArenAI Standalone Interactive App (React 19 + Ionic 8)',
                     demo_eyebrow: '02 // IN-BROWSER EXECUTION — STANDALONE BUILD (REACT 19 + IONIC 8)',
                     demo_h2: 'ArenAI Interactive Simulator (/arenai/Demo/dist/)',
                     demo_lead: 'Interact directly with the compiled ArenAI application with zero external dependencies. Sign in manually or use the Role & Subsystem Quick Launchers to inject a session into localStorage and jump straight to the module you want to inspect.',
                     eng_eyebrow: '03 // KEY FEATURES — ENGINEERING HIGHLIGHTS (PHASE 1.4 AUDIT)',
                     eng_h2: 'Internal Engineering: How Each Subsystem Actually Works',
                     eng_lead: 'Technical analysis of the five engineering pillars verified in the ArenAI source code: WebSocket race-condition resolution, pedagogical prompt engineering, algorithmic psychometrics, domain/QR onboarding, and reactive color interpolation.',
+                    spec1_h3: '1. Synchronous Battle Engine with Race-Condition Resolution',
+                    spec1_p1: 'Implements a WebSocket-driven state machine for real-time 1v1 academic duels with matchmaking queues (',
+                    spec1_p2: ') and active room tracking (',
+                    spec1_b1_t: '8-Second Sudden Death Bar:',
+                    spec1_b1_p1: 'When the first player answers a question, it emits ',
+                    spec1_b1_p2: ', triggering an unforgiving 8-second timer for the opponent.',
+                    spec1_b2_t: 'Millisecond Delta Damage Calculation:',
+                    spec1_b2_p1: 'Evaluates elapsed time deltas (',
+                    spec1_b2_p2: ') and accuracy to apply speed hits (',
+                    spec1_b2_p3: ') or critical strikes (',
+                    spec1_b2_p4: ' on rival miss).',
+                    spec1_b3_t: '2s Heartbeat & Fault Tolerance:',
+                    spec1_b3_p1: 'Monitors abrupt disconnects, awarding automatic forfeit victory and updating streaks (',
+                    spec2_h3: '2. Contextual Prompt Engineering & Adaptive Socratic Tutoring',
+                    spec2_p1: 'Instead of a generic chat wrapper, the system dynamically builds pedagogical context connected to ',
+                    spec2_p2: 'and',
+                    spec2_b1_t: 'Multidimensional Context Injection:',
+                    spec2_b1_p1: 'Combines user role (guided Socratic Method for students vs. Curriculum Planning Assistant for educators), diagnosed cognitive style (',
+                    style_logical: 'Logical',
+                    style_kinesthetic: 'Kinesthetic',
+                    style_meaningful: 'Meaningful',
+                    spec2_b1_p2: '), active topics, and mascot persona (',
+                    spec2_b2_t: 'Anti-Spoiler Pedagogical Guardrail:',
+                    spec2_b2_p: 'Prohibits revealing direct answers to students, guiding them via inductive questions.',
+                    spec2_b3_t: 'Async Typewriter Engine:',
+                    spec2_b3_p: 'Streams character-by-character output with Markdown support and zero UI blocking.',
+                    spec3_h3: '3. Cognitive Profiling & Algorithmic Onboarding',
+                    spec3_h3_b: 'Domain/QR',
+                    spec3_p: 'First-login psychometric personalization combined with automated institutional provisioning.',
+                    spec3_b1_t: 'Cognitive Affinity Vectors (≥ 25%):',
+                    spec3_b1_p1: 'Multilingual psychometric quiz (ES/EN/ZH) weighting answers across affinity vectors (',
+                    spec3_b1_p2: '), resolving dominant styles at ≥ 25% significance and persisting them for the AI tutor.',
+                    spec3_b2_t: 'Domain-Based Institutional Detection:',
+                    spec3_b2_p1: 'Email domain parsing (',
+                    spec3_b2_p2: ') with institution autofill and security lock in ',
+                    spec3_b3_t: 'Instant QR Enrollment:',
+                    spec3_b3_p1: 'Client-side vector/DataURL QR generation in ',
+                    spec3_b3_p2: 'to enroll students into sections via ',
+                    spec4_h3: '4. Reactive Design System, Chromatic Interpolation & 18+ Entity Relational Model',
+                    spec4_p1: 'Reactive visual architecture backed by a normalized relational schema on ',
+                    spec4_p2: 'MySQL 8 / openGauss with TLS',
+                    spec4_b1_t: '7 Hot-Swappable Palettes + RGB_Red → RGB_Teal Interpolation:',
+                    spec4_b1_p1: 'switches across 7 complete themes while ',
+                    spec4_b1_p2: 'continuously interpolates topic card color based on mastery percentage.',
+                    spec4_b2_t: 'Stochastic Sprite Engine (AnimatedMascot.tsx):',
+                    spec4_b2_p1: 'Randomized blink cycles every ',
+                    spec4_b2_p2: 'and tactile/hover feedback synchronized with ',
+                    spec4_b3_t: '18+ Entities & Curriculum Prerequisites:',
+                    spec4_b3_p1: 'Flow ',
+                    spec4_b3_p2: 'with hierarchical ',
+                    spec4_b3_p3: 'and ',
+                    spec4_b3_p4: 'study links.',
                     audit_eyebrow: '04 // CLOUD RUN DEPENDENCY AUDIT & STANDALONE ARCHITECTURE (PHASES 2 & 3)',
                     audit_h2: 'From Google Cloud Run to 100% Standalone Execution on GitHub Pages',
                     audit_lead: 'To guarantee perpetual availability on the static portfolio without depending on the billable Cloud Run backend, all frontend HTTP/WebSocket calls were audited and replaced by a transparent local interception and inference layer inside /arenai/Demo/dist/.',
-                    sql_eyebrow: '05 // PERSISTENCE & RELATIONAL ENGINE — SQLITE WASM (IN GIT)',
+                    audit_caption: 'Audit of original Cloud Run dependencies and their standalone replacement in /arenai/Demo/dist/',
+                    audit_th_layer: 'Audited File / Layer',
+                    audit_th_dep: 'Original Dependency Detected',
+                    audit_th_contract: 'Contract / Endpoint',
+                    audit_th_sol: 'Standalone Solution in',
+                    audit_th_status: 'Status',
+                    audit_r1_c: 'Central resolver',
+                    audit_r1_s1: 'Intercepted client-side by',
+                    audit_r1_s2: 'before leaving the browser; zero external traffic.',
+                    audit_r2_d: 'REST Auth & Onboarding against Cloud Run + MySQL',
+                    audit_r2_s1: 'Resolved by',
+                    audit_r2_s2: 'in',
+                    audit_r2_s3: 'hydrated from 20+ SQLite WASM accounts plus dynamic registration.',
+                    audit_r3_d: 'QR section creation & enrollment',
+                    audit_r3_s1: 'Alphanumeric join code generation + pure client-side',
+                    audit_r3_s2: '(zero external QR API) and persistent enrollment in',
+                    audit_r4_s1: 'Engine',
+                    audit_r4_s2: 'reading live SQLite telemetry, cognitive style, and role (plus optional opt-in Ollama/Gemini connector).',
+                    audit_r5_d: 'Client',
+                    audit_r5_d2: 'to Cloud Run',
+                    audit_r5_s1: 'Class',
+                    audit_r5_s2: 'emulating 1.2s matchmaking, 4.2–7.2s rival bot turns, 8s Sudden Death bar, and SQLite',
+                    audit_r5_s3: 'recording.',
+                    audit_r6_c: 'Routes',
+                    audit_r6_s1: 'Migrated to',
+                    audit_r6_s2: 'and relative',
+                    audit_r6_s3: 'asset paths for subpath-safe GitHub Pages reloads.',
+                    badge_autonomous: 'AUTONOMOUS',
+                    inv_eyebrow: '05 // SOURCE-TO-PORTFOLIO TRANSFER INVENTORY & DISPOSITION',
+                    inv_h2: 'Complete Audit of Transferred Pages, Adapted Engines & Security Exclusions',
+                    inv_lead: 'Every page, user role, backend route, WebSocket service, and infrastructure file in the original ArenAI repository is accounted for below: natively routed in Demo/dist/, adapted for static browser execution, or explicitly excluded due to private credentials or non-portable server runtimes.',
+                    inv_sum_stu: 'Student Views (+ /shop & /clan routed, /help & /join/:code shared)',
+                    inv_sum_prof: 'Professor Views (including /professor-settings & fixed /folder/*)',
+                    inv_sum_auth: 'Auth & Onboarding Views (/login, /Register, /register-student, /join)',
+                    inv_sum_sys: 'Browser-Adapted Engines / Security & Infra Exclusions',
+                    inv_g1_title: '1. Frontend Views & Role Routes (Student, Professor, Auth & Shared)',
+                    inv_views_caption: 'Inventory of transferred frontend routes and components in Demo/dist/',
+                    inv_th_route: 'Route / Module',
+                    inv_th_source: 'Source File',
+                    inv_th_role: 'Role',
+                    inv_th_status: 'Disposition',
+                    inv_th_notes: 'Browser Implementation Notes',
+                    inv_role_auth: 'Public / Auth (4)',
+                    inv_role_stu: 'Student',
+                    inv_role_stu_all: 'Student / All',
+                    inv_role_stu_new: 'Student (Newly Routed)',
+                    inv_role_both: 'Student & Professor',
+                    inv_role_prof: 'Professor',
+                    inv_badge_transferred: 'Transferred',
+                    inv_badge_adapted: 'Browser-Adapted',
+                    inv_badge_excluded: 'Excluded — Security/Infra',
+                    inv_v_auth_desc: 'Supports 20+ seeded SQLite accounts, MEP/university domain auto-lock, dynamic registration persisted to SQLite/localStorage, and alphanumeric QR section join codes.',
+                    inv_v_stu_main: 'Hydrates all 4 subjects (Math, Science, Social Studies, Spanish) on arenai-db-hydrated, drives RGB mastery interpolation, and binds CalendarSelector to class_session.',
+                    inv_v_pquiz: '15-question psychometric weighting (≥ 25% threshold), ThemeSelectionModal on first_login, and two-way persistence of learningStyle into student_profile.',
+                    inv_v_chat: 'Bilingual EN/ES Socratic tutor synced with active i18n language, learningStyle, mascot persona, SQLite telemetry, and persistent per-subject chatHistory.',
+                    inv_v_quiz: 'Merges bilingual QuizQuestionBanks with SQLite quiz_question rows + Socratic hints; records completion accuracy and XP into studentProgressMap.',
+                    inv_v_battle: '1v1 Sudden Death duels with SQLite friend roster lookup, verified local mascot sprites (zero 404s), bilingual questions, and battle_minigame history recording.',
+                    inv_v_subject: 'Displays topic mastery cards, topic_father_son_relation prerequisite graph, formulas, and in-app study resources from the SQLite topic_resource table.',
+                    inv_v_stu_meta: 'Live SQLite stats, mascot equip sync (Capybara/Sloth), dynamic achievement unlocks, real cohort leaderboard (no mock names), and synced EN/ES + theme settings.',
+                    inv_v_shop_clan: 'Wrapped in Ionic <IonPage> + <StudentHeader>, wired into App.tsx and StudentSidebar, with persisted gold/gems shopState, SQLite clan roster, and clan chat.',
+                    inv_v_help: 'Unlocked for both roles with bilingual searchable FAQs and persistent local supportTickets storage.',
+                    inv_v_prof_core: 'Live cohort topic averages from SQLite, pure client-side QRCode.toDataURL generation (no external qrserver API), and SQLite-backed task/quiz assignment creation.',
+                    inv_v_prof_roster: 'Zero fake celebrity names; live SQLite section rosters across grades 7–11, Recharts analytics from real student scores, and persistent attendance/grade edits.',
+                    inv_v_prof_ext: 'Live professor_profile metadata, local mascot assets (zero placehold.co URLs), synced language/theme controls, and repaired /folder/Students & /folder/Help routing.',
+                    inv_g2_title: '2. Backend, AI, Real-Time Engines & Explicit Security/Infra Exclusions',
+                    inv_sys_caption: 'Inventory of simulated backend engines and explicitly excluded private/server components',
+                    inv_th_subsystem: 'Subsystem / Original Path',
+                    inv_th_orig_dep: 'Original Runtime Dependency',
+                    inv_th_reason: 'Static Adaptation or Exclusion Reason',
+                    inv_s1_dep: 'Express + bcryptjs + HMAC JWT + MySQL',
+                    inv_s1_desc: 'Replaced by mockHttpInterceptor.ts + localDb.ts + 17-table SQLite WASM without shipping JWT signing secrets or password hashes.',
+                    inv_s2_dep: 'Express REST + MySQL / openGauss',
+                    inv_s2_desc: 'Hydrated from arenai.sqlite (including topic_father_son_relation & topic_resource) with two-way IndexedDB & localStorage reconciliation.',
+                    inv_s3_dep: 'MySQL chat tables & ADMIN SQL seed',
+                    inv_s3_desc: 'Persisted in browser chatHistory / clanState; SQL ADMIN account (id_user: 1) mapped cleanly into professor role per App.tsx.',
+                    inv_s4_dep: 'Socket.IO server (waitingQueue, activeGames, 2s heartbeat)',
+                    inv_s4_desc: 'Emulated client-side by StandaloneBattleSocket (1.2s match, 4.2–7.2s bot turns, 8s Sudden Death, speed/crit damage, and battle_minigame sync).',
+                    inv_s5_dep: 'Express + Vertex AI gemini-2.0-flash-lite-001',
+                    inv_s5_desc: 'Simulated via localAiEngine.ts + arenai-bridge.js reading live SQLite mastery telemetry and cognitive style, plus opt-in sessionStorage Ollama/Gemini connector.',
+                    inv_e1_dep: 'GCP Vertex AI Service Account JSON',
+                    inv_e1_desc: 'Requires private GOOGLE_APPLICATION_CREDENTIALS service account keys that must never be exposed in a public static repository.',
+                    inv_e2_dep: 'MySQL/openGauss TLS certs, DB credentials, Cloud Run URL',
+                    inv_e2_desc: 'Private environment secrets, JWT_SECRET, database TLS sockets, and billable Cloud Run endpoints cannot run or be stored in static GitHub Pages.',
+                    inv_e3_dep: 'Python runtime, local Ollama daemon (deepseek-r1:latest), compiled bytecode',
+                    inv_e3_desc: 'Local Python daemon and orphaned .pyc binary bytecode cannot execute in browser; replaced by localAiEngine.ts + opt-in browser Ollama URL connector.',
+                    inv_e4_dep: 'Android native project, Docker/Cloud Run CD, Cypress E2E, legacy backups',
+                    inv_e4_desc: 'Non-portable native/cloud deployment artifacts and obsolete backup folders; replaced by static Vite build and Playwright + Axe CI verification.',
+                    sql_eyebrow: '06 // PERSISTENCE & RELATIONAL ENGINE — SQLITE WASM (IN GIT)',
                     sql_h2: 'Live Seeded Relational Database (arenai/data/arenai.sqlite)',
-                    sql_lead: 'Real 16-table SQLite database stored in Git and executed client-side via WebAssembly (sql.js), pre-populated with Costa Rican institutions, classrooms, sections, professors, students, curriculum prerequisites, scheduled classes, quizzes, assignments, and 1v1 Sudden Death battle history. Mutations persist in IndexedDB and sync automatically with Demo/dist.',
+                    sql_lead: 'Real 17-table SQLite database stored in Git and executed client-side via WebAssembly (sql.js), pre-populated with Costa Rican institutions, classrooms, sections, professors, students, curriculum prerequisites, study resources (topic_resource), scheduled classes, quizzes, assignments, and 1v1 Sudden Death battle history. Mutations persist in IndexedDB and sync automatically with Demo/dist.',
                     sql_kpi_inst: 'Institutions',
                     sql_kpi_rooms: 'Classrooms',
                     sql_kpi_sec: 'Sections',
@@ -2583,20 +3206,62 @@ CREATE TABLE topic_father_son_relation (
                     sql_lbl_section: 'Section',
                     sql_lbl_style: 'Cognitive Style',
                     sql_btn_add_stu: 'Add Student to SQLite',
+                    sql_ph_username: 'ana_cr',
+                    sql_ph_fullname: 'Ana Jiménez',
+                    sql_ph_room: 'AI Lab D-201',
                     sql_form_sec_h3: 'Create New Classroom, Section & Class Session',
                     sql_lbl_grade: 'Grade',
                     sql_lbl_secnum: 'Section #',
                     sql_lbl_room: 'Classroom Name',
                     sql_btn_add_sec: 'Add Section & Classroom',
+                    sql_tabs_aria: 'Preset relational SQL queries',
                     sql_tab_classes: 'Classes & Classrooms',
                     sql_tab_students: 'Students & Profiles',
                     sql_tab_profs: 'Professors',
                     sql_tab_curriculum: 'Subjects, Topics & Prerequisites',
                     sql_tab_quizzes: 'Assignments & Progress',
                     sql_tab_battles: '1v1 Sudden Death Battles',
+                    sql_query_label: 'SQL SELECT Query',
                     sql_btn_run: 'Run SELECT Query',
+                    sql_table_caption: 'ArenAI SQLite query output',
+                    arena_title: 'ARENAI // CAPYBARA SOCRATIC BATTLE ARENA & ASSETS',
+                    arena_sub_1: 'Interactive demonstration of the original pixel-art sprites (',
+                    arena_sub_2: '), soundtrack (',
+                    arena_sub_3: '), and Socratic deduction in combat.',
+                    arena_topbar: 'SOCKET ROOM: #MEP-SEC-101 • SUDDEN DEATH: 8.0s • HEARTBEAT: 2000ms',
+                    arena_audio_play: 'PLAY ORIGINAL THEME (battlesong.mp3)',
+                    arena_audio_pause: 'PAUSE ORIGINAL THEME (battlesong.mp3)',
+                    arena_audio_unavail: 'AUDIO UNAVAILABLE IN THIS BROWSER',
+                    arena_boss_name: '1V1 RIVAL (CAPY-BOT)',
+                    arena_boss_tag: 'SUDDEN DEATH',
+                    arena_boss_meta_init: 'HP: 85/100 | Speed Delta: +420ms | State: Awaiting turn',
+                    arena_stu_name: 'STUDENT (LEO)',
+                    arena_stu_streak: 'STREAK: 4',
+                    arena_stu_meta_init: 'Profile: Visual/Logical (≥25%) | Topic Mastery: 88% (RGB Teal)',
+                    arena_dialog_hdr: '[SOCRATIC TUTOR — gemini-2.0-flash-lite-001 / deepseek-r1:latest]:',
+                    arena_dialog_p1: '"Your opponent just answered and triggered the 8-second Sudden Death bar. Socratic hint: if two players emit ',
+                    arena_dialog_p2: ' nearly simultaneously, how does ',
+                    arena_dialog_p3: ' calculate who receives speed damage (12–15% HP) or a critical strike (25–35% HP)?"',
+                    arena_choice_1: '1. By evaluating the millisecond delta since roundStartTime and applying a 25–35% HP critical strike when the rival misses.',
+                    arena_choice_2: '2. By restarting the MySQL database on every question without recording timestamps.',
+                    arena_boss_hit: 'HP: 55/100 (-30% HP CRITICAL STRIKE) | Sudden Death Resolved',
+                    arena_stu_hit: 'winStreak: 5 | utilizationIndex: +12.4% | Mastery: 94%',
+                    arena_dialog_hit_hdr: '[ROUND_RESULT — CRITICAL STRIKE 30% HP]:',
+                    arena_dialog_hit_p1: '"Spot on! The engine evaluates the millisecond delta since ',
+                    arena_dialog_hit_p2: ' and punishes rival misses with 25–35% HP critical strikes, updating your streak in real time."',
+                    arena_boss_miss: 'HP: 85/100 | Speed Delta: +420ms | State: Contested turn',
+                    arena_stu_miss: 'Socratic Alert: Inspect the state machine in socketService.ts',
+                    arena_dialog_miss_hdr: '[SOCRATIC HINT — GUIDED DISCOVERY]:',
+                    arena_dialog_miss_p1: '"Remember active matches live in memory inside ',
+                    arena_dialog_miss_p2: ' on the Socket.IO server for millisecond latency. Which property records the exact instant each round starts?"',
+                    asset_1: 'Primary competitive avatar',
+                    asset_2: 'Native pixel-art front sprite',
+                    asset_3: 'Perspective player sprite',
+                    asset_4: 'Profile art + battlesong.mp3',
                     footer_title: 'ArenAI — Lead Architect & Developer: Leonardo Josué Escobar Solís',
                     footer_awards: 'Global Semifinalist at Huawei ICT Innovation Competition (10th Ed.) • Demonstrated before the Ministry of Public Education (MEP) of Costa Rica',
+                    footer_nav_aria: 'Return navigation',
+                    footer_back_aria: 'Back to Main Portfolio',
                     footer_back: 'Back to Main Portfolio',
                     footer_top: 'Back to Top',
                     footer_demo: 'Open Standalone Demo'
@@ -2604,51 +3269,261 @@ CREATE TABLE topic_father_son_relation (
                 es: {
                     page_title: 'ArenAI — Plataforma EdTech Adaptativa & Auditoría Técnica',
                     skip_link: 'Saltar al contenido principal',
+                    nav_aria: 'Navegación ArenAI',
                     brand_sub: '| Plataforma EdTech Adaptativa & Auditoría Técnica',
                     brand_sr: ' (Volver al portafolio principal)',
                     nav_arch: '1. Arquitectura & Stack',
                     nav_demo: '2. App Interactiva (Demo/dist)',
                     nav_eng: '3. Ingeniería & Key Features',
                     nav_audit: '4. Auditoría Cloud Run → Standalone',
-                    nav_sqlite: '5. SQLite Relacional',
-                    nav_arena: '6. Arena Pixel-Art',
+                    nav_inventory: '5. Inventario de Transferencia',
+                    nav_sqlite: '6. SQLite Relacional',
+                    nav_arena: '7. Arena Pixel-Art',
                     lang_toggle_sr: 'Cambiar idioma: ',
                     theme_toggle_sr: 'Cambiar tema de color: ',
                     theme_light: 'Claro',
                     theme_dark: 'Oscuro',
                     nav_open_full: 'Abrir App en Pantalla Completa',
                     nav_back: 'Portafolio Principal',
+                    nav_back_aria: 'Portafolio Principal — Volver al portafolio de Leonardo Escobar',
+                    breadcrumb_aria: 'Ruta de navegación',
+                    breadcrumb_home: 'Portafolio',
+                    breadcrumb_current: 'Auditoría Técnica ArenAI',
+                    telemetry_status: 'ARENAI BUILD STANDALONE // ESTADO: 100% AUTOCONTENIDO EN GITHUB PAGES (CERO DEPENDENCIA DE CLOUD RUN)',
+                    telemetry_stack: 'REACT 19 • IONIC 8 • CAPACITOR 7 • SOCKET.IO 1V1 SUDDEN DEATH • VERTEX AI gemini-2.0-flash-lite-001 + OLLAMA deepseek-r1:latest',
                     hero_tag: 'HUAWEI ICT INNOVATION SEMIFINALIST (10TH ED.) • AUDITADO END-TO-END',
                     hero_h1: 'ArenAI — Plataforma EdTech Adaptativa con Tutoría Socrática por IA y Gamificación en Tiempo Real',
                     hero_lead: 'Ecosistema educativo multiplataforma que transforma el aprendizaje escolar pasivo en una experiencia interactiva mediante tutores virtuales basados en LLMs adaptados al estilo cognitivo del alumno, duelos académicos multijugador 1v1 en tiempo real con Sudden Death y analítica predictiva por tema para docentes.',
                     hero_cta_demo: 'Probar Demo Interactiva Integrada',
                     hero_cta_native: 'Lanzar Build Nativo (/Demo/dist)',
                     hero_cta_audit: 'Ver Auditoría Fase 1–3',
+                    rack_title: 'AUDITORÍA_SISTEMA // ARENAI_FULLSTACK_SPEC.CONF',
+                    rack_status: '[VERIFICADO]',
+                    rack_l1_k: 'Frontend SPA & Móvil',
+                    rack_l1_v: 'React 19 + Ionic 8 + Capacitor 7 + Vite',
+                    rack_l2_k: 'Contextos Reactivos Globales',
+                    rack_l2_v: 'ThemeProvider (7 Paletas) • AvatarProvider • SoundProvider',
+                    rack_l3_k: 'Backend Original',
+                    rack_l3_v: 'Node.js + Express + TypeScript (Cloud Run)',
+                    rack_l4_k: 'Orquestación IA',
+                    rack_l4_v: 'Vertex AI (gemini-2.0-flash-lite-001) + Ollama (deepseek-r1:latest)',
+                    rack_l5_k: 'Motor Multijugador',
+                    rack_l5_v: 'Socket.IO 1v1 • Sudden Death (8s) • Heartbeat (2s)',
+                    rack_l6_k: 'Seguridad & Esquemas',
+                    rack_l6_v: 'JWT Stateless + bcryptjs + Validación Zod',
+                    rack_l7_k: 'Modelo Relacional',
+                    rack_l7_v: 'MySQL 8 / openGauss TLS (18+ Entidades Normalizadas)',
+                    rack_l8_k: 'Modo Demo Estático',
+                    rack_l8_v: 'SQLite WASM 17 Tablas + localAiEngine.ts + StandaloneBattleSocket',
+                    bento_aria: 'Stack Tecnológico Auditado',
+                    bento_eyebrow: '01 // STACK TECNOLÓGICO EXACTO (FASE 1 — AUDITORÍA DE REPOSITORIO)',
+                    bento_h2: 'Arquitectura Cliente-Servidor Híbrida y Multi-Rol',
+                    bento_lead: 'Inventario verificado de librerías, motores de tiempo real, proveedores de IA y herramientas de aseguramiento de calidad que componen el ecosistema ArenAI.',
+                    bento_c1_h3: 'Frontend & Móvil',
+                    bento_c1_p1: 'SPA y aplicación móvil híbrida con enrutamiento protegido por rol (',
+                    bento_c1_p2: ') en ',
+                    bento_c2_h3: 'UI, Motion & Data Viz',
+                    bento_c2_p1: '7 paletas dinámicas, interpolación cromática continua RGB',
+                    bento_c2_p2: ', audio reactivo e inscripción por QR.',
+                    bento_c3_h3: 'Backend & Tiempo Real',
+                    bento_c3_p1: 'API RESTful y servidor de duelos síncronos con colas ',
+                    bento_c3_p2: ', salas ',
+                    bento_c3_p3: ' y validación estricta.',
+                    bento_c4_h3: 'Arquitectura IA & Cloud',
+                    bento_c4_p: 'System Prompts dinámicos por perfil cognitivo y rol, con persistencia relacional normalizada de 18+ entidades sobre TLS.',
+                    bento_c5_h3: 'Pruebas & QA',
+                    bento_c5_p: 'Pruebas unitarias de componentes, flujos E2E de onboarding estudiantil/docente, verificación de duelos y auditoría Playwright + Axe.',
+                    vp_group_aria: 'Selector de tamaño de pantalla',
                     vp_mobile: 'Móvil (430px)',
                     vp_tablet: 'Tablet (860px)',
                     vp_desktop: 'Completo (100%)',
                     vp_new_tab: 'Abrir Pestaña',
+                    presets_group_aria: 'Lanzadores rápidos de rol y subsistema',
                     presets_label: 'SALTOS DIRECTOS:',
                     preset_login: 'Login Manual',
                     preset_student: 'Estudiante (leo)',
                     preset_battle: 'Duelo 1v1 Sudden Death',
                     preset_chat: 'Tutor Socrático IA',
                     preset_quiz: 'Onboarding + Quiz Cognitivo (nuevo)',
+                    preset_shop: 'Tienda de Avatar',
+                    preset_clan: 'Clan de Cohorte',
+                    preset_leaderboard: 'Tabla de Posiciones',
+                    preset_achievements: 'Logros',
+                    preset_subject: 'Detalle Materia (Matemáticas)',
                     preset_prof: 'Panel Docente (professor)',
                     preset_qr: 'Crear Sección & QR',
                     preset_prof_ai: 'IA Curricular Docente',
+                    preset_teacher_admin: 'Asistencia y Lista',
+                    preset_student_scores: 'Notas de Estudiantes',
+                    preset_create_task: 'Asignar Tarea / Quiz',
+                    cred1_title: 'Estudiante con Progreso',
+                    cred1_p1: 'Dashboard con interpolación RGB',
+                    cred1_p2: ', mascota reactiva, Tutor Socrático, Tienda, Clan y Arena 1v1.',
+                    cred2_title: 'Estudiante Nuevo (Onboarding)',
+                    cred2_p1: 'Dispara el modal de las 7 paletas cromáticas y redirige a ',
+                    cred2_p2: ' (umbral ≥ 25%).',
+                    cred3_title: 'Docente & Analítica',
+                    cred3_p1: 'Analítica por tema, generador de secciones con QR (',
+                    cred3_p2: '), gestión de lista y asistente curricular IA.',
+                    cred4_title: 'Auto-Provisión Dinámica',
+                    cred4_user: 'cualquier_usuario',
+                    cred4_pass: 'cualquier_clave',
+                    cred4_p1: 'Si el usuario contiene ',
+                    cred4_or: 'o',
+                    cred4_p2: ' crea rol docente; si contiene ',
+                    cred4_p3: 'activa ',
+                    demo_iframe_title: 'Aplicación Interactiva ArenAI Standalone (React 19 + Ionic 8)',
                     demo_eyebrow: '02 // EJECUCIÓN REAL EN NAVEGADOR — BUILD STANDALONE (REACT 19 + IONIC 8)',
                     demo_h2: 'Simulador Interactivo ArenAI (/arenai/Demo/dist/)',
                     demo_lead: 'Interactúa directamente con la aplicación compilada de ArenAI sin dependencias externas. Puedes iniciar sesión manualmente en la pantalla de login o usar los Lanzadores Rápidos de Rol y Subsistema para inyectar la sesión en localStorage y saltar instantáneamente al módulo que desees auditar.',
                     eng_eyebrow: '03 // KEY FEATURES — PUNTOS FUERTES DE INGENIERÍA (AUDITORÍA FASE 1.4)',
                     eng_h2: 'Ingeniería Interna: Cómo Funciona Realmente Cada Subsistema',
                     eng_lead: 'Análisis técnico de los cinco pilares de ingeniería verificados en el código fuente de ArenAI: resolución de condiciones de carrera en duelos WebSockets, ingeniería de prompts pedagógicos, psicometría algorítmica, onboarding institucional por dominio/QR e interpolación cromática reactiva.',
+                    spec1_h3: '1. Motor de Batallas Síncrono con Resolución de Condiciones de Carrera',
+                    spec1_p1: 'Implementa una máquina de estados distribuida por WebSockets para duelos académicos 1v1 en tiempo real con colas de matchmaking (',
+                    spec1_p2: ') y gestión de salas activas (',
+                    spec1_b1_t: 'Barra Sudden Death de 8 Segundos:',
+                    spec1_b1_p1: 'Cuando el primer jugador responde una pregunta, dispara el evento ',
+                    spec1_b1_p2: ' que activa un temporizador implacable de 8 segundos para el rival.',
+                    spec1_b2_t: 'Cálculo de Impactos por Delta en Milisegundos:',
+                    spec1_b2_p1: 'Evalúa deltas de tiempo (',
+                    spec1_b2_p2: ') y exactitud para aplicar impactos por velocidad (',
+                    spec1_b2_p3: ') o golpes críticos (',
+                    spec1_b2_p4: ' por fallo rival).',
+                    spec1_b3_t: 'Heartbeat de 2s y Tolerancia a Fallos:',
+                    spec1_b3_p1: 'Monitorea desconexiones abruptas otorgando victoria automática por abandono y actualizando rachas (',
+                    spec2_h3: '2. Ingeniería de Prompts Contextual y Tutoría Socrática Adaptativa',
+                    spec2_p1: 'En lugar de un wrapper genérico de chat, el sistema construye dinámicamente un contexto pedagógico conectado con ',
+                    spec2_p2: 'y',
+                    spec2_b1_t: 'Inyección Multidimensional de Contexto:',
+                    spec2_b1_p1: 'Combina el rol del usuario (Método Socrático guiado para estudiantes vs. Asistente de Planificación Curricular para docentes), el estilo cognitivo diagnosticado (',
+                    style_logical: 'Lógico',
+                    style_kinesthetic: 'Kinestésico',
+                    style_meaningful: 'Significativo',
+                    spec2_b1_p2: '), los temas activos y la personalidad de la mascota (',
+                    spec2_b2_t: 'Restricción Pedagógica Anti-Spoiler:',
+                    spec2_b2_p: 'Prohíbe revelar respuestas directas al alumno, guiándolo mediante preguntas inductivas.',
+                    spec2_b3_t: 'Motor Typewriter Asíncrono:',
+                    spec2_b3_p: 'Renderiza la salida carácter por carácter con soporte Markdown libre de bloqueos de UI.',
+                    spec3_h3: '3. Diagnóstico Cognitivo y Onboarding Algorítmico',
+                    spec3_h3_b: 'Dominio/QR',
+                    spec3_p: 'Personalización psicométrica desde el primer inicio de sesión combinada con aprovisionamiento institucional automatizado.',
+                    spec3_b1_t: 'Vectores de Afinidad Cognitiva (≥ 25%):',
+                    spec3_b1_p1: 'Cuestionario psicométrico multilingüe (ES/EN/ZH) que pondera respuestas mediante vectores de afinidad (',
+                    spec3_b1_p2: '), determinando el perfil dominante con umbral ≥ 25% y persistiéndolo para el tutor IA.',
+                    spec3_b2_t: 'Detección Institucional por Dominio:',
+                    spec3_b2_p1: 'Parsing inteligente de correos (',
+                    spec3_b2_p2: ') con autocompletado y bloqueo de seguridad en ',
+                    spec3_b3_t: 'Inscripción Instantánea por QR:',
+                    spec3_b3_p1: 'Generación en cliente de códigos QR vectoriales/DataURL en ',
+                    spec3_b3_p2: 'para unir alumnos a secciones vía ',
+                    spec4_h3: '4. Sistema de Diseño Reactivo, Interpolación Cromática & Modelo Relacional de 18+ Entidades',
+                    spec4_p1: 'Arquitectura visual reactiva respaldada por un esquema relacional normalizado sobre ',
+                    spec4_p2: 'MySQL 8 / openGauss con TLS',
+                    spec4_b1_t: '7 Paletas en Caliente + Interpolación RGB_Red → RGB_Teal:',
+                    spec4_b1_p1: 'alterna instantáneamente entre 7 temas completos mientras ',
+                    spec4_b1_p2: 'interpola continuamente el color de cada tema según el porcentaje de dominio.',
+                    spec4_b2_t: 'Motor de Sprites Estocástico (AnimatedMascot.tsx):',
+                    spec4_b2_p1: 'Ciclos de parpadeo aleatorios cada ',
+                    spec4_b2_p2: 'y respuesta táctil/hover sincronizada con ',
+                    spec4_b3_t: '18+ Entidades y Prerrequisitos Curriculares:',
+                    spec4_b3_p1: 'Flujo ',
+                    spec4_b3_p2: 'con tabla jerárquica ',
+                    spec4_b3_p3: 'y recursos de estudio en ',
+                    spec4_b3_p4: '.',
                     audit_eyebrow: '04 // DIAGNÓSTICO DE DEPENDENCIAS CLOUD RUN & ARQUITECTURA STANDALONE (FASES 2 Y 3)',
                     audit_h2: 'De Google Cloud Run a Ejecución 100% Autónoma en GitHub Pages',
                     audit_lead: 'Para garantizar disponibilidad perpetua en el portafolio estático sin depender del contenedor facturable en Cloud Run, se auditaron todas las llamadas HTTP/WebSocket del frontend y se implementó una capa de interceptación e inferencia local transparente en el build /arenai/Demo/dist/.',
-                    sql_eyebrow: '05 // PERSISTENCIA Y MOTOR RELACIONAL — SQLITE WASM (EN GIT)',
+                    audit_caption: 'Auditoría de dependencias originales de Cloud Run y su reemplazo autónomo en /arenai/Demo/dist/',
+                    audit_th_layer: 'Archivo / Capa Auditada',
+                    audit_th_dep: 'Dependencia Original Detectada',
+                    audit_th_contract: 'Contrato / Endpoint',
+                    audit_th_sol: 'Solución Standalone en',
+                    audit_th_status: 'Estado',
+                    audit_r1_c: 'Resolver central',
+                    audit_r1_s1: 'Interceptado en cliente por',
+                    audit_r1_s2: 'antes de salir a la red; cero tráfico externo.',
+                    audit_r2_d: 'REST Auth & Onboarding contra Cloud Run + MySQL',
+                    audit_r2_s1: 'Resuelto por',
+                    audit_r2_s2: 'en',
+                    audit_r2_s3: 'hidratado desde 20+ cuentas en SQLite WASM más registro dinámico.',
+                    audit_r3_d: 'Creación e inscripción QR de secciones',
+                    audit_r3_s1: 'Generación de código alfanumérico + QR local en cliente con',
+                    audit_r3_s2: '(sin API QR externa) e inscripción persistente en',
+                    audit_r4_s1: 'Motor',
+                    audit_r4_s2: 'que lee telemetría viva de SQLite, estilo cognitivo y rol (más conector opt-in a Ollama/Gemini).',
+                    audit_r5_d: 'Cliente',
+                    audit_r5_d2: 'hacia Cloud Run',
+                    audit_r5_s1: 'Clase',
+                    audit_r5_s2: 'que emula matchmaking en 1.2s, turnos de bot en 4.2–7.2s, barra Sudden Death de 8s y registro en SQLite',
+                    audit_r5_s3: '.',
+                    audit_r6_c: 'Rutas',
+                    audit_r6_s1: 'Migrado a',
+                    audit_r6_s2: 'y rutas de activos relativas',
+                    audit_r6_s3: 'para recargas seguras en subrutas de GitHub Pages.',
+                    badge_autonomous: 'AUTÓNOMO',
+                    inv_eyebrow: '05 // INVENTARIO DE TRANSFERENCIA Y DISPOSICIÓN (REPOSITORIO → PORTAFOLIO)',
+                    inv_h2: 'Auditoría Completa de Vistas Transferidas, Motores Adaptados y Exclusiones de Seguridad',
+                    inv_lead: 'Cada página, rol de usuario, ruta backend, servicio WebSocket y archivo de infraestructura del repositorio original de ArenAI queda documentado abajo: enrutado nativamente en Demo/dist/, adaptado para ejecución estática en navegador o excluido explícitamente por credenciales privadas o runtimes de servidor.',
+                    inv_sum_stu: 'Vistas de Estudiante (+ /shop y /clan enrutadas; /help y /join/:code compartidas)',
+                    inv_sum_prof: 'Vistas de Docente (incluyendo /professor-settings y /folder/* reparado)',
+                    inv_sum_auth: 'Vistas de Auth y Onboarding (/login, /Register, /register-student, /join)',
+                    inv_sum_sys: 'Motores Adaptados al Navegador / Exclusiones de Seguridad e Infra',
+                    inv_g1_title: '1. Vistas Frontend y Rutas por Rol (Estudiante, Docente, Auth y Compartidas)',
+                    inv_views_caption: 'Inventario de rutas y componentes frontend transferidos a Demo/dist/',
+                    inv_th_route: 'Ruta / Módulo',
+                    inv_th_source: 'Archivo Fuente',
+                    inv_th_role: 'Rol',
+                    inv_th_status: 'Disposición',
+                    inv_th_notes: 'Notas de Implementación en Navegador',
+                    inv_role_auth: 'Público / Auth (4)',
+                    inv_role_stu: 'Estudiante',
+                    inv_role_stu_all: 'Estudiante / Todos',
+                    inv_role_stu_new: 'Estudiante (Nueva Ruta)',
+                    inv_role_both: 'Estudiante y Docente',
+                    inv_role_prof: 'Docente',
+                    inv_badge_transferred: 'Transferida',
+                    inv_badge_adapted: 'Adaptada al Navegador',
+                    inv_badge_excluded: 'Excluida — Seguridad/Infra',
+                    inv_v_auth_desc: 'Soporta 20+ cuentas semilla en SQLite, bloqueo automático por dominio MEP/universidad, registro dinámico en SQLite/localStorage y códigos QR alfanuméricos.',
+                    inv_v_stu_main: 'Hidrata las 4 materias (Matemáticas, Ciencias, Estudios Sociales, Español) en arenai-db-hydrated, ejecuta interpolación RGB y enlaza CalendarSelector con class_session.',
+                    inv_v_pquiz: 'Ponderación psicométrica de 15 preguntas (umbral ≥ 25%), ThemeSelectionModal en first_login y persistencia bidireccional de learningStyle en student_profile.',
+                    inv_v_chat: 'Tutor socrático bilingüe EN/ES sincronizado con el idioma i18n activo, learningStyle, mascota, telemetría SQLite e historial chatHistory por materia.',
+                    inv_v_quiz: 'Combina QuizQuestionBanks bilingüe con filas quiz_question de SQLite y pistas socráticas; registra precisión y XP en studentProgressMap.',
+                    inv_v_battle: 'Duelos 1v1 Sudden Death con lista de amigos desde SQLite, sprites locales verificados (cero 404), preguntas bilingües y registro en battle_minigame.',
+                    inv_v_subject: 'Muestra tarjetas de dominio, grafo de prerrequisitos topic_father_son_relation, fórmulas y recursos de estudio desde la tabla SQLite topic_resource.',
+                    inv_v_stu_meta: 'Estadísticas vivas de SQLite, sincronización de mascota (Capibara/Perezoso), logros dinámicos, ranking real de cohorte (sin nombres ficticios) y ajustes EN/ES + tema.',
+                    inv_v_shop_clan: 'Envueltas en Ionic <IonPage> + <StudentHeader>, enlazadas en App.tsx y StudentSidebar, con estado persistente de oro/gemas, miembros del clan desde SQLite y chat de clan.',
+                    inv_v_help: 'Habilitada para ambos roles con preguntas frecuentes bilingües con búsqueda y almacenamiento persistente en supportTickets.',
+                    inv_v_prof_core: 'Promedios reales de cohorte desde SQLite, generación local de QR con QRCode.toDataURL (sin API externa qrserver) y creación de tareas/quizzes en SQLite.',
+                    inv_v_prof_roster: 'Cero nombres ficticios; listas reales de sección en SQLite para grados 7–11, gráficas Recharts con notas reales y edición persistente de asistencia/notas.',
+                    inv_v_prof_ext: 'Metadatos reales de professor_profile, activos locales de mascota (cero URLs placehold.co), controles sincronizados de idioma/tema y rutas /folder/Students y /folder/Help reparadas.',
+                    inv_g2_title: '2. Motores Backend, IA, Tiempo Real y Exclusiones Explícitas de Seguridad/Infra',
+                    inv_sys_caption: 'Inventario de motores backend simulados y componentes privados o de servidor excluidos',
+                    inv_th_subsystem: 'Subsistema / Ruta Original',
+                    inv_th_orig_dep: 'Dependencia de Runtime Original',
+                    inv_th_reason: 'Adaptación Estática o Razón de Exclusión',
+                    inv_s1_dep: 'Express + bcryptjs + HMAC JWT + MySQL',
+                    inv_s1_desc: 'Reemplazado por mockHttpInterceptor.ts + localDb.ts + SQLite WASM de 17 tablas sin exponer secretos JWT ni hashes de contraseñas.',
+                    inv_s2_dep: 'Express REST + MySQL / openGauss',
+                    inv_s2_desc: 'Hidratado desde arenai.sqlite (incluyendo topic_father_son_relation y topic_resource) con reconciliación bidireccional en IndexedDB y localStorage.',
+                    inv_s3_dep: 'Tablas MySQL de chat y semilla SQL ADMIN',
+                    inv_s3_desc: 'Persistido en chatHistory / clanState del navegador; la cuenta SQL ADMIN (id_user: 1) se mapea al rol professor según App.tsx.',
+                    inv_s4_dep: 'Servidor Socket.IO (waitingQueue, activeGames, heartbeat 2s)',
+                    inv_s4_desc: 'Emulado en cliente por StandaloneBattleSocket (match 1.2s, turnos bot 4.2–7.2s, Sudden Death 8s, daño por velocidad/crítico y sincronización con battle_minigame).',
+                    inv_s5_dep: 'Express + Vertex AI gemini-2.0-flash-lite-001',
+                    inv_s5_desc: 'Simulado por localAiEngine.ts + arenai-bridge.js leyendo telemetría SQLite y estilo cognitivo, más conector opt-in en sessionStorage para Ollama/Gemini.',
+                    inv_e1_dep: 'JSON de Cuenta de Servicio GCP Vertex AI',
+                    inv_e1_desc: 'Requiere credenciales privadas GOOGLE_APPLICATION_CREDENTIALS que nunca deben publicarse en un repositorio estático.',
+                    inv_e2_dep: 'Certificados TLS MySQL/openGauss, credenciales DB, URL Cloud Run',
+                    inv_e2_desc: 'Secretos de entorno, JWT_SECRET, sockets TLS de base de datos y endpoints facturables de Cloud Run no pueden alojarse ni ejecutarse en GitHub Pages.',
+                    inv_e3_dep: 'Runtime Python, demonio Ollama local (deepseek-r1:latest), bytecode compilado',
+                    inv_e3_desc: 'El demonio Python local y el bytecode binario .pyc sin código fuente no se ejecutan en navegador; sustituidos por localAiEngine.ts + conector Ollama opt-in.',
+                    inv_e4_dep: 'Proyecto nativo Android, Docker/Cloud Run CD, Cypress E2E, respaldos obsoletos',
+                    inv_e4_desc: 'Artefactos nativos/cloud no portables y carpetas de respaldo obsoletas; sustituidos por build estático Vite y verificación CI con Playwright + Axe.',
+                    sql_eyebrow: '06 // PERSISTENCIA Y MOTOR RELACIONAL — SQLITE WASM (EN GIT)',
                     sql_h2: 'Base de Datos Relacional Sembrada en Vivo (arenai/data/arenai.sqlite)',
-                    sql_lead: 'Base de datos SQLite real de 16 tablas guardada en Git y ejecutada en el navegador con WebAssembly (sql.js), poblada con instituciones, aulas físicas/virtuales, secciones, profesores, estudiantes, grafo de prerrequisitos, clases programadas, quizzes, tareas e historial de duelos 1v1 Sudden Death. Los cambios persisten en IndexedDB y se sincronizan con Demo/dist.',
+                    sql_lead: 'Base de datos SQLite real de 17 tablas guardada en Git y ejecutada en el navegador con WebAssembly (sql.js), poblada con instituciones, aulas físicas/virtuales, secciones, profesores, estudiantes, grafo de prerrequisitos, recursos de estudio (topic_resource), clases programadas, quizzes, tareas e historial de duelos 1v1 Sudden Death. Los cambios persisten en IndexedDB y se sincronizan con Demo/dist.',
                     sql_kpi_inst: 'Instituciones',
                     sql_kpi_rooms: 'Aulas',
                     sql_kpi_sec: 'Secciones',
@@ -2664,20 +3539,62 @@ CREATE TABLE topic_father_son_relation (
                     sql_lbl_section: 'Sección',
                     sql_lbl_style: 'Estilo Cognitivo',
                     sql_btn_add_stu: 'Agregar Estudiante en SQLite',
+                    sql_ph_username: 'ana_cr',
+                    sql_ph_fullname: 'Ana Jiménez',
+                    sql_ph_room: 'Lab IA D-201',
                     sql_form_sec_h3: 'Crear Nueva Aula, Sección y Clase',
                     sql_lbl_grade: 'Nivel / Grado',
                     sql_lbl_secnum: 'Sección #',
                     sql_lbl_room: 'Nombre del Aula',
                     sql_btn_add_sec: 'Agregar Sección y Aula',
+                    sql_tabs_aria: 'Consultas SQL relacionales predefinidas',
                     sql_tab_classes: 'Clases y Aulas',
                     sql_tab_students: 'Estudiantes y Perfiles',
                     sql_tab_profs: 'Profesores',
                     sql_tab_curriculum: 'Materias, Temas y Prerrequisitos',
                     sql_tab_quizzes: 'Tareas y Progreso',
                     sql_tab_battles: 'Batallas 1v1 Sudden Death',
+                    sql_query_label: 'Consulta SQL SELECT',
                     sql_btn_run: 'Ejecutar SELECT',
+                    sql_table_caption: 'Resultado de consulta SQLite de ArenAI',
+                    arena_title: 'ARENAI // ARENA DE BATALLA SOCRÁTICA CAPIBARA & ACTIVOS',
+                    arena_sub_1: 'Demostración interactiva de los sprites pixel-art originales (',
+                    arena_sub_2: '), banda sonora (',
+                    arena_sub_3: ') y deducción socrática en combate.',
+                    arena_topbar: 'SALA SOCKET: #MEP-SEC-101 • SUDDEN DEATH: 8.0s • HEARTBEAT: 2000ms',
+                    arena_audio_play: 'ESCUCHAR TEMA ORIGINAL (battlesong.mp3)',
+                    arena_audio_pause: 'PAUSAR TEMA ORIGINAL (battlesong.mp3)',
+                    arena_audio_unavail: 'AUDIO NO DISPONIBLE EN ESTE NAVEGADOR',
+                    arena_boss_name: 'RIVAL 1V1 (CAPY-BOT)',
+                    arena_boss_tag: 'SUDDEN DEATH',
+                    arena_boss_meta_init: 'HP: 85/100 | Delta Velocidad: +420ms | Estado: Esperando turno',
+                    arena_stu_name: 'ESTUDIANTE (LEO)',
+                    arena_stu_streak: 'RACHA: 4',
+                    arena_stu_meta_init: 'Perfil: Visual/Lógico (≥25%) | Dominio Tema: 88% (RGB Teal)',
+                    arena_dialog_hdr: '[TUTOR SOCRÁTICO — gemini-2.0-flash-lite-001 / deepseek-r1:latest]:',
+                    arena_dialog_p1: '"Tu oponente acaba de responder y activó la barra de Sudden Death de 8 segundos. Pista Socrática: si dos jugadores envían ',
+                    arena_dialog_p2: ' casi al mismo instante, ¿cómo calcula ',
+                    arena_dialog_p3: ' quién recibe daño por velocidad (12–15% HP) o golpe crítico (25–35% HP)?"',
+                    arena_choice_1: '1. Evaluando el delta en milisegundos desde roundStartTime y aplicando 25–35% HP crítico si el rival falla.',
+                    arena_choice_2: '2. Reiniciando la base de datos MySQL en cada pregunta sin registrar timestamps.',
+                    arena_boss_hit: 'HP: 55/100 (-30% HP GOLPE CRÍTICO) | Sudden Death Resuelto',
+                    arena_stu_hit: 'winStreak: 5 | utilizationIndex: +12.4% | Dominio: 94%',
+                    arena_dialog_hit_hdr: '[ROUND_RESULT — IMPACTO CRÍTICO 30% HP]:',
+                    arena_dialog_hit_p1: '"¡Exacto! El motor evalúa el delta en milisegundos desde ',
+                    arena_dialog_hit_p2: ' y castiga los fallos rivales con golpes críticos de 25–35% HP, actualizando tu racha en tiempo real."',
+                    arena_boss_miss: 'HP: 85/100 | Delta Velocidad: +420ms | Estado: Turno en disputa',
+                    arena_stu_miss: 'Alerta Socrática: Revisa la máquina de estados en socketService.ts',
+                    arena_dialog_miss_hdr: '[PISTA SOCRÁTICA — DESCUBRIMIENTO GUIADO]:',
+                    arena_dialog_miss_p1: '"Recuerda que las partidas activas viven en memoria dentro de ',
+                    arena_dialog_miss_p2: ' en el servidor Socket.IO para lograr latencia de milisegundos. ¿Qué propiedad registra el instante exacto en que inicia cada ronda?"',
+                    asset_1: 'Avatar competitivo principal',
+                    asset_2: 'Sprite frontal pixel-art nativo',
+                    asset_3: 'Sprite de jugador en perspectiva',
+                    asset_4: 'Arte de perfil + battlesong.mp3',
                     footer_title: 'ArenAI — Arquitecto Líder y Desarrollador: Leonardo Josué Escobar Solís',
                     footer_awards: 'Semifinalista Global en Huawei ICT Innovation Competition (10.ª Edición) • Demostrado ante el Ministerio de Educación Pública (MEP) de Costa Rica',
+                    footer_nav_aria: 'Navegación de retorno',
+                    footer_back_aria: 'Volver al Portafolio Principal',
                     footer_back: 'Volver al Portafolio Principal',
                     footer_top: 'Subir al inicio',
                     footer_demo: 'Abrir Demo Standalone'
@@ -2706,6 +3623,19 @@ CREATE TABLE topic_father_son_relation (
             let currentHashRoute = '/login';
             let currentLang = root.getAttribute('lang') === 'es' ? 'es' : 'en';
             let currentTheme = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+            let arenaTurnState = 'initial';
+            let audioState = 'paused';
+
+            let playingAudio = false;
+            const audioBtn = document.getElementById('audioBtn');
+            const audioBtnLabel = document.getElementById('audioBtnLabel');
+            const arenaAudio = document.getElementById('arenaAudio');
+            const choiceCorrectBtn = document.getElementById('choiceCorrectBtn');
+            const choiceWrongBtn = document.getElementById('choiceWrongBtn');
+            const bossHpBar = document.getElementById('bossHpBar');
+            const bossMeta = document.getElementById('bossMeta');
+            const studentMeta = document.getElementById('studentVectorMeta');
+            const dialogConsole = document.getElementById('dialogConsole');
 
             function reloadDemoIframe() {
                 if (!iframe) return;
@@ -2733,6 +3663,38 @@ CREATE TABLE topic_father_son_relation (
                 }
             }
 
+            function renderArenaDialog(dict, hdrKey, p1Key, codeStr, p2Key) {
+                if (!dialogConsole) return;
+                dialogConsole.textContent = '';
+                const strong = document.createElement('strong');
+                strong.textContent = dict[hdrKey];
+                dialogConsole.appendChild(strong);
+                dialogConsole.appendChild(document.createElement('br'));
+                dialogConsole.appendChild(document.createTextNode(dict[p1Key]));
+                const code = document.createElement('code');
+                code.textContent = codeStr;
+                dialogConsole.appendChild(code);
+                dialogConsole.appendChild(document.createTextNode(dict[p2Key]));
+            }
+
+            function syncDynamicArenaLabels() {
+                const dict = ARENAI_I18N[currentLang];
+                if (audioBtnLabel) {
+                    if (audioState === 'playing') audioBtnLabel.textContent = dict.arena_audio_pause;
+                    else if (audioState === 'unavailable') audioBtnLabel.textContent = dict.arena_audio_unavail;
+                    else audioBtnLabel.textContent = dict.arena_audio_play;
+                }
+                if (arenaTurnState === 'correct' && bossMeta && studentMeta) {
+                    bossMeta.textContent = dict.arena_boss_hit;
+                    studentMeta.textContent = dict.arena_stu_hit;
+                    renderArenaDialog(dict, 'arena_dialog_hit_hdr', 'arena_dialog_hit_p1', 'roundStartTime', 'arena_dialog_hit_p2');
+                } else if (arenaTurnState === 'wrong' && bossMeta && studentMeta) {
+                    bossMeta.textContent = dict.arena_boss_miss;
+                    studentMeta.textContent = dict.arena_stu_miss;
+                    renderArenaDialog(dict, 'arena_dialog_miss_hdr', 'arena_dialog_miss_p1', 'activeGames', 'arena_dialog_miss_p2');
+                }
+            }
+
             function applyLanguage(lang, syncIframe) {
                 currentLang = lang === 'es' ? 'es' : 'en';
                 const dict = ARENAI_I18N[currentLang];
@@ -2746,6 +3708,29 @@ CREATE TABLE topic_father_son_relation (
                         el.textContent = dict[key];
                     }
                 });
+
+                document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+                    const key = el.getAttribute('data-i18n-aria');
+                    if (dict[key]) {
+                        el.setAttribute('aria-label', dict[key]);
+                    }
+                });
+
+                document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+                    const key = el.getAttribute('data-i18n-placeholder');
+                    if (dict[key]) {
+                        el.setAttribute('placeholder', dict[key]);
+                    }
+                });
+
+                document.querySelectorAll('[data-i18n-title]').forEach(function (el) {
+                    const key = el.getAttribute('data-i18n-title');
+                    if (dict[key]) {
+                        el.setAttribute('title', dict[key]);
+                    }
+                });
+
+                syncDynamicArenaLabels();
 
                 if (langCode) {
                     langCode.textContent = currentLang === 'en' ? 'ES' : 'EN';
@@ -2884,6 +3869,21 @@ CREATE TABLE topic_father_son_relation (
                         case 'onboarding-quiz':
                             setSessionAndNavigate('nuevo', '/personality-quiz');
                             break;
+                        case 'shop':
+                            setSessionAndNavigate('student', '/shop');
+                            break;
+                        case 'clan':
+                            setSessionAndNavigate('student', '/clan');
+                            break;
+                        case 'leaderboard':
+                            setSessionAndNavigate('student', '/leaderboard');
+                            break;
+                        case 'achievements':
+                            setSessionAndNavigate('student', '/achievements');
+                            break;
+                        case 'subject-detail':
+                            setSessionAndNavigate('student', '/subject/Math');
+                            break;
                         case 'professor-home':
                             setSessionAndNavigate('professor', '/page/professor');
                             break;
@@ -2893,69 +3893,62 @@ CREATE TABLE topic_father_son_relation (
                         case 'professor-ai':
                             setSessionAndNavigate('professor', '/professor-chat');
                             break;
+                        case 'teacher-admin':
+                            setSessionAndNavigate('professor', '/teacher-admin');
+                            break;
+                        case 'student-scores':
+                            setSessionAndNavigate('professor', '/student-section');
+                            break;
+                        case 'create-task':
+                            setSessionAndNavigate('professor', '/create-task');
+                            break;
                     }
                 });
             });
 
             // 2. Control del Audio Original y Simulación Retro (/arenai/img/battlesong.mp3)
-            let playingAudio = false;
-            const audioBtn = document.getElementById('audioBtn');
-            const audioBtnLabel = document.getElementById('audioBtnLabel');
-            const arenaAudio = document.getElementById('arenaAudio');
             if (audioBtn && arenaAudio) {
                 audioBtn.addEventListener('click', function () {
+                    const dict = ARENAI_I18N[currentLang];
                     if (!playingAudio) {
                         arenaAudio.play().then(function () {
                             playingAudio = true;
+                            audioState = 'playing';
                             audioBtn.setAttribute('aria-pressed', 'true');
                             if (audioBtnLabel) {
-                                audioBtnLabel.textContent = 'PAUSAR TEMA ORIGINAL (battlesong.mp3)';
-                            } else {
-                                audioBtn.textContent = 'PAUSAR TEMA ORIGINAL (battlesong.mp3)';
+                                audioBtnLabel.textContent = dict.arena_audio_pause;
                             }
                         }).catch(function () {
+                            audioState = 'unavailable';
                             audioBtn.setAttribute('aria-pressed', 'false');
                             if (audioBtnLabel) {
-                                audioBtnLabel.textContent = 'AUDIO NO DISPONIBLE EN ESTE NAVEGADOR';
-                            } else {
-                                audioBtn.textContent = 'AUDIO NO DISPONIBLE EN ESTE NAVEGADOR';
+                                audioBtnLabel.textContent = dict.arena_audio_unavail;
                             }
                         });
                     } else {
                         arenaAudio.pause();
                         playingAudio = false;
+                        audioState = 'paused';
                         audioBtn.setAttribute('aria-pressed', 'false');
                         if (audioBtnLabel) {
-                            audioBtnLabel.textContent = 'ESCUCHAR TEMA ORIGINAL (battlesong.mp3)';
-                        } else {
-                            audioBtn.textContent = 'ESCUCHAR TEMA ORIGINAL (battlesong.mp3)';
+                            audioBtnLabel.textContent = dict.arena_audio_play;
                         }
                     }
                 });
             }
 
-            const choiceCorrectBtn = document.getElementById('choiceCorrectBtn');
-            const choiceWrongBtn = document.getElementById('choiceWrongBtn');
-            const bossHpBar = document.getElementById('bossHpBar');
-            const bossMeta = document.getElementById('bossMeta');
-            const studentMeta = document.getElementById('studentVectorMeta');
-            const dialogConsole = document.getElementById('dialogConsole');
-
             function simulateArenaTurn(isCorrect) {
                 if (!bossHpBar || !bossMeta || !studentMeta || !dialogConsole) return;
                 if (isCorrect) {
+                    arenaTurnState = 'correct';
                     bossHpBar.style.width = '55%';
                     bossHpBar.style.backgroundColor = '#f4a261';
-                    bossMeta.textContent = 'HP: 55/100 (-30% HP GOLPE CRÍTICO) | Sudden Death Resuelto';
-                    studentMeta.textContent = 'winStreak: 5 | utilizationIndex: +12.4% | Dominio: 94%';
-                    dialogConsole.innerHTML = '<strong>[ROUND_RESULT — IMPACTO CRÍTICO 30% HP]:</strong><br>"¡Exacto! El motor evalúa el delta en milisegundos desde <code>roundStartTime</code> y castiga los fallos rivales con golpes críticos de 25–30% HP, actualizando tu racha en tiempo real."';
                 } else {
+                    arenaTurnState = 'wrong';
                     bossHpBar.style.width = '85%';
                     bossHpBar.style.backgroundColor = '#e63946';
-                    bossMeta.textContent = 'HP: 85/100 | Delta Velocidad: +420ms | Estado: Turno en disputa';
-                    studentMeta.textContent = 'Alerta Socrática: Revisa la máquina de estados en socketService.ts';
-                    dialogConsole.innerHTML = '<strong>[PISTA SOCRÁTICA — DESCUBRIMIENTO GUIADO]:</strong><br>"Recuerda que las partidas activas viven en memoria dentro de <code>activeGames</code> en el servidor Socket.IO para lograr latencia de milisegundos. ¿Qué propiedad registra el instante exacto en que inicia cada ronda?"';
                 }
+                syncDynamicArenaLabels();
             }
 
             if (choiceCorrectBtn) {

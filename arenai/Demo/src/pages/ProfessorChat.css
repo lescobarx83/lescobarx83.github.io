@@ -1,0 +1,130 @@
+/* ProfessorChat.css - Matched to Student Chatbot.css */
+
+.prof-chat-content {
+    --background: var(--ion-background-color);
+}
+
+.messages-container {
+    padding: 20px 16px;
+    padding-bottom: 80px; /* Space for footer */
+}
+
+/* Bubbles */
+.message-wrapper {
+    display: flex;
+    align-items: flex-end; /* Align bottom for avatar consistency */
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.bot-wrapper {
+    justify-content: flex-start;
+}
+
+.user-wrapper {
+    justify-content: flex-end;
+}
+
+.avatar-container {
+    width: 40px;
+    height: 40px;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.bot-avatar-prof {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #fff;
+    border: 2px solid var(--ion-color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bot-avatar-prof img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.message-bubble {
+    max-width: 75%;
+    padding: 14px 18px;
+    border-radius: 20px;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.bot-bubble {
+    background: #ffffff;
+    color: #444;
+    border-bottom-left-radius: 4px; /* Tail */
+    border: 1px solid rgba(0,0,0,0.02);
+}
+
+.user-bubble {
+    background: var(--ion-color-primary); /* Use Primary (Brown) or Secondary if desired */
+    color: var(--ion-color-primary-contrast);
+    border-bottom-right-radius: 4px; /* Tail */
+}
+
+.message-timestamp {
+    font-size: 0.7rem;
+    opacity: 0.6;
+    margin-top: 6px;
+    text-align: right;
+    display: block;
+}
+
+/* Footer & Input */
+.chat-footer-prof {
+    --background: transparent;
+    padding: 10px;
+    background: var(--ion-background-color); /* Fallback */
+    border-top: none;
+}
+
+.chat-footer-prof ion-toolbar {
+    --background: transparent;
+    --border-width: 0;
+}
+
+.input-container-prof {
+    background: #ffffff;
+    border-radius: 30px;
+    padding: 4px 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08); /* Student style shadow */
+    border: 1px solid rgba(0,0,0,0.05);
+    /* Override old vars */
+    --background: #ffffff;
+    margin: 0;
+}
+
+.message-input-prof {
+    --padding-start: 12px;
+    --padding-end: 12px;
+    --placeholder-opacity: 0.5;
+    font-size: 0.95rem;
+    --background: transparent;
+}
+
+.send-btn, .mic-btn {
+    --padding-start: 8px;
+    --padding-end: 8px;
+    color: var(--ion-color-primary);
+    width: 40px;
+    height: 40px;
+}
+
+/* Typing indicator */
+.typing-cursor {
+    animation: blink 0.7s infinite;
+    font-weight: bold;
+    margin-left: 2px;
+}
+@keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }

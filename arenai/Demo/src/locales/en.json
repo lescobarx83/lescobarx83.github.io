@@ -1,0 +1,1502 @@
+{
+  "sidebar": {
+    "learning": "Learning",
+    "mainMenu": "Main Menu",
+    "chat": "Chat with Aren",
+    "quiz": "Quiz",
+    "personalityQuiz": "Personality Quiz",
+    "leaderboard": "Leaderboard",
+    "battle": "Battle",
+    "battleLobby": "Battle Lobby",
+    "achievements": "Achievements",
+    "account": "Account",
+    "settings": "Settings",
+    "help": "Help & Support",
+    "logout": "Logout",
+    "profile": "Profile",
+    "student": "Student",
+    "utilizationIndex": "Utilization Index:",
+    "timeUsed": "Time used today:",
+    "howCalculated": "How is it calculated?",
+    "formulaTitle": "How is it calculated?",
+    "formulaBody": "Index = log(1 + minutes of use) × 15 + (activities completed^1.5 × 6) + bonus",
+    "formulaBonus": "Bonus: +10 if you use more than 60 min, +8 if you complete 5 or more activities.",
+    "formulaGoal": "Daily Goal: {{goal}} points.",
+    "formulaProgress": "Progress: The bar shows your progress towards the daily goal.",
+    "close": "Close",
+    "shop": "Shop",
+    "clan": "Clan Hub"
+  },
+  "professor": {
+    "sidebar": {
+      "mainMenu": "Dashboard",
+      "students": "Students",
+      "createSection": "Create Section",
+      "createTask": "Create Task",
+      "studentSections": "Student Sections",
+      "teacherAdmin": "Admin Tools",
+      "settings": "Settings",
+      "help": "Help & Support",
+      "logout": "Log Out",
+      "teaching": "Teaching",
+      "account": "Account",
+      "professorRole": "Professor"
+    },
+    "menu": {
+      "allClasses": "All Classes",
+      "classA": "Class A",
+      "classB": "Class B",
+      "allGrades": "All Grades",
+      "grade9": "9th Grade",
+      "grade10": "10th Grade",
+      "allSections": "All Sections",
+      "section1": "Section 1",
+      "section2": "Section 2",
+      "allSubjects": "All Subjects",
+      "math": "Math",
+      "science": "Science",
+      "history": "History"
+    },
+    "dashboard": {
+      "performance": "Performance",
+      "average": "Class Average",
+      "compared": "compared to last week",
+      "classTopics": "Class Topics",
+      "insightsLabel": "Insights",
+      "needsAttention": "Needs Attention",
+      "needsAttentionDesc": "3 students struggling in Algebra",
+      "excellentProgress": "Excellent Progress",
+      "excellentProgressDesc": "90% completion in Geometry",
+      "todaysClass": "Today's Class",
+      "start": "Start Class",
+      "weeks": {
+        "week1": "Week 1 - Algebraic Foundations",
+        "week2": "Week 2 - Functions and Graphs",
+        "week3": "Week 3 - Geometry Basics",
+        "week4": "Week 4 - Advanced Geometry",
+        "week5": "Week 5 - Trigonometry",
+        "week6": "Week 6 - Statistics & Probability",
+        "week7": "Week 7 - Calculus Introduction",
+        "week8": "Week 8 - Advanced Calculus",
+        "week9": "Week 9 - Number Theory",
+        "week10": "Week 10 - Mathematical Logic",
+        "week11": "Week 11 - Review & Applications",
+        "week12": "Week 12 - Final Projects"
+      },
+      "subjects": {
+        "Math": "Math",
+        "Science": "Science",
+        "SocialStudies": "Social Studies",
+        "Spanish": "Spanish"
+      },
+      "topics": {
+        "Algebra": "Algebra",
+        "Geometry": "Geometry",
+        "Calculus": "Calculus",
+        "Statistics": "Statistics",
+        "Trigonometry": "Trigonometry",
+        "Probability": "Probability",
+        "LinearEq": "Linear Equations",
+        "Functions": "Functions",
+        "Biology": "Biology",
+        "Chemistry": "Chemistry",
+        "Physics": "Physics",
+        "EarthSci": "Earth Science",
+        "Astronomy": "Astronomy",
+        "EnvSci": "Environmental Science",
+        "History": "History",
+        "Geography": "Geography",
+        "Civics": "Civics",
+        "Economics": "Economics",
+        "Culture": "Culture",
+        "Govt": "Government",
+        "Vocab": "Vocabulary",
+        "Grammar": "Grammar",
+        "Reading": "Reading",
+        "Writing": "Writing",
+        "Speaking": "Speaking",
+        "Listening": "Listening",
+        "Linear Systems": "Linear Systems",
+        "Cell Biology": "Cell Biology",
+        "Chemical Bonding": "Chemical Bonding",
+        "Newtonian Mechanics": "Newtonian Mechanics",
+        "Thermodynamics": "Thermodynamics",
+        "Genetics": "Genetics",
+        "Costa Rican History": "Costa Rican History",
+        "Civic Institutions": "Civic Institutions",
+        "World Geography": "World Geography",
+        "Macroeconomics": "Macroeconomics",
+        "Morphosyntax": "Morphosyntax",
+        "Argumentative Essay": "Argumentative Essay",
+        "Latin American Literature": "Latin American Lit.",
+        "Reading Comprehension": "Reading Comp.",
+        "Rhetoric": "Rhetoric"
+      },
+      "insights": {
+        "enforce": {
+          "Math": "Focus on improving student performance in mathematics. Use targeted exercises and additional practice materials to reinforce understanding and build confidence in challenging areas like calculus and probability.",
+          "Science": "Enhance science comprehension through hands-on experiments and real-world applications. Students need more practice with physics concepts and chemical reactions.",
+          "SocialStudies": "Improve historical analysis and geographical understanding. Incorporate more primary source analysis and map reading activities to build critical thinking skills.",
+          "Spanish": "Strengthen language acquisition through immersive activities. Focus on conversational practice and grammar reinforcement to improve overall fluency."
+        },
+        "recommendation": {
+          "Math": "Focus on practicing quadratic equations with real-world examples. Consider using visual aids to help students understand the graphical representation of equations.",
+          "Science": "Incorporate hands-on experiments to help students visualize scientific concepts. Use real-world examples to make the material more engaging and relatable.",
+          "SocialStudies": "Use interactive timelines and maps to help students understand historical context. Encourage discussions about current events to make connections with past events.",
+          "Spanish": "Practice conversational Spanish through role-playing activities. Incorporate multimedia resources like videos and songs to improve listening comprehension."
+        }
+      },
+      "teacherLabel": "Teacher",
+      "adminLabel": "Admin"
+    },
+    "createTask": {
+      "title": "Create New Task",
+      "assignTo": "Assign To",
+      "classes": "Classes",
+      "students": "Students",
+      "selectClasses": "Select Classes",
+      "selectStudents": "Select Students",
+      "chooseClasses": "Choose Classes...",
+      "chooseStudents": "Choose Students...",
+      "taskType": "Task Type",
+      "quiz": "Quiz",
+      "quizDesc": "Generate a quiz with AI",
+      "requirement": "Requirement",
+      "requirementDesc": "Manual task or note",
+      "quizDetails": "Quiz Details",
+      "subject": "Subject",
+      "topic": "Topic",
+      "topicPlaceholder": "E.g., Algebra, Renaissance Art",
+      "questionCount": "Number of Questions",
+      "customPrompt": "Custom Prompt Instructions (Optional)",
+      "customPromptPlaceholder": "Add specific instructions for the AI generation...",
+      "requirementDetails": "Requirement Details",
+      "description": "Task Description / Note",
+      "descriptionPlaceholder": "Describe the task requirements...",
+      "createBtn": "Create Task",
+      "alerts": {
+        "selectRecipient": "Please select at least one recipient.",
+        "fillSubjectTopic": "Please fill in Subject and Topic for the quiz.",
+        "addNote": "Please add a note for the requirement.",
+        "success": "Task created successfully!"
+      },
+      "selectTopics": "Select Topics",
+      "recentTasks": "Recent Assignments (SQLite / Local)"
+    },
+    "classCreation": {
+      "title": "Create a Section",
+      "pageTitle": "Create New Section",
+      "pageSubtitle": "Create it once, use it for a year",
+      "gradeLevel": "Grade Level",
+      "selectGrade": "Select grade level",
+      "sectionNumber": "Section Number",
+      "selectSection": "Select section number",
+      "createBtn": "Create Class",
+      "creatingBtn": "Creating Class...",
+      "aboutTitle": "About Section Creation",
+      "aboutList": {
+        "step1": "1. Enter the grade and section number and automatically create a new section",
+        "step2": "2. Once created you will get a QR Code, let the students scan it to join the section",
+        "step3": "3. Done! now your students will be assigned to this section for the remainder of the year"
+      },
+      "alerts": {
+        "selectGrade": "Please select a grade level",
+        "selectSection": "Please select a section number",
+        "loginRequired": "You must be logged in to create a section.",
+        "exists": "A class with that grade and section already exists.",
+        "failed": "Failed to create section",
+        "serverError": "Unable to reach server",
+        "noLink": "No link available to share yet.",
+        "linkCopied": "Link copied to clipboard",
+        "codeCopied": "Class code copied to clipboard!",
+        "shareFailed": "Share failed"
+      },
+      "modal": {
+        "title": "Class Created",
+        "successMsg": "Your class Grade {{grade}} - Section {{section}} has been created.",
+        "classCode": "Class Code",
+        "scanQr": "Scan QR to Join",
+        "share": "Share",
+        "copyLink": "Copy Link",
+        "done": "Done",
+        "copy": "Copy"
+      }
+    },
+    "studentScores": {
+      "title": "Student Scores",
+      "grade": "Grade",
+      "section": "Section",
+      "selectGrade": "Select Grade",
+      "selectSection": "Select Section",
+      "averageScore": "Average Class Score",
+      "subject": "Subject"
+    },
+    "profile": {
+      "title": "Profile",
+      "role": "Senior Mathematics Professor",
+      "editProfile": "Edit Profile",
+      "appearance": "Appearance",
+      "theme": "Theme",
+      "notifications": "Notifications",
+      "classAlerts": "Class Alerts",
+      "dnd": "Do Not Disturb",
+      "support": "Support",
+      "helpCenter": "Help Center",
+      "logout": "Log Out",
+      "editModal": {
+        "title": "Edit Professor Profile",
+        "name": "Full Name",
+        "department": "Department",
+        "specialty": "Specialty",
+        "officeHours": "Office Hours",
+        "save": "Save Profile",
+        "saved": "Profile updated"
+      }
+    },
+    "admin": {
+      "title": "Class Management",
+      "subtitle": "{{subject}} • Grade {{grade}} • Section {{section}}",
+      "attendance": "Attendance",
+      "present": "Present",
+      "late": "Late",
+      "absent": "Absent",
+      "currentGrade": "Current Grade",
+      "excellent": "Excellent",
+      "good": "Good",
+      "needsWork": "Needs Work",
+      "saveChanges": "Save Changes",
+      "savedToast": "Changes saved to SQLite store"
+    },
+    "studentDetail": {
+      "back": "Back",
+      "classRank": "CLASS RANK",
+      "overall": "OVERALL",
+      "quizzesDone": "Quizzes Done",
+      "battlesWon": "Battles Won",
+      "studyTime": "Util. Index",
+      "subjectPerformance": "Subject Performance",
+      "clickFeedback": "Click on any subject for detailed feedback",
+      "weeklyScores": "Topic Breakdown",
+      "progressTime": "Progress Over Time",
+      "strengths": "Strengths",
+      "improvements": "Areas for Improvement"
+    }
+  },
+  "mainStudent": {
+    "brandSub": "Æ",
+    "yourSubject": "Your {{subject}}",
+    "recommendationsText": {
+      "Math": "Focus on improving your performance in mathematics. Use targeted exercises and additional practice materials to reinforce understanding and build confidence in challenging areas like calculus and probability.",
+      "Science": "Enhance science comprehension through hands-on experiments and real-world applications. You need more practice with physics concepts and chemical reactions.",
+      "SocialStudies": "Improve historical analysis and geographical understanding. Incorporate more primary source analysis and map reading activities to build critical thinking skills.",
+      "Spanish": "Strengthen language acquisition through immersive activities. Focus on conversational practice and grammar reinforcement to improve overall fluency."
+    },
+    "studentQuestions": {
+      "q1": "How do I calculate the area under a curve using integrals?",
+      "q2": "What is the difference between a derivative and an integral?",
+      "q3": "Can you explain the chain rule again?",
+      "q4": "When should I use the quadratic formula?",
+      "q5": "What are the applications of trigonometry in real life?"
+    },
+    "recommendations": "Recommendations",
+    "questions": "Questions",
+    "studyRecommendation": "Study Recommendation",
+    "popularQuestions": "Popular Questions",
+    "weeks": {
+      "week1": "Intro to Derivatives",
+      "week2": "Week 2 - Functions and Graphs",
+      "week3": "Week 3 - Geometry Basics",
+      "week4": "Week 4 - Advanced Geometry",
+      "week5": "Week 5 - Trigonometry",
+      "week6": "Week 6 - Statistics & Probability",
+      "week7": "Week 7 - Calculus Introduction",
+      "week8": "Week 8 - Advanced Calculus",
+      "week9": "Week 9 - Number Theory",
+      "week10": "Week 10 - Mathematical Logic",
+      "week11": "Week 11 - Review & Applications",
+      "week12": "Week 12 - Final Projects"
+    },
+    "subjects": {
+      "Math": "Math",
+      "Science": "Science",
+      "SocialStudies": "Social Studies",
+      "Spanish": "Spanish"
+    },
+    "topics": {
+      "Algebra": "Algebra",
+      "Geometry": "Geometry",
+      "Calculus": "Calculus",
+      "Statistics": "Statistics",
+      "Trigonometry": "Trigonometry",
+      "Probability": "Probability",
+      "LinearEq": "Linear Eq",
+      "Functions": "Functions",
+      "Biology": "Biology",
+      "Chemistry": "Chemistry",
+      "Physics": "Physics",
+      "EarthSci": "Earth Sci",
+      "Astronomy": "Astronomy",
+      "EnvSci": "Env Sci",
+      "History": "History",
+      "Geography": "Geography",
+      "Civics": "Civics",
+      "Economics": "Economics",
+      "Culture": "Culture",
+      "Govt": "Govt",
+      "Vocab": "Vocab",
+      "Grammar": "Grammar",
+      "Reading": "Reading",
+      "Writing": "Writing",
+      "Speaking": "Speaking",
+      "Listening": "Listening",
+      "Linear Systems": "Linear Systems",
+      "Cell Biology": "Cell Biology",
+      "Chemical Bonding": "Chemical Bonding",
+      "Newtonian Mechanics": "Newtonian Mechanics",
+      "Thermodynamics": "Thermodynamics",
+      "Genetics": "Genetics",
+      "Costa Rican History": "Costa Rican History",
+      "Civic Institutions": "Civic Institutions",
+      "World Geography": "World Geography",
+      "Macroeconomics": "Macroeconomics",
+      "Morphosyntax": "Morphosyntax",
+      "Argumentative Essay": "Argumentative Essay",
+      "Latin American Literature": "Latin American Lit.",
+      "Reading Comprehension": "Reading Comp.",
+      "Rhetoric": "Rhetoric"
+    },
+    "aiAssistant": {
+      "title": "ArenAI Assistant",
+      "welcome": "Hello, Professor! I am your AI assistant. How can I help with your class today?",
+      "placeholder": "Ask about lesson plans, ideas, or grading...",
+      "error": "⚠️ An error occurred. Please try again.",
+      "serverError": "Sorry, I couldn't process your request."
+    },
+    "classSchedule": "Class Schedule"
+  },
+  "settings": {
+    "title": "Settings",
+    "appearance": "Appearance",
+    "theme": "Theme",
+    "language": "Language",
+    "themePreview": "Theme Preview",
+    "previewDesc": "This is how your components will look:",
+    "primaryTitle": "Primary Title",
+    "standardText": "This is standard text content.",
+    "primaryButton": "Primary Button",
+    "secondaryButton": "Secondary Button",
+    "tertiaryButton": "Tertiary Button",
+    "primaryCard": "Primary Card",
+    "cardDesc": "Card with primary background color.",
+    "outlineButton": "Outline Button",
+    "listItem": "List Item",
+    "listDesc": "With secondary text",
+    "sounds": "Sound Effects"
+  },
+  "quiz": {
+    "title": "Quiz",
+    "questions": "questions",
+    "points": "points",
+    "place": "place",
+    "congrats": "Congratulations {{name}}! Your score is {{score}} points",
+    "topicsToReinforce": "Topics to reinforce",
+    "backToMenu": "Back to Main Menu",
+    "rating": {
+      "perfect": "PERFECT!",
+      "awesome": "AWESOME!",
+      "veryGood": "VERY GOOD!",
+      "goodJob": "GOOD JOB!",
+      "keepPracticing": "KEEP PRACTICING!"
+    },
+    "firstPlace": "1st",
+    "hintBtn": "Socratic Hint"
+  },
+  "battle": {
+    "title": "Battle",
+    "rematch": "Rematch",
+    "backToMenu": "Back to Menu",
+    "victory": "VICTORY!",
+    "defeat": "DEFEAT!",
+    "draw": "DRAW!",
+    "finalHealth": "Your final health",
+    "opponentHealth": "Opponent health",
+    "score": "Score",
+    "hp": "HP",
+    "winStreak": "Win Streak",
+    "utilizationIndex": "Utilization Index",
+    "opponentDisconnected": "Opponent Disconnected!",
+    "backToLobby": "Back to Lobby",
+    "critical": "CRITICAL!"
+  },
+  "battleLobby": {
+    "title": "Battle Arena",
+    "welcomeTitle": "Battle Arena",
+    "welcomeSubtitle": "Prove your knowledge against other students",
+    "searching": "Searching for opponent...",
+    "searchingDesc1": "Looking for a worthy opponent...",
+    "searchingDesc2": "Analyzing potential opponents...",
+    "battleId": "Battle ID: {{id}}",
+    "shareId": "Share this ID for a friend to join",
+    "cancelSearch": "Cancel search",
+    "opponent": "Opponent",
+    "friendBattleBtn": "Friend Battle",
+    "lookingStatus": "Looking for opponent...",
+    "readyStatus": "I'm ready let's go!",
+    "brandSub": "Battle",
+    "chooseSubject": "Choose your subject",
+    "quickBattle": "Quick Battle",
+    "howToPlay": "How to play?",
+    "step1": {
+      "title": "Choose a subject",
+      "desc": "Select the topic you want to practice"
+    },
+    "step2": {
+      "title": "Wait for an opponent",
+      "desc": "The system will automatically find another player"
+    },
+    "step3": {
+      "title": "Answer questions",
+      "desc": "Each correct answer damages the opponent"
+    },
+    "step4": {
+      "title": "Win the battle!",
+      "desc": "Reduce opponent's health to zero"
+    },
+    "backToMenu": "Back to Main Menu",
+    "processing": "Processing...",
+    "cancelAlert": {
+      "header": "Cancel search",
+      "message": "Are you sure you want to cancel the opponent search?",
+      "continue": "Continue searching",
+      "cancel": "Cancel"
+    },
+    "error": "Error",
+    "subjects": {
+      "History": "History",
+      "HistoryDesc": "Battle with questions about historical events",
+      "Math": "Math",
+      "MathDesc": "Show your math skills",
+      "Science": "Science",
+      "ScienceDesc": "Questions about biology, chemistry and physics"
+    },
+    "all": "All",
+    "school": "School",
+    "classScope": "Class",
+    "findingMatch": "Finding match...",
+    "cancel": "Cancel",
+    "winRate": "WIN RATE",
+    "streak": "STREAK",
+    "enterFriendName": "Enter friend username or name",
+    "friendEmpty": "Enter a classmate name to challenge directly (or leave empty for bot)."
+  },
+  "personalityQuiz": {
+    "title": "Discover Your Learning Style",
+    "loading": "Loading your profile...",
+    "questions": [
+      {
+        "question": "How do you prefer to learn something new?",
+        "options": [
+          "Listening to explanations and lectures",
+          "Watching videos, images, or diagrams",
+          "Doing experiments and touching objects",
+          "Reading books and taking notes"
+        ],
+        "hint": "Think about your favorite learning method.",
+        "learningType": [
+          "auditory",
+          "visual",
+          "kinesthetic",
+          "reading"
+        ]
+      },
+      {
+        "question": "In a school project, what do you prefer to do?",
+        "options": [
+          "Work alone and at my own pace",
+          "Work with teammates",
+          "Discover solutions on my own",
+          "Follow clear step-by-step instructions"
+        ],
+        "hint": "Think about how you like to work.",
+        "learningType": [
+          "intrapersonal",
+          "collaborative",
+          "discovery",
+          "logical"
+        ]
+      },
+      {
+        "question": "What activity do you enjoy most in your free time?",
+        "options": [
+          "Listening to music or podcasts",
+          "Watching movies or browsing social media",
+          "Doing sports or crafts",
+          "Reading books or writing stories"
+        ],
+        "hint": "Select your favorite hobby.",
+        "learningType": [
+          "auditory",
+          "visual",
+          "kinesthetic",
+          "reading"
+        ]
+      },
+      {
+        "question": "When solving a difficult problem:",
+        "options": [
+          "I talk out loud or discuss with someone",
+          "I draw diagrams or mind maps",
+          "I build models or simulate situations",
+          "I write lists and analyze data"
+        ],
+        "hint": "Think about your problem-solving strategy.",
+        "learningType": [
+          "auditory",
+          "visual",
+          "kinesthetic",
+          "logical"
+        ]
+      },
+      {
+        "question": "Do you like learning using technology?",
+        "options": [
+          "Yes, I prefer online classes and videos",
+          "Sometimes, depends on the subject",
+          "I prefer traditional methods",
+          "I like combining both"
+        ],
+        "hint": "Consider your technology preference.",
+        "learningType": [
+          "online",
+          "multimodal",
+          "traditional",
+          "multimodal"
+        ]
+      },
+      {
+        "question": "When you memorize information:",
+        "options": [
+          "I repeat out loud several times",
+          "I visualize images or scenes",
+          "I write and rewrite notes",
+          "I create logical associations"
+        ],
+        "hint": "Remember your memorization technique.",
+        "learningType": [
+          "auditory",
+          "visual",
+          "reading",
+          "logical"
+        ]
+      },
+      {
+        "question": "Do you prefer working alone or with others?",
+        "options": [
+          "Alone, I concentrate better",
+          "With others, I learn more by sharing",
+          "Depends on the task",
+          "I like leading groups"
+        ],
+        "hint": "Think about your social learning style.",
+        "learningType": [
+          "intrapersonal",
+          "interpersonal",
+          "multimodal",
+          "interpersonal"
+        ]
+      },
+      {
+        "question": "When learning a new language:",
+        "options": [
+          "I listen to conversations and music",
+          "I watch movies with subtitles",
+          "I practice speaking with native speakers",
+          "I study grammar and write"
+        ],
+        "hint": "Consider your preferred method.",
+        "learningType": [
+          "auditory",
+          "visual",
+          "kinesthetic",
+          "reading"
+        ]
+      },
+      {
+        "question": "What type of instructions do you prefer?",
+        "options": [
+          "Verbal explanations",
+          "Video tutorials",
+          "Practical demonstrations",
+          "Detailed written manuals"
+        ],
+        "hint": "Think about which format you understand best.",
+        "learningType": [
+          "auditory",
+          "visual",
+          "kinesthetic",
+          "reading"
+        ]
+      },
+      {
+        "question": "When exploring a new topic:",
+        "options": [
+          "I research on my own first",
+          "I ask experts or teachers",
+          "I experiment until I understand it",
+          "I read articles and documents"
+        ],
+        "hint": "Remember your research approach.",
+        "learningType": [
+          "discovery",
+          "collaborative",
+          "kinesthetic",
+          "reading"
+        ]
+      },
+      {
+        "question": "Do you like studying with music?",
+        "options": [
+          "Yes, it helps me concentrate",
+          "No, I need total silence",
+          "Depends on the task",
+          "I prefer nature sounds"
+        ],
+        "hint": "Consider your ideal study environment.",
+        "learningType": [
+          "auditory",
+          "intrapersonal",
+          "multimodal",
+          "naturalist"
+        ]
+      },
+      {
+        "question": "In a class, you prefer the teacher to:",
+        "options": [
+          "Explain verbally with examples",
+          "Use visual presentations",
+          "Do practical activities",
+          "Assign readings and essays"
+        ],
+        "hint": "Think about your ideal class.",
+        "learningType": [
+          "auditory",
+          "visual",
+          "kinesthetic",
+          "reading"
+        ]
+      },
+      {
+        "question": "Do you like working with patterns and logic?",
+        "options": [
+          "Yes, I love math",
+          "No, I prefer creative subjects",
+          "I like balancing both",
+          "I prefer social and human subjects"
+        ],
+        "hint": "Consider your affinity for logic.",
+        "learningType": [
+          "logical",
+          "creative",
+          "multimodal",
+          "interpersonal"
+        ]
+      },
+      {
+        "question": "When learning about nature:",
+        "options": [
+          "I prefer going out and observing",
+          "I like classifying and organizing",
+          "I learn by watching documentaries",
+          "I read biology books"
+        ],
+        "hint": "Think about your connection with nature.",
+        "learningType": [
+          "naturalist",
+          "logical",
+          "visual",
+          "reading"
+        ]
+      },
+      {
+        "question": "Do you prefer making discoveries yourself?",
+        "options": [
+          "Yes, I like exploring and experimenting",
+          "No, I prefer being taught",
+          "I combine both approaches",
+          "I prefer researching in a group"
+        ],
+        "hint": "Remember your level of autonomy.",
+        "learningType": [
+          "discovery",
+          "traditional",
+          "multimodal",
+          "collaborative"
+        ]
+      }
+    ],
+    "results": {
+      "associative": {
+        "title": "Associative Learning! 🔗",
+        "description": "This type of learning occurs when you associate external stimuli or events with an idea or behavior. This way of learning is characterized by being deep and effective, and is applied through positive reinforcement to encourage study habits or specific behaviors.",
+        "traits": [
+          "Associate experiences with concepts",
+          "Reinforcements help you learn",
+          "Connect stimuli with responses",
+          "Deep and effective learning"
+        ],
+        "recommendations": [
+          "Use rewards when studying",
+          "Create positive associations with studying",
+          "Relate concepts to experiences",
+          "Establish consistent study routines"
+        ]
+      },
+      "nonAssociative": {
+        "title": "Non-Associative Learning! 🔄",
+        "description": "This occurs when your response changes to a stimulus that repeats over time or is continuous, either because you get used to it or because you internalize it. Your sensitivity varies over time.",
+        "traits": [
+          "Adapt to repeated stimuli",
+          "Learn through habituation",
+          "Your sensitivity changes over time",
+          "Internalize automatically"
+        ],
+        "recommendations": [
+          "Maintain consistent study environments",
+          "Establish regular routines",
+          "Leverage spaced repetition",
+          "Create automatic study habits"
+        ]
+      },
+      "cooperative": {
+        "title": "Cooperative Learning! 🤝",
+        "description": "In this type of learning you work in groups with roles and functions assigned by the teacher. The professor forms teams, assigns roles, and directs the process. It's common in active methodologies like challenge-based learning.",
+        "traits": [
+          "Work well in structured teams",
+          "Follow assigned roles effectively",
+          "Learn with teacher guidance",
+          "Excellent at organized work"
+        ],
+        "recommendations": [
+          "Participate actively in directed groups",
+          "Fulfill your role on the team",
+          "Collaborate following instructions",
+          "Take advantage of structured group projects"
+        ]
+      },
+      "collaborative": {
+        "title": "Collaborative Learning! 👥",
+        "description": "In collaborative learning the teacher proposes the topic or poses a problem and you decide with your classmates how to approach the project, fostering autonomy and joint decision-making.",
+        "traits": [
+          "Excellent at autonomous teamwork",
+          "Make decisions with classmates",
+          "Handle projects with autonomy",
+          "Learn by teaching others"
+        ],
+        "recommendations": [
+          "Join autonomous study groups",
+          "Propose ideas in group projects",
+          "Use collaborative platforms",
+          "Organize team study sessions"
+        ]
+      },
+      "emotional": {
+        "title": "Emotional Learning! ❤️",
+        "description": "With it you learn to know your emotions and manage them efficiently. Emotional learning contributes to your well-being and personal development, and favors healthy interpersonal relationships.",
+        "traits": [
+          "Recognize and manage your emotions",
+          "Connect emotionally with learning",
+          "Develop emotional intelligence",
+          "Create healthy interpersonal relationships"
+        ],
+        "recommendations": [
+          "Practice reflection on your emotions",
+          "Keep an emotional journal",
+          "Work on emotional intelligence",
+          "Relate learning to your feelings"
+        ]
+      },
+      "experiential": {
+        "title": "Experiential Learning! 🌟",
+        "description": "It consists of learning from the situations you live or even from the mistakes you make. This type of learning can vary greatly from person to person and requires a certain amount of self-reflection work.",
+        "traits": [
+          "Learn from lived experiences",
+          "Reflect on your mistakes",
+          "Value real practice",
+          "Develop personal learning"
+        ],
+        "recommendations": [
+          "Participate in practical simulations",
+          "Reflect on your experiences",
+          "Learn from your mistakes",
+          "Seek experiential projects"
+        ]
+      },
+      "implicit": {
+        "title": "Implicit Learning! 🔮",
+        "description": "This occurs when you learn something, generally, without intentionality. It happens without you realizing it and almost automatically, like walking, talking, or moving.",
+        "traits": [
+          "Learn without realizing",
+          "Acquire skills automatically",
+          "Internalize without conscious effort",
+          "Natural and fluid learning"
+        ],
+        "recommendations": [
+          "Immerse yourself in learning environments",
+          "Practice regularly without pressure",
+          "Learn by immersion",
+          "Trust your natural learning"
+        ]
+      },
+      "explicit": {
+        "title": "Explicit Learning! 📝",
+        "description": "This does have an intention and there is also awareness: you are conscious that you are learning. It allows you to acquire new information about people, places, and objects, and requires attention and exercise from your brain.",
+        "traits": [
+          "Learn consciously and intentionally",
+          "Focus on learning",
+          "Acquire knowledge deliberately",
+          "Require active concentration"
+        ],
+        "recommendations": [
+          "Set clear learning goals",
+          "Dedicate specific time to studying",
+          "Take detailed notes",
+          "Practice mindful learning"
+        ]
+      },
+      "memoristic": {
+        "title": "Memoristic Learning! 🧠",
+        "description": "For a long time it was the predominant method in education. It involves fixing concepts in memory and recalling them almost automatically. Although it doesn't always imply deep understanding, it remains useful in some contexts.",
+        "traits": [
+          "Excellent memory for data",
+          "Retain information through repetition",
+          "Remember facts and concepts",
+          "Good at quick retrieval"
+        ],
+        "recommendations": [
+          "Use spaced repetition techniques",
+          "Create memory flashcards",
+          "Practice active retrieval",
+          "Combine with deep understanding"
+        ]
+      },
+      "observational": {
+        "title": "Observational Learning! 👁️",
+        "description": "This type of learning requires at least two people: one more expert who performs an action as an example (model) and the one who observes and imitates or reproduces the action (learner). It's key in teaching practical and social skills.",
+        "traits": [
+          "Learn by observing others",
+          "Imitate models effectively",
+          "Visual and practical learning",
+          "Acquire skills through demonstration"
+        ],
+        "recommendations": [
+          "Observe experts in action",
+          "Watch tutorials and demonstrations",
+          "Practice imitating techniques",
+          "Seek mentors and role models"
+        ]
+      },
+      "discovery": {
+        "title": "Discovery Learning! 🔍",
+        "description": "It's one of the most active types of learning. Besides learning by participating, you go further: you don't settle for just what's taught. You search for information on your own, organize data in your cognitive schema, and relate it to previous knowledge.",
+        "traits": [
+          "Very curious and inquisitive",
+          "Learn by experimenting and researching",
+          "Actively seek information",
+          "Autonomous in your learning"
+        ],
+        "recommendations": [
+          "Conduct research projects",
+          "Experiment freely",
+          "Ask questions constantly",
+          "Practice guided inquiry"
+        ]
+      },
+      "receptive": {
+        "title": "Receptive Learning! 📖",
+        "description": "Could be considered one of the passive types of learning. You limit yourself to receiving information, whether oral, written, or audiovisual, and internalize that content to reproduce it later. It's useful in certain contexts.",
+        "traits": [
+          "Receive information effectively",
+          "Listen and assimilate well",
+          "Learn from lectures and reading",
+          "Internalize presented content"
+        ],
+        "recommendations": [
+          "Attend conferences and talks",
+          "Read structured material",
+          "Watch educational content",
+          "Combine with active methods"
+        ]
+      },
+      "significant": {
+        "title": "Significant Learning! ⭐",
+        "description": "Of all the types of learning, this is one of the most effective. It consists of collecting, selecting, and organizing the information transmitted to you to establish a relationship between this new knowledge and what you already had.",
+        "traits": [
+          "Relate new knowledge to previous",
+          "Build cognitive schemas",
+          "Deep and lasting learning",
+          "Understand and apply effectively"
+        ],
+        "recommendations": [
+          "Connect new concepts to what you know",
+          "Use concept maps",
+          "Practice knowledge transfer",
+          "Apply learning to real situations"
+        ]
+      }
+    },
+    "ui": {
+      "progress": "Question",
+      "previous": "← Previous",
+      "restart": "Retake Quiz",
+      "exit": "Exit to Main Menu",
+      "yourTraits": "Your Traits:",
+      "recommendations": "Recommendations for You:"
+    }
+  },
+  "achievements": {
+    "pageTitle": "Hall of Achievements",
+    "totalScore": "Total Score",
+    "filters": {
+      "all": "All",
+      "study": "Study",
+      "combat": "Combat",
+      "social": "Social"
+    },
+    "items": {
+      "first_login": {
+        "title": "Fresh Start",
+        "description": "Log in for the first time."
+      },
+      "math_wizard": {
+        "title": "Math Wizard",
+        "description": "Get a perfect score in a Math quiz."
+      },
+      "quiz_master": {
+        "title": "Quiz Master",
+        "description": "Complete 10 quizzes without failing."
+      },
+      "battle_champion": {
+        "title": "Arena Champion",
+        "description": "Win 5 battles against other students."
+      },
+      "bookworm": {
+        "title": "Bookworm",
+        "description": "Read 50 study articles."
+      },
+      "social_butterfly": {
+        "title": "Social Butterfly",
+        "description": "Add 5 friends to your list."
+      },
+      "streak_master": {
+        "title": "Unstoppable",
+        "description": "Maintain a 7-day study streak."
+      }
+    },
+    "ui": {
+      "reward": "Reward",
+      "progress": "Progress",
+      "locked": "Locked",
+      "unlocked": "Completed"
+    }
+  },
+  "avatars": {
+    "scholar": {
+      "title": "The Scholar",
+      "lore": "Born in the Great Library of Aren, this capybara has read more books than there are leaves in the jungle. Seeks truth in every equation.",
+      "affiliation": "Grand Library",
+      "element": "Strategist / Ice",
+      "origin": "Bibliotheca Aeterna",
+      "description": "A tactical genius who always thinks three steps ahead.",
+      "stats": {
+        "logic": 95,
+        "creativity": 60,
+        "focus": 90,
+        "memory": 85,
+        "speed": 50
+      }
+    },
+    "dreamer": {
+      "title": "The Dreamer",
+      "lore": "Believes imagination is the strongest weapon. Spends days creating new worlds and creative solutions to old problems.",
+      "affiliation": "Art Club",
+      "element": "Visionary / Electro",
+      "origin": "Dream Nebula",
+      "description": "Their mind is a universe of infinite possibilities.",
+      "stats": {
+        "logic": 60,
+        "creativity": 100,
+        "focus": 50,
+        "memory": 70,
+        "speed": 75
+      }
+    },
+    "zen": {
+      "title": "Zen Master",
+      "lore": "Keeps calm even during the hardest exams. Their superpower is absolute concentration and inner peace.",
+      "affiliation": "Meditation Garden",
+      "element": "Monk / Dendro",
+      "origin": "Jade Forest",
+      "description": "Calm before, during, and after the storm.",
+      "stats": {
+        "logic": 80,
+        "creativity": 70,
+        "focus": 100,
+        "memory": 80,
+        "speed": 40
+      }
+    },
+    "warrior": {
+      "title": "The Warrior",
+      "lore": "Veteran of a thousand knowledge battles. Always ready to defend their answers and conquer new topics.",
+      "affiliation": "Debate League",
+      "element": "Fighter / Pyro",
+      "origin": "Bastion of Valor",
+      "description": "The unstoppable force that protects the weak.",
+      "stats": {
+        "logic": 70,
+        "creativity": 50,
+        "focus": 85,
+        "memory": 60,
+        "speed": 95
+      }
+    },
+    "attributes": {
+      "logic": "Logic",
+      "creativity": "Wit",
+      "focus": "Focus",
+      "memory": "Memory",
+      "speed": "Speed",
+      "affiliation": "Affiliation",
+      "element": "Vision"
+    },
+    "actions": {
+      "select": "Select Character",
+      "equipped": "Equipped",
+      "story": "Story",
+      "voices": "Voice Lines",
+      "friendship": "Friendship"
+    }
+  },
+  "ui": {
+    "back": "Back",
+    "equip": "Equip",
+    "equipped": "Equipped",
+    "close": "Close",
+    "save": "Save",
+    "cancel": "Cancel",
+    "loading": "Loading..."
+  },
+  "chat": {
+    "title": "Chat",
+    "welcome": "Hello! I am Aren, your Socratic AI companion. What topic are we exploring today?",
+    "placeholder": "Ask me anything...",
+    "error": "⚠️ Unable to reach the AI engine. Please try again.",
+    "serverError": "Sorry, I could not process your request right now."
+  },
+  "subjectDetail": {
+    "companionSubtitle": "Class Companion",
+    "topicsTitle": "Quick Reference Guide",
+    "keyConcepts": "Key Concepts",
+    "formulas": "Formulas & Notes",
+    "findVideo": "Open Study Resource",
+    "studyResources": "SQLite Study Resources",
+    "prerequisites": "Curriculum Prerequisites",
+    "noData": "Select a topic to see details.",
+    "mastery": "Mastery",
+    "minutes": "min",
+    "close": "Close",
+    "topics": {
+      "Math": [
+        {
+          "title": "Algebra",
+          "concepts": [
+            "Linear equation balancing",
+            "Factoring difference of squares",
+            "Polynomial simplification"
+          ],
+          "formulas": [
+            "ax + b = c -> x = (c - b)/a",
+            "a^2 - b^2 = (a - b)(a + b)"
+          ]
+        },
+        {
+          "title": "Geometry",
+          "concepts": [
+            "Triangle interior angle sum = 180°",
+            "Pythagorean theorem on right triangles",
+            "Coordinate distance & area"
+          ],
+          "formulas": [
+            "a^2 + b^2 = c^2",
+            "A = (b * h) / 2"
+          ]
+        },
+        {
+          "title": "Calculus",
+          "concepts": [
+            "Instantaneous rate of change (tangent slope)",
+            "Power rule differentiation",
+            "Limits & continuity"
+          ],
+          "formulas": [
+            "d/dx(x^n) = n * x^(n-1)",
+            "f'(x) = lim(h->0) [f(x+h)-f(x)]/h"
+          ]
+        },
+        {
+          "title": "Statistics",
+          "concepts": [
+            "Mean, median, and mode comparison",
+            "Sample space probability",
+            "Variance & standard deviation"
+          ],
+          "formulas": [
+            "P(A) = favorable / total",
+            "mean = sum(x_i) / n"
+          ]
+        }
+      ],
+      "Science": [
+        {
+          "title": "Cell Biology",
+          "concepts": [
+            "Mitochondria ATP synthesis",
+            "Nuclear DNA storage in eukaryotes",
+            "Selective membrane transport"
+          ],
+          "formulas": [
+            "C6H12O6 + 6O2 -> 6CO2 + 6H2O + ATP"
+          ]
+        },
+        {
+          "title": "Chemical Bonding",
+          "concepts": [
+            "Covalent electron sharing vs. ionic transfer",
+            "Valence electrons & octet rule",
+            "Stoichiometric balancing"
+          ],
+          "formulas": [
+            "n = m / M",
+            "ΔEN > 1.7 -> Ionic"
+          ]
+        },
+        {
+          "title": "Newtonian Mechanics",
+          "concepts": [
+            "Inertia (1st law)",
+            "Force-acceleration proportionality (2nd law)",
+            "Action-reaction pairs (3rd law)"
+          ],
+          "formulas": [
+            "F = m * a",
+            "W = m * g (g ≈ 9.8 m/s^2)"
+          ]
+        }
+      ],
+      "SocialStudies": [
+        {
+          "title": "Costa Rican History",
+          "concepts": [
+            "1856 National Campaign against filibusters",
+            "1948 abolition of the standing army",
+            "1949 Constitution & Social Guarantees"
+          ],
+          "formulas": [
+            "1948 -> Army Abolished | 1949 -> TSE Established"
+          ]
+        },
+        {
+          "title": "Civic Institutions",
+          "concepts": [
+            "Separation of Executive, Legislative, Judicial branches",
+            "Electoral independence under TSE",
+            "Democratic checks & balances"
+          ],
+          "formulas": [
+            "CCSS · TSE · MEP · Autonomous Institutions"
+          ]
+        },
+        {
+          "title": "World Geography",
+          "concepts": [
+            "Demographic pyramids & migration",
+            "Tectonic ring & Pacific climate zones",
+            "Sustainable resource distribution"
+          ],
+          "formulas": [
+            "Density = Population / Area (km^2)"
+          ]
+        }
+      ],
+      "Spanish": [
+        {
+          "title": "Morphosyntax",
+          "concepts": [
+            "Subject-predicate agreement",
+            "Coordinated vs. subordinated clauses",
+            "Active & passive verb voice"
+          ],
+          "formulas": [
+            "SN (Sujeto) + SV (Predicado)"
+          ]
+        },
+        {
+          "title": "Argumentative Essay",
+          "concepts": [
+            "Defensible thesis statement",
+            "Evidence-backed claims & counterarguments",
+            "Ethos, Pathos, and Logos appeals"
+          ],
+          "formulas": [
+            "Thesis + Evidence + Warrant -> Conclusion"
+          ]
+        },
+        {
+          "title": "Latin American Literature",
+          "concepts": [
+            "Costumbrismo & social realism in Costa Rica",
+            "Literary figures: metaphor, hyperbole, anaphora",
+            "Critical reading & discourse analysis"
+          ],
+          "formulas": [
+            "Metaphor: implicit comparison without \"como\""
+          ]
+        }
+      ]
+    }
+  },
+  "shop": {
+    "title": "SHOP",
+    "all": "All",
+    "avatars": "Avatars",
+    "frames": "Frames",
+    "boosters": "Boosters",
+    "featured": "Featured",
+    "offer": "OFFER",
+    "starterPack": "Starter Pack",
+    "starterDesc": "Begin with an edge in the Arena.",
+    "newTag": "NEW",
+    "cyberFrame": "Cyber Frame",
+    "cyberDesc": "Futuristic border for your profile.",
+    "catalog": "Catalog",
+    "owned": "Owned",
+    "confirmPurchase": "CONFIRM PURCHASE",
+    "purchaseSuccess": "Purchase Successful!",
+    "insufficientFunds": "Insufficient Funds",
+    "insufficientMsg": "You do not have enough {{currency}} to purchase this item.",
+    "gold": "Gold",
+    "gems": "Gems",
+    "items": {
+      "1": {
+        "name": "The Warrior",
+        "desc": "Unlock the Warrior avatar badge for your battles."
+      },
+      "2": {
+        "name": "Zen Master",
+        "desc": "Inner calm will guide you to victory."
+      },
+      "3": {
+        "name": "Cyber Frame",
+        "desc": "A futuristic frame for your student profile."
+      },
+      "4": {
+        "name": "Double XP (1h)",
+        "desc": "Earn double XP during your next hour of study."
+      },
+      "5": {
+        "name": "Streak Freeze",
+        "desc": "Protect your daily study streak for one day."
+      },
+      "6": {
+        "name": "Neon Vibe",
+        "desc": "Glow with an electric neon profile frame."
+      }
+    }
+  },
+  "clan": {
+    "level": "Level {{level}}",
+    "hub": "Hub",
+    "chat": "Chat",
+    "members": "Members",
+    "noticeLabel": "Board:",
+    "questsTitle": "Clan Quests",
+    "collectiveWisdom": "Collective Wisdom",
+    "collectiveGoal": "Complete 100 Quizzes (Cohort)",
+    "arenaWarriors": "Arena Warriors",
+    "arenaGoal": "Win 50 Battles (Cohort)",
+    "gold": "Gold",
+    "gems": "Gems",
+    "writeMessage": "Write a message...",
+    "roles": {
+      "leader": "Leader",
+      "veteran": "Veteran",
+      "member": "Member",
+      "recruit": "New"
+    }
+  },
+  "help": {
+    "title": "Help & Support",
+    "heroTitle": "How can we help you?",
+    "searchPlaceholder": "Search questions...",
+    "faqTitle": "Frequently Asked Questions",
+    "noResults": "No answers found for \"{{query}}\".",
+    "contactTitle": "Contact Us",
+    "contactDesc": "Can't find what you're looking for? Send us a ticket (saved locally in SQLite/Store).",
+    "subjectLabel": "Subject",
+    "subjectPlaceholder": "E.g., Account or quiz question",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Describe your issue in detail...",
+    "sendBtn": "Send Message",
+    "toastSuccess": "Ticket submitted and saved locally!",
+    "toastEmpty": "Please enter both a subject and message.",
+    "ticketsCount": "Saved Tickets: {{count}}",
+    "faqs": [
+      {
+        "question": "How do I earn more Gold and Gems?",
+        "answer": "Earn gold by completing quizzes and battles. Gems are awarded when winning Arena matches and maintaining streaks."
+      },
+      {
+        "question": "How do 1v1 Battles work?",
+        "answer": "In the Battle Lobby, pick Quick Battle or Friend Battle. Answer faster and more accurately than your opponent before the 8-second Sudden Death timer expires."
+      },
+      {
+        "question": "Can I change my Mascot Avatar?",
+        "answer": "Yes! Tap your mascot on the Student Profile or open Character Detail to switch between Capybara and Sloth."
+      },
+      {
+        "question": "How do Professors create sections and QR codes?",
+        "answer": "From the Professor Dashboard or Sidebar, open Create Section, pick a grade and section number, and share the generated QR code or AREN-* join code."
+      },
+      {
+        "question": "How do I join a Clan?",
+        "answer": "Open Clan Hub from the student sidebar to view cohort quests, classmate trophies, and clan chat."
+      }
+    ]
+  },
+  "login": {
+    "subtitle": "Less Monologues, more Dialogs",
+    "username": "Username",
+    "usernamePlaceholder": "Enter your username",
+    "password": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "forgotPassword": "Forgot password?",
+    "loginBtn": "LOGIN",
+    "loggingIn": "LOGGING IN...",
+    "areYouTeacher": "Are you a teacher?",
+    "areYouStudent": "Are you a student?",
+    "missingCreds": "Please enter both username and password",
+    "invalidCreds": "Invalid username or password",
+    "serverUnreachable": "Unable to reach authentication server"
+  },
+  "register": {
+    "backToLogin": "Back to Login",
+    "title": "Create Account",
+    "subtitle": "Join the ArenAI community",
+    "firstName": "First Name",
+    "firstNamePlaceholder": "Enter your first name",
+    "lastName": "Last Name",
+    "lastNamePlaceholder": "Enter your last name",
+    "email": "Email",
+    "emailPlaceholder": "username@domain.com",
+    "phone": "Phone Number",
+    "phonePlaceholder": "Enter your phone number",
+    "institution": "Institution",
+    "autoFilled": "Auto-filled",
+    "selectFromMep": "Select from MEP",
+    "selectInstitution": "Select your institution...",
+    "searchMep": "Search MEP institutions...",
+    "noInstitutions": "No institutions found",
+    "instAutoPlaceholder": "Institution auto-filled from email",
+    "instManualPlaceholder": "Enter your institution name",
+    "autoDetectedHint": "Institution automatically detected from email domain",
+    "mepHint": "Click to select your specific institution from the MEP list",
+    "password": "Password",
+    "passwordPlaceholder": "Create a password",
+    "passwordRequirements": "Password must contain:",
+    "confirmPassword": "Confirm Password",
+    "confirmPasswordPlaceholder": "Confirm your password",
+    "passwordsMismatch": "Passwords do not match",
+    "signUp": "SIGN UP",
+    "creating": "CREATING ACCOUNT...",
+    "errMinLen": "At least 8 characters",
+    "errLower": "At least one lowercase letter",
+    "errUpper": "At least one uppercase letter",
+    "errSelectMep": "Please select your specific institution from the MEP list",
+    "errEnterInst": "Please enter your institution",
+    "errFailed": "Registration failed",
+    "errServer": "Unable to reach server"
+  },
+  "registerStudent": {
+    "title": "Student Sign Up",
+    "subtitle": "Quick registration for students",
+    "username": "Username",
+    "usernamePlaceholder": "Choose a username",
+    "institution": "Institution",
+    "institutionPlaceholder": "Enter institution name",
+    "section": "Section / Join Code",
+    "sectionPlaceholder": "Select section or enter ID",
+    "errFillAll": "Please fill all fields"
+  },
+  "classJoin": {
+    "title": "Join a Class",
+    "heading": "Join with Class Code",
+    "yourName": "Your Name",
+    "classCode": "Class Code",
+    "codePlaceholder": "Enter section ID or code (e.g. AREN-101)",
+    "joinBtn": "JOIN CLASS",
+    "joining": "JOINING...",
+    "success": "Successfully joined! Redirecting...",
+    "alreadyEnrolled": "You are already enrolled in this class.",
+    "loginRequired": "Please sign in as a student first to join this class.",
+    "failed": "Failed to join class"
+  },
+  "leaderboard": {
+    "title": "Leaderboard",
+    "topStudents": "Top Students",
+    "level": "Level",
+    "trophies": "Trophies",
+    "totalScoreOf": "TOTAL SCORE OF {{name}}",
+    "arenaTrophies": "Arena (Trophies)",
+    "academicAvg": "Academic (Average)",
+    "utilIndex": "Utilization Index",
+    "dailyNote": "* Scores reflect live SQLite telemetry and update automatically."
+  },
+  "profile": {
+    "partner": "Student",
+    "nameAlertTitle": "Name your Æ",
+    "namePlaceholder": "E.g., {{name}}",
+    "lvl": "LVL",
+    "friendshipLevel": "Utilization XP",
+    "wins": "Wins",
+    "streak": "Streak",
+    "accuracy": "Accuracy",
+    "badges": "Badges",
+    "badgeItems": {
+      "math_wizard": "Math Wizard",
+      "science_whiz": "Science Explorer",
+      "early_bird": "Early Bird",
+      "streak_master": "Unstoppable",
+      "quiz_master": "Quiz Master",
+      "bookworm": "Bookworm"
+    }
+  },
+  "characterDetail": {
+    "capybaraName": "Capybara",
+    "capybaraLore": "Everyone's calm study partner.",
+    "slothName": "Sloth",
+    "slothLore": "Slow, steady, and focused.",
+    "world": "ArenAI World",
+    "affiliation": "Student",
+    "combatStats": "Combat Stats",
+    "levelShort": "Lv. {{level}}"
+  },
+  "themeModal": {
+    "title": "Welcome to Aren AI!",
+    "subtitle": "Choose a theme to personalize your experience",
+    "continueWith": "Continue with {{theme}}"
+  },
+  "avatarSelector": {
+    "title": "Select Your Avatar",
+    "select": "Select Avatar"
+  }
+}

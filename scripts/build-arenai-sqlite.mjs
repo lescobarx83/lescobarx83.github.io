@@ -40,6 +40,7 @@ const tables = [
   'subject',
   'topic',
   'topic_father_son_relation',
+  'topic_resource',
   'class_session',
   'quiz',
   'quiz_question',

@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>ArenAI — Plataforma EdTech Adaptativa (React 19 + Ionic 8 Standalone Demo)</title>
+
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="viewport"
+      content="viewport-fit=cover, width=device-width, initial-scale=1.0"
+    />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="msapplication-tap-highlight" content="no" />
+
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="shortcut icon" type="image/png" href="./favicon.png" />
+
+    <!-- add to homescreen for ios -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="ArenAI" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <script src="./arenai-bridge.js"></script>
+    <script type="module" crossorigin src="./assets/index-BjI78906.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DTgt3yGM.css">
+    <script type="module">import.meta.url;import("_").catch(()=>1);(async function*(){})().next();window.__vite_is_modern_browser=true</script>
+    <script type="module">!function(){if(window.__vite_is_modern_browser)return;console.warn("vite: loading legacy chunks, syntax error above and the same error below should be ignored");var e=document.getElementById("vite-legacy-polyfill"),n=document.createElement("script");n.src=e.src,n.onload=function(){System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))},document.body.appendChild(n)}();</script>
+    <style>
+      #arenai-test-accounts-bar {
+        --bar-bg: rgba(17, 22, 21, 0.94);
+        --bar-fg: #eef2f0;
+        --bar-border: rgba(92, 225, 202, 0.45);
+        --bar-accent: #5ce1ca;
+        --bar-accent-text: #0c1715;
+        --bar-chip-bg: rgba(92, 225, 202, 0.14);
+        position: fixed;
+        bottom: 12px;
+        left: 12px;
+        z-index: 99999;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        background: var(--bar-bg);
+        border: 1px solid var(--bar-border);
+        backdrop-filter: blur(10px);
+        padding: 6px 10px;
+        border-radius: 10px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+        color: var(--bar-fg);
+        font-size: 12px;
+        max-width: calc(100vw - 24px);
+      }
+      html[data-bar-theme="light"] #arenai-test-accounts-bar {
+        --bar-bg: rgba(244, 245, 244, 0.96);
+        --bar-fg: #141918;
+        --bar-border: rgba(15, 84, 73, 0.35);
+        --bar-accent: #0f5449;
+        --bar-accent-text: #ffffff;
+        --bar-chip-bg: rgba(15, 84, 73, 0.1);
+      }
+      #arenai-test-accounts-bar.is-collapsed .accounts-detail {
+        display: none;
+      }
+      #arenai-test-accounts-bar .accounts-detail {
+        display: inline-flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+      #arenai-test-accounts-bar a,
+      #arenai-test-accounts-bar button,
+      #arenai-test-accounts-bar select {
+        background: var(--bar-chip-bg);
+        color: var(--bar-accent);
+        border: 1px solid var(--bar-border);
+        border-radius: 6px;
+        padding: 4px 8px;
+        min-height: 28px;
+        font-size: 11px;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+      #arenai-ai-dialog {
+        background: #141c1a;
+        color: #eef2f0;
+        border: 1px solid rgba(92, 225, 202, 0.45);
+        border-radius: 12px;
+        padding: 18px;
+        width: min(440px, 92vw);
+        font-family: system-ui, -apple-system, sans-serif;
+      }
+      #arenai-ai-dialog::backdrop {
+        background: rgba(0, 0, 0, 0.65);
+      }
+      #arenai-ai-dialog label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        margin: 10px 0 4px;
+      }
+      #arenai-ai-dialog input {
+        width: 100%;
+        padding: 7px 10px;
+        border-radius: 6px;
+        border: 1px solid rgba(92, 225, 202, 0.35);
+        background: #0c1210;
+        color: #eef2f0;
+        font-size: 13px;
+        box-sizing: border-box;
+      }
+      #arenai-ai-dialog .ai-dlg-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+        justify-content: flex-end;
+      }
+      #arenai-ai-dialog button {
+        padding: 6px 12px;
+        border-radius: 6px;
+        border: 1px solid rgba(92, 225, 202, 0.4);
+        background: #0f5449;
+        color: #ffffff;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      #arenai-test-accounts-bar a:hover,
+      #arenai-test-accounts-bar button:hover {
+        background: var(--bar-accent);
+        color: var(--bar-accent-text);
+      }
+      #arenai-test-accounts-bar code {
+        background: rgba(128, 128, 128, 0.16);
+        color: var(--bar-fg);
+        padding: 1px 5px;
+        border-radius: 4px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 11px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #arenai-test-accounts-bar * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <aside id="arenai-test-accounts-bar" aria-label="ArenAI quick controls and test accounts">
+      <button type="button" id="arenai-accounts-toggle" aria-expanded="true">
+        <span id="bar-toggle-label">Demo Bar</span>
+      </button>
+      <div class="accounts-detail">
+        <button type="button" data-quick-login="leo" id="ql-student">Student (leo)</button>
+        <button type="button" data-quick-login="nuevo" id="ql-nuevo">Onboarding (nuevo)</button>
+        <button type="button" data-quick-login="professor" id="ql-prof">Professor</button>
+        <button type="button" data-quick-login="logout" id="ql-logout">Logout</button>
+        <select id="demo-account-select" aria-label="Switch SQLite user account">
+          <option value="">All Accounts...</option>
+        </select>
+        <button type="button" id="demo-ai-config-btn">AI Engine</button>
+        <span id="bar-creds-text"><code>student</code>/<code>test</code> · <code>professor</code>/<code>test</code></span>
+        <button type="button" id="demo-bar-lang" style="display:none;">EN/ES</button>
+        <button type="button" id="demo-bar-theme" style="display:none;">Theme</button>
+        <a href="../../index.html" id="arenai-back-link" style="display:none;">Audit</a>
+        <a href="../../../index.html" id="arenai-home-link" style="display:none;">Portfolio</a>
+      </div>
+    </aside>
+    <dialog id="arenai-ai-dialog" aria-labelledby="ai-dlg-title">
+      <h3 id="ai-dlg-title" style="margin:0 0 6px;font-size:15px;">ArenAI Live AI Connector (Optional)</h3>
+      <p style="margin:0;font-size:12px;opacity:0.85;">Leave empty to use the SQLite-aware offline Socratic &amp; Curriculum engine, or connect your own local Ollama / Gemini key (kept in sessionStorage only).</p>
+      <label for="ai-ollama-url">Local Ollama URL (e.g. http://localhost:11434)</label>
+      <input type="url" id="ai-ollama-url" placeholder="http://localhost:11434" />
+      <label for="ai-ollama-model">Ollama Model</label>
+      <input type="text" id="ai-ollama-model" placeholder="qwen2.5:7b" />
+      <label for="ai-gemini-key">Or Gemini API Key (session only)</label>
+      <input type="password" id="ai-gemini-key" autocomplete="off" placeholder="Optional API key" />
+      <div class="ai-dlg-actions">
+        <button type="button" id="ai-cfg-clear">Use Offline Engine</button>
+        <button type="button" id="ai-cfg-cancel">Close</button>
+        <button type="button" id="ai-cfg-save">Save Config</button>
+      </div>
+    </dialog>
+    <script>
+      (function () {
+        var DB_NS = 'arenai_standalone_db_v1';
+        var REQUIRED_USERS = [
+          { id_user: 1, username: 'admin', email: 'admin@arenai.edu.cr', password_hash: 'ArenAIAdmin123', name: 'Leonardo', last_name: 'Escobar', phone_number: '8888-0000', id_institution: 1, institution_name: 'Liceo de Costa Rica', role: 'professor', first_login: false },
+          { id_user: 888, username: 'professor', email: 'prof@test.com', password_hash: 'test', name: 'Test Professor', last_name: 'ArenAI', phone_number: '8888-1111', id_institution: 1, institution_name: 'Liceo de Costa Rica', role: 'professor', first_login: false },
+          { id_user: 999, username: 'student', email: 'student@test.com', password_hash: 'test', name: 'Test Student', last_name: 'ArenAI', phone_number: null, id_institution: 1, institution_name: 'Liceo de Costa Rica', role: 'student', first_login: false },
+          { id_user: 2, username: 'leo', email: 'leo@students.arenai', password_hash: 'ArenAI123', name: 'Leonardo Escobar', last_name: null, phone_number: null, id_institution: 1, institution_name: 'Liceo de Costa Rica', role: 'student', first_login: false },
+          { id_user: 3, username: 'nuevo', email: 'nuevo@students.arenai', password_hash: 'ArenAI123', name: 'Estudiante Nuevo', last_name: null, phone_number: null, id_institution: 1, institution_name: 'Liceo de Costa Rica', role: 'student', first_login: true }
+        ];
+
+        function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+        function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+        // Ensure seeded test users always exist inside localStorage
+        try {
+          var raw = safeGet(DB_NS);
+          if (raw) {
+            var db = JSON.parse(raw);
+            if (db && Array.isArray(db.users)) {
+              REQUIRED_USERS.forEach(function (seedUser) {
+                var exists = db.users.some(function (u) {
+                  return String(u.username).toLowerCase() === seedUser.username;
+                });
+                if (!exists) db.users.push(seedUser);
+              });
+              safeSet(DB_NS, JSON.stringify(db));
+            }
+          }
+        } catch (e) {}
+
+        // Sync initial language & theme with parent portfolio keys
+        var urlParams = new URLSearchParams(window.location.search);
+        var urlLng = urlParams.get('lng');
+        var activeLang = (urlLng === 'es' || urlLng === 'en') ? urlLng : (safeGet('portfolio_lang') === 'es' || safeGet('i18nextLng') === 'es' ? 'es' : 'en');
+        safeSet('i18nextLng', activeLang);
+        document.documentElement.setAttribute('lang', activeLang);
+
+        var activeTheme = safeGet('portfolio_theme') === 'light' || safeGet('arenai-theme') === 'original' ? 'light' : 'dark';
+        if (!safeGet('portfolio_theme') && window.matchMedia && !window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          activeTheme = 'light';
+        }
+        safeSet('arenai-theme', activeTheme === 'dark' ? 'original-alter' : 'original');
+        document.documentElement.setAttribute('data-bar-theme', activeTheme);
+
+        // Background hydration from shared Git SQLite seed if < 10 users currently exist
+        (function hydrateFromSqliteIfNeeded() {
+          try {
+            var cur = JSON.parse(safeGet(DB_NS) || '{}');
+            if (Array.isArray(cur.users) && cur.users.length >= 15) return;
+          } catch (e) {}
+
+          var s = document.createElement('script');
+          s.src = '../../lib/sql-wasm.js';
+          s.onload = async function () {
+            if (typeof window.initSqlJs !== 'function') return;
+            try {
+              var SQL = await window.initSqlJs({ locateFile: function (f) { return '../../lib/' + f; } });
+              var resp = await fetch('../../data/arenai.sqlite');
+              if (!resp.ok) return;
+              var seedDb = new SQL.Database(new Uint8Array(await resp.arrayBuffer()));
+              var execObjs = function (sql) {
+                var r = seedDb.exec(sql);
+                if (!r.length) return [];
+                var cols = r[0].columns;
+                return r[0].values.map(function (row) {
+                  var o = {};
+                  cols.forEach(function (c, i) { o[c] = row[i]; });
+                  return o;
+                });
+              };
+              var allTopicScores = execObjs('SELECT id_user, id_topic, topic_name, subject_name, score FROM student_topic_score ORDER BY id_user, id_topic');
+              var studentProgressMap = {};
+              allTopicScores.forEach(function (r) {
+                var k = String(r.id_user);
+                if (!studentProgressMap[k]) studentProgressMap[k] = [];
+                studentProgressMap[k].push(r);
+              });
+              var allProfiles = execObjs('SELECT id_student, learning_style, mascot_type, win_streak, utilization_index, battles_played, battles_won FROM student_profile');
+              var studentProfilesMap = {};
+              allProfiles.forEach(function (p) {
+                studentProfilesMap[String(p.id_student)] = {
+                  learningStyle: p.learning_style,
+                  mascotType: p.mascot_type,
+                  winStreak: p.win_streak,
+                  utilizationIndex: p.utilization_index,
+                  battlesPlayed: p.battles_played,
+                  battlesWon: p.battles_won
+                };
+              });
+              var payload = {
+                institutions: execObjs('SELECT id_institution, name_institution, score_average FROM institution ORDER BY id_institution'),
+                sections: execObjs('SELECT id_section, name, grade, id_institution FROM section ORDER BY id_section'),
+                users: execObjs('SELECT id_user, username, email, password_hash, name, last_name, phone_number, id_institution, institution_name, role, first_login FROM user ORDER BY id_user').map(function (u) {
+                  u.first_login = Boolean(u.first_login);
+                  return u;
+                }),
+                userSections: execObjs('SELECT id_user, id_section, role_in_section FROM user_section'),
+                topicScores: allTopicScores.filter(function (r) { return Number(r.id_user) === 999; }),
+                studentProgressMap: studentProgressMap,
+                studentProfilesMap: studentProfilesMap,
+                assignments: execObjs('SELECT id_assignment, title_en, title_es, id_section, id_topic, due_date, completion_rate, avg_score FROM assignment ORDER BY id_assignment'),
+                battleStats: (function () {
+                  var p = studentProfilesMap['999'];
+                  return p ? { winStreak: p.winStreak, utilizationIndex: p.utilizationIndex, battlesPlayed: p.battlesPlayed, battlesWon: p.battlesWon } : { winStreak: 5, utilizationIndex: 82, battlesPlayed: 14, battlesWon: 12 };
+                })()
+              };
+              var existing = {};
+              try { existing = JSON.parse(safeGet(DB_NS) || '{}'); } catch (e) {}
+              if (Array.isArray(existing.users)) {
+                existing.users.forEach(function (eu) {
+                  if (!payload.users.some(function (pu) { return String(pu.username).toLowerCase() === String(eu.username).toLowerCase(); })) {
+                    payload.users.push(eu);
+                  }
+                });
+              }
+              safeSet(DB_NS, JSON.stringify(payload));
+              if (typeof populateAccountSelect === 'function') populateAccountSelect();
+              seedDb.close();
+            } catch (e) {}
+          };
+          document.head.appendChild(s);
+        })();
+
+        // Dock UI localization & standalone controls
+        var BAR_I18N = {
+          en: {
+            toggle: 'Demo Controls',
+            student: 'Student (leo)',
+            nuevo: 'Onboarding',
+            prof: 'Professor',
+            logout: 'Logout',
+            audit: 'Audit & SQLite',
+            home: 'Portfolio',
+            langBtn: 'ES',
+            themeDark: 'Dark',
+            themeLight: 'Light'
+          },
+          es: {
+            toggle: 'Controles Demo',
+            student: 'Estudiante (leo)',
+            nuevo: 'Onboarding',
+            prof: 'Docente',
+            logout: 'Salir',
+            audit: 'Auditoría y SQLite',
+            home: 'Portafolio',
+            langBtn: 'EN',
+            themeDark: 'Oscuro',
+            themeLight: 'Claro'
+          }
+        };
+
+        var bar = document.getElementById('arenai-test-accounts-bar');
+        var toggleBtn = document.getElementById('arenai-accounts-toggle');
+        var barToggleLbl = document.getElementById('bar-toggle-label');
+        var backLink = document.getElementById('arenai-back-link');
+        var homeLink = document.getElementById('arenai-home-link');
+        var barLangBtn = document.getElementById('demo-bar-lang');
+        var barThemeBtn = document.getElementById('demo-bar-theme');
+
+        function renderBarCopy() {
+          var t = BAR_I18N[activeLang] || BAR_I18N.en;
+          if (barToggleLbl) barToggleLbl.textContent = t.toggle;
+          document.getElementById('ql-student').textContent = t.student;
+          document.getElementById('ql-nuevo').textContent = t.nuevo;
+          document.getElementById('ql-prof').textContent = t.prof;
+          document.getElementById('ql-logout').textContent = t.logout;
+          if (backLink) backLink.textContent = t.audit;
+          if (homeLink) homeLink.textContent = t.home;
+          if (barLangBtn) barLangBtn.textContent = t.langBtn;
+          if (barThemeBtn) barThemeBtn.textContent = activeTheme === 'dark' ? t.themeLight : t.themeDark;
+        }
+        renderBarCopy();
+
+        if (window.innerWidth < 640 && bar) {
+          bar.classList.add('is-collapsed');
+          if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+        }
+
+        if (window.self === window.top) {
+          if (backLink) backLink.style.display = 'inline-flex';
+          if (homeLink) homeLink.style.display = 'inline-flex';
+          if (barLangBtn) barLangBtn.style.display = 'inline-flex';
+          if (barThemeBtn) barThemeBtn.style.display = 'inline-flex';
+        }
+
+        if (toggleBtn && bar) {
+          toggleBtn.addEventListener('click', function () {
+            var collapsed = bar.classList.toggle('is-collapsed');
+            toggleBtn.setAttribute('aria-expanded', String(!collapsed));
+          });
+        }
+
+        if (barLangBtn) {
+          barLangBtn.addEventListener('click', function () {
+            activeLang = activeLang === 'en' ? 'es' : 'en';
+            safeSet('portfolio_lang', activeLang);
+            safeSet('i18nextLng', activeLang);
+            var u = new URL(window.location.href);
+            u.searchParams.set('lng', activeLang);
+            window.location.replace(u.toString());
+          });
+        }
+
+        if (barThemeBtn) {
+          barThemeBtn.addEventListener('click', function () {
+            activeTheme = activeTheme === 'dark' ? 'light' : 'dark';
+            safeSet('portfolio_theme', activeTheme);
+            safeSet('arenai-theme', activeTheme === 'dark' ? 'original-alter' : 'original');
+            document.documentElement.setAttribute('data-bar-theme', activeTheme);
+            renderBarCopy();
+            window.location.reload();
+          });
+        }
+
+        // 1-Click Quick Session Switcher
+        var QUICK_SESSIONS = {
+          leo: {
+            route: '#/page/student',
+            user: { id: 2, username: 'leo', email: 'leo@students.arenai', role: 'student', name: 'Leonardo Escobar', lastName: null, first_login: false, institution: { id: 1, name: 'Liceo de Costa Rica' } }
+          },
+          nuevo: {
+            route: '#/personality-quiz',
+            user: { id: 3, username: 'nuevo', email: 'nuevo@students.arenai', role: 'student', name: 'Estudiante Nuevo', lastName: null, first_login: true, institution: { id: 1, name: 'Liceo de Costa Rica' } }
+          },
+          professor: {
+            route: '#/page/professor',
+            user: { id: 888, username: 'professor', email: 'prof@test.com', role: 'professor', name: 'Test Professor', lastName: 'ArenAI', first_login: false, institution: { id: 1, name: 'Liceo de Costa Rica' } }
+          }
+        };
+
+        document.querySelectorAll('[data-quick-login]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var key = btn.getAttribute('data-quick-login');
+            if (key === 'logout') {
+              try {
+                localStorage.removeItem('userData');
+                localStorage.removeItem('userRole');
+                localStorage.removeItem('authToken');
+              } catch (e) {}
+              window.location.hash = '#/login';
+              window.location.reload();
+              return;
+            }
+            var preset = QUICK_SESSIONS[key];
+            if (!preset) return;
+            safeSet('userRole', preset.user.role);
+            safeSet('userData', JSON.stringify(preset.user));
+            safeSet('authToken', 'standalone-jwt-token-' + preset.user.username);
+            window.location.hash = preset.route;
+            window.location.reload();
+          });
+        });
+
+        // Full SQLite Roster Account Picker
+        var accSelect = document.getElementById('demo-account-select');
+        function populateAccountSelect() {
+          if (!accSelect) return;
+          try {
+            var d = JSON.parse(safeGet(DB_NS) || '{}');
+            var users = Array.isArray(d.users) ? d.users : [];
+            accSelect.textContent = '';
+            var defOpt = document.createElement('option');
+            defOpt.value = '';
+            defOpt.textContent = activeLang === 'es' ? 'Cambiar Usuario (' + users.length + ')...' : 'Switch User (' + users.length + ')...';
+            accSelect.appendChild(defOpt);
+            users.forEach(function (u) {
+              var opt = document.createElement('option');
+              opt.value = u.username;
+              opt.textContent = (u.role === 'professor' ? '[Prof] ' : '[Est] ') + (u.name || u.username) + ' (@' + u.username + ')';
+              accSelect.appendChild(opt);
+            });
+          } catch (e) {}
+        }
+        populateAccountSelect();
+        if (accSelect) {
+          accSelect.addEventListener('change', function () {
+            var uname = accSelect.value;
+            if (!uname) return;
+            try {
+              var d = JSON.parse(safeGet(DB_NS) || '{}');
+              var u = (d.users || []).find(function (x) { return x.username === uname; });
+              if (!u) return;
+              safeSet('userRole', u.role);
+              safeSet('userData', JSON.stringify({
+                id: u.id_user,
+                id_user: u.id_user,
+                username: u.username,
+                email: u.email,
+                role: u.role,
+                name: u.name,
+                lastName: u.last_name || null,
+                first_login: Boolean(u.first_login),
+                institution: { id: u.id_institution || 1, name: u.institution_name || 'Liceo de Costa Rica' }
+              }));
+              safeSet('authToken', 'standalone-jwt-token-' + u.username);
+              if (d.studentProfilesMap && d.studentProfilesMap[String(u.id_user)]) {
+                var sp = d.studentProfilesMap[String(u.id_user)];
+                d.battleStats = { winStreak: sp.winStreak, utilizationIndex: sp.utilizationIndex, battlesPlayed: sp.battlesPlayed, battlesWon: sp.battlesWon };
+                safeSet(DB_NS, JSON.stringify(d));
+              }
+              window.location.hash = u.role === 'professor' ? '#/page/professor' : (u.first_login ? '#/personality-quiz' : '#/page/student');
+              window.location.reload();
+            } catch (e) {}
+          });
+        }
+
+        // Optional AI Config Dialog (Ollama / Session Gemini Key)
+        var aiBtn = document.getElementById('demo-ai-config-btn');
+        var aiDlg = document.getElementById('arenai-ai-dialog');
+        if (aiBtn && aiDlg) {
+          aiBtn.addEventListener('click', function () {
+            try {
+              document.getElementById('ai-ollama-url').value = sessionStorage.getItem('arenai_ollama_url') || '';
+              document.getElementById('ai-ollama-model').value = sessionStorage.getItem('arenai_ollama_model') || 'qwen2.5:7b';
+              document.getElementById('ai-gemini-key').value = sessionStorage.getItem('arenai_gemini_key') || '';
+            } catch (e) {}
+            if (!aiDlg.open) aiDlg.showModal();
+          });
+          document.getElementById('ai-cfg-cancel').addEventListener('click', function () { aiDlg.close(); });
+          document.getElementById('ai-cfg-clear').addEventListener('click', function () {
+            try {
+              sessionStorage.removeItem('arenai_ollama_url');
+              sessionStorage.removeItem('arenai_ollama_model');
+              sessionStorage.removeItem('arenai_gemini_key');
+            } catch (e) {}
+            aiDlg.close();
+          });
+          document.getElementById('ai-cfg-save').addEventListener('click', function () {
+            try {
+              var ou = document.getElementById('ai-ollama-url').value.trim();
+              var om = document.getElementById('ai-ollama-model').value.trim() || 'qwen2.5:7b';
+              var gk = document.getElementById('ai-gemini-key').value.trim();
+              if (ou) sessionStorage.setItem('arenai_ollama_url', ou); else sessionStorage.removeItem('arenai_ollama_url');
+              sessionStorage.setItem('arenai_ollama_model', om);
+              if (gk) sessionStorage.setItem('arenai_gemini_key', gk); else sessionStorage.removeItem('arenai_gemini_key');
+            } catch (e) {}
+            aiDlg.close();
+          });
+        }
+      })();
+    </script>
+    <script nomodule>!function(){var e=document,t=e.createElement("script");if(!("noModule"in t)&&"onbeforeload"in t){var n=!1;e.addEventListener("beforeload",(function(e){if(e.target===t)n=!0;else if(!e.target.hasAttribute("nomodule")||!n)return;e.preventDefault()}),!0),t.type="module",t.src=".",e.head.appendChild(t),t.remove()}}();</script>
+    <script nomodule crossorigin id="vite-legacy-polyfill" src="./assets/polyfills-legacy-BVQUQtkF.js"></script>
+    <script nomodule crossorigin id="vite-legacy-entry" data-src="./assets/index-legacy-BYzK-oZR.js">System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))</script>
+  </body>
+</html>

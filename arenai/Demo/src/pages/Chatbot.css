@@ -1,0 +1,497 @@
+/* Import Open Sans font */
+
+
+* {
+  font-family: 'Open Sans', sans-serif;
+}
+
+/* Background color */
+ion-content.chat-content {
+  --background: var(--ion-background-color);
+  --padding-bottom: 150px !important;
+  --padding-end: 0;
+  --padding-start: 0;
+  --padding-top: 0;
+  --overflow: auto;
+}
+
+/* Header styling */
+.app-header {
+  --background: var(--ion-color-primary) !important;
+}
+
+.app-header ion-toolbar {
+  --background: var(--ion-color-primary) !important;
+  --color: var(--ion-color-primary-contrast);
+  --border-width: 0 !important;
+}
+
+.app-title {
+  font-weight: 600;
+  font-size: 1.4rem;
+}
+
+.help-button {
+  --color: var(--ion-color-primary-contrast);
+  --background: transparent;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+/* Messages container */
+.messages-container {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.message-list {
+  background: transparent;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Message wrapper for alignment */
+.message-wrapper {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 16px;
+  width: 100%;
+  min-height: 60px;
+}
+
+/* User messages - Right side */
+.user-wrapper {
+  justify-content: flex-end;
+}
+
+/* Bot messages - Left side */
+.bot-wrapper {
+  justify-content: flex-start;
+}
+
+/* Avatar container for consistent spacing */
+.avatar-container {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 4px;
+}
+
+/* Bot avatar as plain image */
+.bot-avatar-image {
+  width: 60px;
+  height: 60px;
+  margin-right: 12px;
+  border-radius: 50%;
+  object-fit: contain;
+  object-position: center;
+  background: transparent;
+  display: block;
+  flex-shrink: 0;
+}
+
+.user-avatar-image {
+  width: 60px;
+  height: 60px;
+  margin-left: 12px;
+  border-radius: 50%;
+  object-fit: contain;
+  object-position: center;
+  background: transparent;
+  display: block;
+  flex-shrink: 0;
+}
+
+.message-bubble {
+  max-width: calc(100% - 80px);
+  padding: 14px 18px;
+  border-radius: 20px;
+  word-wrap: break-word;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  margin-top: 4px;
+  min-height: 30px;
+  display: flex;
+  flex-direction: column;
+  /* Changed to column to stack text and timestamp */
+  align-items: flex-start;
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative;
+}
+
+.message-text {
+  margin: 0;
+  font-weight: 400;
+  color: inherit;
+  width: 100%;
+  word-wrap: break-word;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+  hyphens: auto;
+}
+
+.message-timestamp {
+  font-size: 0.7rem;
+  opacity: 0.7;
+  margin-top: 4px;
+  align-self: flex-end;
+  color: inherit;
+}
+
+.user-bubble {
+  background: var(--ion-color-tertiary);
+  color: var(--ion-color-tertiary-contrast);
+  border-bottom-right-radius: 8px;
+  margin-left: 8px;
+  align-items: flex-end;
+}
+
+.user-bubble .message-timestamp {
+  align-self: flex-end;
+}
+
+.bot-bubble {
+  background: var(--ion-color-secondary);
+  color: var(--ion-color-secondary-contrast);
+  border-bottom-left-radius: 8px;
+  margin-right: 8px;
+  align-items: flex-start;
+}
+
+.bot-bubble .message-timestamp {
+  align-self: flex-start;
+}
+
+.typing-cursor {
+  animation: blink 0.7s infinite;
+  color: currentColor;
+  font-weight: bold;
+  margin-left: 2px;
+  display: inline-block;
+  width: 3px;
+}
+
+@keyframes blink {
+
+  0%,
+  50% {
+    opacity: 1;
+  }
+
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.typing-bubble {
+  background: var(--ion-color-secondary) !important;
+  color: var(--ion-color-secondary-contrast) !important;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(var(--ion-color-secondary-rgb), 0.4);
+  }
+
+  70% {
+    box-shadow: 0 0 0 5px rgba(var(--ion-color-secondary-rgb), 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(var(--ion-color-secondary-rgb), 0);
+  }
+}
+
+.chat-footer {
+  background: var(--ion-color-primary) !important;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  overflow: hidden;
+  z-index: 1000;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: auto;
+  max-height: 120px;
+}
+
+.chat-footer ion-toolbar {
+  --background: var(--ion-color-primary) !important;
+  --padding-top: 8px;
+  --padding-bottom: 8px;
+  --min-height: auto;
+}
+
+.input-container {
+  --padding-start: 16px;
+  --inner-padding-end: 8px;
+  --background: rgba(255, 255, 255, 0.2);
+  /* Semi-transparent in footer */
+  background: rgba(255, 255, 255, 0.2);
+  margin: 0 16px;
+  border-radius: 25px;
+  border: none;
+  width: calc(100% - 32px);
+  min-height: 60px;
+  max-height: 100px;
+}
+
+.message-input {
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --color: var(--ion-color-primary-contrast);
+  --placeholder-color: rgba(255, 255, 255, 0.7);
+  --placeholder-font-weight: 300;
+  font-size: 1.2rem;
+  --background: transparent;
+  min-height: 50px;
+  max-height: 80px;
+}
+
+.message-input::part(native) {
+  background: transparent;
+}
+
+.send-btn,
+.mic-btn {
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --color: var(--ion-color-primary-contrast);
+}
+
+@media (max-width: 768px) {
+  ion-content.chat-content {
+    --padding-bottom: 130px !important;
+  }
+
+  .message-bubble {
+    max-width: calc(100% - 70px);
+    font-size: 1.05rem;
+    padding: 12px 16px;
+    word-break: break-all;
+  }
+
+  .messages-container {
+    padding: 12px;
+  }
+
+  .bot-avatar-image,
+  .user-avatar-image {
+    width: 50px;
+    height: 50px;
+  }
+
+  .chat-footer {
+    padding-bottom: calc(env(safe-area-inset-bottom) + 8px);
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+    max-height: 110px;
+  }
+
+  .input-container {
+    min-height: 55px;
+    margin: 0 12px;
+    width: calc(100% - 24px);
+    max-height: 90px;
+  }
+}
+
+.message-input::part(placeholder) {
+  font-style: italic;
+  opacity: 0.8;
+}
+
+/* Formatted Text Styles */
+.message-text strong {
+  font-weight: bold;
+  color: inherit;
+}
+
+.message-text em {
+  font-style: italic;
+  color: inherit;
+}
+
+.message-text code.inline-code {
+  background: rgba(0, 0, 0, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9em;
+  color: inherit;
+}
+
+.message-text .code-block {
+  background: rgba(0, 0, 0, 0.1);
+  padding: 12px;
+  border-radius: 8px;
+  margin: 8px 0;
+  overflow-x: auto;
+  font-family: 'Courier New', monospace;
+  font-size: 0.85em;
+  border-left: 4px solid rgba(255, 255, 255, 0.3);
+}
+
+.message-text .message-header {
+  margin: 12px 0 8px 0;
+  font-weight: bold;
+  color: inherit;
+}
+
+.message-text .message-header h2 {
+  font-size: 1.2em;
+  margin: 0;
+}
+
+.message-text .message-header h3 {
+  font-size: 1.1em;
+  margin: 0;
+}
+
+.message-text .list-item {
+  margin: 4px 0;
+  padding-left: 16px;
+}
+
+.message-text .message-divider {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  margin: 12px 0;
+}
+
+.message-text .message-link {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.message-text .message-link:hover {
+  text-decoration: none;
+}
+
+/* Bubbles text improvements */
+.bot-bubble .message-text {
+  line-height: 1.5;
+}
+
+.user-bubble .message-text {
+  line-height: 1.4;
+}
+
+.typing-bubble .message-text {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+
+
+/* Header Tweaks */
+.student-menu-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 6px 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  min-height: 44px;
+  width: auto;
+  max-width: 200px;
+  position: relative;
+  z-index: 100;
+}
+
+.subject-selector {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.dropdown-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-trigger {
+  color: var(--ion-color-primary-contrast);
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 4px 6px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+  min-width: 50px;
+  text-align: center;
+}
+
+.dropdown-trigger:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.dropdown-options {
+  background: var(--ion-color-primary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  min-width: 130px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.dropdown-option {
+  color: var(--ion-color-primary-contrast);
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 10px 14px;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.2s;
+}
+
+.dropdown-option:last-child {
+  border-bottom: none;
+}
+
+.dropdown-option:hover {
+  background: var(--ion-color-secondary);
+  color: var(--ion-color-secondary-contrast);
+}
+
+.arenai,
+.student {
+  font-family: 'Nixie One', cursive;
+  color: var(--ion-color-primary-contrast);
+}
+
+/* Menu Button */
+.menu-button.enlarged-menu {
+  --color: var(--ion-color-primary-contrast);
+}
+
+@media (max-width: 480px) {
+  ion-toolbar {
+    --background: var(--ion-color-primary) !important;
+  }
+}
+
+/* Force light theme and fix black background issues - REMOVED OVERRIDES */
+/* The variables below should be controlled by variables.css now */
+
+/* Ensure text is visible */
+.message-text {
+  color: inherit !important;
+}

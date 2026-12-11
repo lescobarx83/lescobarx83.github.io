@@ -1,0 +1,183 @@
+
+.student-menu-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--ion-color-secondary);
+  border-radius: 12px;
+  padding: 6px 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  border: 2px solid var(--ion-color-secondary);
+  min-height: 44px;
+  width: auto;
+  max-width: 200px;
+  position: relative;
+  z-index: 100;
+}
+
+/* Header Variant Styles */
+.student-menu-container.header-variant {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  min-height: auto;
+  width: 100%;
+  max-width: none;
+}
+
+.header-variant .dropdown-trigger {
+  color: var(--ion-color-primary-contrast, white);
+  font-weight: 800;
+  font-size: 14px;
+  text-transform: none;
+  letter-spacing: 0.5px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.header-variant .dropdown-trigger:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.subject-selector {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  width: 100%;
+  /* Ensure full width in header mode */
+  justify-content: center;
+}
+
+/* Dropdown wrapper */
+.dropdown-wrapper {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  /* Ensure full width in header mode */
+}
+
+/* Dropdown trigger - looks like plain text */
+.dropdown-trigger {
+  color: var(--ion-color-secondary-contrast);
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 4px 6px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+  min-width: 50px;
+  text-align: center;
+  font-family: 'Open Sans', sans-serif;
+}
+
+.dropdown-trigger:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.subject-trigger {
+  min-width: 110px;
+  text-align: center;
+}
+
+/* Dropdown options - NOW IN PORTAL */
+.dropdown-portal {
+  position: fixed;
+  z-index: 9999;
+}
+
+.dropdown-options {
+  background: var(--ion-card-background);
+  border: 2px solid var(--ion-color-secondary);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  min-width: 130px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.subject-options {
+  z-index: 10002;
+  min-width: 130px;
+}
+
+.dropdown-option {
+  color: var(--ion-text-color);
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 10px 14px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--ion-color-secondary-tint);
+  transition: all 0.2s;
+  font-family: 'Open Sans', sans-serif;
+  background: var(--ion-card-background);
+}
+
+.dropdown-option:last-child {
+  border-bottom: none;
+}
+
+.dropdown-option:hover {
+  background: var(--ion-color-secondary);
+  color: var(--ion-color-secondary-contrast);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .student-menu-container {
+    padding: 5px 12px;
+    max-width: 180px;
+    min-height: 40px;
+  }
+
+  /* Reset for header variant */
+  .student-menu-container.header-variant {
+    padding: 0;
+    max-width: none;
+    min-height: auto;
+  }
+
+  .dropdown-trigger {
+    font-size: 0.95rem;
+    min-width: 45px;
+  }
+
+  .subject-trigger {
+    min-width: 100px;
+  }
+
+  .dropdown-options {
+    min-width: 120px;
+  }
+}
+
+@media (max-width: 480px) {
+  .student-menu-container {
+    padding: 4px 10px;
+    max-width: 160px;
+    min-height: 36px;
+  }
+
+  /* Reset for header variant */
+  .student-menu-container.header-variant {
+    padding: 0;
+    max-width: none;
+    min-height: auto;
+  }
+
+  .dropdown-trigger {
+    font-size: 0.9rem;
+    min-width: 40px;
+    padding: 3px 5px;
+  }
+
+  .subject-trigger {
+    min-width: 90px;
+  }
+
+  .dropdown-options {
+    min-width: 110px;
+  }
+}

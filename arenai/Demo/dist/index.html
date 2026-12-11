@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>ArenAI — Plataforma EdTech Adaptativa (React 19 + Ionic 8 Standalone Demo)</title>
+    <title>ArenAI — Adaptive EdTech Platform (React 19 + Ionic 8 Standalone Demo)</title>
 
     <meta name="color-scheme" content="light dark" />
     <meta
@@ -20,10 +20,6 @@
     <meta name="apple-mobile-web-app-title" content="ArenAI" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black" />
     <script src="./arenai-bridge.js"></script>
-    <script type="module" crossorigin src="./assets/index-BjI78906.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DTgt3yGM.css">
-    <script type="module">import.meta.url;import("_").catch(()=>1);(async function*(){})().next();window.__vite_is_modern_browser=true</script>
-    <script type="module">!function(){if(window.__vite_is_modern_browser)return;console.warn("vite: loading legacy chunks, syntax error above and the same error below should be ignored");var e=document.getElementById("vite-legacy-polyfill"),n=document.createElement("script");n.src=e.src,n.onload=function(){System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))},document.body.appendChild(n)}();</script>
     <style>
       #arenai-test-accounts-bar {
         --bar-bg: rgba(17, 22, 21, 0.94);
@@ -148,6 +144,10 @@
         }
       }
     </style>
+    <script type="module" crossorigin src="./assets/index-BXWd5jse.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CS2zqY1y.css">
+    <script type="module">import.meta.url;import("_").catch(()=>1);(async function*(){})().next();window.__vite_is_modern_browser=true</script>
+    <script type="module">!function(){if(window.__vite_is_modern_browser)return;console.warn("vite: loading legacy chunks, syntax error above and the same error below should be ignored");var e=document.getElementById("vite-legacy-polyfill"),n=document.createElement("script");n.src=e.src,n.onload=function(){System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))},document.body.appendChild(n)}();</script>
   </head>
   <body>
     <div id="root"></div>
@@ -199,6 +199,10 @@
 
         function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
         function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+        function safeParseArr(raw) {
+          if (Array.isArray(raw)) return raw;
+          try { var p = JSON.parse(String(raw || '[]')); return Array.isArray(p) ? p : []; } catch (e) { return []; }
+        }
 
         // Ensure seeded test users always exist inside localStorage
         try {
@@ -231,11 +235,19 @@
         safeSet('arenai-theme', activeTheme === 'dark' ? 'original-alter' : 'original');
         document.documentElement.setAttribute('data-bar-theme', activeTheme);
 
-        // Background hydration from shared Git SQLite seed if < 10 users currently exist
+        // Background hydration from shared Git SQLite seed if < 15 users or missing extended 17-table collections
         (function hydrateFromSqliteIfNeeded() {
           try {
             var cur = JSON.parse(safeGet(DB_NS) || '{}');
-            if (Array.isArray(cur.users) && cur.users.length >= 15) return;
+            if (
+              Array.isArray(cur.users) && cur.users.length >= 15 &&
+              Array.isArray(cur.topics) && cur.topics.length >= 10 &&
+              Array.isArray(cur.topicResources) && cur.topicResources.length >= 10 &&
+              Array.isArray(cur.quizzes) && cur.quizzes.length >= 4 &&
+              Array.isArray(cur.battleHistory)
+            ) {
+              return;
+            }
           } catch (e) {}
 
           var s = document.createElement('script');
@@ -276,9 +288,48 @@
                   battlesWon: p.battles_won
                 };
               });
+              var profProfiles = execObjs('SELECT id_professor, department, specialty, academic_degree, office_hours FROM professor_profile ORDER BY id_professor');
+              var professorProfilesMap = {};
+              profProfiles.forEach(function (p) {
+                professorProfilesMap[String(p.id_professor)] = {
+                  department: p.department,
+                  specialty: p.specialty,
+                  academic_degree: p.academic_degree,
+                  office_hours: p.office_hours
+                };
+              });
+              var quizRows = execObjs('SELECT q.id_quiz, q.title_en, q.title_es, s.name_en AS subject_name, t.name_en AS topic_name, q.time_limit_min FROM quiz q JOIN subject s ON s.id_subject = q.id_subject JOIN topic t ON t.id_topic = q.id_topic ORDER BY q.id_quiz');
+              var questionRows = execObjs('SELECT id_question, id_quiz, prompt_en, prompt_es, correct_option, options_en, options_es, correct_index, socratic_hint_en, socratic_hint_es FROM quiz_question ORDER BY id_quiz, id_question');
+              var questionsByQuiz = {};
+              questionRows.forEach(function (q) {
+                var qk = String(q.id_quiz);
+                if (!questionsByQuiz[qk]) questionsByQuiz[qk] = [];
+                questionsByQuiz[qk].push({
+                  id_question: q.id_question,
+                  prompt_en: q.prompt_en,
+                  prompt_es: q.prompt_es,
+                  correct_option: q.correct_option,
+                  options_en: safeParseArr(q.options_en),
+                  options_es: safeParseArr(q.options_es),
+                  correct_index: Number(q.correct_index) || 0,
+                  socratic_hint_en: q.socratic_hint_en,
+                  socratic_hint_es: q.socratic_hint_es
+                });
+              });
+              var quizzes = quizRows.map(function (qz) {
+                return {
+                  id_quiz: qz.id_quiz,
+                  title_en: qz.title_en,
+                  title_es: qz.title_es,
+                  subject_name: qz.subject_name,
+                  topic_name: qz.topic_name,
+                  time_limit_min: qz.time_limit_min,
+                  questions: questionsByQuiz[String(qz.id_quiz)] || []
+                };
+              });
               var payload = {
                 institutions: execObjs('SELECT id_institution, name_institution, score_average FROM institution ORDER BY id_institution'),
-                sections: execObjs('SELECT id_section, name, grade, id_institution FROM section ORDER BY id_section'),
+                sections: execObjs('SELECT id_section, name, grade, id_institution, join_code FROM section ORDER BY id_section'),
                 users: execObjs('SELECT id_user, username, email, password_hash, name, last_name, phone_number, id_institution, institution_name, role, first_login FROM user ORDER BY id_user').map(function (u) {
                   u.first_login = Boolean(u.first_login);
                   return u;
@@ -287,12 +338,20 @@
                 topicScores: allTopicScores.filter(function (r) { return Number(r.id_user) === 999; }),
                 studentProgressMap: studentProgressMap,
                 studentProfilesMap: studentProfilesMap,
+                professorProfilesMap: professorProfilesMap,
                 assignments: execObjs('SELECT id_assignment, title_en, title_es, id_section, id_topic, due_date, completion_rate, avg_score FROM assignment ORDER BY id_assignment'),
+                classSessions: execObjs('SELECT id_class, title_en, title_es, id_section, id_classroom, id_subject, schedule_slot, modality, attendance_pct FROM class_session ORDER BY id_class'),
+                topics: execObjs('SELECT t.id_topic, t.id_subject, s.name_en AS subject_name, t.name_en, t.name_es, t.grade_level, t.difficulty FROM topic t JOIN subject s ON s.id_subject = t.id_subject ORDER BY t.id_topic'),
+                topicRelations: execObjs('SELECT id_father_topic, id_son_topic, correlation_coefficient FROM topic_father_son_relation ORDER BY id_father_topic, id_son_topic'),
+                topicResources: execObjs('SELECT id_resource, id_topic, title_en, title_es, resource_type, summary_en, summary_es, duration_min FROM topic_resource ORDER BY id_resource'),
+                quizzes: quizzes,
+                battleHistory: execObjs('SELECT b.room_code, s.name_en AS subject_name, t.name_en AS topic_name, b.id_player_one, b.id_player_two, b.id_winner, b.rounds_played, b.avg_delta_ms, b.critical_hits, b.sudden_death_triggered, b.played_at FROM battle_minigame b JOIN subject s ON s.id_subject = b.id_subject JOIN topic t ON t.id_topic = b.id_topic ORDER BY b.id_battle DESC'),
                 battleStats: (function () {
                   var p = studentProfilesMap['999'];
                   return p ? { winStreak: p.winStreak, utilizationIndex: p.utilizationIndex, battlesPlayed: p.battlesPlayed, battlesWon: p.battlesWon } : { winStreak: 5, utilizationIndex: 82, battlesPlayed: 14, battlesWon: 12 };
                 })()
               };
+
               var existing = {};
               try { existing = JSON.parse(safeGet(DB_NS) || '{}'); } catch (e) {}
               if (Array.isArray(existing.users)) {
@@ -302,9 +361,37 @@
                   }
                 });
               }
+              if (Array.isArray(existing.sections)) {
+                existing.sections.forEach(function (es) {
+                  if (!payload.sections.some(function (ps) { return Number(ps.id_section) === Number(es.id_section); })) {
+                    payload.sections.push(es);
+                  }
+                });
+              }
+              if (Array.isArray(existing.assignments)) {
+                existing.assignments.forEach(function (ea) {
+                  if (!payload.assignments.some(function (pa) { return String(pa.title_en) === String(ea.title_en); })) {
+                    payload.assignments.unshift(ea);
+                  }
+                });
+              }
+              if (Array.isArray(existing.battleHistory)) {
+                existing.battleHistory.forEach(function (eb) {
+                  if (!payload.battleHistory.some(function (pb) { return pb.room_code === eb.room_code; })) {
+                    payload.battleHistory.unshift(eb);
+                  }
+                });
+              }
+              ['attendanceMap', 'shopState', 'clanState', 'chatHistory', 'supportTickets'].forEach(function (ck) {
+                if (existing && existing[ck] !== undefined) {
+                  payload[ck] = existing[ck];
+                }
+              });
+
               safeSet(DB_NS, JSON.stringify(payload));
               if (typeof populateAccountSelect === 'function') populateAccountSelect();
               seedDb.close();
+              window.dispatchEvent(new CustomEvent('arenai-db-hydrated'));
             } catch (e) {}
           };
           document.head.appendChild(s);
@@ -405,15 +492,15 @@
         var QUICK_SESSIONS = {
           leo: {
             route: '#/page/student',
-            user: { id: 2, username: 'leo', email: 'leo@students.arenai', role: 'student', name: 'Leonardo Escobar', lastName: null, first_login: false, institution: { id: 1, name: 'Liceo de Costa Rica' } }
+            user: { id: 2, id_user: 2, username: 'leo', email: 'leo@students.arenai', role: 'student', name: 'Leonardo Escobar', lastName: null, first_login: false, institution: { id: 1, name: 'Liceo de Costa Rica' } }
           },
           nuevo: {
             route: '#/personality-quiz',
-            user: { id: 3, username: 'nuevo', email: 'nuevo@students.arenai', role: 'student', name: 'Estudiante Nuevo', lastName: null, first_login: true, institution: { id: 1, name: 'Liceo de Costa Rica' } }
+            user: { id: 3, id_user: 3, username: 'nuevo', email: 'nuevo@students.arenai', role: 'student', name: 'Estudiante Nuevo', lastName: null, first_login: true, institution: { id: 1, name: 'Liceo de Costa Rica' } }
           },
           professor: {
             route: '#/page/professor',
-            user: { id: 888, username: 'professor', email: 'prof@test.com', role: 'professor', name: 'Test Professor', lastName: 'ArenAI', first_login: false, institution: { id: 1, name: 'Liceo de Costa Rica' } }
+            user: { id: 888, id_user: 888, username: 'professor', email: 'prof@test.com', role: 'professor', name: 'Test Professor', lastName: 'ArenAI', first_login: false, institution: { id: 1, name: 'Liceo de Costa Rica' } }
           }
         };
 
@@ -426,6 +513,7 @@
                 localStorage.removeItem('userRole');
                 localStorage.removeItem('authToken');
               } catch (e) {}
+              window.dispatchEvent(new CustomEvent('arenai-auth-change'));
               window.location.hash = '#/login';
               window.location.reload();
               return;
@@ -435,6 +523,7 @@
             safeSet('userRole', preset.user.role);
             safeSet('userData', JSON.stringify(preset.user));
             safeSet('authToken', 'standalone-jwt-token-' + preset.user.username);
+            window.dispatchEvent(new CustomEvent('arenai-auth-change'));
             window.location.hash = preset.route;
             window.location.reload();
           });
@@ -487,6 +576,7 @@
                 d.battleStats = { winStreak: sp.winStreak, utilizationIndex: sp.utilizationIndex, battlesPlayed: sp.battlesPlayed, battlesWon: sp.battlesWon };
                 safeSet(DB_NS, JSON.stringify(d));
               }
+              window.dispatchEvent(new CustomEvent('arenai-auth-change'));
               window.location.hash = u.role === 'professor' ? '#/page/professor' : (u.first_login ? '#/personality-quiz' : '#/page/student');
               window.location.reload();
             } catch (e) {}
@@ -529,7 +619,7 @@
       })();
     </script>
     <script nomodule>!function(){var e=document,t=e.createElement("script");if(!("noModule"in t)&&"onbeforeload"in t){var n=!1;e.addEventListener("beforeload",(function(e){if(e.target===t)n=!0;else if(!e.target.hasAttribute("nomodule")||!n)return;e.preventDefault()}),!0),t.type="module",t.src=".",e.head.appendChild(t),t.remove()}}();</script>
-    <script nomodule crossorigin id="vite-legacy-polyfill" src="./assets/polyfills-legacy-BVQUQtkF.js"></script>
-    <script nomodule crossorigin id="vite-legacy-entry" data-src="./assets/index-legacy-BYzK-oZR.js">System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))</script>
+    <script nomodule crossorigin id="vite-legacy-polyfill" src="./assets/polyfills-legacy-CZ5C3mmB.js"></script>
+    <script nomodule crossorigin id="vite-legacy-entry" data-src="./assets/index-legacy-BuPPY-HM.js">System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))</script>
   </body>
 </html>

@@ -217,8 +217,8 @@ ORDER BY b.played_at DESC;`
     });
   }
 
-  function execToObjects(db, sql) {
-    const res = db.exec(sql);
+  function execToObjects(db, sql, params) {
+    const res = params ? db.exec(sql, params) : db.exec(sql);
     if (!res.length) return [];
     const { columns, values } = res[0];
     return values.map((row) => {
@@ -230,10 +230,49 @@ ORDER BY b.played_at DESC;`
     });
   }
 
+  function safeParseJsonArray(raw) {
+    if (Array.isArray(raw)) return raw;
+    try {
+      const parsed = JSON.parse(String(raw || '[]'));
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function normalizeLearningStyle(raw) {
+    const low = String(raw || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .trim()
+      .toLowerCase();
+    if (!low) return null;
+    if (low === 'visual') return 'Visual';
+    if (low === 'logico' || low === 'logical') return 'Logico';
+    if (low === 'kinestesico' || low === 'kinesthetic') return 'Kinestesico';
+    if (low === 'significativo' || low === 'meaningful') return 'Significativo';
+    return null;
+  }
+
+  function normalizeMascotType(raw) {
+    const low = String(raw || '').trim().toLowerCase();
+    if (!low) return null;
+    if (low.includes('sloth') || low.includes('perezoso')) return 'sloth';
+    if (low.includes('capy') || low.includes('capi')) return 'capybara';
+    return null;
+  }
+
   function syncSqliteToLocalStorage(db) {
     try {
+      let prevPayload = {};
+      try {
+        prevPayload = JSON.parse(localStorage.getItem(STANDALONE_STORAGE_NS) || '{}') || {};
+      } catch {
+        prevPayload = {};
+      }
+
       const institutions = execToObjects(db, 'SELECT id_institution, name_institution, score_average FROM institution ORDER BY id_institution');
-      const sections = execToObjects(db, 'SELECT id_section, name, grade, id_institution FROM section ORDER BY id_section');
+      const sections = execToObjects(db, 'SELECT id_section, name, grade, id_institution, join_code FROM section ORDER BY id_section');
       const users = execToObjects(db, 'SELECT id_user, username, email, password_hash, name, last_name, phone_number, id_institution, institution_name, role, first_login FROM user ORDER BY id_user').map((u) => ({
         ...u,
         first_login: Boolean(u.first_login)
@@ -259,8 +298,80 @@ ORDER BY b.played_at DESC;`
           battlesWon: p.battles_won
         };
       });
+      const profProfiles = execToObjects(db, 'SELECT id_professor, department, specialty, academic_degree, office_hours FROM professor_profile ORDER BY id_professor');
+      const professorProfilesMap = {};
+      profProfiles.forEach((p) => {
+        professorProfilesMap[String(p.id_professor)] = {
+          department: p.department,
+          specialty: p.specialty,
+          academic_degree: p.academic_degree,
+          office_hours: p.office_hours
+        };
+      });
       const assignments = execToObjects(db, 'SELECT id_assignment, title_en, title_es, id_section, id_topic, due_date, completion_rate, avg_score FROM assignment ORDER BY id_assignment');
       const classSessions = execToObjects(db, 'SELECT id_class, title_en, title_es, id_section, id_classroom, id_subject, schedule_slot, modality, attendance_pct FROM class_session ORDER BY id_class');
+      const topics = execToObjects(
+        db,
+        `SELECT t.id_topic, t.id_subject, s.name_en AS subject_name, t.name_en, t.name_es, t.grade_level, t.difficulty
+         FROM topic t
+         JOIN subject s ON s.id_subject = t.id_subject
+         ORDER BY t.id_topic`
+      );
+      const topicRelations = execToObjects(
+        db,
+        'SELECT id_father_topic, id_son_topic, correlation_coefficient FROM topic_father_son_relation ORDER BY id_father_topic, id_son_topic'
+      );
+      const topicResources = execToObjects(
+        db,
+        'SELECT id_resource, id_topic, title_en, title_es, resource_type, summary_en, summary_es, duration_min FROM topic_resource ORDER BY id_resource'
+      );
+      const quizRows = execToObjects(
+        db,
+        `SELECT q.id_quiz, q.title_en, q.title_es, s.name_en AS subject_name, t.name_en AS topic_name, q.time_limit_min
+         FROM quiz q
+         JOIN subject s ON s.id_subject = q.id_subject
+         JOIN topic t ON t.id_topic = q.id_topic
+         ORDER BY q.id_quiz`
+      );
+      const questionRows = execToObjects(
+        db,
+        'SELECT id_question, id_quiz, prompt_en, prompt_es, correct_option, options_en, options_es, correct_index, socratic_hint_en, socratic_hint_es FROM quiz_question ORDER BY id_quiz, id_question'
+      );
+      const questionsByQuiz = {};
+      questionRows.forEach((q) => {
+        const qKey = String(q.id_quiz);
+        if (!questionsByQuiz[qKey]) questionsByQuiz[qKey] = [];
+        questionsByQuiz[qKey].push({
+          id_question: q.id_question,
+          prompt_en: q.prompt_en,
+          prompt_es: q.prompt_es,
+          correct_option: q.correct_option,
+          options_en: safeParseJsonArray(q.options_en),
+          options_es: safeParseJsonArray(q.options_es),
+          correct_index: Number(q.correct_index) || 0,
+          socratic_hint_en: q.socratic_hint_en,
+          socratic_hint_es: q.socratic_hint_es
+        });
+      });
+      const quizzes = quizRows.map((qz) => ({
+        id_quiz: qz.id_quiz,
+        title_en: qz.title_en,
+        title_es: qz.title_es,
+        subject_name: qz.subject_name,
+        topic_name: qz.topic_name,
+        time_limit_min: qz.time_limit_min,
+        questions: questionsByQuiz[String(qz.id_quiz)] || []
+      }));
+      const battleHistory = execToObjects(
+        db,
+        `SELECT b.room_code, s.name_en AS subject_name, t.name_en AS topic_name,
+                b.id_player_one, b.id_player_two, b.id_winner, b.rounds_played,
+                b.avg_delta_ms, b.critical_hits, b.sudden_death_triggered, b.played_at
+         FROM battle_minigame b
+         JOIN subject s ON s.id_subject = b.id_subject
+         JOIN topic t ON t.id_topic = b.id_topic
+         ORDER BY b.id_battle DESC`
+      );
       const profile999 = allProfiles.find((p) => Number(p.id_student) === 999);
 
       const payload = {
@@ -271,8 +382,14 @@ ORDER BY b.played_at DESC;`
         topicScores,
         studentProgressMap,
         studentProfilesMap,
+        professorProfilesMap,
         assignments,
         classSessions,
+        topics,
+        topicRelations,
+        topicResources,
+        quizzes,
+        battleHistory,
         battleStats: profile999
           ? {
               winStreak: profile999.win_streak,
@@ -282,6 +399,13 @@ ORDER BY b.played_at DESC;`
             }
           : { winStreak: 5, utilizationIndex: 82, battlesPlayed: 14, battlesWon: 12 }
       };
+
+      // Preserve client-only simulation collections if already present
+      ['attendanceMap', 'shopState', 'clanState', 'chatHistory', 'supportTickets'].forEach((clientKey) => {
+        if (prevPayload && prevPayload[clientKey] !== undefined) {
+          payload[clientKey] = prevPayload[clientKey];
+        }
+      });
 
       localStorage.setItem(STANDALONE_STORAGE_NS, JSON.stringify(payload));
     } catch (err) {
@@ -547,6 +671,119 @@ ORDER BY b.played_at DESC;`
       });
     }
 
+    if (lsPayload.studentProfilesMap && typeof lsPayload.studentProfilesMap === 'object') {
+      Object.entries(lsPayload.studentProfilesMap).forEach(([uidStr, prof]) => {
+        const uid = Number(uidStr);
+        if (!uid || !prof || typeof prof !== 'object') return;
+        const curRow = dbInstance.exec(
+          'SELECT learning_style, mascot_type FROM student_profile WHERE id_student = ?',
+          [uid]
+        );
+        if (!curRow.length || !curRow[0].values.length) return;
+        const [curStyle, curMascot] = curRow[0].values[0];
+        const nextStyle = normalizeLearningStyle(prof.learningStyle) || curStyle;
+        const nextMascot = normalizeMascotType(prof.mascotType) || curMascot;
+        if (nextStyle !== curStyle || nextMascot !== curMascot) {
+          dbInstance.run(
+            'UPDATE student_profile SET learning_style = ?, mascot_type = ? WHERE id_student = ?',
+            [nextStyle, nextMascot, uid]
+          );
+          changes += 1;
+        }
+      });
+    }
+
+    if (Array.isArray(lsPayload.battleHistory)) {
+      lsPayload.battleHistory.forEach((b) => {
+        const roomCode = String((b && b.room_code) || '').trim();
+        if (!roomCode) return;
+        const exists = dbInstance.exec('SELECT id_battle FROM battle_minigame WHERE room_code = ?', [roomCode]);
+        if (exists.length && exists[0].values.length) return;
+
+        const subjRaw = String(b.subject_name || 'Math').trim();
+        const subjNorm = subjRaw === 'SocialStudies' ? 'Social Studies' : subjRaw;
+        const subjRes = dbInstance.exec(
+          'SELECT id_subject FROM subject WHERE lower(name_en) = lower(?) LIMIT 1',
+          [subjNorm]
+        );
+        const idSubject = subjRes.length && subjRes[0].values.length ? Number(subjRes[0].values[0][0]) : 1;
+
+        const topicRes = b.topic_name
+          ? dbInstance.exec('SELECT id_topic FROM topic WHERE lower(name_en) = lower(?) LIMIT 1', [String(b.topic_name).trim()])
+          : [];
+        const fallbackTopicRes = dbInstance.exec('SELECT id_topic FROM topic WHERE id_subject = ? LIMIT 1', [idSubject]);
+        const idTopic =
+          topicRes.length && topicRes[0].values.length
+            ? Number(topicRes[0].values[0][0])
+            : fallbackTopicRes.length && fallbackTopicRes[0].values.length
+              ? Number(fallbackTopicRes[0].values[0][0])
+              : 1;
+
+        const validUserOr = (candidate, fallbackId) => {
+          const cid = Number(candidate);
+          if (cid > 0) {
+            const uCheck = dbInstance.exec('SELECT id_user FROM user WHERE id_user = ?', [cid]);
+            if (uCheck.length && uCheck[0].values.length) return cid;
+          }
+          return fallbackId;
+        };
+
+        const p1 = validUserOr(b.id_player_one, 999);
+        const p2 = validUserOr(b.id_player_two, p1 === 201 ? 202 : 201);
+        const winner = validUserOr(b.id_winner, Number(b.id_winner) === Number(b.id_player_one) ? p1 : p2);
+        const rounds = Math.max(1, Number(b.rounds_played) || 5);
+        const avgDelta = Math.max(100, Number(b.avg_delta_ms) || 1100);
+        const crits = Math.max(0, Number(b.critical_hits) || 0);
+        const suddenDeath = b.sudden_death_triggered ? 1 : 0;
+        const playedAt = String(b.played_at || new Date().toISOString().slice(0, 19).replace('T', ' '));
+
+        dbInstance.run(
+          `INSERT INTO battle_minigame (room_code, id_subject, id_topic, id_player_one, id_player_two, id_winner, rounds_played, avg_delta_ms, critical_hits, sudden_death_triggered, played_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          [roomCode, idSubject, idTopic, p1, p2, winner, rounds, avgDelta, crits, suddenDeath, playedAt]
+        );
+        changes += 1;
+
+        // Reconcile student_profile battle counters for p1 only if values differ
+        const pRow = dbInstance.exec(
+          'SELECT battles_played, battles_won, win_streak, utilization_index FROM student_profile WHERE id_student = ?',
+          [p1]
+        );
+        if (pRow.length && pRow[0].values.length) {
+          const [curBp, curBw, curWs, curUi] = pRow[0].values[0].map(Number);
+          const didWin = winner === p1;
+          const spOverride = lsPayload.studentProfilesMap && lsPayload.studentProfilesMap[String(p1)];
+          const nextBp =
+            spOverride && typeof spOverride.battlesPlayed === 'number' && spOverride.battlesPlayed > curBp
+              ? spOverride.battlesPlayed
+              : curBp + 1;
+          const nextBw =
+            spOverride && typeof spOverride.battlesWon === 'number' && spOverride.battlesWon >= curBw
+              ? spOverride.battlesWon
+              : didWin
+                ? curBw + 1
+                : curBw;
+          const nextWs =
+            spOverride && typeof spOverride.winStreak === 'number'
+              ? spOverride.winStreak
+              : didWin
+                ? curWs + 1
+                : 0;
+          const nextUi =
+            spOverride && typeof spOverride.utilizationIndex === 'number'
+              ? Math.max(0, Math.min(100, spOverride.utilizationIndex))
+              : Math.min(100, curUi + (didWin ? 10 : 2));
+
+          if (nextBp !== curBp || nextBw !== curBw || nextWs !== curWs || nextUi !== curUi) {
+            dbInstance.run(
+              'UPDATE student_profile SET battles_played = ?, battles_won = ?, win_streak = ?, utilization_index = ? WHERE id_student = ?',
+              [nextBp, nextBw, nextWs, nextUi, p1]
+            );
+          }
+        }
+      });
+    }
+
     if (changes > 0) {
       await persistAndSync();
       applyPreset(activePreset);
@@ -734,7 +971,7 @@ ORDER BY b.played_at DESC;`
 
   window.arenaiSqlite = {
     reconcile: reconcileFromLocalStorage,
-    exec: (sql, params) => (dbInstance ? execToObjects(dbInstance, sql) : [])
+    exec: (sql, params) => (dbInstance ? execToObjects(dbInstance, sql, params) : [])
   };
 
   bootSqlite();

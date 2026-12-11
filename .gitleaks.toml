@@ -6,7 +6,8 @@ useDefault = true
 [allowlist]
 description = "Ignore minified Ionic/Stencil JSX key props and localStorage namespace strings"
 paths = [
-  '''^arenai/Demo/dist/'''
+  '''^arenai/Demo/dist/''',
+  '''^docs/archive/arenai-demo\.before/'''
 ]
 regexes = [
   '''arenai_standalone_db_v1'''

@@ -1,0 +1,151 @@
+/* Import Open Sans font */
+
+* {
+  font-family: 'Open Sans', sans-serif;
+}
+
+/* Menu background - Fixed White */
+/* Transparency Fix: Do not set background on the container */
+#professor-menu {
+  /* Only internal variable */
+  --background: var(--ion-background-color, #ffffff); 
+  box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
+
+#professor-menu ion-content {
+  --background: var(--ion-background-color, #ffffff);
+  background: var(--ion-background-color, #ffffff);
+}
+
+/* Header del menú - Vertical Layout like Student */
+.professor-menu-header {
+  padding: 30px 16px; 
+  background: var(--ion-color-primary); /* Use Primary (Brown) */
+  color: var(--ion-color-primary-contrast);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center;
+}
+
+.teacher-avatar-large {
+  width: 100px;
+  height: 100px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 15px;
+  border: 4px solid rgba(255,255,255,0.3);
+}
+
+.teacher-avatar-large ion-icon {
+  font-size: 3rem;
+  color: var(--ion-color-primary-contrast);
+}
+
+.teacher-info-column {
+  width: 100%;
+}
+
+.teacher-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ion-color-primary-contrast);
+  margin-bottom: 4px;
+}
+
+.teacher-email {
+  font-size: 0.85rem;
+  color: var(--ion-color-primary-contrast);
+  opacity: 0.9;
+  display: block;
+}
+
+.teacher-username {
+  font-size: 0.8rem;
+  color: var(--ion-color-primary-contrast);
+  opacity: 0.8;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.teacher-role {
+  font-size: 0.75rem;
+  color: var(--ion-color-primary-contrast);
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+/* Listas del menú */
+#prof-main-list,
+#prof-settings-list {
+  padding: 8px 0;
+  background: transparent;
+}
+
+ion-list-header {
+  --background: transparent;
+  color: var(--ion-color-primary); /* Brown */
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+  padding-left: 20px;
+}
+
+/* Items del menú */
+ion-item {
+  --background: transparent;
+  --background-hover: var(--ion-color-primary-tint);
+  --color: var(--ion-text-color);
+  --padding-start: 20px;
+  margin: 2px 10px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+ion-item.selected {
+  --background: var(--ion-color-primary-tint);
+  --color: var(--ion-color-primary-contrast); /* White text on active */
+  font-weight: 600;
+}
+
+ion-item ion-icon {
+  color: var(--ion-color-primary);
+  margin-right: 16px;
+}
+
+ion-item.selected ion-icon {
+  color: var(--ion-color-primary-contrast);
+}
+
+/* Footer del menú */
+.professor-menu-footer {
+  padding: 20px;
+  text-align: center;
+  border-top: 1px solid var(--ion-color-step-100);
+  background: var(--ion-background-color);
+  margin-top: auto;
+}
+
+.app-version {
+  font-size: 0.75rem;
+  color: var(--ion-color-step-400);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .professor-menu-header {
+    padding: 40px 16px 30px 16px;
+  }
+}
