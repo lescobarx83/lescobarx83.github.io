@@ -1439,6 +1439,187 @@
         .breadcrumb-nav a:hover {
             text-decoration: underline;
         }
+
+        /* =====================================================================
+           PARTE 4B: SQLITE WASM WORKBENCH (/arenai/data/arenai.sqlite)
+           ===================================================================== */
+        .sqlite-section {
+            padding: 3.5rem 1.5rem;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+            background: var(--noc-bg);
+        }
+
+        .sqlite-kpis {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .sqlite-kpi-card {
+            background: var(--noc-surface);
+            border: 1px solid var(--noc-border);
+            border-radius: 10px;
+            padding: 0.9rem 1rem;
+        }
+
+        .sqlite-kpi-val {
+            font-family: var(--font-mono);
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--noc-cyan);
+            display: block;
+        }
+
+        .sqlite-kpi-lbl {
+            font-size: 0.78rem;
+            color: var(--text-dim);
+        }
+
+        .sqlite-status-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            background: var(--noc-surface);
+            border: 1px solid var(--noc-border);
+            margin-bottom: 1.25rem;
+            font-size: 0.85rem;
+        }
+
+        .sqlite-status-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .sqlite-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .sqlite-forms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .sqlite-form-card {
+            background: var(--noc-surface);
+            border: 1px solid var(--noc-border);
+            border-radius: 10px;
+            padding: 1rem 1.15rem;
+        }
+
+        .sqlite-form-card h3 {
+            font-size: 0.95rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-main);
+        }
+
+        .sqlite-form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .sqlite-field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            font-size: 0.76rem;
+            color: var(--text-dim);
+        }
+
+        .sqlite-field input,
+        .sqlite-field select,
+        .sqlite-console textarea {
+            width: 100%;
+            min-height: 38px;
+            padding: 0.45rem 0.65rem;
+            border-radius: 6px;
+            border: 1px solid var(--noc-border);
+            background: var(--noc-surface-alt);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            font-size: 0.84rem;
+        }
+
+        .sqlite-console {
+            background: var(--noc-surface);
+            border: 1px solid var(--noc-border);
+            border-radius: 10px;
+            padding: 1rem 1.15rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .sqlite-console textarea {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            min-height: 110px;
+            resize: vertical;
+            margin-bottom: 0.75rem;
+        }
+
+        .sqlite-console-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .sqlite-table-wrap {
+            overflow-x: auto;
+            border-radius: 10px;
+            border: 1px solid var(--noc-border);
+            background: var(--noc-surface);
+        }
+
+        .sqlite-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.82rem;
+        }
+
+        .sqlite-table th,
+        .sqlite-table td {
+            padding: 0.6rem 0.75rem;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+            white-space: nowrap;
+        }
+
+        .sqlite-table th {
+            background: var(--noc-surface-alt);
+            color: var(--noc-cyan);
+            font-weight: 700;
+        }
+
+        html[data-theme="light"] .sqlite-kpi-card,
+        html[data-theme="light"] .sqlite-status-bar,
+        html[data-theme="light"] .sqlite-form-card,
+        html[data-theme="light"] .sqlite-console,
+        html[data-theme="light"] .sqlite-table-wrap {
+            background: #ffffff;
+            border-color: rgba(20, 25, 24, 0.14);
+        }
+
+        html[data-theme="light"] .sqlite-field input,
+        html[data-theme="light"] .sqlite-field select,
+        html[data-theme="light"] .sqlite-console textarea,
+        html[data-theme="light"] .sqlite-table th {
+            background: #eaedea;
+            color: #141918;
+            border-color: rgba(20, 25, 24, 0.18);
+        }
     </style>
 </head>
 
@@ -1458,7 +1639,8 @@
                 <li><a href="#live-demo" data-i18n="nav_demo">2. Interactive App (Demo/dist)</a></li>
                 <li><a href="#deep-engineering" data-i18n="nav_eng">3. Engineering &amp; Key Features</a></li>
                 <li><a href="#standalone-audit" data-i18n="nav_audit">4. Cloud Run &rarr; Standalone Audit</a></li>
-                <li><a href="#original-arena" data-i18n="nav_arena">5. Pixel-Art Arena</a></li>
+                <li><a href="#sqlite-workbench" data-i18n="nav_sqlite">5. Live SQLite DB</a></li>
+                <li><a href="#original-arena" data-i18n="nav_arena">6. Pixel-Art Arena</a></li>
             </ul>
             <div class="nav-actions">
                 <button type="button" id="arenai-lang-toggle" class="btn btn-noc btn-control">
@@ -2082,6 +2264,103 @@ CREATE TABLE topic_father_son_relation (
         </section>
 
         <!-- =====================================================================
+           PARTE 4B: BASE DE DATOS RELACIONAL VIVA EN GIT (SQLITE WASM + INDEXEDDB)
+           ===================================================================== -->
+        <section class="sqlite-section" id="sqlite-workbench">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow" data-i18n="sql_eyebrow">05 // PERSISTENCE &amp; RELATIONAL ENGINE — SQLITE WASM (IN GIT)</span>
+                    <h2 data-i18n="sql_h2">Live Seeded Relational Database (arenai/data/arenai.sqlite)</h2>
+                    <p data-i18n="sql_lead">
+                        Real 16-table SQLite database stored in Git and executed client-side via WebAssembly (sql.js), pre-populated with Costa Rican institutions, classrooms, sections, professors, students, curriculum prerequisites, scheduled classes, quizzes, assignments, and 1v1 Sudden Death battle history. Mutations persist in IndexedDB and sync automatically with Demo/dist.
+                    </p>
+                </div>
+
+                <div class="sqlite-kpis">
+                    <div class="sqlite-kpi-card"><span class="sqlite-kpi-val" id="sqlKpiInstitutions">3</span><span class="sqlite-kpi-lbl" data-i18n="sql_kpi_inst">Institutions</span></div>
+                    <div class="sqlite-kpi-card"><span class="sqlite-kpi-val" id="sqlKpiClassrooms">8</span><span class="sqlite-kpi-lbl" data-i18n="sql_kpi_rooms">Classrooms</span></div>
+                    <div class="sqlite-kpi-card"><span class="sqlite-kpi-val" id="sqlKpiSections">8</span><span class="sqlite-kpi-lbl" data-i18n="sql_kpi_sec">Sections</span></div>
+                    <div class="sqlite-kpi-card"><span class="sqlite-kpi-val" id="sqlKpiUsers">20</span><span class="sqlite-kpi-lbl" data-i18n="sql_kpi_users">Users (Prof &amp; Stu)</span></div>
+                    <div class="sqlite-kpi-card"><span class="sqlite-kpi-val" id="sqlKpiTopics">4 / 20</span><span class="sqlite-kpi-lbl" data-i18n="sql_kpi_topics">Subjects / Topics</span></div>
+                    <div class="sqlite-kpi-card"><span class="sqlite-kpi-val" id="sqlKpiClasses">12</span><span class="sqlite-kpi-lbl" data-i18n="sql_kpi_classes">Classes</span></div>
+                    <div class="sqlite-kpi-card"><span class="sqlite-kpi-val" id="sqlKpiBattles">12</span><span class="sqlite-kpi-lbl" data-i18n="sql_kpi_battles">1v1 Battles</span></div>
+                </div>
+
+                <div class="sqlite-status-bar">
+                    <span id="sqliteStatusMsg">Initializing SQLite WASM runtime...</span>
+                    <div class="sqlite-status-actions">
+                        <button type="button" class="btn btn-noc btn-demo-tab" id="sqliteExportBtn" data-i18n="sql_btn_export">Download .sqlite</button>
+                        <button type="button" class="btn btn-noc btn-demo-tab" id="sqliteResetBtn" data-i18n="sql_btn_reset">Restore Git Seed</button>
+                    </div>
+                </div>
+
+                <div class="sqlite-forms-grid">
+                    <form class="sqlite-form-card" id="sqliteAddStudentForm">
+                        <h3 data-i18n="sql_form_stu_h3">Simulate Live Registration (Student &rarr; SQLite &amp; Demo/dist)</h3>
+                        <div class="sqlite-form-row">
+                            <label class="sqlite-field"><span data-i18n="sql_lbl_username">Username</span><input id="sqlNewUsername" type="text" required placeholder="ana_cr" autocomplete="off"></label>
+                            <label class="sqlite-field"><span data-i18n="sql_lbl_fullname">Full Name</span><input id="sqlNewName" type="text" required placeholder="Ana Jiménez" autocomplete="off"></label>
+                            <label class="sqlite-field"><span data-i18n="sql_lbl_section">Section</span>
+                                <select id="sqlNewSection">
+                                    <option value="1">7-1</option>
+                                    <option value="2">7-2</option>
+                                    <option value="3">8-1</option>
+                                    <option value="101">10-1</option>
+                                    <option value="102">10-2</option>
+                                </select>
+                            </label>
+                            <label class="sqlite-field"><span data-i18n="sql_lbl_style">Cognitive Style</span>
+                                <select id="sqlNewStyle">
+                                    <option value="Visual">Visual</option>
+                                    <option value="Logico">Logico</option>
+                                    <option value="Kinestesico">Kinestesico</option>
+                                    <option value="Significativo">Significativo</option>
+                                </select>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-emerald btn-demo-tab" data-i18n="sql_btn_add_stu">Add Student to SQLite</button>
+                    </form>
+
+                    <form class="sqlite-form-card" id="sqliteAddSectionForm">
+                        <h3 data-i18n="sql_form_sec_h3">Create New Classroom, Section &amp; Class Session</h3>
+                        <div class="sqlite-form-row">
+                            <label class="sqlite-field"><span data-i18n="sql_lbl_grade">Grade</span><input id="sqlNewGrade" type="text" required value="10"></label>
+                            <label class="sqlite-field"><span data-i18n="sql_lbl_secnum">Section #</span><input id="sqlNewSecNum" type="text" required value="3"></label>
+                            <label class="sqlite-field"><span data-i18n="sql_lbl_room">Classroom Name</span><input id="sqlNewRoomName" type="text" required placeholder="Lab IA D-201"></label>
+                        </div>
+                        <button type="submit" class="btn btn-arena btn-demo-tab" data-i18n="sql_btn_add_sec">Add Section &amp; Classroom</button>
+                    </form>
+                </div>
+
+                <div class="sqlite-tabs" role="group" aria-label="Preset relational SQL queries">
+                    <button type="button" class="preset-btn active" data-sql-preset="classes" aria-pressed="true" data-i18n="sql_tab_classes">Classes &amp; Classrooms</button>
+                    <button type="button" class="preset-btn" data-sql-preset="students" aria-pressed="false" data-i18n="sql_tab_students">Students &amp; Profiles</button>
+                    <button type="button" class="preset-btn" data-sql-preset="professors" aria-pressed="false" data-i18n="sql_tab_profs">Professors</button>
+                    <button type="button" class="preset-btn" data-sql-preset="curriculum" aria-pressed="false" data-i18n="sql_tab_curriculum">Subjects, Topics &amp; Prerequisites</button>
+                    <button type="button" class="preset-btn" data-sql-preset="quizzes" aria-pressed="false" data-i18n="sql_tab_quizzes">Assignments &amp; Progress</button>
+                    <button type="button" class="preset-btn" data-sql-preset="battles" aria-pressed="false" data-i18n="sql_tab_battles">1v1 Sudden Death Battles</button>
+                </div>
+
+                <div class="sqlite-console">
+                    <label for="sqliteQueryInput" class="sr-only">SQL SELECT Query</label>
+                    <textarea id="sqliteQueryInput" spellcheck="false"></textarea>
+                    <div class="sqlite-console-actions">
+                        <button type="button" class="btn btn-noc btn-demo-tab" id="sqliteRunBtn" data-i18n="sql_btn_run">Run SELECT Query</button>
+                        <span id="sqliteResultMeta" class="brand-sub"></span>
+                    </div>
+                </div>
+
+                <div class="sqlite-table-wrap" tabindex="0">
+                    <table class="sqlite-table">
+                        <caption class="sr-only">ArenAI SQLite query output</caption>
+                        <thead id="sqliteResultHead"></thead>
+                        <tbody id="sqliteResultBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
            PARTE 5: ARENA RETRO PIXEL-ART Y ACTIVOS ORIGINALES (/arenai/img/)
            ===================================================================== -->
         <section class="arenai-original-zone" id="original-arena">
@@ -2250,7 +2529,8 @@ CREATE TABLE topic_father_son_relation (
                     nav_demo: '2. Interactive App (Demo/dist)',
                     nav_eng: '3. Engineering & Key Features',
                     nav_audit: '4. Cloud Run → Standalone Audit',
-                    nav_arena: '5. Pixel-Art Arena',
+                    nav_sqlite: '5. Live SQLite DB',
+                    nav_arena: '6. Pixel-Art Arena',
                     lang_toggle_sr: 'Switch language: ',
                     theme_toggle_sr: 'Switch color theme: ',
                     theme_light: 'Light',
@@ -2272,6 +2552,36 @@ CREATE TABLE topic_father_son_relation (
                     audit_eyebrow: '04 // CLOUD RUN DEPENDENCY AUDIT & STANDALONE ARCHITECTURE (PHASES 2 & 3)',
                     audit_h2: 'From Google Cloud Run to 100% Standalone Execution on GitHub Pages',
                     audit_lead: 'To guarantee perpetual availability on the static portfolio without depending on the billable Cloud Run backend, all frontend HTTP/WebSocket calls were audited and replaced by a transparent local interception and inference layer inside /arenai/Demo/dist/.',
+                    sql_eyebrow: '05 // PERSISTENCE & RELATIONAL ENGINE — SQLITE WASM (IN GIT)',
+                    sql_h2: 'Live Seeded Relational Database (arenai/data/arenai.sqlite)',
+                    sql_lead: 'Real 16-table SQLite database stored in Git and executed client-side via WebAssembly (sql.js), pre-populated with Costa Rican institutions, classrooms, sections, professors, students, curriculum prerequisites, scheduled classes, quizzes, assignments, and 1v1 Sudden Death battle history. Mutations persist in IndexedDB and sync automatically with Demo/dist.',
+                    sql_kpi_inst: 'Institutions',
+                    sql_kpi_rooms: 'Classrooms',
+                    sql_kpi_sec: 'Sections',
+                    sql_kpi_users: 'Users (Prof & Stu)',
+                    sql_kpi_topics: 'Subjects / Topics',
+                    sql_kpi_classes: 'Classes',
+                    sql_kpi_battles: '1v1 Battles',
+                    sql_btn_export: 'Download .sqlite',
+                    sql_btn_reset: 'Restore Git Seed',
+                    sql_form_stu_h3: 'Simulate Live Registration (Student → SQLite & Demo/dist)',
+                    sql_lbl_username: 'Username',
+                    sql_lbl_fullname: 'Full Name',
+                    sql_lbl_section: 'Section',
+                    sql_lbl_style: 'Cognitive Style',
+                    sql_btn_add_stu: 'Add Student to SQLite',
+                    sql_form_sec_h3: 'Create New Classroom, Section & Class Session',
+                    sql_lbl_grade: 'Grade',
+                    sql_lbl_secnum: 'Section #',
+                    sql_lbl_room: 'Classroom Name',
+                    sql_btn_add_sec: 'Add Section & Classroom',
+                    sql_tab_classes: 'Classes & Classrooms',
+                    sql_tab_students: 'Students & Profiles',
+                    sql_tab_profs: 'Professors',
+                    sql_tab_curriculum: 'Subjects, Topics & Prerequisites',
+                    sql_tab_quizzes: 'Assignments & Progress',
+                    sql_tab_battles: '1v1 Sudden Death Battles',
+                    sql_btn_run: 'Run SELECT Query',
                     footer_title: 'ArenAI — Lead Architect & Developer: Leonardo Josué Escobar Solís',
                     footer_awards: 'Global Semifinalist at Huawei ICT Innovation Competition (10th Ed.) • Demonstrated before the Ministry of Public Education (MEP) of Costa Rica',
                     footer_back: 'Back to Main Portfolio',
@@ -2287,7 +2597,8 @@ CREATE TABLE topic_father_son_relation (
                     nav_demo: '2. App Interactiva (Demo/dist)',
                     nav_eng: '3. Ingeniería & Key Features',
                     nav_audit: '4. Auditoría Cloud Run → Standalone',
-                    nav_arena: '5. Arena Pixel-Art',
+                    nav_sqlite: '5. SQLite Relacional',
+                    nav_arena: '6. Arena Pixel-Art',
                     lang_toggle_sr: 'Cambiar idioma: ',
                     theme_toggle_sr: 'Cambiar tema de color: ',
                     theme_light: 'Claro',
@@ -2309,6 +2620,36 @@ CREATE TABLE topic_father_son_relation (
                     audit_eyebrow: '04 // DIAGNÓSTICO DE DEPENDENCIAS CLOUD RUN & ARQUITECTURA STANDALONE (FASES 2 Y 3)',
                     audit_h2: 'De Google Cloud Run a Ejecución 100% Autónoma en GitHub Pages',
                     audit_lead: 'Para garantizar disponibilidad perpetua en el portafolio estático sin depender del contenedor facturable en Cloud Run, se auditaron todas las llamadas HTTP/WebSocket del frontend y se implementó una capa de interceptación e inferencia local transparente en el build /arenai/Demo/dist/.',
+                    sql_eyebrow: '05 // PERSISTENCIA Y MOTOR RELACIONAL — SQLITE WASM (EN GIT)',
+                    sql_h2: 'Base de Datos Relacional Sembrada en Vivo (arenai/data/arenai.sqlite)',
+                    sql_lead: 'Base de datos SQLite real de 16 tablas guardada en Git y ejecutada en el navegador con WebAssembly (sql.js), poblada con instituciones, aulas físicas/virtuales, secciones, profesores, estudiantes, grafo de prerrequisitos, clases programadas, quizzes, tareas e historial de duelos 1v1 Sudden Death. Los cambios persisten en IndexedDB y se sincronizan con Demo/dist.',
+                    sql_kpi_inst: 'Instituciones',
+                    sql_kpi_rooms: 'Aulas',
+                    sql_kpi_sec: 'Secciones',
+                    sql_kpi_users: 'Usuarios (Prof y Est)',
+                    sql_kpi_topics: 'Materias / Temas',
+                    sql_kpi_classes: 'Clases',
+                    sql_kpi_battles: 'Batallas 1v1',
+                    sql_btn_export: 'Descargar .sqlite',
+                    sql_btn_reset: 'Restaurar Semilla Git',
+                    sql_form_stu_h3: 'Simular Registro en Vivo (Estudiante → SQLite y Demo/dist)',
+                    sql_lbl_username: 'Usuario',
+                    sql_lbl_fullname: 'Nombre Completo',
+                    sql_lbl_section: 'Sección',
+                    sql_lbl_style: 'Estilo Cognitivo',
+                    sql_btn_add_stu: 'Agregar Estudiante en SQLite',
+                    sql_form_sec_h3: 'Crear Nueva Aula, Sección y Clase',
+                    sql_lbl_grade: 'Nivel / Grado',
+                    sql_lbl_secnum: 'Sección #',
+                    sql_lbl_room: 'Nombre del Aula',
+                    sql_btn_add_sec: 'Agregar Sección y Aula',
+                    sql_tab_classes: 'Clases y Aulas',
+                    sql_tab_students: 'Estudiantes y Perfiles',
+                    sql_tab_profs: 'Profesores',
+                    sql_tab_curriculum: 'Materias, Temas y Prerrequisitos',
+                    sql_tab_quizzes: 'Tareas y Progreso',
+                    sql_tab_battles: 'Batallas 1v1 Sudden Death',
+                    sql_btn_run: 'Ejecutar SELECT',
                     footer_title: 'ArenAI — Arquitecto Líder y Desarrollador: Leonardo Josué Escobar Solís',
                     footer_awards: 'Semifinalista Global en Huawei ICT Innovation Competition (10.ª Edición) • Demostrado ante el Ministerio de Educación Pública (MEP) de Costa Rica',
                     footer_back: 'Volver al Portafolio Principal',
@@ -2599,6 +2940,8 @@ CREATE TABLE topic_father_son_relation (
             }
         })();
     </script>
+    <script src="./lib/sql-wasm.js"></script>
+    <script src="./arenai-sqlite.js"></script>
 </body>
 
 </html>

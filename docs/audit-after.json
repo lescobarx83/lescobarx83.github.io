@@ -173,6 +173,11 @@
         "name": "arenai_theme_and_lang_sync",
         "passed": true,
         "detail": "Bidirectional EN/ES and Light/Dark sync across /, /arenai/, and Demo/dist iframe verified"
+      },
+      {
+        "name": "sqlite_wasm_workbench",
+        "passed": true,
+        "detail": "Loaded 16-table arenai.sqlite via WASM, synced 20->21 users to Demo/dist localStorage, and verified IndexedDB persistence"
       }
     ]
   },

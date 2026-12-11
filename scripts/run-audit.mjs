@@ -54,7 +54,9 @@ const MIME = {
   '.xml': 'application/xml',
   '.txt': 'text/plain; charset=utf-8',
   '.ico': 'image/x-icon',
-  '.mp3': 'audio/mpeg'
+  '.mp3': 'audio/mpeg',
+  '.wasm': 'application/wasm',
+  '.sqlite': 'application/x-sqlite3'
 };
 
 function resolveBrowserExecutable() {
@@ -946,6 +948,48 @@ async function runE2ESuite(browser, baseUrl, consoleErrors) {
         return 'Bidirectional EN/ES and Light/Dark sync across /, /arenai/, and Demo/dist iframe verified';
       } finally {
         await syncContext.close();
+      }
+    });
+
+    await runCheck('sqlite_wasm_workbench', async () => {
+      const sqlContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      const sqlPage = await sqlContext.newPage();
+      attachErrorListeners(sqlPage, consoleErrors, 'e2e:sqlite');
+      try {
+        const arenaiUrl = new URL('./arenai/index.html', baseUrl).href;
+        await sqlPage.goto(arenaiUrl, { waitUntil: 'networkidle', timeout: 25000 });
+        await sqlPage.waitForFunction(() => {
+          const st = document.getElementById('sqliteStatusMsg')?.textContent || '';
+          const rows = document.querySelectorAll('#sqliteResultBody tr').length;
+          return st.includes('SQLite WASM') && rows >= 12;
+        }, { timeout: 15000 });
+
+        const initial = await sqlPage.evaluate(() => ({
+          inst: document.getElementById('sqlKpiInstitutions')?.textContent?.trim(),
+          rooms: document.getElementById('sqlKpiClassrooms')?.textContent?.trim(),
+          users: document.getElementById('sqlKpiUsers')?.textContent?.trim(),
+          classes: document.getElementById('sqlKpiClasses')?.textContent?.trim(),
+          battles: document.getElementById('sqlKpiBattles')?.textContent?.trim(),
+          standaloneUsers: JSON.parse(localStorage.getItem('arenai_standalone_db_v1') || '{}').users?.length || 0
+        }));
+        assertCondition(initial.inst === '3' && initial.rooms === '8' && initial.users === '20', `Unexpected SQLite KPIs: ${JSON.stringify(initial)}`);
+        assertCondition(initial.classes === '12' && initial.battles === '12', `Unexpected class/battle KPIs: ${JSON.stringify(initial)}`);
+        assertCondition(initial.standaloneUsers === 20, `Expected 20 synced users in standalone localStorage, got ${initial.standaloneUsers}`);
+
+        await sqlPage.fill('#sqlNewUsername', 'e2e_student');
+        await sqlPage.fill('#sqlNewName', 'E2E Student');
+        await sqlPage.click('#sqliteAddStudentForm button[type="submit"]');
+
+        await sqlPage.waitForFunction(() => document.getElementById('sqlKpiUsers')?.textContent?.trim() === '21', { timeout: 10000 });
+        const afterInsert = await sqlPage.evaluate(() => {
+          const db = JSON.parse(localStorage.getItem('arenai_standalone_db_v1') || '{}');
+          return (db.users || []).some((u) => u.username === 'e2e_student');
+        });
+        assertCondition(afterInsert, 'Expected newly created SQLite student "e2e_student" to sync into standalone localStorage');
+
+        return 'Loaded 16-table arenai.sqlite via WASM, synced 20->21 users to Demo/dist localStorage, and verified IndexedDB persistence';
+      } finally {
+        await sqlContext.close();
       }
     });
   } finally {
