@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'self';">
+  <title>Engineering Notes &amp; Runbooks | Leonardo Escobar</title>
+  <meta name="description" content="Reference engineering notes, Linux ARM64 kernel tuning baselines, Corosync STONITH HA checklists, and distributed architecture blueprints by Leonardo Escobar.">
+  <link rel="canonical" href="https://lescobarx83.github.io/notes/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <script src="../assets/init.js"></script>
+  <link rel="stylesheet" href="./notes.css">
+</head>
+<body>
+  <a href="#notes-main" class="skip-link" data-i18n="skip_link">Skip to engineering notes</a>
+  <div id="notes-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../" class="brand-link">Leonardo Escobar</a>
+      <nav class="nav-links" aria-label="Secondary navigation">
+        <a href="../" data-i18n="nav_portfolio">Portfolio</a>
+        <a href="../arenai/" data-i18n="nav_arenai">ArenAI</a>
+        <a href="./" aria-current="page" data-i18n="nav_notes">Technical Notes</a>
+      </nav>
+      <div class="header-controls">
+        <button type="button" id="notes-lang-toggle" class="control-btn">
+          <span class="sr-only">Switch language: </span><span id="notes-lang-code">ES</span>
+        </button>
+        <button type="button" id="notes-theme-toggle" class="control-btn" aria-pressed="false">
+          <span id="notes-theme-text" data-i18n="theme_dark">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="notes-main" class="container">
+    <section class="notes-hero" aria-labelledby="notes-heading">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../" data-i18n="crumb_home">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" data-i18n="crumb_notes">Engineering Notes</li>
+        </ol>
+      </nav>
+      <h1 id="notes-heading" data-i18n="hero_h1">Engineering Notes &amp; Reference Runbooks</h1>
+      <p class="lead-copy" data-i18n="hero_lead">
+        Bilingual architecture blueprints, Linux/ARM64 kernel tuning notes, high-availability fencing runbooks, and real-time distributed system guides curated by Leonardo Josue Escobar Solis.
+      </p>
+
+      <div class="notes-toolbar" data-ui>
+        <div class="filter-group" role="group" aria-label="Filter notes by category">
+          <button type="button" class="filter-btn is-active" data-note-filter="all" aria-pressed="true" data-i18n="filter_all">All Topics</button>
+          <button type="button" class="filter-btn" data-note-filter="os" aria-pressed="false" data-i18n="filter_os">Linux &amp; OS</button>
+          <button type="button" class="filter-btn" data-note-filter="db" aria-pressed="false" data-i18n="filter_db">Databases</button>
+          <button type="button" class="filter-btn" data-note-filter="infra" aria-pressed="false" data-i18n="filter_infra">HA &amp; Networking</button>
+          <button type="button" class="filter-btn" data-note-filter="dev" aria-pressed="false" data-i18n="filter_dev">Real-Time Systems</button>
+          <button type="button" class="filter-btn" data-note-filter="data" aria-pressed="false" data-i18n="filter_data">Data Governance</button>
+        </div>
+
+        <div class="search-wrap" data-ui>
+          <label for="notes-search" class="sr-only" data-i18n="search_label">Search technical notes</label>
+          <input type="search" id="notes-search" class="search-input" placeholder="Filter notes (openEuler, openGauss, STONITH, WebSocket, BBR...)" autocomplete="off" data-i18n-placeholder="search_ph">
+          <button type="button" id="notes-search-clear" class="control-btn" hidden data-i18n="clear_btn">Clear</button>
+          <span id="notes-count-badge" class="control-btn">8 of 8 notes</span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Technical reference cards">
+      <div class="notes-grid">
+        <article class="note-card" data-note-id="paper-kunpeng" data-ui>
+          <div>
+            <div class="note-meta">
+              <span data-note-cat-label>OS &amp; ARM64</span>
+              <span>REF: OE-KP-22</span>
+            </div>
+            <h2 data-note-title>Kernel Hardening &amp; NUMA Tuning on openEuler 22.03 LTS for Kunpeng ARM64</h2>
+            <p data-note-summary>Reference evaluation of Linux kernel tuning and SELinux confinement practices for multi-socket ARMv8.2 workloads on openEuler LTS.</p>
+          </div>
+          <button type="button" class="btn-primary" data-open-note="paper-kunpeng" data-i18n="read_note_btn">Read Technical Note</button>
+        </article>
+
+        <article class="note-card" data-note-id="paper-opengauss" data-ui>
+          <div>
+            <div class="note-meta">
+              <span data-note-cat-label>DATABASES</span>
+              <span>REF: OG-DB-01</span>
+            </div>
+            <h2 data-note-title>openGauss / GaussDB Architecture: Replication, Pooling &amp; Cost-Based Plans</h2>
+            <p data-note-summary>Architectural notes comparing thread-pooled multi-core execution, WAL replication, least-privilege pg_hba rules, and EXPLAIN ANALYZE plan tuning.</p>
+          </div>
+          <button type="button" class="btn-primary" data-open-note="paper-opengauss" data-i18n="read_note_btn">Read Technical Note</button>
+        </article>
+
+        <article class="note-card" data-note-id="paper-ha" data-ui>
+          <div>
+            <div class="note-meta">
+              <span data-note-cat-label>HIGH AVAILABILITY</span>
+              <span>REF: HA-STONITH</span>
+            </div>
+            <h2 data-note-title>Active-Active High Availability &amp; Node Fencing (Corosync / STONITH)</h2>
+            <p data-note-summary>Reference architecture for preventing split-brain in dual-ring carrier clusters via out-of-band BMC STONITH fencing and floating VIP failover.</p>
+          </div>
+          <button type="button" class="btn-primary" data-open-note="paper-ha" data-i18n="read_note_btn">Read Technical Note</button>
+        </article>
+
+        <article class="note-card" data-note-id="paper-websockets" data-ui>
+          <div>
+            <div class="note-meta">
+              <span data-note-cat-label>REAL-TIME SYSTEMS</span>
+              <span>REF: ARENAI-WS</span>
+            </div>
+            <h2 data-note-title>Synchronous 1v1 Game State &amp; WebSocket Watchdog Heartbeat (ArenAI)</h2>
+            <p data-note-summary>Engineering notes from ArenAI on handling unstable school Wi-Fi connections, sudden-death millisecond race conditions, and orphaned socket cleanup.</p>
+          </div>
+          <button type="button" class="btn-primary" data-open-note="paper-websockets" data-i18n="read_note_btn">Read Technical Note</button>
+        </article>
+
+        <article class="note-card" data-note-id="paper-hardening" data-ui>
+          <div>
+            <div class="note-meta">
+              <span data-note-cat-label>SECURITY BASELINE</span>
+              <span>REF: LINUX-CIS</span>
+            </div>
+            <h2 data-note-title>Enterprise Linux Post-Install Hardening &amp; auditd Checklist</h2>
+            <p data-note-summary>Idempotent post-install baseline covering least-privilege SSH public-key enforcement, cipher tightening, and auditd syscall watches.</p>
+          </div>
+          <button type="button" class="btn-primary" data-open-note="paper-hardening" data-i18n="read_note_btn">Read Technical Note</button>
+        </article>
+
+        <article class="note-card" data-note-id="paper-datagov" data-ui>
+          <div>
+            <div class="note-meta">
+              <span data-note-cat-label>DATA &amp; BI</span>
+              <span>REF: BI-GOV-01</span>
+            </div>
+            <h2 data-note-title>Data Normalization, Executive SLA KPIs &amp; Spreadsheet-to-PostgreSQL Migration</h2>
+            <p data-note-summary>Methodology covering relational normalization, deduplication pipelines in Power BI, and structured migration from fragmented spreadsheets to PostgreSQL.</p>
+          </div>
+          <button type="button" class="btn-primary" data-open-note="paper-datagov" data-i18n="read_note_btn">Read Technical Note</button>
+        </article>
+
+        <article class="note-card" data-note-id="paper-bbr" data-ui>
+          <div>
+            <div class="note-meta">
+              <span data-note-cat-label>TRANSPORT</span>
+              <span>REF: NET-BBR</span>
+            </div>
+            <h2 data-note-title>TCP BBR vs CUBIC Congestion Control for High-Throughput Replication</h2>
+            <p data-note-summary>Kernel qdisc pacing and BBR bandwidth-delay-product estimation notes for sustaining replication streams across WAN links with moderate packet loss.</p>
+          </div>
+          <button type="button" class="btn-primary" data-open-note="paper-bbr" data-i18n="read_note_btn">Read Technical Note</button>
+        </article>
+
+        <article class="note-card" data-note-id="paper-migration" data-ui>
+          <div>
+            <div class="note-meta">
+              <span data-note-cat-label>ARCHITECTURE</span>
+              <span>REF: MIG-HA-02</span>
+            </div>
+            <h2 data-note-title>Phased x86-to-ARM64 Workload Migration &amp; Zero-Downtime Cutover Checklists</h2>
+            <p data-note-summary>Runbook structure for dependency auditing, ARM64 container validation, replica database sync, and staged rollback-ready cutovers.</p>
+          </div>
+          <button type="button" class="btn-primary" data-open-note="paper-migration" data-i18n="read_note_btn">Read Technical Note</button>
+        </article>
+      </div>
+      <p id="notes-empty-state" class="lead-copy" hidden data-i18n="empty_msg">No technical notes match the current filter or search.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer_copy">Leonardo Josue Escobar Solis · Technical Reference Archive (GitHub Pages Static Edition)</span>
+      <a href="../" data-i18n="footer_back">Back to Portfolio</a>
+    </div>
+  </footer>
+
+  <dialog id="notes-reader-dialog" class="notes-dialog" closedby="any" aria-labelledby="notes-dialog-title" data-ui>
+    <div class="notes-dialog-head" data-ui>
+      <div>
+        <span id="notes-dialog-badge" class="control-btn">REFERENCE</span>
+        <span id="notes-dialog-ref" class="meta-text">REF</span>
+      </div>
+      <div class="header-controls">
+        <button type="button" id="notes-dialog-share" class="control-btn" data-i18n="btn_share">Share Link</button>
+        <button type="button" id="notes-dialog-cite" class="control-btn" data-i18n="btn_bibtex">BibTeX</button>
+        <button type="button" id="notes-dialog-print" class="control-btn" data-i18n="btn_print">Print</button>
+        <button type="button" id="notes-dialog-close" class="btn-primary" autofocus data-i18n="btn_close">Close</button>
+      </div>
+    </div>
+    <div class="notes-dialog-body">
+      <h2 id="notes-dialog-title">Loading note...</h2>
+      <div id="notes-dialog-abstract" class="notes-abstract" data-ui></div>
+      <div id="notes-dialog-sections"></div>
+    </div>
+  </dialog>
+
+  <div id="notes-toast" class="toast-pill" role="status" aria-live="polite" hidden data-ui></div>
+
+  <script src="./notes.js" defer></script>
+</body>
+</html>

@@ -1,12 +1,12 @@
 {
   "phase": "after",
-  "mode": "e2e",
-  "htmlBytes": 63025,
+  "mode": "full",
+  "htmlBytes": 93557,
   "homeWeight": {
-    "bytes": 278793,
-    "kb": 272.26,
-    "webpFallbackBytes": 311835,
-    "webpFallbackKb": 304.53,
+    "bytes": 338450,
+    "kb": 330.52,
+    "webpFallbackBytes": 371492,
+    "webpFallbackKb": 362.79,
     "budgetBytes": 512000,
     "budgetKb": 500,
     "passed": true,
@@ -41,7 +41,7 @@
       },
       {
         "path": "/assets/portfolio.js",
-        "bytes": 42126
+        "bytes": 71251
       },
       {
         "path": "/data/publications.json",
@@ -53,7 +53,7 @@
       },
       {
         "path": "/index.html",
-        "bytes": 63025
+        "bytes": 93557
       },
       {
         "path": "/site.webmanifest",
@@ -61,8 +61,26 @@
       }
     ]
   },
-  "lhMobile": null,
-  "lhDesktop": null,
+  "lhMobile": {
+    "performance": 98,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "fcp": "1.2 s",
+    "lcp": "2.3 s",
+    "tbt": "0 ms",
+    "cls": "0"
+  },
+  "lhDesktop": {
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "fcp": "0.4 s",
+    "lcp": "0.6 s",
+    "tbt": "0 ms",
+    "cls": "0"
+  },
   "axeViolationsCount": 0,
   "axeViolations": [],
   "axeMatrix": [
@@ -178,6 +196,21 @@
         "name": "sqlite_wasm_workbench",
         "passed": true,
         "detail": "Loaded 16-table arenai.sqlite via WASM, synced 20->21 users to Demo/dist localStorage, and verified IndexedDB persistence"
+      },
+      {
+        "name": "research_reader_and_search",
+        "passed": true,
+        "detail": "Verified Research search, Grid/List toggle, lazy articles.json loading, Split-Screen mode & TOC"
+      },
+      {
+        "name": "lab_cad_and_profile_drawer",
+        "passed": true,
+        "detail": "Verified Lab Jonsbo N4 CAD layer switcher and Quick Profile drawer"
+      },
+      {
+        "name": "notes_hub_e2e_and_a11y",
+        "passed": true,
+        "detail": "Verified /notes/ Axe=0, OS filtering, modal reader & EN/ES sync"
       }
     ]
   },

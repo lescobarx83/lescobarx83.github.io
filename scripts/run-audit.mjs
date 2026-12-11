@@ -992,6 +992,82 @@ async function runE2ESuite(browser, baseUrl, consoleErrors) {
         await sqlContext.close();
       }
     });
+
+    await runCheck('research_reader_and_search', async (page) => {
+      await page.goto(baseUrl, { waitUntil: 'networkidle', timeout: 25000 });
+      await page.click('#research-view-grid');
+      const isGrid = await page.$eval('#research-pub-list', (el) => el.classList.contains('is-grid'));
+      assertCondition(isGrid, 'Expected #research-pub-list to switch to grid mode');
+
+      await page.fill('#research-search', 'DNA');
+      await page.waitForFunction(() => document.querySelectorAll('#research-pub-list .pub-item:not([hidden])').length === 1);
+      await page.click('#research-search-clear');
+      await page.waitForFunction(() => document.querySelectorAll('#research-pub-list .pub-item:not([hidden])').length === 3);
+
+      await page.click('[data-open-paper="inv-1E6xgJYMVn"]');
+      await page.waitForFunction(() => {
+        const dlg = document.getElementById('paper-reader-dialog');
+        return Boolean(dlg && dlg.open && document.querySelectorAll('#reader-toc-nav a').length >= 4);
+      }, { timeout: 10000 });
+
+      await page.click('#tab-mode-split');
+      const splitVisible = await page.evaluate(() => {
+        const split = document.getElementById('reader-split-body');
+        const guideCount = document.querySelectorAll('#split-guide-scroll h3').length;
+        return Boolean(split && !split.hidden && guideCount >= 3);
+      });
+      assertCondition(splitVisible, 'Expected Split-Screen reader to display both formal paper and guide sections');
+      await page.click('#reader-close-btn');
+      const closed = await page.$eval('#paper-reader-dialog', (el) => !el.open);
+      assertCondition(closed, 'Expected #paper-reader-dialog to close');
+      return 'Verified Research search, Grid/List toggle, lazy articles.json loading, Split-Screen mode & TOC';
+    });
+
+    await runCheck('lab_cad_and_profile_drawer', async (page) => {
+      await page.goto(baseUrl, { waitUntil: 'networkidle', timeout: 25000 });
+      await page.click('details.lab-details summary');
+      await page.click('#lab-tab-3');
+      const labState = await page.evaluate(() => ({
+        layer: document.getElementById('jonsbo-cad-svg')?.getAttribute('data-active-layer'),
+        status: document.getElementById('lab-layer-status')?.textContent?.trim()
+      }));
+      assertCondition(labState.layer === '3' && labState.status === 'In Roadmap', `Unexpected Lab CAD state: ${JSON.stringify(labState)}`);
+
+      await page.click('#profile-drawer-btn');
+      await page.waitForFunction(() => document.getElementById('about-drawer')?.open === true);
+      await page.click('#drawer-close-btn');
+      const drawerClosed = await page.$eval('#about-drawer', (el) => !el.open);
+      assertCondition(drawerClosed, 'Expected #about-drawer to close');
+      return 'Verified Lab Jonsbo N4 CAD layer switcher and Quick Profile drawer';
+    });
+
+    await runCheck('notes_hub_e2e_and_a11y', async () => {
+      const notesCtx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      const notesPage = await notesCtx.newPage();
+      attachErrorListeners(notesPage, consoleErrors, 'e2e:notes');
+      try {
+        const notesUrl = new URL('./notes/index.html', baseUrl).href;
+        await notesPage.goto(notesUrl, { waitUntil: 'networkidle', timeout: 25000 });
+        await notesPage.evaluate(() => document.fonts.ready);
+        const axeNotes = await new AxeBuilder({ page: notesPage }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+        assertCondition(axeNotes.violations.length === 0, `Expected 0 Axe violations on /notes/, got ${axeNotes.violations.length}`);
+
+        await notesPage.click('[data-note-filter="os"]');
+        const visibleOs = await notesPage.$$eval('[data-note-id]:not([hidden])', (els) => els.length);
+        assertCondition(visibleOs === 2, `Expected 2 OS notes visible, got ${visibleOs}`);
+
+        await notesPage.click('[data-open-note="paper-kunpeng"]');
+        await notesPage.waitForFunction(() => document.getElementById('notes-reader-dialog')?.open === true);
+        await notesPage.click('#notes-dialog-close');
+
+        await notesPage.click('#notes-lang-toggle');
+        const esLang = await notesPage.evaluate(() => document.documentElement.getAttribute('lang'));
+        assertCondition(esLang === 'es', `Expected /notes/ lang="es" after toggle, got ${esLang}`);
+        return 'Verified /notes/ Axe=0, OS filtering, modal reader & EN/ES sync';
+      } finally {
+        await notesCtx.close();
+      }
+    });
   } finally {
     await context.close();
   }
@@ -1113,6 +1189,9 @@ try {
   const pagesToCheck = ['/index.html'];
   if (fs.existsSync(path.join(rootDir, 'arenai', 'index.html'))) {
     pagesToCheck.push('/arenai/index.html');
+  }
+  if (fs.existsSync(path.join(rootDir, 'notes', 'index.html'))) {
+    pagesToCheck.push('/notes/index.html');
   }
   const brokenLinks = await checkInternalLinksAndAnchors(browser, origin, pagesToCheck, consoleErrors);
   const { axeMatrix, allViolations } = await runAxeAndScreenshots(browser, baseUrl, consoleErrors);
