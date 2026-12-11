@@ -124,6 +124,7 @@ ORDER BY b.played_at DESC;`
       status_error_select: 'Read-only console supports SELECT, PRAGMA, or WITH queries. Use the forms above to insert data.',
       status_inserted_student: 'Created student "{username}" in SQLite, saved to IndexedDB, and synced to Demo/dist.',
       status_inserted_section: 'Created section {grade}-{section} ({room}) in SQLite, saved to IndexedDB, and synced to Demo/dist.',
+      status_reconciled: 'Synced {n} new change(s) from Demo/dist app back into SQLite + IndexedDB.',
       status_reset: 'Restored fresh Git seed database (arenai/data/arenai.sqlite).',
       no_rows: 'Query returned 0 rows.',
       rows_count: '{n} row(s) returned',
@@ -140,6 +141,7 @@ ORDER BY b.played_at DESC;`
       status_error_select: 'La consola solo permite consultas SELECT, PRAGMA o WITH. Usa los formularios superiores para insertar registros.',
       status_inserted_student: 'Estudiante "{username}" creado en SQLite, guardado en IndexedDB y sincronizado con Demo/dist.',
       status_inserted_section: 'Sección {grade}-{section} ({room}) creada en SQLite, guardada en IndexedDB y sincronizada con Demo/dist.',
+      status_reconciled: 'Sincronizado(s) {n} cambio(s) desde Demo/dist hacia SQLite + IndexedDB.',
       status_reset: 'Base de datos restaurada desde la semilla original en Git (arenai/data/arenai.sqlite).',
       no_rows: 'La consulta devolvió 0 filas.',
       rows_count: '{n} fila(s) devuelta(s)',
@@ -378,6 +380,105 @@ ORDER BY b.played_at DESC;`
     updateKpis();
   }
 
+  async function reconcileFromLocalStorage() {
+    if (!dbInstance) return 0;
+    let lsPayload = null;
+    try {
+      lsPayload = JSON.parse(localStorage.getItem(STANDALONE_STORAGE_NS) || 'null');
+    } catch {
+      lsPayload = null;
+    }
+    if (!lsPayload) return 0;
+
+    let changes = 0;
+
+    if (Array.isArray(lsPayload.users)) {
+      lsPayload.users.forEach((u) => {
+        const uname = String(u.username || '').trim();
+        if (!uname) return;
+        const found = dbInstance.exec('SELECT id_user FROM user WHERE lower(username) = lower(?)', [uname]);
+        if (!found.length || !found[0].values.length) {
+          const role = u.role === 'professor' ? 'professor' : 'student';
+          const email = String(u.email || `${uname}@arenai.local`);
+          dbInstance.run(
+            `INSERT INTO user (username, email, password_hash, name, last_name, phone_number, id_institution, institution_name, role, first_login)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            [
+              uname,
+              email,
+              String(u.password_hash || 'ArenAI123'),
+              String(u.name || uname),
+              u.last_name || null,
+              u.phone_number || null,
+              Number(u.id_institution) || 1,
+              String(u.institution_name || 'Liceo de Costa Rica'),
+              role,
+              u.first_login ? 1 : 0
+            ]
+          );
+          const insertedId = dbInstance.exec('SELECT last_insert_rowid()')[0].values[0][0];
+          if (role === 'student') {
+            dbInstance.run(
+              `INSERT OR IGNORE INTO student_profile (id_student, learning_style, mascot_type, win_streak, utilization_index, battles_played, battles_won)
+               VALUES (?, 'Visual', 'capybara', 0, 50, 0, 0)`,
+              [insertedId]
+            );
+          } else {
+            dbInstance.run(
+              `INSERT OR IGNORE INTO professor_profile (id_professor, department, specialty, academic_degree, office_hours)
+               VALUES (?, 'Docencia General', 'Tutoría Adaptativa ArenAI', 'Lic. Educación', 'Horario Flexible')`,
+              [insertedId]
+            );
+          }
+          changes += 1;
+        }
+      });
+    }
+
+    if (Array.isArray(lsPayload.sections)) {
+      lsPayload.sections.forEach((s) => {
+        const grade = String(s.grade || '').trim();
+        const name = String(s.name || '').trim();
+        if (!grade || !name) return;
+        const found = dbInstance.exec('SELECT id_section FROM section WHERE grade = ? AND name = ?', [grade, name]);
+        if (!found.length || !found[0].values.length) {
+          const maxSec = dbInstance.exec('SELECT COALESCE(MAX(id_section), 120) + 1 FROM section')[0].values[0][0];
+          dbInstance.run(
+            `INSERT INTO section (id_section, name, grade, id_institution, id_classroom, join_code, academic_year)
+             VALUES (?, ?, ?, ?, 1, ?, 2026)`,
+            [maxSec, name, grade, Number(s.id_institution) || 1, `AREN-${grade}${name}${maxSec}`]
+          );
+          changes += 1;
+        }
+      });
+    }
+
+    if (lsPayload.battleStats && typeof lsPayload.battleStats.winStreak === 'number') {
+      const curStats = dbInstance.exec('SELECT win_streak, utilization_index, battles_played, battles_won FROM student_profile WHERE id_student = 999');
+      if (curStats.length && curStats[0].values.length) {
+        const [ws, ui, bp, bw] = curStats[0].values[0];
+        const nextWs = Number(lsPayload.battleStats.winStreak);
+        const nextUi = Number(lsPayload.battleStats.utilizationIndex ?? ui);
+        const nextBp = Number(lsPayload.battleStats.battlesPlayed ?? bp);
+        const nextBw = Number(lsPayload.battleStats.battlesWon ?? bw);
+        if (nextWs !== ws || nextUi !== ui || nextBp !== bp || nextBw !== bw) {
+          dbInstance.run(
+            'UPDATE student_profile SET win_streak = ?, utilization_index = ?, battles_played = ?, battles_won = ? WHERE id_student = 999',
+            [nextWs, nextUi, nextBp, nextBw]
+          );
+          changes += 1;
+        }
+      }
+    }
+
+    if (changes > 0) {
+      await persistAndSync();
+      applyPreset(activePreset);
+      setStatus(t('status_reconciled', { n: changes }));
+    }
+    return changes;
+  }
+
   async function bootSqlite() {
     if (typeof window.initSqlJs !== 'function') return;
     setStatus(t('status_loading'));
@@ -544,6 +645,19 @@ ORDER BY b.played_at DESC;`
     }
   });
   langObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+
+  window.addEventListener('storage', (e) => {
+    if (e.key === STANDALONE_STORAGE_NS) {
+      reconcileFromLocalStorage();
+    }
+  });
+  window.addEventListener('focus', () => {
+    reconcileFromLocalStorage();
+  });
+
+  window.arenaiSqlite = {
+    reconcile: reconcileFromLocalStorage
+  };
 
   bootSqlite();
 })();

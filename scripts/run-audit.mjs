@@ -1068,6 +1068,56 @@ async function runE2ESuite(browser, baseUrl, consoleErrors) {
         await notesCtx.close();
       }
     });
+
+    await runCheck('arenai_demo_controls_and_two_way_sync', async () => {
+      const demoCtx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      const demoPage = await demoCtx.newPage();
+      attachErrorListeners(demoPage, consoleErrors, 'e2e:demo-standalone');
+      try {
+        const demoUrl = new URL('./arenai/Demo/dist/index.html?lng=en#/login', baseUrl).href;
+        await demoPage.goto(demoUrl, { waitUntil: 'networkidle', timeout: 25000 });
+        await demoPage.waitForFunction(() => {
+          try {
+            const db = JSON.parse(localStorage.getItem('arenai_standalone_db_v1') || '{}');
+            return Array.isArray(db.users) && db.users.length >= 20;
+          } catch {
+            return false;
+          }
+        }, { timeout: 15000 });
+
+        const barState = await demoPage.evaluate(() => ({
+          studentLabel: document.getElementById('ql-student')?.textContent?.trim(),
+          auditVisible: document.getElementById('arenai-back-link')?.style.display,
+          homeVisible: document.getElementById('arenai-home-link')?.style.display
+        }));
+        assertCondition(barState.studentLabel === 'Student (leo)', `Expected localized Demo bar, got ${JSON.stringify(barState)}`);
+        assertCondition(barState.auditVisible === 'inline-flex' && barState.homeVisible === 'inline-flex', `Expected standalone navigation links visible: ${JSON.stringify(barState)}`);
+
+        await demoPage.click('#ql-student');
+        await demoPage.waitForLoadState('networkidle');
+        const loggedIn = await demoPage.evaluate(() => ({
+          role: localStorage.getItem('userRole'),
+          hash: window.location.hash
+        }));
+        assertCondition(loggedIn.role === 'student' && loggedIn.hash.includes('/page/student'), `Quick login failed: ${JSON.stringify(loggedIn)}`);
+
+        // Verify two-way reconciliation: new Demo/dist localStorage user reconciles into arenai/ SQLite
+        const arenaiUrl = new URL('./arenai/index.html', baseUrl).href;
+        await demoPage.goto(arenaiUrl, { waitUntil: 'networkidle', timeout: 25000 });
+        await demoPage.waitForFunction(() => Boolean(window.arenaiSqlite && document.getElementById('sqlKpiUsers')?.textContent?.trim() === '20'), { timeout: 15000 });
+        const reconciled = await demoPage.evaluate(async () => {
+          const raw = JSON.parse(localStorage.getItem('arenai_standalone_db_v1') || '{}');
+          raw.users.push({ id_user: 950, username: 'sync_demo_user', email: 'sync@students.arenai', role: 'student', name: 'Synced User', id_institution: 1, institution_name: 'Liceo de Costa Rica', first_login: false });
+          localStorage.setItem('arenai_standalone_db_v1', JSON.stringify(raw));
+          const changes = await window.arenaiSqlite.reconcile();
+          return { changes, usersKpi: document.getElementById('sqlKpiUsers')?.textContent?.trim() };
+        });
+        assertCondition(reconciled.changes === 1 && reconciled.usersKpi === '21', `Expected 2-way SQLite reconcile to insert sync_demo_user: ${JSON.stringify(reconciled)}`);
+        return 'Verified standalone Demo/dist SQLite seed hydration, 1-click quick login, EN/ES bar, and 2-way SQLite reconciliation';
+      } finally {
+        await demoCtx.close();
+      }
+    });
   } finally {
     await context.close();
   }

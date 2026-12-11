@@ -1,6 +1,6 @@
 {
   "phase": "after",
-  "mode": "full",
+  "mode": "e2e",
   "htmlBytes": 93557,
   "homeWeight": {
     "bytes": 338450,
@@ -61,26 +61,8 @@
       }
     ]
   },
-  "lhMobile": {
-    "performance": 98,
-    "accessibility": 100,
-    "bestPractices": 100,
-    "seo": 100,
-    "fcp": "1.2 s",
-    "lcp": "2.3 s",
-    "tbt": "0 ms",
-    "cls": "0"
-  },
-  "lhDesktop": {
-    "performance": 100,
-    "accessibility": 100,
-    "bestPractices": 100,
-    "seo": 100,
-    "fcp": "0.4 s",
-    "lcp": "0.6 s",
-    "tbt": "0 ms",
-    "cls": "0"
-  },
+  "lhMobile": null,
+  "lhDesktop": null,
   "axeViolationsCount": 0,
   "axeViolations": [],
   "axeMatrix": [
@@ -211,6 +193,11 @@
         "name": "notes_hub_e2e_and_a11y",
         "passed": true,
         "detail": "Verified /notes/ Axe=0, OS filtering, modal reader & EN/ES sync"
+      },
+      {
+        "name": "arenai_demo_controls_and_two_way_sync",
+        "passed": true,
+        "detail": "Verified standalone Demo/dist SQLite seed hydration, 1-click quick login, EN/ES bar, and 2-way SQLite reconciliation"
       }
     ]
   },

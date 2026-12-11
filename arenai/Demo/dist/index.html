@@ -25,6 +25,12 @@
     <script type="module">!function(){if(window.__vite_is_modern_browser)return;console.warn("vite: loading legacy chunks, syntax error above and the same error below should be ignored");var e=document.getElementById("vite-legacy-polyfill"),n=document.createElement("script");n.src=e.src,n.onload=function(){System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))},document.body.appendChild(n)}();</script>
     <style>
       #arenai-test-accounts-bar {
+        --bar-bg: rgba(17, 22, 21, 0.94);
+        --bar-fg: #eef2f0;
+        --bar-border: rgba(92, 225, 202, 0.45);
+        --bar-accent: #5ce1ca;
+        --bar-accent-text: #0c1715;
+        --bar-chip-bg: rgba(92, 225, 202, 0.14);
         position: fixed;
         bottom: 12px;
         left: 12px;
@@ -34,61 +40,90 @@
         align-items: center;
         flex-wrap: wrap;
         gap: 6px;
-        background: rgba(10, 18, 28, 0.94);
-        border: 1px solid rgba(244, 162, 97, 0.6);
+        background: var(--bar-bg);
+        border: 1px solid var(--bar-border);
         backdrop-filter: blur(10px);
-        padding: 6px 12px;
-        border-radius: 12px;
-        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-        color: #f8fafc;
-        font-size: 11.5px;
+        padding: 6px 10px;
+        border-radius: 10px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+        color: var(--bar-fg);
+        font-size: 12px;
         max-width: calc(100vw - 24px);
+      }
+      html[data-bar-theme="light"] #arenai-test-accounts-bar {
+        --bar-bg: rgba(244, 245, 244, 0.96);
+        --bar-fg: #141918;
+        --bar-border: rgba(15, 84, 73, 0.35);
+        --bar-accent: #0f5449;
+        --bar-accent-text: #ffffff;
+        --bar-chip-bg: rgba(15, 84, 73, 0.1);
       }
       #arenai-test-accounts-bar.is-collapsed .accounts-detail {
         display: none;
       }
+      #arenai-test-accounts-bar .accounts-detail {
+        display: inline-flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
       #arenai-test-accounts-bar a,
       #arenai-test-accounts-bar button {
-        background: rgba(244, 162, 97, 0.18);
-        color: #f4a261;
-        border: 1px solid rgba(244, 162, 97, 0.45);
-        border-radius: 999px;
-        padding: 3px 9px;
+        background: var(--bar-chip-bg);
+        color: var(--bar-accent);
+        border: 1px solid var(--bar-border);
+        border-radius: 6px;
+        padding: 4px 8px;
+        min-height: 28px;
         font-size: 11px;
         font-weight: 700;
         text-decoration: none;
         cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
       }
       #arenai-test-accounts-bar a:hover,
       #arenai-test-accounts-bar button:hover {
-        background: #f4a261;
-        color: #140c06;
+        background: var(--bar-accent);
+        color: var(--bar-accent-text);
       }
       #arenai-test-accounts-bar code {
-        background: rgba(255, 255, 255, 0.1);
-        color: #fde68a;
+        background: rgba(128, 128, 128, 0.16);
+        color: var(--bar-fg);
         padding: 1px 5px;
         border-radius: 4px;
         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         font-size: 11px;
       }
+      @media (prefers-reduced-motion: reduce) {
+        #arenai-test-accounts-bar * {
+          transition: none !important;
+        }
+      }
     </style>
   </head>
   <body>
     <div id="root"></div>
-    <aside id="arenai-test-accounts-bar" aria-label="Cuentas de prueba de ArenAI siempre disponibles">
-      <button type="button" id="arenai-accounts-toggle" title="Mostrar u ocultar cuentas de prueba">🔑 Cuentas de Prueba</button>
-      <span class="accounts-detail">
-        🎓 Estudiante: <code>student</code>/<code>test</code> · <code>leo</code>/<code>ArenAI123</code> &nbsp;|&nbsp;
-        🧬 Onboarding: <code>nuevo</code>/<code>ArenAI123</code> &nbsp;|&nbsp;
-        👨‍🏫 Profesor: <code>professor</code>/<code>test</code> · <code>admin</code>/<code>ArenAIAdmin123</code>
-      </span>
-      <a href="../../index.html" id="arenai-back-link" style="display:none;">← Auditoría</a>
+    <aside id="arenai-test-accounts-bar" aria-label="ArenAI quick controls and test accounts">
+      <button type="button" id="arenai-accounts-toggle" aria-expanded="true">
+        <span id="bar-toggle-label">Demo Bar</span>
+      </button>
+      <div class="accounts-detail">
+        <button type="button" data-quick-login="leo" id="ql-student">Student (leo)</button>
+        <button type="button" data-quick-login="nuevo" id="ql-nuevo">Onboarding (nuevo)</button>
+        <button type="button" data-quick-login="professor" id="ql-prof">Professor</button>
+        <button type="button" data-quick-login="logout" id="ql-logout">Logout</button>
+        <span id="bar-creds-text"><code>student</code>/<code>test</code> · <code>professor</code>/<code>test</code></span>
+        <button type="button" id="demo-bar-lang" style="display:none;">EN/ES</button>
+        <button type="button" id="demo-bar-theme" style="display:none;">Theme</button>
+        <a href="../../index.html" id="arenai-back-link" style="display:none;">Audit</a>
+        <a href="../../../index.html" id="arenai-home-link" style="display:none;">Portfolio</a>
+      </div>
     </aside>
     <script>
       (function () {
-        // Garantizar siempre la existencia de las 5 cuentas de prueba semilla en localStorage
-        var DB_KEY = 'arenai_standalone_db_v1';
+        var DB_NS = 'arenai_standalone_db_v1';
         var REQUIRED_USERS = [
           { id_user: 1, username: 'admin', email: 'admin@arenai.edu.cr', password_hash: 'ArenAIAdmin123', name: 'Leonardo', last_name: 'Escobar', phone_number: '8888-0000', id_institution: 1, institution_name: 'Liceo de Costa Rica', role: 'professor', first_login: false },
           { id_user: 888, username: 'professor', email: 'prof@test.com', password_hash: 'test', name: 'Test Professor', last_name: 'ArenAI', phone_number: '8888-1111', id_institution: 1, institution_name: 'Liceo de Costa Rica', role: 'professor', first_login: false },
@@ -96,8 +131,13 @@
           { id_user: 2, username: 'leo', email: 'leo@students.arenai', password_hash: 'ArenAI123', name: 'Leonardo Escobar', last_name: null, phone_number: null, id_institution: 1, institution_name: 'Liceo de Costa Rica', role: 'student', first_login: false },
           { id_user: 3, username: 'nuevo', email: 'nuevo@students.arenai', password_hash: 'ArenAI123', name: 'Estudiante Nuevo', last_name: null, phone_number: null, id_institution: 1, institution_name: 'Liceo de Costa Rica', role: 'student', first_login: true }
         ];
+
+        function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+        function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+        // Ensure seeded test users always exist inside localStorage
         try {
-          var raw = localStorage.getItem(DB_KEY);
+          var raw = safeGet(DB_NS);
           if (raw) {
             var db = JSON.parse(raw);
             if (db && Array.isArray(db.users)) {
@@ -105,26 +145,212 @@
                 var exists = db.users.some(function (u) {
                   return String(u.username).toLowerCase() === seedUser.username;
                 });
-                if (!exists) {
-                  db.users.push(seedUser);
-                }
+                if (!exists) db.users.push(seedUser);
               });
-              localStorage.setItem(DB_KEY, JSON.stringify(db));
+              safeSet(DB_NS, JSON.stringify(db));
             }
           }
         } catch (e) {}
 
+        // Sync initial language & theme with parent portfolio keys
+        var urlParams = new URLSearchParams(window.location.search);
+        var urlLng = urlParams.get('lng');
+        var activeLang = (urlLng === 'es' || urlLng === 'en') ? urlLng : (safeGet('portfolio_lang') === 'es' || safeGet('i18nextLng') === 'es' ? 'es' : 'en');
+        safeSet('i18nextLng', activeLang);
+        document.documentElement.setAttribute('lang', activeLang);
+
+        var activeTheme = safeGet('portfolio_theme') === 'light' || safeGet('arenai-theme') === 'original' ? 'light' : 'dark';
+        if (!safeGet('portfolio_theme') && window.matchMedia && !window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          activeTheme = 'light';
+        }
+        safeSet('arenai-theme', activeTheme === 'dark' ? 'original-alter' : 'original');
+        document.documentElement.setAttribute('data-bar-theme', activeTheme);
+
+        // Background hydration from shared Git SQLite seed if < 10 users currently exist
+        (function hydrateFromSqliteIfNeeded() {
+          try {
+            var cur = JSON.parse(safeGet(DB_NS) || '{}');
+            if (Array.isArray(cur.users) && cur.users.length >= 15) return;
+          } catch (e) {}
+
+          var s = document.createElement('script');
+          s.src = '../../lib/sql-wasm.js';
+          s.onload = async function () {
+            if (typeof window.initSqlJs !== 'function') return;
+            try {
+              var SQL = await window.initSqlJs({ locateFile: function (f) { return '../../lib/' + f; } });
+              var resp = await fetch('../../data/arenai.sqlite');
+              if (!resp.ok) return;
+              var seedDb = new SQL.Database(new Uint8Array(await resp.arrayBuffer()));
+              var execObjs = function (sql) {
+                var r = seedDb.exec(sql);
+                if (!r.length) return [];
+                var cols = r[0].columns;
+                return r[0].values.map(function (row) {
+                  var o = {};
+                  cols.forEach(function (c, i) { o[c] = row[i]; });
+                  return o;
+                });
+              };
+              var payload = {
+                institutions: execObjs('SELECT id_institution, name_institution, score_average FROM institution ORDER BY id_institution'),
+                sections: execObjs('SELECT id_section, name, grade, id_institution FROM section ORDER BY id_section'),
+                users: execObjs('SELECT id_user, username, email, password_hash, name, last_name, phone_number, id_institution, institution_name, role, first_login FROM user ORDER BY id_user').map(function (u) {
+                  u.first_login = Boolean(u.first_login);
+                  return u;
+                }),
+                userSections: execObjs('SELECT id_user, id_section, role_in_section FROM user_section'),
+                topicScores: execObjs('SELECT id_user, id_topic, topic_name, subject_name, score FROM student_topic_score WHERE id_user = 999 ORDER BY id_topic'),
+                battleStats: (function () {
+                  var p = execObjs('SELECT win_streak, utilization_index, battles_played, battles_won FROM student_profile WHERE id_student = 999')[0];
+                  return p ? { winStreak: p.win_streak, utilizationIndex: p.utilization_index, battlesPlayed: p.battles_played, battlesWon: p.battles_won } : { winStreak: 5, utilizationIndex: 82, battlesPlayed: 14, battlesWon: 12 };
+                })()
+              };
+              var existing = {};
+              try { existing = JSON.parse(safeGet(DB_NS) || '{}'); } catch (e) {}
+              if (Array.isArray(existing.users)) {
+                existing.users.forEach(function (eu) {
+                  if (!payload.users.some(function (pu) { return String(pu.username).toLowerCase() === String(eu.username).toLowerCase(); })) {
+                    payload.users.push(eu);
+                  }
+                });
+              }
+              safeSet(DB_NS, JSON.stringify(payload));
+              seedDb.close();
+            } catch (e) {}
+          };
+          document.head.appendChild(s);
+        })();
+
+        // Dock UI localization & standalone controls
+        var BAR_I18N = {
+          en: {
+            toggle: 'Demo Controls',
+            student: 'Student (leo)',
+            nuevo: 'Onboarding',
+            prof: 'Professor',
+            logout: 'Logout',
+            audit: 'Audit & SQLite',
+            home: 'Portfolio',
+            langBtn: 'ES',
+            themeDark: 'Dark',
+            themeLight: 'Light'
+          },
+          es: {
+            toggle: 'Controles Demo',
+            student: 'Estudiante (leo)',
+            nuevo: 'Onboarding',
+            prof: 'Docente',
+            logout: 'Salir',
+            audit: 'Auditoría y SQLite',
+            home: 'Portafolio',
+            langBtn: 'EN',
+            themeDark: 'Oscuro',
+            themeLight: 'Claro'
+          }
+        };
+
         var bar = document.getElementById('arenai-test-accounts-bar');
         var toggleBtn = document.getElementById('arenai-accounts-toggle');
+        var barToggleLbl = document.getElementById('bar-toggle-label');
         var backLink = document.getElementById('arenai-back-link');
-        if (window.self === window.top && backLink) {
-          backLink.style.display = 'inline-block';
+        var homeLink = document.getElementById('arenai-home-link');
+        var barLangBtn = document.getElementById('demo-bar-lang');
+        var barThemeBtn = document.getElementById('demo-bar-theme');
+
+        function renderBarCopy() {
+          var t = BAR_I18N[activeLang] || BAR_I18N.en;
+          if (barToggleLbl) barToggleLbl.textContent = t.toggle;
+          document.getElementById('ql-student').textContent = t.student;
+          document.getElementById('ql-nuevo').textContent = t.nuevo;
+          document.getElementById('ql-prof').textContent = t.prof;
+          document.getElementById('ql-logout').textContent = t.logout;
+          if (backLink) backLink.textContent = t.audit;
+          if (homeLink) homeLink.textContent = t.home;
+          if (barLangBtn) barLangBtn.textContent = t.langBtn;
+          if (barThemeBtn) barThemeBtn.textContent = activeTheme === 'dark' ? t.themeLight : t.themeDark;
         }
+        renderBarCopy();
+
+        if (window.innerWidth < 640 && bar) {
+          bar.classList.add('is-collapsed');
+          if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+        }
+
+        if (window.self === window.top) {
+          if (backLink) backLink.style.display = 'inline-flex';
+          if (homeLink) homeLink.style.display = 'inline-flex';
+          if (barLangBtn) barLangBtn.style.display = 'inline-flex';
+          if (barThemeBtn) barThemeBtn.style.display = 'inline-flex';
+        }
+
         if (toggleBtn && bar) {
           toggleBtn.addEventListener('click', function () {
-            bar.classList.toggle('is-collapsed');
+            var collapsed = bar.classList.toggle('is-collapsed');
+            toggleBtn.setAttribute('aria-expanded', String(!collapsed));
           });
         }
+
+        if (barLangBtn) {
+          barLangBtn.addEventListener('click', function () {
+            activeLang = activeLang === 'en' ? 'es' : 'en';
+            safeSet('portfolio_lang', activeLang);
+            safeSet('i18nextLng', activeLang);
+            var u = new URL(window.location.href);
+            u.searchParams.set('lng', activeLang);
+            window.location.replace(u.toString());
+          });
+        }
+
+        if (barThemeBtn) {
+          barThemeBtn.addEventListener('click', function () {
+            activeTheme = activeTheme === 'dark' ? 'light' : 'dark';
+            safeSet('portfolio_theme', activeTheme);
+            safeSet('arenai-theme', activeTheme === 'dark' ? 'original-alter' : 'original');
+            document.documentElement.setAttribute('data-bar-theme', activeTheme);
+            renderBarCopy();
+            window.location.reload();
+          });
+        }
+
+        // 1-Click Quick Session Switcher
+        var QUICK_SESSIONS = {
+          leo: {
+            route: '#/page/student',
+            user: { id: 2, username: 'leo', email: 'leo@students.arenai', role: 'student', name: 'Leonardo Escobar', lastName: null, first_login: false, institution: { id: 1, name: 'Liceo de Costa Rica' } }
+          },
+          nuevo: {
+            route: '#/personality-quiz',
+            user: { id: 3, username: 'nuevo', email: 'nuevo@students.arenai', role: 'student', name: 'Estudiante Nuevo', lastName: null, first_login: true, institution: { id: 1, name: 'Liceo de Costa Rica' } }
+          },
+          professor: {
+            route: '#/page/professor',
+            user: { id: 888, username: 'professor', email: 'prof@test.com', role: 'professor', name: 'Test Professor', lastName: 'ArenAI', first_login: false, institution: { id: 1, name: 'Liceo de Costa Rica' } }
+          }
+        };
+
+        document.querySelectorAll('[data-quick-login]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var key = btn.getAttribute('data-quick-login');
+            if (key === 'logout') {
+              try {
+                localStorage.removeItem('userData');
+                localStorage.removeItem('userRole');
+                localStorage.removeItem('authToken');
+              } catch (e) {}
+              window.location.hash = '#/login';
+              window.location.reload();
+              return;
+            }
+            var preset = QUICK_SESSIONS[key];
+            if (!preset) return;
+            safeSet('userRole', preset.user.role);
+            safeSet('userData', JSON.stringify(preset.user));
+            safeSet('authToken', 'standalone-jwt-token-' + preset.user.username);
+            window.location.hash = preset.route;
+            window.location.reload();
+          });
+        });
       })();
     </script>
     <script nomodule>!function(){var e=document,t=e.createElement("script");if(!("noModule"in t)&&"onbeforeload"in t){var n=!1;e.addEventListener("beforeload",(function(e){if(e.target===t)n=!0;else if(!e.target.hasAttribute("nomodule")||!n)return;e.preventDefault()}),!0),t.type="module",t.src=".",e.head.appendChild(t),t.remove()}}();</script>
