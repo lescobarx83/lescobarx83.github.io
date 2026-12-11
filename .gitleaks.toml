@@ -4,7 +4,10 @@ title = "lescobarx83.github.io Gitleaks Configuration"
 useDefault = true
 
 [allowlist]
-description = "Ignore minified Ionic/Stencil JSX key props and localStorage DB_KEY false positives in prebuilt standalone demo bundle"
+description = "Ignore minified Ionic/Stencil JSX key props and localStorage namespace strings"
 paths = [
   '''^arenai/Demo/dist/'''
+]
+regexes = [
+  '''arenai_standalone_db_v1'''
 ]

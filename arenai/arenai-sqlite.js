@@ -8,8 +8,8 @@
   const DB_SEED_URL = './data/arenai.sqlite';
   const IDB_NAME = 'arenai_sqlite_idb';
   const IDB_STORE = 'blobs';
-  const IDB_KEY = 'arenai_sqlite_v1';
-  const STANDALONE_LS_KEY = 'arenai_standalone_db_v1';
+  const IDB_NAMESPACE = 'arenai_sqlite_v1';
+  const STANDALONE_STORAGE_NS = 'arenai_standalone_db_v1';
 
   const PRESET_QUERIES = {
     classes: {
@@ -191,7 +191,7 @@ ORDER BY b.played_at DESC;`
       try {
         const tx = idb.transaction(IDB_STORE, 'readonly');
         const store = tx.objectStore(IDB_STORE);
-        const req = store.get(IDB_KEY);
+        const req = store.get(IDB_NAMESPACE);
         req.onsuccess = () => resolve(req.result ? new Uint8Array(req.result) : null);
         req.onerror = () => resolve(null);
       } catch {
@@ -206,7 +206,7 @@ ORDER BY b.played_at DESC;`
     return new Promise((resolve) => {
       try {
         const tx = idb.transaction(IDB_STORE, 'readwrite');
-        tx.objectStore(IDB_STORE).put(uint8Arr, IDB_KEY);
+        tx.objectStore(IDB_STORE).put(uint8Arr, IDB_NAMESPACE);
         tx.oncomplete = () => resolve();
         tx.onerror = () => resolve();
       } catch {
@@ -256,7 +256,7 @@ ORDER BY b.played_at DESC;`
           : { winStreak: 5, utilizationIndex: 82, battlesPlayed: 14, battlesWon: 12 }
       };
 
-      localStorage.setItem(STANDALONE_LS_KEY, JSON.stringify(payload));
+      localStorage.setItem(STANDALONE_STORAGE_NS, JSON.stringify(payload));
     } catch (err) {
       console.warn('[ArenAI SQLite] Failed syncing to localStorage:', err);
     }
