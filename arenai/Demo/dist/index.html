@@ -19,6 +19,7 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="ArenAI" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <script src="./arenai-bridge.js"></script>
     <script type="module" crossorigin src="./assets/index-BjI78906.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-DTgt3yGM.css">
     <script type="module">import.meta.url;import("_").catch(()=>1);(async function*(){})().next();window.__vite_is_modern_browser=true</script>
@@ -68,7 +69,8 @@
         gap: 5px;
       }
       #arenai-test-accounts-bar a,
-      #arenai-test-accounts-bar button {
+      #arenai-test-accounts-bar button,
+      #arenai-test-accounts-bar select {
         background: var(--bar-chip-bg);
         color: var(--bar-accent);
         border: 1px solid var(--bar-border);
@@ -82,6 +84,50 @@
         display: inline-flex;
         align-items: center;
         gap: 4px;
+      }
+      #arenai-ai-dialog {
+        background: #141c1a;
+        color: #eef2f0;
+        border: 1px solid rgba(92, 225, 202, 0.45);
+        border-radius: 12px;
+        padding: 18px;
+        width: min(440px, 92vw);
+        font-family: system-ui, -apple-system, sans-serif;
+      }
+      #arenai-ai-dialog::backdrop {
+        background: rgba(0, 0, 0, 0.65);
+      }
+      #arenai-ai-dialog label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        margin: 10px 0 4px;
+      }
+      #arenai-ai-dialog input {
+        width: 100%;
+        padding: 7px 10px;
+        border-radius: 6px;
+        border: 1px solid rgba(92, 225, 202, 0.35);
+        background: #0c1210;
+        color: #eef2f0;
+        font-size: 13px;
+        box-sizing: border-box;
+      }
+      #arenai-ai-dialog .ai-dlg-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+        justify-content: flex-end;
+      }
+      #arenai-ai-dialog button {
+        padding: 6px 12px;
+        border-radius: 6px;
+        border: 1px solid rgba(92, 225, 202, 0.4);
+        background: #0f5449;
+        color: #ffffff;
+        font-weight: 700;
+        cursor: pointer;
       }
       #arenai-test-accounts-bar a:hover,
       #arenai-test-accounts-bar button:hover {
@@ -114,6 +160,10 @@
         <button type="button" data-quick-login="nuevo" id="ql-nuevo">Onboarding (nuevo)</button>
         <button type="button" data-quick-login="professor" id="ql-prof">Professor</button>
         <button type="button" data-quick-login="logout" id="ql-logout">Logout</button>
+        <select id="demo-account-select" aria-label="Switch SQLite user account">
+          <option value="">All Accounts...</option>
+        </select>
+        <button type="button" id="demo-ai-config-btn">AI Engine</button>
         <span id="bar-creds-text"><code>student</code>/<code>test</code> · <code>professor</code>/<code>test</code></span>
         <button type="button" id="demo-bar-lang" style="display:none;">EN/ES</button>
         <button type="button" id="demo-bar-theme" style="display:none;">Theme</button>
@@ -121,6 +171,21 @@
         <a href="../../../index.html" id="arenai-home-link" style="display:none;">Portfolio</a>
       </div>
     </aside>
+    <dialog id="arenai-ai-dialog" aria-labelledby="ai-dlg-title">
+      <h3 id="ai-dlg-title" style="margin:0 0 6px;font-size:15px;">ArenAI Live AI Connector (Optional)</h3>
+      <p style="margin:0;font-size:12px;opacity:0.85;">Leave empty to use the SQLite-aware offline Socratic &amp; Curriculum engine, or connect your own local Ollama / Gemini key (kept in sessionStorage only).</p>
+      <label for="ai-ollama-url">Local Ollama URL (e.g. http://localhost:11434)</label>
+      <input type="url" id="ai-ollama-url" placeholder="http://localhost:11434" />
+      <label for="ai-ollama-model">Ollama Model</label>
+      <input type="text" id="ai-ollama-model" placeholder="qwen2.5:7b" />
+      <label for="ai-gemini-key">Or Gemini API Key (session only)</label>
+      <input type="password" id="ai-gemini-key" autocomplete="off" placeholder="Optional API key" />
+      <div class="ai-dlg-actions">
+        <button type="button" id="ai-cfg-clear">Use Offline Engine</button>
+        <button type="button" id="ai-cfg-cancel">Close</button>
+        <button type="button" id="ai-cfg-save">Save Config</button>
+      </div>
+    </dialog>
     <script>
       (function () {
         var DB_NS = 'arenai_standalone_db_v1';
@@ -192,6 +257,25 @@
                   return o;
                 });
               };
+              var allTopicScores = execObjs('SELECT id_user, id_topic, topic_name, subject_name, score FROM student_topic_score ORDER BY id_user, id_topic');
+              var studentProgressMap = {};
+              allTopicScores.forEach(function (r) {
+                var k = String(r.id_user);
+                if (!studentProgressMap[k]) studentProgressMap[k] = [];
+                studentProgressMap[k].push(r);
+              });
+              var allProfiles = execObjs('SELECT id_student, learning_style, mascot_type, win_streak, utilization_index, battles_played, battles_won FROM student_profile');
+              var studentProfilesMap = {};
+              allProfiles.forEach(function (p) {
+                studentProfilesMap[String(p.id_student)] = {
+                  learningStyle: p.learning_style,
+                  mascotType: p.mascot_type,
+                  winStreak: p.win_streak,
+                  utilizationIndex: p.utilization_index,
+                  battlesPlayed: p.battles_played,
+                  battlesWon: p.battles_won
+                };
+              });
               var payload = {
                 institutions: execObjs('SELECT id_institution, name_institution, score_average FROM institution ORDER BY id_institution'),
                 sections: execObjs('SELECT id_section, name, grade, id_institution FROM section ORDER BY id_section'),
@@ -200,10 +284,13 @@
                   return u;
                 }),
                 userSections: execObjs('SELECT id_user, id_section, role_in_section FROM user_section'),
-                topicScores: execObjs('SELECT id_user, id_topic, topic_name, subject_name, score FROM student_topic_score WHERE id_user = 999 ORDER BY id_topic'),
+                topicScores: allTopicScores.filter(function (r) { return Number(r.id_user) === 999; }),
+                studentProgressMap: studentProgressMap,
+                studentProfilesMap: studentProfilesMap,
+                assignments: execObjs('SELECT id_assignment, title_en, title_es, id_section, id_topic, due_date, completion_rate, avg_score FROM assignment ORDER BY id_assignment'),
                 battleStats: (function () {
-                  var p = execObjs('SELECT win_streak, utilization_index, battles_played, battles_won FROM student_profile WHERE id_student = 999')[0];
-                  return p ? { winStreak: p.win_streak, utilizationIndex: p.utilization_index, battlesPlayed: p.battles_played, battlesWon: p.battles_won } : { winStreak: 5, utilizationIndex: 82, battlesPlayed: 14, battlesWon: 12 };
+                  var p = studentProfilesMap['999'];
+                  return p ? { winStreak: p.winStreak, utilizationIndex: p.utilizationIndex, battlesPlayed: p.battlesPlayed, battlesWon: p.battlesWon } : { winStreak: 5, utilizationIndex: 82, battlesPlayed: 14, battlesWon: 12 };
                 })()
               };
               var existing = {};
@@ -216,6 +303,7 @@
                 });
               }
               safeSet(DB_NS, JSON.stringify(payload));
+              if (typeof populateAccountSelect === 'function') populateAccountSelect();
               seedDb.close();
             } catch (e) {}
           };
@@ -351,6 +439,93 @@
             window.location.reload();
           });
         });
+
+        // Full SQLite Roster Account Picker
+        var accSelect = document.getElementById('demo-account-select');
+        function populateAccountSelect() {
+          if (!accSelect) return;
+          try {
+            var d = JSON.parse(safeGet(DB_NS) || '{}');
+            var users = Array.isArray(d.users) ? d.users : [];
+            accSelect.textContent = '';
+            var defOpt = document.createElement('option');
+            defOpt.value = '';
+            defOpt.textContent = activeLang === 'es' ? 'Cambiar Usuario (' + users.length + ')...' : 'Switch User (' + users.length + ')...';
+            accSelect.appendChild(defOpt);
+            users.forEach(function (u) {
+              var opt = document.createElement('option');
+              opt.value = u.username;
+              opt.textContent = (u.role === 'professor' ? '[Prof] ' : '[Est] ') + (u.name || u.username) + ' (@' + u.username + ')';
+              accSelect.appendChild(opt);
+            });
+          } catch (e) {}
+        }
+        populateAccountSelect();
+        if (accSelect) {
+          accSelect.addEventListener('change', function () {
+            var uname = accSelect.value;
+            if (!uname) return;
+            try {
+              var d = JSON.parse(safeGet(DB_NS) || '{}');
+              var u = (d.users || []).find(function (x) { return x.username === uname; });
+              if (!u) return;
+              safeSet('userRole', u.role);
+              safeSet('userData', JSON.stringify({
+                id: u.id_user,
+                id_user: u.id_user,
+                username: u.username,
+                email: u.email,
+                role: u.role,
+                name: u.name,
+                lastName: u.last_name || null,
+                first_login: Boolean(u.first_login),
+                institution: { id: u.id_institution || 1, name: u.institution_name || 'Liceo de Costa Rica' }
+              }));
+              safeSet('authToken', 'standalone-jwt-token-' + u.username);
+              if (d.studentProfilesMap && d.studentProfilesMap[String(u.id_user)]) {
+                var sp = d.studentProfilesMap[String(u.id_user)];
+                d.battleStats = { winStreak: sp.winStreak, utilizationIndex: sp.utilizationIndex, battlesPlayed: sp.battlesPlayed, battlesWon: sp.battlesWon };
+                safeSet(DB_NS, JSON.stringify(d));
+              }
+              window.location.hash = u.role === 'professor' ? '#/page/professor' : (u.first_login ? '#/personality-quiz' : '#/page/student');
+              window.location.reload();
+            } catch (e) {}
+          });
+        }
+
+        // Optional AI Config Dialog (Ollama / Session Gemini Key)
+        var aiBtn = document.getElementById('demo-ai-config-btn');
+        var aiDlg = document.getElementById('arenai-ai-dialog');
+        if (aiBtn && aiDlg) {
+          aiBtn.addEventListener('click', function () {
+            try {
+              document.getElementById('ai-ollama-url').value = sessionStorage.getItem('arenai_ollama_url') || '';
+              document.getElementById('ai-ollama-model').value = sessionStorage.getItem('arenai_ollama_model') || 'qwen2.5:7b';
+              document.getElementById('ai-gemini-key').value = sessionStorage.getItem('arenai_gemini_key') || '';
+            } catch (e) {}
+            if (!aiDlg.open) aiDlg.showModal();
+          });
+          document.getElementById('ai-cfg-cancel').addEventListener('click', function () { aiDlg.close(); });
+          document.getElementById('ai-cfg-clear').addEventListener('click', function () {
+            try {
+              sessionStorage.removeItem('arenai_ollama_url');
+              sessionStorage.removeItem('arenai_ollama_model');
+              sessionStorage.removeItem('arenai_gemini_key');
+            } catch (e) {}
+            aiDlg.close();
+          });
+          document.getElementById('ai-cfg-save').addEventListener('click', function () {
+            try {
+              var ou = document.getElementById('ai-ollama-url').value.trim();
+              var om = document.getElementById('ai-ollama-model').value.trim() || 'qwen2.5:7b';
+              var gk = document.getElementById('ai-gemini-key').value.trim();
+              if (ou) sessionStorage.setItem('arenai_ollama_url', ou); else sessionStorage.removeItem('arenai_ollama_url');
+              sessionStorage.setItem('arenai_ollama_model', om);
+              if (gk) sessionStorage.setItem('arenai_gemini_key', gk); else sessionStorage.removeItem('arenai_gemini_key');
+            } catch (e) {}
+            aiDlg.close();
+          });
+        }
       })();
     </script>
     <script nomodule>!function(){var e=document,t=e.createElement("script");if(!("noModule"in t)&&"onbeforeload"in t){var n=!1;e.addEventListener("beforeload",(function(e){if(e.target===t)n=!0;else if(!e.target.hasAttribute("nomodule")||!n)return;e.preventDefault()}),!0),t.type="module",t.src=".",e.head.appendChild(t),t.remove()}}();</script>

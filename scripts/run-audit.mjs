@@ -1097,23 +1097,47 @@ async function runE2ESuite(browser, baseUrl, consoleErrors) {
         await demoPage.waitForLoadState('networkidle');
         const loggedIn = await demoPage.evaluate(() => ({
           role: localStorage.getItem('userRole'),
-          hash: window.location.hash
+          hash: window.location.hash,
+          rosterCount: document.querySelectorAll('#demo-account-select option').length
         }));
         assertCondition(loggedIn.role === 'student' && loggedIn.hash.includes('/page/student'), `Quick login failed: ${JSON.stringify(loggedIn)}`);
+        assertCondition(loggedIn.rosterCount >= 21, `Expected 20+ seeded accounts in #demo-account-select, got ${loggedIn.rosterCount}`);
 
-        // Verify two-way reconciliation: new Demo/dist localStorage user reconciles into arenai/ SQLite
+        // Verify live SQLite-backed Leaderboard & AI reply inside Demo/dist
+        const liveBridgeCheck = await demoPage.evaluate(async () => {
+          const lb = window.__arenaiBridge?.getLeaderboard() || [];
+          const res = await fetch('/ai/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              prompt: 'How is my mastery progress?',
+              userData: { id: 999, name: 'Test Student', role: 'student' },
+              context: { subject: 'Math', language: 'en' }
+            })
+          });
+          const aiJson = await res.json();
+          const roster = window.__arenaiBridge?.getTeacherRoster('7', '1', 'Math') || [];
+          window.__arenaiBridge?.saveCreatedTask({ taskType: 'quiz', selectedRecipients: ['101'], quizData: { subject: 'Math', selectedTopics: ['Algebra'] } });
+          return { lbCount: lb.length, firstLb: lb[0]?.name || '', aiReply: aiJson.response || '', rosterNames: roster.map((r) => r.username) };
+        });
+        assertCondition(liveBridgeCheck.lbCount >= 10, `Expected >=10 real leaderboard students, got ${liveBridgeCheck.lbCount}`);
+        assertCondition(!liveBridgeCheck.rosterNames.includes('Barack Obama'), 'Expected fake placeholder roster removed');
+        assertCondition(liveBridgeCheck.aiReply.includes('SQLite telemetry'), `Expected SQLite-aware AI reply, got: ${liveBridgeCheck.aiReply}`);
+
+        // Verify two-way reconciliation: new Demo/dist user + task reconcile into arenai/ SQLite
         const arenaiUrl = new URL('./arenai/index.html', baseUrl).href;
         await demoPage.goto(arenaiUrl, { waitUntil: 'networkidle', timeout: 25000 });
         await demoPage.waitForFunction(() => Boolean(window.arenaiSqlite && document.getElementById('sqlKpiUsers')?.textContent?.trim() === '20'), { timeout: 15000 });
         const reconciled = await demoPage.evaluate(async () => {
+          const preAssignments = window.arenaiSqlite.exec("SELECT title_en FROM assignment WHERE title_en LIKE '%Quiz: Math (Algebra)%'");
           const raw = JSON.parse(localStorage.getItem('arenai_standalone_db_v1') || '{}');
           raw.users.push({ id_user: 950, username: 'sync_demo_user', email: 'sync@students.arenai', role: 'student', name: 'Synced User', id_institution: 1, institution_name: 'Liceo de Costa Rica', first_login: false });
           localStorage.setItem('arenai_standalone_db_v1', JSON.stringify(raw));
           const changes = await window.arenaiSqlite.reconcile();
-          return { changes, usersKpi: document.getElementById('sqlKpiUsers')?.textContent?.trim() };
+          return { hasAssignmentOnBoot: preAssignments.length === 1, changes, usersKpi: document.getElementById('sqlKpiUsers')?.textContent?.trim() };
         });
-        assertCondition(reconciled.changes === 1 && reconciled.usersKpi === '21', `Expected 2-way SQLite reconcile to insert sync_demo_user: ${JSON.stringify(reconciled)}`);
-        return 'Verified standalone Demo/dist SQLite seed hydration, 1-click quick login, EN/ES bar, and 2-way SQLite reconciliation';
+        assertCondition(reconciled.hasAssignmentOnBoot && reconciled.changes === 1 && reconciled.usersKpi === '21', `Expected 2-way SQLite reconcile for assignment + user: ${JSON.stringify(reconciled)}`);
+        return 'Verified Demo/dist SQLite seed hydration, 20-user roster selector, live Leaderboard/TeacherRoster/AI, and 2-way SQLite sync';
       } finally {
         await demoCtx.close();
       }

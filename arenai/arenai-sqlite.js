@@ -239,8 +239,29 @@ ORDER BY b.played_at DESC;`
         first_login: Boolean(u.first_login)
       }));
       const userSections = execToObjects(db, 'SELECT id_user, id_section, role_in_section FROM user_section');
-      const topicScores = execToObjects(db, 'SELECT id_user, id_topic, topic_name, subject_name, score FROM student_topic_score WHERE id_user = 999 ORDER BY id_topic');
-      const profile999 = execToObjects(db, 'SELECT win_streak, utilization_index, battles_played, battles_won FROM student_profile WHERE id_student = 999')[0];
+      const allTopicScores = execToObjects(db, 'SELECT id_user, id_topic, topic_name, subject_name, score FROM student_topic_score ORDER BY id_user, id_topic');
+      const topicScores = allTopicScores.filter((r) => Number(r.id_user) === 999);
+      const studentProgressMap = {};
+      allTopicScores.forEach((r) => {
+        const key = String(r.id_user);
+        if (!studentProgressMap[key]) studentProgressMap[key] = [];
+        studentProgressMap[key].push(r);
+      });
+      const allProfiles = execToObjects(db, 'SELECT id_student, learning_style, mascot_type, win_streak, utilization_index, battles_played, battles_won FROM student_profile');
+      const studentProfilesMap = {};
+      allProfiles.forEach((p) => {
+        studentProfilesMap[String(p.id_student)] = {
+          learningStyle: p.learning_style,
+          mascotType: p.mascot_type,
+          winStreak: p.win_streak,
+          utilizationIndex: p.utilization_index,
+          battlesPlayed: p.battles_played,
+          battlesWon: p.battles_won
+        };
+      });
+      const assignments = execToObjects(db, 'SELECT id_assignment, title_en, title_es, id_section, id_topic, due_date, completion_rate, avg_score FROM assignment ORDER BY id_assignment');
+      const classSessions = execToObjects(db, 'SELECT id_class, title_en, title_es, id_section, id_classroom, id_subject, schedule_slot, modality, attendance_pct FROM class_session ORDER BY id_class');
+      const profile999 = allProfiles.find((p) => Number(p.id_student) === 999);
 
       const payload = {
         institutions,
@@ -248,6 +269,10 @@ ORDER BY b.played_at DESC;`
         users,
         userSections,
         topicScores,
+        studentProgressMap,
+        studentProfilesMap,
+        assignments,
+        classSessions,
         battleStats: profile999
           ? {
               winStreak: profile999.win_streak,
@@ -471,6 +496,57 @@ ORDER BY b.played_at DESC;`
       }
     }
 
+    if (Array.isArray(lsPayload.assignments)) {
+      lsPayload.assignments.forEach((a) => {
+        const titleEn = String(a.title_en || '').trim();
+        if (!titleEn) return;
+        const found = dbInstance.exec('SELECT id_assignment FROM assignment WHERE title_en = ?', [titleEn]);
+        if (!found.length || !found[0].values.length) {
+          const maxA = dbInstance.exec('SELECT COALESCE(MAX(id_assignment), 100) + 1 FROM assignment')[0].values[0][0];
+          dbInstance.run(
+            `INSERT INTO assignment (id_assignment, title_en, title_es, id_section, id_topic, id_professor, due_date, completion_rate, avg_score)
+             VALUES (?, ?, ?, ?, ?, 1, ?, ?, ?)`,
+            [
+              maxA,
+              titleEn,
+              String(a.title_es || titleEn),
+              Number(a.id_section) || 101,
+              Number(a.id_topic) || 1,
+              String(a.due_date || '2026-12-20'),
+              Number(a.completion_rate) || 0,
+              Number(a.avg_score) || 0
+            ]
+          );
+          changes += 1;
+        }
+      });
+    }
+
+    if (lsPayload.studentProgressMap && typeof lsPayload.studentProgressMap === 'object') {
+      Object.entries(lsPayload.studentProgressMap).forEach(([uidStr, list]) => {
+        const uid = Number(uidStr);
+        if (!uid || !Array.isArray(list)) return;
+        list.forEach((item) => {
+          const tName = String(item.topic_name || '');
+          const nextScore = Math.max(0, Math.min(100, Math.round(Number(item.score))));
+          if (!tName || Number.isNaN(nextScore)) return;
+          const existing = dbInstance.exec(
+            'SELECT score FROM student_topic_score WHERE id_user = ? AND lower(topic_name) = lower(?)',
+            [uid, tName]
+          );
+          if (existing.length && existing[0].values.length) {
+            if (Number(existing[0].values[0][0]) !== nextScore) {
+              dbInstance.run(
+                'UPDATE student_topic_score SET score = ? WHERE id_user = ? AND lower(topic_name) = lower(?)',
+                [nextScore, uid, tName]
+              );
+              changes += 1;
+            }
+          }
+        });
+      });
+    }
+
     if (changes > 0) {
       await persistAndSync();
       applyPreset(activePreset);
@@ -507,6 +583,7 @@ ORDER BY b.played_at DESC;`
         await idbSaveBlob(seedBlob);
       }
 
+      await reconcileFromLocalStorage();
       syncSqliteToLocalStorage(dbInstance);
       updateKpis();
       applyPreset(activePreset);
@@ -656,7 +733,8 @@ ORDER BY b.played_at DESC;`
   });
 
   window.arenaiSqlite = {
-    reconcile: reconcileFromLocalStorage
+    reconcile: reconcileFromLocalStorage,
+    exec: (sql, params) => (dbInstance ? execToObjects(dbInstance, sql) : [])
   };
 
   bootSqlite();

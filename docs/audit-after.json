@@ -197,7 +197,7 @@
       {
         "name": "arenai_demo_controls_and_two_way_sync",
         "passed": true,
-        "detail": "Verified standalone Demo/dist SQLite seed hydration, 1-click quick login, EN/ES bar, and 2-way SQLite reconciliation"
+        "detail": "Verified Demo/dist SQLite seed hydration, 20-user roster selector, live Leaderboard/TeacherRoster/AI, and 2-way SQLite sync"
       }
     ]
   },
