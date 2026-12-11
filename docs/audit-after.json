@@ -3,10 +3,10 @@
   "mode": "e2e",
   "htmlBytes": 63025,
   "homeWeight": {
-    "bytes": 277916,
-    "kb": 271.4,
-    "webpFallbackBytes": 310958,
-    "webpFallbackKb": 303.67,
+    "bytes": 278793,
+    "kb": 272.26,
+    "webpFallbackBytes": 311835,
+    "webpFallbackKb": 304.53,
     "budgetBytes": 512000,
     "budgetKb": 500,
     "passed": true,
@@ -37,11 +37,11 @@
       },
       {
         "path": "/assets/init.js",
-        "bytes": 1063
+        "bytes": 1296
       },
       {
         "path": "/assets/portfolio.js",
-        "bytes": 41482
+        "bytes": 42126
       },
       {
         "path": "/data/publications.json",
@@ -168,6 +168,11 @@
         "name": "role_focus_filter",
         "passed": true,
         "detail": "?focus=ai, data/infra/all selector switching, non-hiding highlight, and @media print hiding verified"
+      },
+      {
+        "name": "arenai_theme_and_lang_sync",
+        "passed": true,
+        "detail": "Bidirectional EN/ES and Light/Dark sync across /, /arenai/, and Demo/dist iframe verified"
       }
     ]
   },

@@ -431,6 +431,7 @@ const TRANSLATIONS = {
   function applyTheme(theme) {
     root.setAttribute('data-theme', theme);
     root.style.colorScheme = theme;
+    safeSetStorage('arenai-theme', theme === 'dark' ? 'original-alter' : 'original');
     const lang = root.getAttribute('lang') === 'es' ? 'es' : 'en';
     const dict = TRANSLATIONS[lang];
     if (themeText) {
@@ -499,6 +500,7 @@ const TRANSLATIONS = {
     currentLang = lang === 'es' ? 'es' : 'en';
     const dict = TRANSLATIONS[currentLang];
     root.setAttribute('lang', currentLang);
+    safeSetStorage('i18nextLng', currentLang);
     document.title = dict.page_title;
 
     document.querySelectorAll('[data-i18n]').forEach((el) => {
@@ -804,4 +806,13 @@ const TRANSLATIONS = {
       console.error('[portfolio] Unhandled promise:', event.reason);
     });
   }
+  // Sync theme/language if changed in another tab (e.g. /arenai/)
+  window.addEventListener('storage', (event) => {
+    if (event.key === 'portfolio_lang' && (event.newValue === 'en' || event.newValue === 'es')) {
+      if (event.newValue !== currentLang) applyLanguage(event.newValue);
+    }
+    if (event.key === 'portfolio_theme' && (event.newValue === 'light' || event.newValue === 'dark')) {
+      if (event.newValue !== root.getAttribute('data-theme')) applyTheme(event.newValue);
+    }
+  });
 })();

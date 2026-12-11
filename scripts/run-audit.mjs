@@ -892,6 +892,62 @@ async function runE2ESuite(browser, baseUrl, consoleErrors) {
 
       return '?focus=ai, data/infra/all selector switching, non-hiding highlight, and @media print hiding verified';
     });
+
+    await runCheck('arenai_theme_and_lang_sync', async () => {
+      const syncContext = await browser.newContext({
+        viewport: { width: 1440, height: 900 },
+        colorScheme: 'light'
+      });
+      const syncPage = await syncContext.newPage();
+      attachErrorListeners(syncPage, consoleErrors, 'e2e:arenai_sync');
+      try {
+        await syncPage.goto(`${baseUrl}?lang=es`, { waitUntil: 'domcontentloaded', timeout: 25000 });
+        await syncPage.evaluate(() => {
+          localStorage.setItem('portfolio_theme', 'light');
+          localStorage.setItem('portfolio_lang', 'es');
+        });
+        await syncPage.goto(`${baseUrl}?lang=es`, { waitUntil: 'domcontentloaded', timeout: 25000 });
+
+        const mainSync = await syncPage.evaluate(() => ({
+          i18n: localStorage.getItem('i18nextLng'),
+          arenaiTheme: localStorage.getItem('arenai-theme')
+        }));
+        assertCondition(mainSync.i18n === 'es', `Expected i18nextLng="es", got "${mainSync.i18n}"`);
+        assertCondition(mainSync.arenaiTheme === 'original', `Expected arenai-theme="original", got "${mainSync.arenaiTheme}"`);
+
+        const arenaiUrl = new URL('./arenai/index.html', baseUrl).href;
+        await syncPage.goto(arenaiUrl, { waitUntil: 'domcontentloaded', timeout: 25000 });
+
+        const inherited = await syncPage.evaluate(() => ({
+          lang: document.documentElement.getAttribute('lang'),
+          theme: document.documentElement.getAttribute('data-theme'),
+          iframeSrc: document.getElementById('arenaiLiveIframe')?.getAttribute('src') || ''
+        }));
+        assertCondition(inherited.lang === 'es', `Expected ArenAI inherited lang="es", got "${inherited.lang}"`);
+        assertCondition(inherited.theme === 'light', `Expected ArenAI inherited data-theme="light", got "${inherited.theme}"`);
+        assertCondition(inherited.iframeSrc.includes('lng=es'), `Expected iframe src to carry lng=es, got "${inherited.iframeSrc}"`);
+
+        await syncPage.click('#arenai-lang-toggle');
+        await syncPage.click('#arenai-theme-toggle');
+
+        const toggled = await syncPage.evaluate(() => ({
+          lang: document.documentElement.getAttribute('lang'),
+          theme: document.documentElement.getAttribute('data-theme'),
+          pLang: localStorage.getItem('portfolio_lang'),
+          pTheme: localStorage.getItem('portfolio_theme'),
+          i18n: localStorage.getItem('i18nextLng'),
+          arenaiTheme: localStorage.getItem('arenai-theme'),
+          iframeSrc: document.getElementById('arenaiLiveIframe')?.getAttribute('src') || ''
+        }));
+        assertCondition(toggled.lang === 'en' && toggled.pLang === 'en' && toggled.i18n === 'en', `ArenAI EN toggle sync failed: ${JSON.stringify(toggled)}`);
+        assertCondition(toggled.theme === 'dark' && toggled.pTheme === 'dark' && toggled.arenaiTheme === 'original-alter', `ArenAI Dark toggle sync failed: ${JSON.stringify(toggled)}`);
+        assertCondition(toggled.iframeSrc.includes('lng=en'), `Expected iframe src to update to lng=en, got "${toggled.iframeSrc}"`);
+
+        return 'Bidirectional EN/ES and Light/Dark sync across /, /arenai/, and Demo/dist iframe verified';
+      } finally {
+        await syncContext.close();
+      }
+    });
   } finally {
     await context.close();
   }

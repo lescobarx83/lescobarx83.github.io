@@ -4,11 +4,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <title>ArenAI — Plataforma EdTech Adaptativa &amp; Auditoría Técnica</title>
+    <title>ArenAI — Adaptive EdTech Platform &amp; Technical Audit</title>
     <link rel="canonical" href="https://lescobarx83.github.io/arenai/">
     <link rel="icon" type="image/svg+xml" href="../favicon.svg">
     <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script>
+        (function () {
+            function readStorage(k) {
+                try { return localStorage.getItem(k); } catch (e) { return null; }
+            }
+            function writeStorage(k, v) {
+                try { localStorage.setItem(k, v); } catch (e) {}
+            }
+            try {
+                var params = new URLSearchParams(window.location.search);
+                var pLang = params.get('lang');
+                var savedLang = readStorage('portfolio_lang');
+                var lang = (pLang === 'es' || pLang === 'en') ? pLang : ((savedLang === 'es' || savedLang === 'en') ? savedLang : 'en');
+                document.documentElement.setAttribute('lang', lang);
+                writeStorage('i18nextLng', lang);
+
+                var pTheme = params.get('theme');
+                var savedTheme = readStorage('portfolio_theme');
+                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var theme = (pTheme === 'dark' || pTheme === 'light')
+                    ? pTheme
+                    : ((savedTheme === 'dark' || savedTheme === 'light') ? savedTheme : (prefersDark ? 'dark' : 'light'));
+                document.documentElement.setAttribute('data-theme', theme);
+                document.documentElement.style.colorScheme = theme;
+                writeStorage('arenai-theme', theme === 'dark' ? 'original-alter' : 'original');
+            } catch (e) {}
+        })();
+    </script>
 
     <style>
         @font-face {
@@ -56,6 +85,84 @@
             --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
             --font-pixel: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
+        html[data-theme="light"] {
+            --noc-bg: #f4f5f4;
+            --noc-surface: #eaedea;
+            --noc-surface-alt: #dfe4e0;
+            --noc-border: rgba(15, 84, 73, 0.25);
+            --noc-cyan: #0f5449;
+            --noc-emerald: #0d6e4f;
+            --noc-amber: #9a5b00;
+            --noc-rose: #b42318;
+            --noc-purple: #6b21a8;
+            --text-main: #141918;
+            --text-dim: #394441;
+        }
+
+        html[data-theme="light"] .navbar {
+            background: rgba(244, 245, 244, 0.94);
+            border-bottom-color: rgba(20, 25, 24, 0.12);
+        }
+
+        html[data-theme="light"] .noc-telemetry-bar {
+            background: #eaedea;
+            border-bottom-color: rgba(20, 25, 24, 0.12);
+        }
+
+        html[data-theme="light"] .noc-hero {
+            background: #f4f5f4;
+        }
+
+        html[data-theme="light"] .noc-rack-card,
+        html[data-theme="light"] .bento-card,
+        html[data-theme="light"] .spec-module,
+        html[data-theme="light"] .audit-table-wrap,
+        html[data-theme="light"] .demo-shell,
+        html[data-theme="light"] .demo-toolbar {
+            background: #ffffff;
+            border-color: rgba(20, 25, 24, 0.14);
+            color: var(--text-main);
+        }
+
+        html[data-theme="light"] .demo-url-bar,
+        html[data-theme="light"] .vp-btn,
+        html[data-theme="light"] .preset-btn {
+            background: #eaedea;
+            color: var(--text-main);
+            border-color: rgba(20, 25, 24, 0.14);
+        }
+
+        html[data-theme="light"] .vp-btn.active,
+        html[data-theme="light"] .preset-btn.active {
+            background: #0f5449;
+            color: #ffffff;
+            border-color: #0f5449;
+        }
+
+        html[data-theme="light"] .btn-noc {
+            background: #eaedea;
+            color: #0f5449;
+            border-color: rgba(15, 84, 73, 0.35);
+        }
+
+        html[data-theme="light"] .btn-noc:hover {
+            background: #dfe4e0;
+        }
+
+        html[data-theme="light"] .code-block {
+            background: #141918;
+            color: #eef2f0;
+        }
+
+        html[data-theme="light"] footer {
+            background: #eaedea;
+            border-top: 1px solid rgba(20, 25, 24, 0.12);
+        }
+
+        .btn-control {
+            min-width: 64px;
         }
 
         * {
@@ -1336,36 +1443,43 @@
 </head>
 
 <body>
-    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+    <a href="#main-content" class="skip-link" data-i18n="skip_link">Skip to main content</a>
+    <div id="arenai-live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
     <!-- NAVEGACIÓN -->
     <header class="navbar">
         <nav class="nav-container" aria-label="Navegación ArenAI">
             <a href="../index.html" class="brand">
                 <img src="./img/Capy_pfp.png" alt="" width="38" height="38">
-                <span>ArenAI <span class="brand-sub">| Plataforma EdTech Adaptativa &amp; Auditoría Técnica</span><span class="sr-only"> (Volver al portafolio principal)</span></span>
+                <span>ArenAI <span class="brand-sub" data-i18n="brand_sub">| Adaptive EdTech Platform &amp; Technical Audit</span><span class="sr-only" data-i18n="brand_sr"> (Back to main portfolio)</span></span>
             </a>
             <ul class="nav-links">
-                <li><a href="#noc-overview">1. Arquitectura &amp; Stack</a></li>
-                <li><a href="#live-demo">2. App Interactiva (Demo/dist)</a></li>
-                <li><a href="#deep-engineering">3. Ingeniería &amp; Key Features</a></li>
-                <li><a href="#standalone-audit">4. Auditoría Cloud Run &rarr; Standalone</a></li>
-                <li><a href="#original-arena">5. Arena Pixel-Art</a></li>
+                <li><a href="#noc-overview" data-i18n="nav_arch">1. Architecture &amp; Stack</a></li>
+                <li><a href="#live-demo" data-i18n="nav_demo">2. Interactive App (Demo/dist)</a></li>
+                <li><a href="#deep-engineering" data-i18n="nav_eng">3. Engineering &amp; Key Features</a></li>
+                <li><a href="#standalone-audit" data-i18n="nav_audit">4. Cloud Run &rarr; Standalone Audit</a></li>
+                <li><a href="#original-arena" data-i18n="nav_arena">5. Pixel-Art Arena</a></li>
             </ul>
             <div class="nav-actions">
+                <button type="button" id="arenai-lang-toggle" class="btn btn-noc btn-control">
+                    <span class="sr-only" data-i18n="lang_toggle_sr">Switch language: </span><span id="arenai-lang-code">ES</span>
+                </button>
+                <button type="button" id="arenai-theme-toggle" class="btn btn-noc btn-control" aria-pressed="false">
+                    <span class="sr-only" data-i18n="theme_toggle_sr">Switch color theme: </span><span id="arenai-theme-label" data-i18n="theme_dark">Dark</span>
+                </button>
                 <a href="./Demo/dist/index.html" target="_blank" rel="noopener noreferrer" class="btn btn-arena">
                     <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
                         <polyline points="15 3 21 3 21 9" />
                         <line x1="10" y1="14" x2="21" y2="3" />
                     </svg>
-                    <span>Abrir App en Pantalla Completa</span>
+                    <span data-i18n="nav_open_full">Open Fullscreen App</span>
                 </a>
-                <a href="../index.html" class="btn btn-noc" aria-label="Portafolio Principal — Volver al portafolio de Leonardo Escobar">
+                <a href="../index.html" class="btn btn-noc" aria-label="Main Portfolio — Back to Leonardo Escobar portfolio">
                     <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M19 12H5M12 19l-7-7 7-7" />
                     </svg>
-                    <span>Portafolio Principal</span>
+                    <span data-i18n="nav_back">Main Portfolio</span>
                 </a>
             </div>
         </nav>
@@ -1394,19 +1508,19 @@
         <section class="noc-hero" id="noc-overview">
             <div class="container hero-split">
                 <div>
-                    <span class="noc-tag">HUAWEI ICT INNOVATION SEMIFINALIST (10TH ED.) • AUDITADO END-TO-END</span>
-                    <h1>
-                        ArenAI — Plataforma EdTech Adaptativa con <span class="hero-accent">Tutoría Socrática por IA y Gamificación en Tiempo Real</span>
+                    <span class="noc-tag" data-i18n="hero_tag">HUAWEI ICT INNOVATION SEMIFINALIST (10TH ED.) • END-TO-END AUDITED</span>
+                    <h1 data-i18n="hero_h1">
+                        ArenAI — Adaptive EdTech Platform with Socratic AI Tutoring &amp; Real-Time Gamification
                     </h1>
-                    <p class="lead">
-                        Ecosistema educativo multiplataforma que transforma el aprendizaje escolar pasivo en una experiencia interactiva mediante <strong>tutores virtuales basados en LLMs adaptados al estilo cognitivo del alumno</strong>, <strong>duelos académicos multijugador 1v1 en tiempo real con Sudden Death</strong> y <strong>analítica predictiva por tema para docentes</strong>.
+                    <p class="lead" data-i18n="hero_lead">
+                        Multi-platform educational ecosystem that transforms passive study into interactive learning via cognitive-profile-adapted LLM tutors, real-time 1v1 Sudden Death battles, and topic-level analytics for educators.
                     </p>
                     <div class="hero-actions">
                         <a href="#live-demo" class="btn btn-arena">
                             <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <polygon points="5 3 19 12 5 21 5 3" />
                             </svg>
-                            <span>Probar Demo Interactiva Integrada</span>
+                            <span data-i18n="hero_cta_demo">Try Embedded Interactive Demo</span>
                         </a>
                         <a href="./Demo/dist/index.html" target="_blank" rel="noopener noreferrer" class="btn btn-emerald">
                             <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1414,7 +1528,7 @@
                                 <line x1="8" y1="21" x2="16" y2="21" />
                                 <line x1="12" y1="17" x2="12" y2="21" />
                             </svg>
-                            <span>Lanzar Build Nativo (/Demo/dist)</span>
+                            <span data-i18n="hero_cta_native">Launch Native Build (/Demo/dist)</span>
                         </a>
                         <a href="#standalone-audit" class="btn btn-noc">
                             <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1423,7 +1537,7 @@
                                 <line x1="16" y1="13" x2="8" y2="13" />
                                 <line x1="16" y1="17" x2="8" y2="17" />
                             </svg>
-                            <span>Ver Auditoría Fase 1–3</span>
+                            <span data-i18n="hero_cta_audit">View Phase 1–3 Audit</span>
                         </a>
                     </div>
                 </div>
@@ -1590,10 +1704,10 @@
         <section class="live-demo-section" id="live-demo">
             <div class="container">
                 <div class="section-head">
-                    <span class="eyebrow">02 // EJECUCIÓN REAL EN NAVEGADOR — BUILD STANDALONE (REACT 19 + IONIC 8)</span>
-                    <h2>Simulador Interactivo ArenAI (<code>/arenai/Demo/dist/</code>)</h2>
-                    <p>
-                        Interactúa directamente con la aplicación compilada de ArenAI sin dependencias externas. Puedes iniciar sesión manualmente en la pantalla de login o usar los <strong>Lanzadores Rápidos de Rol y Subsistema</strong> para inyectar la sesión en <code>localStorage</code> y saltar instantáneamente al módulo que desees auditar.
+                    <span class="eyebrow" data-i18n="demo_eyebrow">02 // IN-BROWSER EXECUTION — STANDALONE BUILD (REACT 19 + IONIC 8)</span>
+                    <h2 data-i18n="demo_h2">ArenAI Interactive Simulator (/arenai/Demo/dist/)</h2>
+                    <p data-i18n="demo_lead">
+                        Interact directly with the compiled ArenAI application with zero external dependencies. Sign in manually or use the Role &amp; Subsystem Quick Launchers to inject a session into localStorage and jump straight to the module you want to inspect.
                     </p>
                 </div>
 
@@ -1791,10 +1905,10 @@
         <section class="deep-dive-section" id="deep-engineering">
             <div class="container">
                 <div class="section-head">
-                    <span class="eyebrow">03 // KEY FEATURES — PUNTOS FUERTES DE INGENIERÍA (AUDITORÍA FASE 1.4)</span>
-                    <h2>Ingeniería Interna: Cómo Funciona Realmente Cada Subsistema</h2>
-                    <p>
-                        Análisis técnico de los cinco pilares de ingeniería verificados en el código fuente de ArenAI: resolución de condiciones de carrera en duelos WebSockets, ingeniería de prompts pedagógicos, psicometría algorítmica, onboarding institucional por dominio/QR e interpolación cromática reactiva.
+                    <span class="eyebrow" data-i18n="eng_eyebrow">03 // KEY FEATURES — ENGINEERING HIGHLIGHTS (PHASE 1.4 AUDIT)</span>
+                    <h2 data-i18n="eng_h2">Internal Engineering: How Each Subsystem Actually Works</h2>
+                    <p data-i18n="eng_lead">
+                        Technical analysis of the five engineering pillars verified in the ArenAI source code: WebSocket race-condition resolution, pedagogical prompt engineering, algorithmic psychometrics, domain/QR onboarding, and reactive color interpolation.
                     </p>
                 </div>
 
@@ -1899,10 +2013,10 @@ CREATE TABLE topic_father_son_relation (
         <section class="deep-dive-section deep-dive-section--audit" id="standalone-audit">
             <div class="container">
                 <div class="section-head">
-                    <span class="eyebrow">04 // DIAGNÓSTICO DE DEPENDENCIAS CLOUD RUN &amp; ARQUITECTURA STANDALONE (FASES 2 Y 3)</span>
-                    <h2>De Google Cloud Run a Ejecución 100% Autónoma en GitHub Pages</h2>
-                    <p>
-                        Para garantizar disponibilidad perpetua en el portafolio estático sin depender del contenedor facturable en <code>https://arenai-backend-271931294892.us-central1.run.app</code>, se auditaron todas las llamadas HTTP/WebSocket del frontend y se implementó una capa de interceptación e inferencia local transparente en el build <code>/arenai/Demo/dist/</code>.
+                    <span class="eyebrow" data-i18n="audit_eyebrow">04 // CLOUD RUN DEPENDENCY AUDIT &amp; STANDALONE ARCHITECTURE (PHASES 2 &amp; 3)</span>
+                    <h2 data-i18n="audit_h2">From Google Cloud Run to 100% Standalone Execution on GitHub Pages</h2>
+                    <p data-i18n="audit_lead">
+                        To guarantee perpetual availability on the static portfolio without depending on the billable Cloud Run backend, all frontend HTTP/WebSocket calls were audited and replaced by a transparent local interception and inference layer inside /arenai/Demo/dist/.
                     </p>
                 </div>
 
@@ -2089,27 +2203,27 @@ CREATE TABLE topic_father_son_relation (
     <!-- FOOTER -->
     <footer>
         <div class="container">
-            <p class="footer-title">
-                ArenAI — Arquitecto Líder y Desarrollador: Leonardo Josué Escobar Solís
+            <p class="footer-title" data-i18n="footer_title">
+                ArenAI — Lead Architect &amp; Developer: Leonardo Josué Escobar Solís
             </p>
-            <p class="footer-awards">
-                Semifinalista Global en Huawei ICT Innovation Competition (10.ª Edición) • Demostrado ante el Ministerio de Educación Pública (MEP) de Costa Rica
+            <p class="footer-awards" data-i18n="footer_awards">
+                Global Semifinalist at Huawei ICT Innovation Competition (10th Ed.) • Demonstrated before the Ministry of Public Education (MEP) of Costa Rica
             </p>
             <p class="footer-stack">
                 REACT 19 • IONIC 8 • CAPACITOR 7 • NODE.JS + EXPRESS • SOCKET.IO • VERTEX AI (GEMINI 2.0 FLASH) • OLLAMA (DEEPSEEK-R1) • MYSQL 8 / OPENGAUSS
             </p>
             <nav class="footer-nav" aria-label="Navegación de retorno">
-                <a href="../index.html" class="btn btn-noc" aria-label="Volver al Portafolio Principal de Leonardo Escobar">
+                <a href="../index.html" class="btn btn-noc" aria-label="Back to Main Portfolio">
                     <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M19 12H5M12 19l-7-7 7-7" />
                     </svg>
-                    <span>Volver al Portafolio Principal</span>
+                    <span data-i18n="footer_back">Back to Main Portfolio</span>
                 </a>
                 <a href="#noc-overview" class="btn btn-noc">
                     <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M12 19V5M5 12l7-7 7 7" />
                     </svg>
-                    <span>Subir al inicio</span>
+                    <span data-i18n="footer_top">Back to Top</span>
                 </a>
                 <a href="./Demo/dist/index.html" target="_blank" rel="noopener noreferrer" class="btn btn-emerald">
                     <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2117,7 +2231,7 @@ CREATE TABLE topic_father_son_relation (
                         <polyline points="15 3 21 3 21 9" />
                         <line x1="10" y1="14" x2="21" y2="3" />
                     </svg>
-                    <span>Abrir Demo Standalone</span>
+                    <span data-i18n="footer_demo">Open Standalone Demo</span>
                 </a>
             </nav>
         </div>
@@ -2125,12 +2239,193 @@ CREATE TABLE topic_father_son_relation (
 
     <script>
         (function () {
-            // 1. Control del Simulador Interactivo (/arenai/Demo/dist/index.html)
+            // 0. Sincronización de Idioma (EN/ES) y Tema (Light/Dark) con Portafolio y Demo/dist
+            const ARENAI_I18N = {
+                en: {
+                    page_title: 'ArenAI — Adaptive EdTech Platform & Technical Audit',
+                    skip_link: 'Skip to main content',
+                    brand_sub: '| Adaptive EdTech Platform & Technical Audit',
+                    brand_sr: ' (Back to main portfolio)',
+                    nav_arch: '1. Architecture & Stack',
+                    nav_demo: '2. Interactive App (Demo/dist)',
+                    nav_eng: '3. Engineering & Key Features',
+                    nav_audit: '4. Cloud Run → Standalone Audit',
+                    nav_arena: '5. Pixel-Art Arena',
+                    lang_toggle_sr: 'Switch language: ',
+                    theme_toggle_sr: 'Switch color theme: ',
+                    theme_light: 'Light',
+                    theme_dark: 'Dark',
+                    nav_open_full: 'Open Fullscreen App',
+                    nav_back: 'Main Portfolio',
+                    hero_tag: 'HUAWEI ICT INNOVATION SEMIFINALIST (10TH ED.) • END-TO-END AUDITED',
+                    hero_h1: 'ArenAI — Adaptive EdTech Platform with Socratic AI Tutoring & Real-Time Gamification',
+                    hero_lead: 'Multi-platform educational ecosystem that transforms passive study into interactive learning via cognitive-profile-adapted LLM tutors, real-time 1v1 Sudden Death battles, and topic-level analytics for educators.',
+                    hero_cta_demo: 'Try Embedded Interactive Demo',
+                    hero_cta_native: 'Launch Native Build (/Demo/dist)',
+                    hero_cta_audit: 'View Phase 1–3 Audit',
+                    demo_eyebrow: '02 // IN-BROWSER EXECUTION — STANDALONE BUILD (REACT 19 + IONIC 8)',
+                    demo_h2: 'ArenAI Interactive Simulator (/arenai/Demo/dist/)',
+                    demo_lead: 'Interact directly with the compiled ArenAI application with zero external dependencies. Sign in manually or use the Role & Subsystem Quick Launchers to inject a session into localStorage and jump straight to the module you want to inspect.',
+                    eng_eyebrow: '03 // KEY FEATURES — ENGINEERING HIGHLIGHTS (PHASE 1.4 AUDIT)',
+                    eng_h2: 'Internal Engineering: How Each Subsystem Actually Works',
+                    eng_lead: 'Technical analysis of the five engineering pillars verified in the ArenAI source code: WebSocket race-condition resolution, pedagogical prompt engineering, algorithmic psychometrics, domain/QR onboarding, and reactive color interpolation.',
+                    audit_eyebrow: '04 // CLOUD RUN DEPENDENCY AUDIT & STANDALONE ARCHITECTURE (PHASES 2 & 3)',
+                    audit_h2: 'From Google Cloud Run to 100% Standalone Execution on GitHub Pages',
+                    audit_lead: 'To guarantee perpetual availability on the static portfolio without depending on the billable Cloud Run backend, all frontend HTTP/WebSocket calls were audited and replaced by a transparent local interception and inference layer inside /arenai/Demo/dist/.',
+                    footer_title: 'ArenAI — Lead Architect & Developer: Leonardo Josué Escobar Solís',
+                    footer_awards: 'Global Semifinalist at Huawei ICT Innovation Competition (10th Ed.) • Demonstrated before the Ministry of Public Education (MEP) of Costa Rica',
+                    footer_back: 'Back to Main Portfolio',
+                    footer_top: 'Back to Top',
+                    footer_demo: 'Open Standalone Demo'
+                },
+                es: {
+                    page_title: 'ArenAI — Plataforma EdTech Adaptativa & Auditoría Técnica',
+                    skip_link: 'Saltar al contenido principal',
+                    brand_sub: '| Plataforma EdTech Adaptativa & Auditoría Técnica',
+                    brand_sr: ' (Volver al portafolio principal)',
+                    nav_arch: '1. Arquitectura & Stack',
+                    nav_demo: '2. App Interactiva (Demo/dist)',
+                    nav_eng: '3. Ingeniería & Key Features',
+                    nav_audit: '4. Auditoría Cloud Run → Standalone',
+                    nav_arena: '5. Arena Pixel-Art',
+                    lang_toggle_sr: 'Cambiar idioma: ',
+                    theme_toggle_sr: 'Cambiar tema de color: ',
+                    theme_light: 'Claro',
+                    theme_dark: 'Oscuro',
+                    nav_open_full: 'Abrir App en Pantalla Completa',
+                    nav_back: 'Portafolio Principal',
+                    hero_tag: 'HUAWEI ICT INNOVATION SEMIFINALIST (10TH ED.) • AUDITADO END-TO-END',
+                    hero_h1: 'ArenAI — Plataforma EdTech Adaptativa con Tutoría Socrática por IA y Gamificación en Tiempo Real',
+                    hero_lead: 'Ecosistema educativo multiplataforma que transforma el aprendizaje escolar pasivo en una experiencia interactiva mediante tutores virtuales basados en LLMs adaptados al estilo cognitivo del alumno, duelos académicos multijugador 1v1 en tiempo real con Sudden Death y analítica predictiva por tema para docentes.',
+                    hero_cta_demo: 'Probar Demo Interactiva Integrada',
+                    hero_cta_native: 'Lanzar Build Nativo (/Demo/dist)',
+                    hero_cta_audit: 'Ver Auditoría Fase 1–3',
+                    demo_eyebrow: '02 // EJECUCIÓN REAL EN NAVEGADOR — BUILD STANDALONE (REACT 19 + IONIC 8)',
+                    demo_h2: 'Simulador Interactivo ArenAI (/arenai/Demo/dist/)',
+                    demo_lead: 'Interactúa directamente con la aplicación compilada de ArenAI sin dependencias externas. Puedes iniciar sesión manualmente en la pantalla de login o usar los Lanzadores Rápidos de Rol y Subsistema para inyectar la sesión en localStorage y saltar instantáneamente al módulo que desees auditar.',
+                    eng_eyebrow: '03 // KEY FEATURES — PUNTOS FUERTES DE INGENIERÍA (AUDITORÍA FASE 1.4)',
+                    eng_h2: 'Ingeniería Interna: Cómo Funciona Realmente Cada Subsistema',
+                    eng_lead: 'Análisis técnico de los cinco pilares de ingeniería verificados en el código fuente de ArenAI: resolución de condiciones de carrera en duelos WebSockets, ingeniería de prompts pedagógicos, psicometría algorítmica, onboarding institucional por dominio/QR e interpolación cromática reactiva.',
+                    audit_eyebrow: '04 // DIAGNÓSTICO DE DEPENDENCIAS CLOUD RUN & ARQUITECTURA STANDALONE (FASES 2 Y 3)',
+                    audit_h2: 'De Google Cloud Run a Ejecución 100% Autónoma en GitHub Pages',
+                    audit_lead: 'Para garantizar disponibilidad perpetua en el portafolio estático sin depender del contenedor facturable en Cloud Run, se auditaron todas las llamadas HTTP/WebSocket del frontend y se implementó una capa de interceptación e inferencia local transparente en el build /arenai/Demo/dist/.',
+                    footer_title: 'ArenAI — Arquitecto Líder y Desarrollador: Leonardo Josué Escobar Solís',
+                    footer_awards: 'Semifinalista Global en Huawei ICT Innovation Competition (10.ª Edición) • Demostrado ante el Ministerio de Educación Pública (MEP) de Costa Rica',
+                    footer_back: 'Volver al Portafolio Principal',
+                    footer_top: 'Subir al inicio',
+                    footer_demo: 'Abrir Demo Standalone'
+                }
+            };
+
+            const root = document.documentElement;
             const iframe = document.getElementById('arenaiLiveIframe');
             const vpContainer = document.getElementById('demoViewportContainer');
             const routeLabel = document.getElementById('demoCurrentRouteLabel');
             const vpButtons = document.querySelectorAll('[data-vp]');
             const presetButtons = document.querySelectorAll('[data-preset]');
+            const langBtn = document.getElementById('arenai-lang-toggle');
+            const langCode = document.getElementById('arenai-lang-code');
+            const themeBtn = document.getElementById('arenai-theme-toggle');
+            const themeLabel = document.getElementById('arenai-theme-label');
+            const mediaDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+            function safeGet(k) {
+                try { return localStorage.getItem(k); } catch { return null; }
+            }
+            function safeSet(k, v) {
+                try { localStorage.setItem(k, v); } catch {}
+            }
+
+            let currentHashRoute = '/login';
+            let currentLang = root.getAttribute('lang') === 'es' ? 'es' : 'en';
+            let currentTheme = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+
+            function reloadDemoIframe() {
+                if (!iframe) return;
+                const targetUrl = './Demo/dist/index.html?lng=' + currentLang + '&t=' + Date.now() + '#' + currentHashRoute;
+                iframe.src = targetUrl;
+                if (routeLabel) {
+                    routeLabel.textContent = '/arenai/Demo/dist/index.html#' + currentHashRoute;
+                }
+            }
+
+            function applyTheme(theme, syncIframe) {
+                currentTheme = theme === 'light' ? 'light' : 'dark';
+                root.setAttribute('data-theme', currentTheme);
+                root.style.colorScheme = currentTheme;
+                safeSet('arenai-theme', currentTheme === 'dark' ? 'original-alter' : 'original');
+                const dict = ARENAI_I18N[currentLang];
+                if (themeLabel) {
+                    themeLabel.textContent = currentTheme === 'dark' ? dict.theme_light : dict.theme_dark;
+                }
+                if (themeBtn) {
+                    themeBtn.setAttribute('aria-pressed', String(currentTheme === 'dark'));
+                }
+                if (syncIframe) {
+                    reloadDemoIframe();
+                }
+            }
+
+            function applyLanguage(lang, syncIframe) {
+                currentLang = lang === 'es' ? 'es' : 'en';
+                const dict = ARENAI_I18N[currentLang];
+                root.setAttribute('lang', currentLang);
+                document.title = dict.page_title;
+                safeSet('i18nextLng', currentLang);
+
+                document.querySelectorAll('[data-i18n]').forEach(function (el) {
+                    const key = el.getAttribute('data-i18n');
+                    if (dict[key]) {
+                        el.textContent = dict[key];
+                    }
+                });
+
+                if (langCode) {
+                    langCode.textContent = currentLang === 'en' ? 'ES' : 'EN';
+                }
+
+                applyTheme(currentTheme, false);
+                if (syncIframe) {
+                    reloadDemoIframe();
+                }
+            }
+
+            applyLanguage(currentLang, true);
+
+            if (langBtn) {
+                langBtn.addEventListener('click', function () {
+                    const nextLang = currentLang === 'en' ? 'es' : 'en';
+                    safeSet('portfolio_lang', nextLang);
+                    applyLanguage(nextLang, true);
+                });
+            }
+
+            if (themeBtn) {
+                themeBtn.addEventListener('click', function () {
+                    const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                    safeSet('portfolio_theme', nextTheme);
+                    applyTheme(nextTheme, true);
+                });
+            }
+
+            if (mediaDark) {
+                mediaDark.addEventListener('change', function (e) {
+                    if (!safeGet('portfolio_theme')) {
+                        applyTheme(e.matches ? 'dark' : 'light', true);
+                    }
+                });
+            }
+
+            window.addEventListener('storage', function (event) {
+                if (event.key === 'portfolio_lang' && (event.newValue === 'en' || event.newValue === 'es')) {
+                    if (event.newValue !== currentLang) applyLanguage(event.newValue, true);
+                }
+                if (event.key === 'portfolio_theme' && (event.newValue === 'light' || event.newValue === 'dark')) {
+                    if (event.newValue !== currentTheme) applyTheme(event.newValue, true);
+                }
+            });
+
+            // 1. Control del Simulador Interactivo (/arenai/Demo/dist/index.html)
 
             const SEED_USERS = {
                 student: {
@@ -2177,13 +2472,8 @@ CREATE TABLE topic_father_son_relation (
                     localStorage.setItem('authToken', 'standalone-jwt-token-' + user.username);
                 }
 
-                const targetUrl = './Demo/dist/index.html?t=' + Date.now() + '#' + hashRoute;
-                if (iframe) {
-                    iframe.src = targetUrl;
-                }
-                if (routeLabel) {
-                    routeLabel.textContent = '/arenai/Demo/dist/index.html#' + hashRoute;
-                }
+                currentHashRoute = hashRoute;
+                reloadDemoIframe();
             }
 
             vpButtons.forEach(function (btn) {
