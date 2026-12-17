@@ -198,6 +198,11 @@
         "name": "arenai_demo_controls_and_two_way_sync",
         "passed": true,
         "detail": "Verified Demo/dist SQLite seed hydration, 20-user roster selector, live Leaderboard/TeacherRoster/AI, and 2-way SQLite sync"
+      },
+      {
+        "name": "arenai_m4_routes_desktop_and_bilingual",
+        "passed": true,
+        "detail": "Verified M4 transferred routes (/shop, /clan, /folder/Help, /folder/Students, /help), desktop 1280px & mobile 375px layout, and EN/ES parity"
       }
     ]
   },

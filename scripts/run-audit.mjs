@@ -1142,6 +1142,83 @@ async function runE2ESuite(browser, baseUrl, consoleErrors) {
         await demoCtx.close();
       }
     });
+
+    await runCheck('arenai_m4_routes_desktop_and_bilingual', async () => {
+      const m4Ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      const m4Page = await m4Ctx.newPage();
+      attachErrorListeners(m4Page, consoleErrors, 'e2e:arenai-m4');
+      try {
+        const baseDemo = new URL('./arenai/Demo/dist/index.html', baseUrl).href;
+        await m4Page.goto(`${baseDemo}?lng=en#/login`, { waitUntil: 'networkidle', timeout: 25000 });
+        await m4Page.waitForFunction(() => {
+          try {
+            const db = JSON.parse(localStorage.getItem('arenai_standalone_db_v1') || '{}');
+            return Array.isArray(db.users) && db.users.length >= 20;
+          } catch { return false; }
+        }, { timeout: 15000 });
+
+        // Student desktop routes & responsive container check
+        await m4Page.click('#ql-student');
+        await m4Page.waitForLoadState('networkidle');
+        const desktopMetrics = await m4Page.evaluate(() => {
+          const ms = document.querySelector('.ms-container');
+          const msRect = ms ? ms.getBoundingClientRect() : null;
+          return {
+            overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
+            msWidth: msRect ? Math.round(msRect.width) : 0
+          };
+        });
+        assertCondition(!desktopMetrics.overflowX, 'Desktop /page/student caused horizontal overflow');
+        assertCondition(desktopMetrics.msWidth > 0 && desktopMetrics.msWidth <= 1120, `Expected constrained desktop .ms-container (<=1120px), got ${desktopMetrics.msWidth}px`);
+
+        const studentRoutes = ['#/shop', '#/clan', '#/folder/Help'];
+        const enTexts = {};
+        for (const r of studentRoutes) {
+          await m4Page.goto(`${baseDemo}?lng=en${r}`, { waitUntil: 'networkidle', timeout: 25000 });
+          await m4Page.waitForTimeout(300);
+          const check = await m4Page.evaluate(() => ({
+            len: document.getElementById('root')?.innerText?.trim().length || 0,
+            overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+            txt: (document.getElementById('root')?.innerText || '').slice(0, 300)
+          }));
+          assertCondition(check.len > 30 && !check.overflow, `Student desktop route ${r} failed render/overflow: ${JSON.stringify(check)}`);
+          enTexts[r] = check.txt;
+        }
+
+        // Verify EN -> ES translation parity on /shop and /clan
+        for (const r of ['#/shop', '#/clan']) {
+          await m4Page.goto(`${baseDemo}?lng=es${r}`, { waitUntil: 'networkidle', timeout: 25000 });
+          await m4Page.waitForTimeout(300);
+          const esTxt = await m4Page.evaluate(() => (document.getElementById('root')?.innerText || '').slice(0, 300));
+          assertCondition(esTxt && esTxt !== enTexts[r], `Expected ES translation difference on ${r}`);
+        }
+
+        // Professor desktop routes (/folder/Students, /help)
+        await m4Page.click('#ql-prof');
+        await m4Page.waitForLoadState('networkidle');
+        for (const r of ['#/folder/Students', '#/help']) {
+          await m4Page.goto(`${baseDemo}?lng=en${r}`, { waitUntil: 'networkidle', timeout: 25000 });
+          await m4Page.waitForTimeout(300);
+          const pCheck = await m4Page.evaluate(() => ({
+            len: document.getElementById('root')?.innerText?.trim().length || 0,
+            overflow: document.documentElement.scrollWidth > window.innerWidth + 1
+          }));
+          assertCondition(pCheck.len > 30 && !pCheck.overflow, `Professor desktop route ${r} failed render/overflow: ${JSON.stringify(pCheck)}`);
+        }
+
+        // Mobile viewport check (375x812) on /shop and /page/student
+        await m4Page.setViewportSize({ width: 375, height: 812 });
+        await m4Page.click('#ql-student');
+        await m4Page.waitForLoadState('networkidle');
+        await m4Page.goto(`${baseDemo}?lng=es#/shop`, { waitUntil: 'networkidle', timeout: 25000 });
+        const mobOverflow = await m4Page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+        assertCondition(!mobOverflow, 'Mobile 375px /shop caused horizontal overflow');
+
+        return 'Verified M4 transferred routes (/shop, /clan, /folder/Help, /folder/Students, /help), desktop 1280px & mobile 375px layout, and EN/ES parity';
+      } finally {
+        await m4Ctx.close();
+      }
+    });
   } finally {
     await context.close();
   }

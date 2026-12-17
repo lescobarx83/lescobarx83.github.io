@@ -61,6 +61,7 @@ import "@ionic/react/css/display.css";
 
 import "@ionic/react/css/palettes/dark.system.css";
 import "./theme/variables.css";
+import "./theme/desktop.css";
 import "./i18n";
 
 setupIonicReact();
@@ -136,7 +137,7 @@ const App: React.FC = () => {
             display: "flex",
             justifyContent: "center",
             alignItems: "center",
-            height: "100vh",
+            height: "100dvh",
           }}
         >
           <p>Loading...</p>

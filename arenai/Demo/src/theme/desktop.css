@@ -1,0 +1,215 @@
+/* ============================================================================
+ * Desktop & Tablet Adaptive Layout Layer (arenai/Demo/src/theme/desktop.css)
+ * Adapts mobile-first Ionic/React views cleanly for >= 768px and >= 1024px
+ * desktop browsers and embedded portfolio viewports while keeping mobile intact.
+ * ============================================================================ */
+
+:root {
+  --arenai-desktop-max: 1080px;
+  --arenai-narrow-max: 560px;
+  --arenai-chat-max: 900px;
+}
+
+/* Global Overflow & Media Safety across all viewports */
+img,
+video,
+svg {
+  max-inline-size: 100%;
+}
+
+ion-content {
+  scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* Auth Pages (Login, Register, RegisterStudent) */
+.login-content .login-container,
+.register-container,
+.register-student-container {
+  max-inline-size: 1120px;
+  margin-inline: auto;
+  min-block-size: 100dvh;
+}
+
+@media (min-width: 768px) {
+  .login-content .login-container {
+    padding: 2rem;
+  }
+
+  .login-content .login-card,
+  .register-card,
+  .register-student-card {
+    max-inline-size: var(--arenai-narrow-max);
+    margin-inline: auto;
+  }
+
+  .login-content .brand-section {
+    margin-bottom: 1.5rem;
+  }
+
+  .login-content .logo-image {
+    width: 180px;
+    height: 180px;
+  }
+}
+
+/* Split-Pane Desktop Sidebar & Student Bottom Dock */
+@media (min-width: 992px) {
+  ion-split-pane {
+    --side-width: 268px;
+    --side-min-width: 250px;
+    --side-max-width: 280px;
+  }
+
+  /* Float and center student bottom nav inside #main content area on desktop */
+  .student-bottom-nav {
+    left: 284px;
+    right: 16px;
+    bottom: 14px;
+    max-inline-size: 520px;
+    margin-inline: auto;
+    height: 70px;
+    border-radius: 28px;
+    padding-bottom: 0;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+  }
+
+  .student-nav-btn {
+    width: 46px;
+    height: 46px;
+    margin-top: -12px;
+  }
+
+  .student-mascot-container {
+    width: 82px;
+    height: 82px;
+    top: -36px;
+  }
+
+  .student-mascot-container::before,
+  .student-mascot-container::after {
+    display: none;
+  }
+}
+
+/* Student Header Width Alignment on Desktop */
+@media (min-width: 768px) {
+  .sh-content {
+    max-inline-size: var(--arenai-desktop-max);
+    margin-inline: auto;
+  }
+}
+
+/* Main Student Dashboard: Constrain & Convert Topics Strip to Grid on Desktop */
+@media (min-width: 768px) {
+  .ms-container {
+    max-inline-size: var(--arenai-desktop-max);
+    margin-inline: auto;
+    padding: 84px 28px 116px 28px;
+    gap: 24px;
+  }
+
+  .ms-topics-scroll-container {
+    overflow-x: visible;
+  }
+
+  .ms-topics-track {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+    gap: 16px;
+    min-width: 0;
+  }
+
+  .ms-topic-btn {
+    min-width: 0;
+  }
+}
+
+/* Shop, Clan, Leaderboard, Achievements, SubjectDetail, CharacterDetail, Profile */
+@media (min-width: 768px) {
+  .shop-content-container,
+  .shop-balance-container,
+  .clan-header-card,
+  .clan-content-area,
+  .leaderboard-header-section,
+  .leaderboard-list-section,
+  .ach-content,
+  .cd-content,
+  .profile-hero-card,
+  .profile-content-premium .xp-status-container,
+  .profile-content-premium .badges-section-premium,
+  .subject-detail-container,
+  .help-container {
+    max-inline-size: var(--arenai-desktop-max);
+    margin-inline: auto;
+  }
+
+  .shop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 18px;
+  }
+
+  .featured-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .ach-grid,
+  .achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .cd-main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+}
+
+/* Quiz, BattleLobby, BattleMinigame & Chatbot Centered Stage */
+@media (min-width: 768px) {
+  .quiz-container,
+  .results-container,
+  .battle-lobby-container,
+  .battle-container,
+  .premium-results-container {
+    max-inline-size: 920px;
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
+
+  .battle-container {
+    min-block-size: min(82dvh, 720px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .chat-content .messages-container,
+  .prof-chat-content .messages-container,
+  .chat-footer > *,
+  .input-container {
+    max-inline-size: var(--arenai-chat-max);
+    margin-inline: auto;
+  }
+}
+
+/* Professor Views: Dashboard, Admin, StudentScores, CreateTask, ClassCreation */
+@media (min-width: 768px) {
+  .dashboard-container,
+  .admin-container,
+  .student-scores-container,
+  .create-task-container,
+  .class-creation-container,
+  .class-join-container,
+  .student-detail-container,
+  .prof-profile-container {
+    max-inline-size: var(--arenai-desktop-max);
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
+}
