@@ -4,47 +4,52 @@
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
-  /* Default Cryo / Hydro-Logic Palette (Capybara) */
-  --cd-primary: #00e5ff;
-  --cd-secondary: #f5b700;
-  --cd-glow: rgba(0, 229, 255, 0.34);
-  --cd-surface: rgba(14, 20, 30, 0.88);
-  --cd-surface-soft: rgba(255, 255, 255, 0.05);
-  --cd-border: rgba(0, 229, 255, 0.32);
-  --cd-ink: #f1f5f9;
-  --cd-muted: #94a3b8;
-  --cd-nebula: radial-gradient(circle at 35% 45%, rgba(0, 229, 255, 0.22), transparent 60%);
+  /* Default Riparian Wetland Palette (Capybara) */
+  --cd-primary: #38e2c4;
+  --cd-secondary: #f6c445;
+  --cd-wood: #5c4433;
+  --cd-glow: rgba(56, 226, 196, 0.28);
+  --cd-surface: rgba(16, 30, 29, 0.84);
+  --cd-surface-soft: rgba(255, 255, 255, 0.06);
+  --cd-border: rgba(94, 234, 212, 0.34);
+  --cd-ink: #f3f7f5;
+  --cd-muted: #a6beb8;
+  --cd-nebula: radial-gradient(circle at 35% 45%, rgba(45, 212, 191, 0.18), transparent 62%);
 }
 
 .character-detail-page[data-theme="dendro"] {
-  /* Dendro / Sovereign Emerald Palette (Sloth) */
-  --cd-primary: #14ff9f;
-  --cd-secondary: #eab308;
-  --cd-glow: rgba(20, 255, 159, 0.3);
-  --cd-surface: rgba(12, 22, 18, 0.9);
-  --cd-border: rgba(20, 255, 159, 0.34);
-  --cd-nebula: radial-gradient(circle at 35% 45%, rgba(20, 255, 159, 0.2), transparent 60%);
+  /* Cloud-Forest Canopy Palette (Sloth) */
+  --cd-primary: #4ade80;
+  --cd-secondary: #f5b942;
+  --cd-wood: #634732;
+  --cd-glow: rgba(74, 222, 128, 0.28);
+  --cd-surface: rgba(17, 29, 20, 0.86);
+  --cd-border: rgba(110, 231, 183, 0.34);
+  --cd-nebula: radial-gradient(circle at 35% 45%, rgba(74, 222, 128, 0.18), transparent 62%);
 }
 
-/* 1. TACTICAL BACKGROUND FIELD */
+/* 1. NATURAL HABITAT BACKGROUND FIELD */
 .cd-background {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  background: linear-gradient(155deg, #07090e 0%, #0d121c 55%, #070a10 100%);
-  transition: background 0.28s var(--ease-out);
+  background: linear-gradient(165deg, #0b1918 0%, #102421 55%, #091412 100%);
+  transition: background 0.35s var(--ease-out);
 }
 
-.cd-grid-plane {
+.character-detail-page[data-theme="dendro"] .cd-background {
+  background: linear-gradient(165deg, #0c1810 0%, #132517 55%, #09130b 100%);
+}
+
+.cd-habitat-svg {
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 36px 36px;
-  mask-image: radial-gradient(circle at 50% 45%, black 35%, transparent 90%);
+  width: 100%;
+  height: 100%;
+  opacity: 0.92;
+  transition: opacity 0.3s var(--ease-out);
 }
 
 .cd-nebula {
@@ -107,13 +112,14 @@
   align-items: center;
   gap: 8px;
   padding: 9px 18px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.08);
   color: var(--cd-ink);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
   transition: transform 0.16s var(--ease-out), border-color 0.2s var(--ease-out), background-color 0.2s ease;
@@ -232,10 +238,10 @@
   position: relative;
   z-index: 3;
   width: min(320px, 84vw);
-  background: linear-gradient(155deg, rgba(21, 29, 43, 0.96) 0%, rgba(10, 14, 22, 0.98) 100%);
-  border: 1.5px solid var(--cd-border);
-  clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65), 0 0 28px var(--cd-glow);
+  background: linear-gradient(155deg, rgba(22, 36, 32, 0.94) 0%, rgba(12, 22, 19, 0.97) 100%);
+  border: 2px solid var(--cd-border);
+  border-radius: 22px;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55), 0 0 28px var(--cd-glow), inset 0 0 0 3px rgba(139, 104, 82, 0.25);
   padding: 14px;
   display: flex;
   flex-direction: column;
@@ -314,8 +320,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle at 50% 55%, var(--cd-glow) 0%, rgba(0, 0, 0, 0.45) 72%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: radial-gradient(circle at 50% 55%, var(--cd-glow) 0%, rgba(9, 20, 16, 0.5) 72%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
   overflow: hidden;
 }
 
@@ -426,17 +433,17 @@
   transform: scale(0.96);
 }
 
-/* 4. RIGHT PANEL: ENDFIELD OPERATOR DOSSIER */
+/* 4. RIGHT PANEL: FRIENDLY NATURAL OPERATOR DOSSIER */
 .cd-right-panel {
   background: var(--cd-surface);
-  border: 1px solid var(--cd-border);
-  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+  border: 1.5px solid var(--cd-border);
+  border-radius: 22px;
   backdrop-filter: blur(16px);
   padding: 24px;
   display: flex;
   flex-direction: column;
   gap: 18px;
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 .cd-badge-row {
@@ -746,7 +753,7 @@
   width: 100%;
   padding: 14px 20px;
   border: none;
-  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  border-radius: 14px;
   background: linear-gradient(90deg, var(--cd-secondary), #ffd54f);
   color: #090d14;
   font-size: 14px;
@@ -805,9 +812,9 @@
   gap: 12px;
   min-width: 190px;
   padding: 8px 14px 8px 8px;
-  background: rgba(15, 22, 34, 0.85);
-  border: 1.5px solid rgba(255, 255, 255, 0.16);
-  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  background: rgba(16, 30, 26, 0.85);
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
   color: var(--cd-ink);
   cursor: pointer;
   opacity: 0.72;

@@ -175,6 +175,111 @@ const TacticalRadarChart: React.FC<{ stats: RadarStats; t: (k: string) => string
   );
 };
 
+const HabitatBackdrop: React.FC<{ theme: "cryo" | "dendro" }> = ({ theme }) => {
+  if (theme === "dendro") {
+    /* Cloud-Forest Canopy: trunks, overarching branches, hanging vines & leaves */
+    return (
+      <svg
+        viewBox="0 0 1200 720"
+        preserveAspectRatio="xMidYMid slice"
+        className="cd-habitat-svg"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="canopySun" x1="20%" y1="0%" x2="75%" y2="85%">
+            <stop offset="0%" stopColor="#fde68a" stopOpacity="0.22" />
+            <stop offset="55%" stopColor="#34d399" stopOpacity="0.08" />
+            <stop offset="100%" stopColor="#064e3b" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        {/* Sunbeam */}
+        <polygon points="180,0 520,0 860,720 340,720" fill="url(#canopySun)" />
+        {/* Distant misty canopy hills */}
+        <path d="M0,540 Q280,450 580,520 T1200,490 L1200,720 L0,720 Z" fill="rgba(16, 56, 38, 0.55)" />
+        <path d="M0,600 Q340,530 700,590 T1200,560 L1200,720 L0,720 Z" fill="rgba(10, 38, 25, 0.78)" />
+        {/* Left ancient tree trunk & overarching branches */}
+        <path
+          d="M-20,720 C25,520 35,320 10,0 L125,0 C105,230 120,440 165,720 Z"
+          fill="#261c14"
+          opacity="0.88"
+        />
+        <path
+          d="M85,175 C230,115 410,125 610,70 C470,155 295,180 105,235 Z"
+          fill="#2e2218"
+          opacity="0.85"
+        />
+        <path
+          d="M95,295 C215,250 320,265 440,225 C330,290 225,305 110,340 Z"
+          fill="#2a1f16"
+          opacity="0.78"
+        />
+        {/* Right framing trunk & branch */}
+        <path
+          d="M1220,720 C1175,490 1165,280 1190,0 L1085,0 C1105,240 1095,470 1055,720 Z"
+          fill="#211811"
+          opacity="0.82"
+        />
+        <path
+          d="M1110,145 C980,95 840,115 710,75 C850,145 975,160 1095,205 Z"
+          fill="#291e15"
+          opacity="0.8"
+        />
+        {/* Hanging vines & canopy leaves */}
+        <path d="M270,155 Q265,250 280,330" stroke="#3f7d4c" strokeWidth="3" fill="none" opacity="0.65" />
+        <path d="M460,120 Q475,215 455,295" stroke="#4d8f59" strokeWidth="2.5" fill="none" opacity="0.6" />
+        <path d="M890,125 Q880,225 900,310" stroke="#3f7d4c" strokeWidth="3" fill="none" opacity="0.6" />
+        <ellipse cx="265" cy="220" rx="14" ry="7" transform="rotate(-25 265 220)" fill="#4ade80" opacity="0.32" />
+        <ellipse cx="282" cy="275" rx="12" ry="6" transform="rotate(20 282 275)" fill="#34d399" opacity="0.3" />
+        <ellipse cx="468" cy="195" rx="13" ry="6" transform="rotate(25 468 195)" fill="#4ade80" opacity="0.28" />
+        <ellipse cx="885" cy="210" rx="15" ry="7" transform="rotate(-20 885 210)" fill="#34d399" opacity="0.28" />
+        <circle cx="380" cy="130" r="90" fill="#166534" opacity="0.25" />
+        <circle cx="540" cy="80" r="110" fill="#15803d" opacity="0.2" />
+        <circle cx="820" cy="110" r="95" fill="#166534" opacity="0.22" />
+      </svg>
+    );
+  }
+
+  /* Riparian Wetland / Riverbank: calm water, bamboo/reeds, mossy branch & warm sun */
+  return (
+    <svg
+      viewBox="0 0 1200 720"
+      preserveAspectRatio="xMidYMid slice"
+      className="cd-habitat-svg"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="riverGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#fde68a" stopOpacity="0.18" />
+          <stop offset="60%" stopColor="#2dd4bf" stopOpacity="0.12" />
+          <stop offset="100%" stopColor="#0f3d3e" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      {/* Warm wetland sun haze */}
+      <circle cx="860" cy="190" r="240" fill="url(#riverGlow)" />
+      {/* Far riverbank hills */}
+      <path d="M0,450 Q320,390 640,445 T1200,425 L1200,720 L0,720 Z" fill="rgba(16, 62, 60, 0.5)" />
+      {/* Calm lagoon / river surface */}
+      <path d="M0,530 Q380,500 760,535 T1200,515 L1200,720 L0,720 Z" fill="rgba(13, 82, 86, 0.58)" />
+      <path d="M180,585 Q340,575 490,585" stroke="#5eead4" strokeWidth="2" strokeLinecap="round" fill="none" opacity="0.28" />
+      <path d="M620,620 Q810,608 980,620" stroke="#5eead4" strokeWidth="2" strokeLinecap="round" fill="none" opacity="0.24" />
+      {/* Foreground riverbank earth & moss */}
+      <path d="M0,625 Q260,595 520,645 T1200,635 L1200,720 L0,720 Z" fill="rgba(22, 42, 34, 0.85)" />
+      {/* Overhanging riverbank trunk & leafy branch (left) */}
+      <path d="M-15,720 C20,540 30,310 5,0 L105,0 C90,260 110,480 140,720 Z" fill="#2d2319" opacity="0.82" />
+      <path d="M75,160 C210,120 360,135 500,95 C380,160 230,175 88,205 Z" fill="#362a1e" opacity="0.8" />
+      {/* River reeds & cattails (right & left foreground) */}
+      <path d="M1040,720 Q1055,540 1030,380" stroke="#3f8f6b" strokeWidth="4" fill="none" opacity="0.72" />
+      <path d="M1080,720 Q1095,520 1115,350" stroke="#2f7d5b" strokeWidth="4.5" fill="none" opacity="0.72" />
+      <path d="M1125,720 Q1140,565 1160,430" stroke="#4da37c" strokeWidth="3.5" fill="none" opacity="0.68" />
+      <rect x="1024" y="388" width="12" height="44" rx="6" fill="#6b4423" opacity="0.85" />
+      <rect x="1108" y="362" width="13" height="48" rx="6" fill="#6b4423" opacity="0.85" />
+      <ellipse cx="260" cy="145" rx="18" ry="8" transform="rotate(-15 260 145)" fill="#5eead4" opacity="0.25" />
+      <ellipse cx="360" cy="128" rx="16" ry="7" transform="rotate(14 360 128)" fill="#34d399" opacity="0.28" />
+      <ellipse cx="445" cy="112" rx="14" ry="6" transform="rotate(-18 445 112)" fill="#5eead4" opacity="0.24" />
+    </svg>
+  );
+};
+
 const CharacterDetail: React.FC = () => {
   const { t } = useTranslation();
   const router = useIonRouter();
@@ -263,9 +368,9 @@ const CharacterDetail: React.FC = () => {
 
   return (
     <IonPage className="character-detail-page" data-theme={activeOp.theme}>
-      {/* Endfield Technical Grid + Master Duel Orbital Field */}
+      {/* Natural Ecosystem Habitat + Gentle Orbital Field */}
       <div className="cd-background" aria-hidden="true">
-        <div className="cd-grid-plane"></div>
+        <HabitatBackdrop theme={activeOp.theme} />
         <div className="cd-nebula"></div>
         <div className="cd-scan-beam" key={`scan-${pulseCount}`}></div>
       </div>
