@@ -21,8 +21,8 @@ const ThemeSelectionModal: React.FC<ThemeSelectionModalProps> = ({
     onThemeSelected
 }) => {
     const { t } = useTranslation();
-    const { availableThemes, setTheme } = useTheme();
-    const [selectedTheme, setSelectedTheme] = useState<Theme>('original');
+    const { theme, availableThemes, setTheme } = useTheme();
+    const [selectedTheme, setSelectedTheme] = useState<Theme>(theme);
 
     const handleConfirm = () => {
         setTheme(selectedTheme);
@@ -34,8 +34,11 @@ const ThemeSelectionModal: React.FC<ThemeSelectionModalProps> = ({
         setTheme(theme);
     };
 
-    const formatThemeLabel = (name: string) =>
-        name.charAt(0).toUpperCase() + name.slice(1);
+    const formatThemeLabel = (name: string) => {
+        if (name === 'original') return 'Original';
+        if (name === 'original-alter') return 'Dark (Obsidian)';
+        return name.charAt(0).toUpperCase() + name.slice(1);
+    };
 
     return (
         <IonModal

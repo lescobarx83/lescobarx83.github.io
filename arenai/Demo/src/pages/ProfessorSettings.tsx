@@ -22,7 +22,7 @@ import PageTransition from "../components/PageTransition";
 import "./StudentSettings.css";
 
 const ProfessorSettings: React.FC = () => {
-  const { theme, setTheme, availableThemes } = useTheme();
+  const { theme, isDark, setTheme, setDarkMode, availableThemes } = useTheme();
   const { t, i18n } = useTranslation();
   const { isMuted, toggleMute } = useSound();
 
@@ -52,11 +52,21 @@ const ProfessorSettings: React.FC = () => {
         <PageTransition variant="fade">
           <IonList inset>
             <IonItem>
+              <IonLabel>{i18n.language?.startsWith("es") ? "Modo Oscuro" : "Dark Mode"}</IonLabel>
+              <IonToggle
+                checked={isDark}
+                onIonChange={(e) => setDarkMode(!!e.detail.checked)}
+              />
+            </IonItem>
+
+            <IonItem>
               <IonLabel>{t("settings.theme")}</IonLabel>
               <IonSelect value={theme} onIonChange={handleThemeChange}>
                 {availableThemes.map((themeName) => (
                   <IonSelectOption key={themeName} value={themeName}>
-                    {themeName.charAt(0).toUpperCase() + themeName.slice(1)}
+                    {themeName === "original-alter"
+                      ? "Dark (Obsidian)"
+                      : themeName.charAt(0).toUpperCase() + themeName.slice(1)}
                   </IonSelectOption>
                 ))}
               </IonSelect>

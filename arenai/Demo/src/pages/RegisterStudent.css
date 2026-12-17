@@ -4,9 +4,9 @@
   font-family: 'Open Sans', sans-serif;
 }
 
-/* Background color - CREMA */
+/* Background color */
 .register-content {
-  --background: #fff7dd;
+  --background: var(--ion-background-color);
   --padding-top: 40px;
   --padding-bottom: 20px;
   --padding-start: 16px;

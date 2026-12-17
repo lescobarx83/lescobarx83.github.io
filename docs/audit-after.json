@@ -202,7 +202,7 @@
       {
         "name": "arenai_m4_routes_desktop_and_bilingual",
         "passed": true,
-        "detail": "Verified M4 transferred routes (/shop, /clan, /folder/Help, /folder/Students, /help), desktop 1280px & mobile 375px layout, and EN/ES parity"
+        "detail": "Verified M4 transferred routes (/shop, /clan, /folder/Help, /folder/Students, /help), desktop 1280px & mobile 375px layout, EN/ES parity, Dark Mode, and multi-theme switching"
       }
     ]
   },

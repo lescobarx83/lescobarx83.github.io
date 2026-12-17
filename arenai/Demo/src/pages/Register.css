@@ -4,9 +4,9 @@
   font-family: 'Open Sans', sans-serif;
 }
 
-/* Background color - CREMA */
+/* Background color */
 .register-content {
-  --background: #fff7dd;
+  --background: var(--ion-background-color);
   --padding-top: 40px;
   --padding-bottom: 20px;
   --padding-start: 16px;
@@ -166,25 +166,25 @@
 }
 
 .institution-selector-item {
-  --background: white;
+  --background: var(--arenai-input-bg, #ffffff);
   --border-radius: 10px;
   --padding-start: 14px;
   --padding-end: 14px;
   border-radius: 10px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-  border: 1px solid #e0e0e0;
+  border: 1px solid var(--arenai-input-border, #e0e0e0);
   cursor: pointer;
 }
 
 .institution-display {
   margin: 12px 0;
   font-size: 0.95rem;
-  color: #2c3e50;
+  color: var(--ion-text-color);
   font-weight: 500;
 }
 
 .selector-arrow {
-  color: #8f6a56;
+  color: var(--ion-color-primary);
   font-size: 1.2rem;
 }
 
@@ -193,20 +193,20 @@
   top: 100%;
   left: 0;
   right: 0;
-  background: white;
+  background: var(--ion-card-background, #ffffff);
   border-radius: 0 0 10px 10px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  border: 1px solid #e0e0e0;
+  box-shadow: var(--arenai-card-shadow, 0 4px 12px rgba(0, 0, 0, 0.1));
+  border: 1px solid var(--arenai-border-subtle, #e0e0e0);
   border-top: none;
   z-index: 10;
   margin-top: -1px;
 }
 
 .institution-searchbar {
-  --background: #f8f9fa;
+  --background: var(--arenai-surface-subtle, #f8f9fa);
   --border-radius: 0;
   --box-shadow: none;
-  --color: #2c3e50;
+  --color: var(--ion-text-color);
   padding: 8px 12px;
   margin: 0;
 }

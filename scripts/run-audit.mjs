@@ -1214,7 +1214,49 @@ async function runE2ESuite(browser, baseUrl, consoleErrors) {
         const mobOverflow = await m4Page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
         assertCondition(!mobOverflow, 'Mobile 375px /shop caused horizontal overflow');
 
-        return 'Verified M4 transferred routes (/shop, /clan, /folder/Help, /folder/Students, /help), desktop 1280px & mobile 375px layout, and EN/ES parity';
+        // Verify Dark Mode + Multi-Theme Palette Switching on /page/student
+        await m4Page.setViewportSize({ width: 1280, height: 800 });
+        await m4Page.goto(`${baseDemo}?lng=en#/page/student`, { waitUntil: 'networkidle', timeout: 25000 });
+        await m4Page.waitForTimeout(300);
+        // Ensure light first, then toggle dark via #demo-bar-theme
+        await m4Page.evaluate(() => {
+          if (window.__arenaiThemeApi) window.__arenaiThemeApi.setDarkMode(false);
+        });
+        await m4Page.waitForTimeout(150);
+        await m4Page.click('#demo-bar-theme');
+        await m4Page.waitForTimeout(250);
+        const darkState = await m4Page.evaluate(() => {
+          const content = document.querySelector('.main-student-content') || document.body;
+          const bg = getComputedStyle(content).backgroundColor || '';
+          const m = bg.match(/\d+/g);
+          const rgbSum = m ? Number(m[0]) + Number(m[1]) + Number(m[2]) : 999;
+          return {
+            hasIonDark: document.documentElement.classList.contains('ion-palette-dark'),
+            hasBodyDark: document.body.classList.contains('arenai-dark'),
+            bg,
+            rgbSum
+          };
+        });
+        assertCondition(darkState.hasIonDark && darkState.hasBodyDark && darkState.rgbSum < 150, `Expected dark mode background on /page/student, got ${JSON.stringify(darkState)}`);
+
+        // Verify named theme palette switching (navy & sage) in dark/light modes
+        await m4Page.selectOption('#demo-palette-select', 'navy');
+        await m4Page.waitForTimeout(150);
+        const navyCheck = await m4Page.evaluate(() => ({
+          hasNavy: document.body.classList.contains('theme-navy'),
+          primary: getComputedStyle(document.body).getPropertyValue('--ion-color-primary').trim()
+        }));
+        assertCondition(navyCheck.hasNavy && navyCheck.primary.length > 0, `Expected theme-navy active, got ${JSON.stringify(navyCheck)}`);
+
+        await m4Page.selectOption('#demo-palette-select', 'sage');
+        await m4Page.waitForTimeout(150);
+        const sagePrimary = await m4Page.evaluate(() => ({
+          hasSage: document.body.classList.contains('theme-sage'),
+          primary: getComputedStyle(document.body).getPropertyValue('--ion-color-primary').trim()
+        }));
+        assertCondition(sagePrimary.hasSage && sagePrimary.primary !== navyCheck.primary, `Expected theme-sage primary to differ from navy, got ${JSON.stringify(sagePrimary)}`);
+
+        return 'Verified M4 transferred routes (/shop, /clan, /folder/Help, /folder/Students, /help), desktop 1280px & mobile 375px layout, EN/ES parity, Dark Mode, and multi-theme switching';
       } finally {
         await m4Ctx.close();
       }

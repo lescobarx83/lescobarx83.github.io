@@ -170,7 +170,16 @@
         <button type="button" id="demo-ai-config-btn">AI Engine</button>
         <span id="bar-creds-text"><code>student</code>/<code>test</code> · <code>professor</code>/<code>test</code></span>
         <button type="button" id="demo-bar-lang" style="display:none;">EN/ES</button>
-        <button type="button" id="demo-bar-theme" style="display:none;">Theme</button>
+        <button type="button" id="demo-bar-theme">Dark / Light</button>
+        <select id="demo-palette-select" aria-label="Color palette">
+          <option value="original">Original</option>
+          <option value="original-alter">Dark (Obsidian)</option>
+          <option value="navy">Navy</option>
+          <option value="sage">Sage</option>
+          <option value="burgundy">Burgundy</option>
+          <option value="bamboo">Bamboo</option>
+          <option value="earth">Earth</option>
+        </select>
         <a href="../../index.html" id="arenai-back-link" style="display:none;">Audit</a>
         <a href="../../../index.html" id="arenai-home-link" style="display:none;">Portfolio</a>
       </div>
@@ -232,12 +241,24 @@
         safeSet('i18nextLng', activeLang);
         document.documentElement.setAttribute('lang', activeLang);
 
-        var activeTheme = safeGet('portfolio_theme') === 'light' || safeGet('arenai-theme') === 'original' ? 'light' : 'dark';
-        if (!safeGet('portfolio_theme') && window.matchMedia && !window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          activeTheme = 'light';
+        var savedDark = safeGet('arenai-dark-mode');
+        var pTheme = safeGet('portfolio_theme');
+        var curPalette = safeGet('arenai-theme');
+        var activeTheme = (savedDark === 'dark' || savedDark === 'light')
+          ? savedDark
+          : ((pTheme === 'dark' || pTheme === 'light')
+              ? pTheme
+              : (curPalette === 'original-alter'
+                  ? 'dark'
+                  : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')));
+        safeSet('arenai-dark-mode', activeTheme);
+        if (!curPalette) {
+          curPalette = activeTheme === 'dark' ? 'original-alter' : 'original';
+          safeSet('arenai-theme', curPalette);
         }
-        safeSet('arenai-theme', activeTheme === 'dark' ? 'original-alter' : 'original');
+        document.documentElement.classList.toggle('ion-palette-dark', activeTheme === 'dark');
         document.documentElement.setAttribute('data-bar-theme', activeTheme);
+        document.documentElement.style.colorScheme = activeTheme;
 
         // Background hydration from shared Git SQLite seed if < 15 users or missing extended 17-table collections
         (function hydrateFromSqliteIfNeeded() {
@@ -436,6 +457,7 @@
         var homeLink = document.getElementById('arenai-home-link');
         var barLangBtn = document.getElementById('demo-bar-lang');
         var barThemeBtn = document.getElementById('demo-bar-theme');
+        var paletteSelect = document.getElementById('demo-palette-select');
 
         function renderBarCopy() {
           var t = BAR_I18N[activeLang] || BAR_I18N.en;
@@ -481,14 +503,44 @@
           });
         }
 
+        if (paletteSelect) {
+          paletteSelect.value = curPalette || (activeTheme === 'dark' ? 'original-alter' : 'original');
+          paletteSelect.addEventListener('change', function () {
+            var nextPalette = paletteSelect.value || 'original';
+            if (window.__arenaiThemeApi && typeof window.__arenaiThemeApi.setTheme === 'function') {
+              window.__arenaiThemeApi.setTheme(nextPalette);
+              var st = window.__arenaiThemeApi.getState();
+              activeTheme = st.isDark ? 'dark' : 'light';
+              renderBarCopy();
+            } else {
+              safeSet('arenai-theme', nextPalette);
+              if (nextPalette === 'original') activeTheme = 'light';
+              if (nextPalette === 'original-alter') activeTheme = 'dark';
+              safeSet('arenai-dark-mode', activeTheme);
+              safeSet('portfolio_theme', activeTheme);
+              window.location.reload();
+            }
+          });
+        }
+
         if (barThemeBtn) {
           barThemeBtn.addEventListener('click', function () {
-            activeTheme = activeTheme === 'dark' ? 'light' : 'dark';
-            safeSet('portfolio_theme', activeTheme);
-            safeSet('arenai-theme', activeTheme === 'dark' ? 'original-alter' : 'original');
-            document.documentElement.setAttribute('data-bar-theme', activeTheme);
-            renderBarCopy();
-            window.location.reload();
+            if (window.__arenaiThemeApi && typeof window.__arenaiThemeApi.toggleDarkMode === 'function') {
+              window.__arenaiThemeApi.toggleDarkMode();
+              var st = window.__arenaiThemeApi.getState();
+              activeTheme = st.isDark ? 'dark' : 'light';
+              if (paletteSelect) paletteSelect.value = st.theme;
+              renderBarCopy();
+            } else {
+              activeTheme = activeTheme === 'dark' ? 'light' : 'dark';
+              safeSet('portfolio_theme', activeTheme);
+              safeSet('arenai-dark-mode', activeTheme);
+              safeSet('arenai-theme', activeTheme === 'dark' ? 'original-alter' : 'original');
+              document.documentElement.classList.toggle('ion-palette-dark', activeTheme === 'dark');
+              document.documentElement.setAttribute('data-bar-theme', activeTheme);
+              renderBarCopy();
+              window.location.reload();
+            }
           });
         }
 

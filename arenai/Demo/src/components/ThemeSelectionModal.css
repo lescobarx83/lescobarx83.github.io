@@ -111,6 +111,22 @@
     background: #3c7782;
 }
 
+.theme-preview-original-alter {
+    background: #151413;
+}
+
+.theme-preview-original-alter .primary {
+    background: #b08a72;
+}
+
+.theme-preview-original-alter .secondary {
+    background: #6ec5a4;
+}
+
+.theme-preview-original-alter .tertiary {
+    background: #7ea3bf;
+}
+
 .theme-preview-navy {
     background: #e3f2fd;
 }

@@ -112,4 +112,61 @@
 /* --- Page Content Defaults --- */
 .student-page-content {
     --background: var(--ion-background-color);
+    color: var(--ion-text-color);
+}
+
+/* --- Global Dark Mode & Multi-Theme Surface Polish --- */
+body,
+ion-app,
+ion-content {
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body.arenai-dark ion-card,
+body.theme-original-alter ion-card {
+    background: var(--ion-card-background);
+    color: var(--ion-text-color);
+    border: 1px solid var(--arenai-border-subtle, rgba(255, 255, 255, 0.1));
+    box-shadow: var(--arenai-card-shadow, 0 10px 28px rgba(0, 0, 0, 0.35));
+}
+
+body.arenai-dark ion-item,
+body.theme-original-alter ion-item {
+    --background: var(--ion-item-background);
+    --color: var(--ion-text-color);
+    --border-color: var(--arenai-border-subtle, rgba(255, 255, 255, 0.12));
+}
+
+body.arenai-dark ion-list,
+body.theme-original-alter ion-list {
+    background: transparent;
+}
+
+body.arenai-dark ion-modal,
+body.theme-original-alter ion-modal {
+    --background: var(--ion-background-color);
+    --color: var(--ion-text-color);
+}
+
+body.arenai-dark .clan-emblem,
+body.theme-original-alter .clan-emblem,
+body.arenai-dark .podium-avatar,
+body.theme-original-alter .podium-avatar {
+    background: var(--ion-card-background);
+    color: var(--ion-text-color);
+    border-color: var(--arenai-border-subtle, rgba(255, 255, 255, 0.22));
+}
+
+body.arenai-dark .student-card,
+body.theme-original-alter .student-card {
+    border: 1px solid var(--arenai-border-subtle, rgba(255, 255, 255, 0.1));
+    box-shadow: var(--arenai-card-shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body,
+    ion-app,
+    ion-content {
+        transition: none !important;
+    }
 }

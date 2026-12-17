@@ -1,5 +1,5 @@
 .student-detail-content {
-    --background: #f5f5f5;
+    --background: var(--ion-background-color);
 }
 
 .student-detail-container {
@@ -331,20 +331,22 @@
 }
 
 .modal-content {
-    --background: #ffffff;
-    --color: #1f2937;
+    --background: var(--ion-background-color);
+    --color: var(--ion-text-color);
     --overflow: auto;
 }
 
 .feedback-container {
     padding: 24px;
-    background: #ffffff;
+    background: var(--ion-background-color);
+    color: var(--ion-text-color);
     min-height: 400px;
 }
 
 .feedback-section {
     margin-bottom: 28px;
-    background: #f9fafb;
+    background: var(--ion-card-background);
+    border: 1px solid var(--arenai-border-subtle, transparent);
     padding: 16px;
     border-radius: 12px;
 }

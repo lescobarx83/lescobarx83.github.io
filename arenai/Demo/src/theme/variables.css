@@ -1,12 +1,3 @@
-/* Disable automatic dark mode */
-@media (prefers-color-scheme: dark) {
-  :root {
-    /* Use light theme colors even in dark mode by default, overridden by specific dark theme classes */
-    --ion-background-color: #f9f4e6;
-    --ion-text-color: #2c3e50;
-  }
-}
-
 :root {
   /* Palette: Ultra Light Beige */
   --ion-background-color: #f9f4e6;
@@ -16,6 +7,14 @@
   --ion-text-color: #2c3e50;
   --ion-text-color-step-150: #415262;
   --ion-text-color-step-400: #6b7884;
+
+  /* Semantic Surface & Border Tokens (Light Default) */
+  --arenai-surface-elevated: rgba(255, 255, 255, 0.94);
+  --arenai-surface-subtle: rgba(44, 62, 80, 0.05);
+  --arenai-border-subtle: rgba(44, 62, 80, 0.12);
+  --arenai-card-shadow: 0 8px 24px rgba(24, 34, 46, 0.08);
+  --arenai-input-bg: #ffffff;
+  --arenai-input-border: rgba(44, 62, 80, 0.18);
 
   /* Brown - Header & Bars (Estimated from Image) */
   --ion-color-primary: #8d6b56;
@@ -191,98 +190,150 @@ body.theme-earth {
   --ion-color-tertiary-tint: #977d59;
 }
 
-body.theme-original-alter {
-  --ion-background-color: #fdfdf9;
-  /* Minimalist Off-White */
-  --ion-item-background: #ffffff;
-  --ion-card-background: #ffffff;
-  --ion-text-color: #2c3e50;
+/* Dark Mode Default + Original Alter (Warm Obsidian & Espresso) */
+body.theme-original-alter,
+body.arenai-dark {
+  --ion-background-color: #151413;
+  --ion-background-color-rgb: 21, 20, 19;
+  --ion-item-background: #211f1d;
+  --ion-card-background: #211f1d;
+  --ion-toolbar-background: #1c1a18;
+  --ion-tab-bar-background: #1c1a18;
+  --ion-text-color: #f2efe9;
+  --ion-text-color-rgb: 242, 239, 233;
+  --ion-text-color-step-150: #d6d0c7;
+  --ion-text-color-step-400: #9d968c;
 
-  /* Primary: Brown (Same as Original) */
-  --ion-color-primary: #8d6b56;
-  --ion-color-primary-rgb: 141, 107, 86;
-  --ion-color-primary-contrast: #ffffff;
-  --ion-color-primary-contrast-rgb: 255, 255, 255;
-  --ion-color-primary-shade: #7c5e4c;
-  --ion-color-primary-tint: #987a67;
+  /* Semantic Surface & Border Tokens (Dark) */
+  --arenai-surface-elevated: rgba(33, 31, 29, 0.94);
+  --arenai-surface-subtle: rgba(255, 255, 255, 0.06);
+  --arenai-border-subtle: rgba(255, 255, 255, 0.12);
+  --arenai-card-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+  --arenai-input-bg: #2a2725;
+  --arenai-input-border: rgba(255, 255, 255, 0.18);
 
-  /* Secondary: Green (Same as Original) - Buttons stay green */
-  --ion-color-secondary: #90BEAB;
-  --ion-color-secondary-rgb: 144, 190, 171;
-  --ion-color-secondary-contrast: #ffffff;
-  --ion-color-secondary-contrast-rgb: 255, 255, 255;
-  --ion-color-secondary-shade: #7fa796;
-  --ion-color-secondary-tint: #9bc5b3;
+  /* Primary: Warm Bronze / Mocha */
+  --ion-color-primary: #b08a72;
+  --ion-color-primary-rgb: 176, 138, 114;
+  --ion-color-primary-contrast: #151413;
+  --ion-color-primary-contrast-rgb: 21, 20, 19;
+  --ion-color-primary-shade: #997661;
+  --ion-color-primary-tint: #bd9b85;
 
-  /* Secondary Soft: BROWN tint (Different from Original) - Cards become brown */
-  --ion-color-secondary-soft: rgba(var(--ion-color-primary-rgb), 0.2);
+  /* Secondary: Luminous Sage Mint */
+  --ion-color-secondary: #6ec5a4;
+  --ion-color-secondary-rgb: 110, 197, 164;
+  --ion-color-secondary-contrast: #10201a;
+  --ion-color-secondary-contrast-rgb: 16, 32, 26;
+  --ion-color-secondary-shade: #5eae90;
+  --ion-color-secondary-tint: #81ceb0;
 
-  /* Tertiary: Dark Slate (Same as Original) */
-  --ion-color-tertiary: #536E83;
-  --ion-color-tertiary-rgb: 83, 110, 131;
-  --ion-color-tertiary-contrast: #ffffff;
-  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
-  --ion-color-tertiary-shade: #496173;
-  --ion-color-tertiary-tint: #647d8f;
+  /* Secondary Soft */
+  --ion-color-secondary-soft: rgba(var(--ion-color-secondary-rgb), 0.16);
+
+  /* Tertiary: Steel Slate */
+  --ion-color-tertiary: #7ea3bf;
+  --ion-color-tertiary-rgb: 126, 163, 191;
+  --ion-color-tertiary-contrast: #0f1820;
+  --ion-color-tertiary-contrast-rgb: 15, 24, 32;
+  --ion-color-tertiary-shade: #6c8ea8;
+  --ion-color-tertiary-tint: #8fb0c9;
 }
 
-@media (prefers-color-scheme: dark) {
+/* Explicit Dark Mode Variants for All 5 Named Palettes */
+body.arenai-dark.theme-navy {
+  --ion-background-color: #121722;
+  --ion-background-color-rgb: 18, 23, 34;
+  --ion-item-background: #1c2434;
+  --ion-card-background: #1c2434;
+  --ion-toolbar-background: #161d2b;
+  --ion-color-primary: #5e84b8;
+  --ion-color-primary-rgb: 94, 132, 184;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-secondary: #83a8d8;
+  --ion-color-secondary-rgb: 131, 168, 216;
+  --ion-color-secondary-soft: rgba(131, 168, 216, 0.16);
+  --ion-text-color: #edf2f7;
+  --ion-text-color-step-150: #cbd5e1;
+  --ion-text-color-step-400: #94a3b8;
+  --arenai-surface-elevated: rgba(28, 36, 52, 0.94);
+  --arenai-input-bg: #232d40;
+}
 
-  /* Default (Professor) Dark */
-  body {
-    --ion-background-color: #1a1a1a;
-    --ion-item-background: #2c2c2c;
-    --ion-card-background: #2c2c2c;
-    --ion-text-color: #e0e0e0;
-    --ion-text-color-step-150: #d0d0d0;
-    --ion-text-color-step-400: #a0a0a0;
-  }
+body.arenai-dark.theme-sage {
+  --ion-background-color: #151f14;
+  --ion-background-color-rgb: 21, 31, 20;
+  --ion-item-background: #1f2d1d;
+  --ion-card-background: #1f2d1d;
+  --ion-toolbar-background: #192518;
+  --ion-color-primary: #8fbc4a;
+  --ion-color-primary-rgb: 143, 188, 74;
+  --ion-color-primary-contrast: #10190f;
+  --ion-color-secondary: #b8e356;
+  --ion-color-secondary-rgb: 184, 227, 86;
+  --ion-color-secondary-soft: rgba(184, 227, 86, 0.16);
+  --ion-text-color: #ebf5eb;
+  --ion-text-color-step-150: #cbe0cb;
+  --ion-text-color-step-400: #95b195;
+  --arenai-surface-elevated: rgba(31, 45, 29, 0.94);
+  --arenai-input-bg: #263724;
+}
 
-  /* Keep specific theme dark modes as previously defined mostly */
-  body.theme-navy {
-    --ion-background-color: #1a1f2e;
-    --ion-item-background: #2c3e50;
-    --ion-card-background: #2c3e50;
-    --ion-color-primary: #5d6d7e;
-    --ion-color-secondary: #85929e;
-    --ion-text-color: #ecf0f1;
-  }
+body.arenai-dark.theme-burgundy {
+  --ion-background-color: #211614;
+  --ion-background-color-rgb: 33, 22, 20;
+  --ion-item-background: #30201d;
+  --ion-card-background: #30201d;
+  --ion-toolbar-background: #271a17;
+  --ion-color-primary: #d17c36;
+  --ion-color-primary-rgb: 209, 124, 54;
+  --ion-color-primary-contrast: #1a100c;
+  --ion-color-secondary: #e29f5b;
+  --ion-color-secondary-rgb: 226, 159, 91;
+  --ion-color-secondary-soft: rgba(226, 159, 91, 0.16);
+  --ion-text-color: #f6ebe3;
+  --ion-text-color-step-150: #dfd0c6;
+  --ion-text-color-step-400: #b29b8e;
+  --arenai-surface-elevated: rgba(48, 32, 29, 0.94);
+  --arenai-input-bg: #3b2723;
+}
 
-  body.theme-sage {
-    --ion-background-color: #1e2a1a;
-    --ion-item-background: #2d3e26;
-    --ion-card-background: #2d3e26;
-    --ion-color-primary: #8fbc4a;
-    --ion-color-secondary: #b8e356;
-    --ion-text-color: #e8f5e9;
-  }
+body.arenai-dark.theme-bamboo {
+  --ion-background-color: #132116;
+  --ion-background-color-rgb: 19, 33, 22;
+  --ion-item-background: #1c3020;
+  --ion-card-background: #1c3020;
+  --ion-toolbar-background: #16261a;
+  --ion-color-primary: #6fbf45;
+  --ion-color-primary-rgb: 111, 191, 69;
+  --ion-color-primary-contrast: #0e1910;
+  --ion-color-secondary: #a2d94c;
+  --ion-color-secondary-rgb: 162, 217, 76;
+  --ion-color-secondary-soft: rgba(162, 217, 76, 0.16);
+  --ion-text-color: #eaf6ec;
+  --ion-text-color-step-150: #c8e2cd;
+  --ion-text-color-step-400: #8fb396;
+  --arenai-surface-elevated: rgba(28, 48, 32, 0.94);
+  --arenai-input-bg: #233b28;
+}
 
-  body.theme-burgundy {
-    --ion-background-color: #2a1f1a;
-    --ion-item-background: #3e2e26;
-    --ion-card-background: #3e2e26;
-    --ion-color-primary: #b8651e;
-    --ion-color-secondary: #cd853f;
-    --ion-text-color: #f5e6d3;
-  }
-
-  body.theme-bamboo {
-    --ion-background-color: #1a2e1a;
-    --ion-item-background: #263e26;
-    --ion-card-background: #263e26;
-    --ion-color-primary: #6fbf3f;
-    --ion-color-secondary: #9dd12f;
-    --ion-text-color: #e8f5e9;
-  }
-
-  body.theme-earth {
-    --ion-background-color: #2a241f;
-    --ion-item-background: #3e362e;
-    --ion-card-background: #3e362e;
-    --ion-color-primary: #b89a82;
-    --ion-color-secondary: #d9bda0;
-    --ion-text-color: #f5f0e8;
-  }
+body.arenai-dark.theme-earth {
+  --ion-background-color: #1f1a16;
+  --ion-background-color-rgb: 31, 26, 22;
+  --ion-item-background: #2e2721;
+  --ion-card-background: #2e2721;
+  --ion-toolbar-background: #251f1a;
+  --ion-color-primary: #c4a488;
+  --ion-color-primary-rgb: 196, 164, 136;
+  --ion-color-primary-contrast: #191410;
+  --ion-color-secondary: #dfc4a6;
+  --ion-color-secondary-rgb: 223, 196, 166;
+  --ion-color-secondary-soft: rgba(223, 196, 166, 0.16);
+  --ion-text-color: #f4eee8;
+  --ion-text-color-step-150: #d9cfc4;
+  --ion-text-color-step-400: #a6998c;
+  --arenai-surface-elevated: rgba(46, 39, 33, 0.94);
+  --arenai-input-bg: #393028;
 }
 
 /* Force light theme globally (fallback) */

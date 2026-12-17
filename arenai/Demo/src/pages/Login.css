@@ -6,7 +6,7 @@
 
 /* Background color */
 .login-content {
-  --background: #fff7dd;
+  --background: var(--ion-background-color);
   --padding: 40px 16px 20px;
 }
 
@@ -29,7 +29,7 @@
   font-size: 3rem;
   font-weight: 300;
   margin: 0 0 25px 0;
-  color: #8f6a56;
+  color: var(--ion-color-primary);
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   letter-spacing: 3px;
   font-family: sans-serif;
