@@ -1307,6 +1307,24 @@ async function runE2ESuite(browser, baseUrl, consoleErrors) {
         const equippedAvatar = await m4Page.evaluate(() => localStorage.getItem('user_avatar'));
         assertCondition(equippedAvatar === 'sloth', `Expected equipped user_avatar='sloth', got ${equippedAvatar}`);
 
+        // Preview Coming Soon Glacier (Seal) & Volcanic (Pyro Axolotl) ecosystems without unlocking Deploy
+        await m4Page.locator('.cd-avatar-thumb').nth(2).click();
+        await m4Page.waitForTimeout(150);
+        const glacierCheck = await m4Page.evaluate(() => ({
+          theme: document.querySelector('.character-detail-page')?.getAttribute('data-theme'),
+          disabled: Boolean((document.querySelector('.cd-equip-btn') || {}).disabled),
+          ribbon: Boolean(document.querySelector('.cd-coming-soon-ribbon'))
+        }));
+        assertCondition(glacierCheck.theme === 'glacier' && glacierCheck.disabled && glacierCheck.ribbon, `Expected Coming Soon glacier seal state, got ${JSON.stringify(glacierCheck)}`);
+
+        await m4Page.locator('.cd-avatar-thumb').nth(3).click();
+        await m4Page.waitForTimeout(150);
+        const volcanicCheck = await m4Page.evaluate(() => ({
+          theme: document.querySelector('.character-detail-page')?.getAttribute('data-theme'),
+          disabled: Boolean((document.querySelector('.cd-equip-btn') || {}).disabled)
+        }));
+        assertCondition(volcanicCheck.theme === 'volcanic' && volcanicCheck.disabled, `Expected Coming Soon volcanic state, got ${JSON.stringify(volcanicCheck)}`);
+
         await m4Page.setViewportSize({ width: 375, height: 812 });
         await m4Page.waitForTimeout(150);
         const cdMobOverflow = await m4Page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);

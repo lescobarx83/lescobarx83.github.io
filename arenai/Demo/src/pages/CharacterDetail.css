@@ -30,6 +30,30 @@
   --cd-nebula: radial-gradient(circle at 35% 45%, rgba(74, 222, 128, 0.18), transparent 62%);
 }
 
+.character-detail-page[data-theme="glacier"] {
+  /* Arctic Sea & Glacial Ice Palette (Seal) */
+  --cd-primary: #38bdf8;
+  --cd-secondary: #bae6fd;
+  --cd-wood: #0369a1;
+  --cd-wood-dark: #0c4a6e;
+  --cd-glow: rgba(56, 189, 248, 0.34);
+  --cd-surface: rgba(8, 25, 42, 0.88);
+  --cd-border: rgba(125, 211, 252, 0.44);
+  --cd-nebula: radial-gradient(circle at 35% 45%, rgba(56, 189, 248, 0.22), transparent 62%);
+}
+
+.character-detail-page[data-theme="volcanic"] {
+  /* Basalt & Magma Caldera Palette (Pyro Axolotl) */
+  --cd-primary: #fb923c;
+  --cd-secondary: #fde047;
+  --cd-wood: #7c2d12;
+  --cd-wood-dark: #2a0d08;
+  --cd-glow: rgba(249, 115, 22, 0.36);
+  --cd-surface: rgba(28, 12, 10, 0.9);
+  --cd-border: rgba(251, 146, 60, 0.44);
+  --cd-nebula: radial-gradient(circle at 35% 55%, rgba(234, 88, 12, 0.24), transparent 64%);
+}
+
 /* 1. NATURAL HABITAT BACKGROUND + FALLING LEAVES */
 .cd-background {
   position: fixed;
@@ -43,6 +67,14 @@
 
 .character-detail-page[data-theme="dendro"] .cd-background {
   background: linear-gradient(165deg, #0c1810 0%, #132517 55%, #09130b 100%);
+}
+
+.character-detail-page[data-theme="glacier"] .cd-background {
+  background: linear-gradient(165deg, #051320 0%, #092238 55%, #040d17 100%);
+}
+
+.character-detail-page[data-theme="volcanic"] .cd-background {
+  background: linear-gradient(165deg, #170806 0%, #2a100a 55%, #110504 100%);
 }
 
 .cd-habitat-svg {
@@ -149,7 +181,7 @@
   min-height: 100%;
   max-width: 1180px;
   margin-inline: auto;
-  padding: 16px 20px 32px;
+  padding: 16px 20px 110px;
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -653,6 +685,104 @@
   background: rgba(74, 222, 128, 0.12);
 }
 
+.character-detail-page[data-theme="glacier"] .cd-tab-btn.active {
+  background: rgba(56, 189, 248, 0.14);
+}
+
+.character-detail-page[data-theme="volcanic"] .cd-tab-btn.active {
+  background: rgba(251, 146, 60, 0.14);
+}
+
+.character-detail-page[data-theme="volcanic"] .cd-theme-volcanic {
+  animation-name: cdEmberRise;
+}
+
+@keyframes cdEmberRise {
+  0% {
+    transform: translate3d(0, 108vh, 0) scale(var(--leaf-scale, 1));
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  55% {
+    transform: translate3d(-20px, 54vh, 0) rotate(120deg) scale(var(--leaf-scale, 1));
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(24px, -10vh, 0) rotate(260deg) scale(var(--leaf-scale, 1));
+    opacity: 0;
+  }
+}
+
+.cd-concept-svg {
+  width: 210px;
+  height: 196px;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55));
+}
+
+.cd-coming-soon-ribbon {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(7, 12, 20, 0.86);
+  border: 1px solid var(--cd-secondary);
+  color: var(--cd-secondary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cd-soon-chip {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(10, 18, 28, 0.84);
+  border: 1px solid var(--cd-border);
+  color: var(--cd-secondary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.cd-thumb-svg-box {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cd-thumb-svg {
+  width: 44px;
+  height: 44px;
+}
+
+.cd-soon-pip {
+  position: absolute;
+  top: 5px;
+  right: 8px;
+  border-radius: 999px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 9px;
+  font-weight: 900;
+  padding: 2px 7px;
+  background: rgba(245, 183, 0, 0.22);
+  border: 1px solid var(--cd-secondary);
+  color: var(--cd-secondary);
+  letter-spacing: 0.06em;
+}
+
 /* Telemetry Panel */
 .cd-telemetry-panel {
   display: grid;
@@ -877,6 +1007,18 @@
   color: #041310;
 }
 
+.cd-equip-btn.coming-soon {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--cd-secondary);
+  border-color: var(--cd-border);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.cd-equip-btn.coming-soon:hover {
+  filter: none;
+}
+
 /* 5. BOTTOM BOTANICAL DECK STRIP */
 .cd-bottom-bar {
   display: flex;
@@ -908,9 +1050,9 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-width: 196px;
-  padding: 8px 14px 8px 8px;
+  gap: 10px;
+  min-width: 170px;
+  padding: 7px 12px 7px 7px;
   background: linear-gradient(155deg, rgba(28, 44, 36, 0.9), rgba(14, 24, 19, 0.95));
   border: 2px solid rgba(152, 108, 72, 0.55);
   border-radius: 16px;
@@ -981,7 +1123,11 @@
 
 @media (min-width: 960px) {
   .cd-shell {
-    padding: 20px 32px 96px;
+    padding: 20px 32px 36px;
+  }
+
+  .cd-bottom-bar {
+    padding-right: 340px;
   }
 
   .cd-stage-grid {
