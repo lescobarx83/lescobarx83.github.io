@@ -65,13 +65,73 @@ ion-content {
   .prof-bottom-nav {
     left: 284px;
     right: 16px;
-    bottom: 14px;
-    max-inline-size: 460px;
+    bottom: 16px;
+    max-inline-size: 540px;
     margin-inline: auto;
-    height: 70px;
-    border-radius: 28px;
-    padding-bottom: 0;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    height: 68px;
+    border-radius: 999px;
+    padding: 0 16px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+
+  .prof-bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) auto repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 6px;
+  }
+
+  .prof-bottom-nav .prof-nav-btn {
+    width: 100%;
+    height: 48px;
+    border-radius: 999px;
+    padding: 4px 6px;
+    gap: 3px;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .prof-bottom-nav .prof-nav-btn:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    transform: translateY(-2px);
+  }
+
+  .prof-bottom-nav .prof-nav-btn.active {
+    background-color: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    transform: none;
+  }
+
+  .prof-bottom-nav .nav-label {
+    font-size: 11px;
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  .prof-bottom-nav .prof-nav-fab-container {
+    width: 64px;
+    height: 64px;
+    aspect-ratio: 1;
+    flex-shrink: 0;
+    top: -16px;
+    margin: 0 6px;
+    border-width: 5px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+  }
+
+  .prof-bottom-nav .prof-nav-fab-container:hover {
+    transform: translateY(-2px) scale(1.06);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.38);
+  }
+
+  .prof-bottom-nav .prof-nav-fab-container::before,
+  .prof-bottom-nav .prof-nav-fab-container::after {
+    display: none;
   }
 
   @media (min-width: 1100px) {
@@ -85,13 +145,30 @@ ion-content {
   .student-nav-btn {
     width: 46px;
     height: 46px;
-    margin-top: -12px;
+    margin-top: -8px;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+  }
+
+  .student-nav-btn:hover {
+    transform: translateY(-3px) scale(1.06);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.24);
   }
 
   .student-mascot-container {
-    width: 82px;
-    height: 82px;
-    top: -36px;
+    width: 78px;
+    height: 78px;
+    aspect-ratio: 1;
+    flex-shrink: 0;
+    top: -30px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .prof-bottom-nav .prof-nav-btn,
+    .prof-bottom-nav .prof-nav-fab-container,
+    .student-nav-btn {
+      transition: none !important;
+      transform: none !important;
+    }
   }
 
   .student-mascot-container::before,
