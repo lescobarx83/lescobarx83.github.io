@@ -1276,7 +1276,43 @@ async function runE2ESuite(browser, baseUrl, consoleErrors) {
         });
         assertCondition(profDarkCheck.fgSum > 500 && profDarkCheck.menuBgSum >= 0 && profDarkCheck.menuBgSum < 150, `Expected high-contrast light text & dark sidebar on /page/professor, got ${JSON.stringify(profDarkCheck)}`);
 
-        return 'Verified M4 transferred routes (/shop, /clan, /folder/Help, /folder/Students, /help), desktop 1280px & mobile 375px layout, EN/ES parity, Dark Mode, and multi-theme switching';
+        // Verify Epic Character Selection (#/character-detail) on Desktop & Mobile
+        await m4Page.click('#ql-student');
+        await m4Page.waitForLoadState('networkidle');
+        await m4Page.setViewportSize({ width: 1280, height: 800 });
+        await m4Page.goto(`${baseDemo}?lng=en#/character-detail`, { waitUntil: 'networkidle', timeout: 25000 });
+        await m4Page.waitForTimeout(300);
+        const cdInitial = await m4Page.evaluate(() => ({
+          overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
+          theme: document.querySelector('.character-detail-page')?.getAttribute('data-theme'),
+          hasCard: Boolean(document.querySelector('.cd-duel-card')),
+          hasRadar: Boolean(document.querySelector('.cd-radar-svg'))
+        }));
+        assertCondition(!cdInitial.overflowX && cdInitial.hasCard && cdInitial.hasRadar, `Expected Epic CharacterDetail desktop render without overflow, got ${JSON.stringify(cdInitial)}`);
+
+        // Switch to Sloth operator & Skills tab, deploy operator
+        const slothOpt = m4Page.locator('.cd-avatar-thumb').nth(1);
+        await slothOpt.click();
+        await m4Page.waitForTimeout(200);
+        const slothTheme = await m4Page.evaluate(() => document.querySelector('.character-detail-page')?.getAttribute('data-theme'));
+        assertCondition(slothTheme === 'dendro', `Expected dendro theme when selecting Sloth, got ${slothTheme}`);
+
+        await m4Page.locator('.cd-tab-btn').nth(1).click();
+        await m4Page.waitForTimeout(150);
+        const hasSkillCard = await m4Page.locator('.cd-skill-card').count();
+        assertCondition(hasSkillCard >= 2, `Expected >=2 skill cards on Skills tab, got ${hasSkillCard}`);
+
+        await m4Page.click('.cd-equip-btn');
+        await m4Page.waitForTimeout(150);
+        const equippedAvatar = await m4Page.evaluate(() => localStorage.getItem('user_avatar'));
+        assertCondition(equippedAvatar === 'sloth', `Expected equipped user_avatar='sloth', got ${equippedAvatar}`);
+
+        await m4Page.setViewportSize({ width: 375, height: 812 });
+        await m4Page.waitForTimeout(150);
+        const cdMobOverflow = await m4Page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+        assertCondition(!cdMobOverflow, 'Expected zero horizontal overflow on mobile 375px /character-detail');
+
+        return 'Verified M4 transferred routes (/shop, /clan, /folder/Help, /folder/Students, /help), desktop 1280px & mobile 375px layout, EN/ES parity, Dark Mode, multi-theme switching, and Epic CharacterDetail';
       } finally {
         await m4Ctx.close();
       }

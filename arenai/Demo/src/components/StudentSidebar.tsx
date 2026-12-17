@@ -41,6 +41,8 @@ import {
   personSharp,
   medalOutline,
   medalSharp,
+  sparklesOutline,
+  sparklesSharp,
 } from "ionicons/icons";
 import { AppPage } from "../types/user";
 import { getUserData } from "../utils/userUtils";
@@ -104,11 +106,17 @@ const appPages: AppPage[] = [
     iosIcon: medalOutline,
     mdIcon: medalSharp,
   },
+  {
+    titleKey: "sidebar.companionDeck",
+    url: "/character-detail",
+    iosIcon: sparklesOutline,
+    mdIcon: sparklesSharp,
+  },
 ];
 
 const settingsPages: AppPage[] = [
   {
-    titleKey: "Æ",
+    titleKey: "sidebar.profile",
     url: "/profile",
     iosIcon: personOutline,
     mdIcon: personSharp,
