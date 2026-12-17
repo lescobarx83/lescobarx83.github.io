@@ -1256,6 +1256,26 @@ async function runE2ESuite(browser, baseUrl, consoleErrors) {
         }));
         assertCondition(sagePrimary.hasSage && sagePrimary.primary !== navyCheck.primary, `Expected theme-sage primary to differ from navy, got ${JSON.stringify(sagePrimary)}`);
 
+        // Verify Professor Dark Mode text contrast & sidebar dark background
+        await m4Page.click('#ql-prof');
+        await m4Page.waitForLoadState('networkidle');
+        await m4Page.evaluate(() => {
+          if (window.__arenaiThemeApi) window.__arenaiThemeApi.setTheme('original-alter');
+        });
+        await m4Page.waitForTimeout(300);
+        const profDarkCheck = await m4Page.evaluate(() => {
+          const headline = document.querySelector('.performance-headline');
+          const menu = document.querySelector('#professor-menu ion-content') || document.querySelector('#professor-menu');
+          const fg = headline ? getComputedStyle(headline).color : '';
+          const menuBg = menu ? getComputedStyle(menu).backgroundColor : '';
+          const parseSum = (c) => {
+            const m = (c || '').match(/\d+/g);
+            return m ? Number(m[0]) + Number(m[1]) + Number(m[2]) : -1;
+          };
+          return { fg, fgSum: parseSum(fg), menuBg, menuBgSum: parseSum(menuBg) };
+        });
+        assertCondition(profDarkCheck.fgSum > 500 && profDarkCheck.menuBgSum >= 0 && profDarkCheck.menuBgSum < 150, `Expected high-contrast light text & dark sidebar on /page/professor, got ${JSON.stringify(profDarkCheck)}`);
+
         return 'Verified M4 transferred routes (/shop, /clan, /folder/Help, /folder/Students, /help), desktop 1280px & mobile 375px layout, EN/ES parity, Dark Mode, and multi-theme switching';
       } finally {
         await m4Ctx.close();

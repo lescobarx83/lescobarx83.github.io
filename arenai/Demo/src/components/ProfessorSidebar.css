@@ -7,14 +7,19 @@
 /* Menu background - Fixed White */
 /* Transparency Fix: Do not set background on the container */
 #professor-menu {
-  /* Only internal variable */
-  --background: var(--ion-background-color, #ffffff); 
+  --background: var(--ion-background-color);
+  background: var(--ion-background-color);
+  border-right: 1px solid var(--arenai-border-subtle, rgba(0, 0, 0, 0.08));
   box-shadow: 2px 0 10px rgba(0,0,0,0.1);
 }
 
+#professor-menu::part(container) {
+  background: var(--ion-background-color);
+}
+
 #professor-menu ion-content {
-  --background: var(--ion-background-color, #ffffff);
-  background: var(--ion-background-color, #ffffff);
+  --background: var(--ion-background-color);
+  background: var(--ion-background-color);
 }
 
 /* Header del menú - Vertical Layout like Student */
@@ -103,20 +108,25 @@ ion-list-header {
 }
 
 /* Items del menú */
-ion-item {
+#professor-menu ion-item {
   --background: transparent;
-  --background-hover: var(--ion-color-primary-tint);
+  --background-hover: rgba(var(--ion-color-primary-rgb), 0.14);
   --color: var(--ion-text-color);
-  --padding-start: 20px;
-  margin: 2px 10px;
-  border-radius: 8px;
-  transition: all 0.2s ease;
+  --padding-start: 16px;
+  margin: 3px 10px;
+  border-radius: 10px;
+  transition: background-color 0.2s ease, color 0.2s ease;
   font-weight: 500;
 }
 
-ion-item.selected {
-  --background: var(--ion-color-primary-tint);
-  --color: var(--ion-color-primary-contrast); /* White text on active */
+#professor-menu ion-item ion-label {
+  color: var(--ion-text-color);
+}
+
+#professor-menu ion-item.selected {
+  --background: rgba(var(--ion-color-primary-rgb), 0.22);
+  --color: var(--ion-text-color);
+  border-left: 3px solid var(--ion-color-primary);
   font-weight: 600;
 }
 

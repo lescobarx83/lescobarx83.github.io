@@ -60,17 +60,26 @@ ion-content {
     --side-max-width: 280px;
   }
 
-  /* Float and center student bottom nav inside #main content area on desktop */
-  .student-bottom-nav {
+  /* Float and center student & professor bottom nav inside #main content area on desktop */
+  .student-bottom-nav,
+  .prof-bottom-nav {
     left: 284px;
     right: 16px;
     bottom: 14px;
-    max-inline-size: 520px;
+    max-inline-size: 460px;
     margin-inline: auto;
     height: 70px;
     border-radius: 28px;
     padding-bottom: 0;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  }
+
+  @media (min-width: 1100px) {
+    .student-bottom-nav,
+    .prof-bottom-nav {
+      left: 280px;
+      right: 355px;
+    }
   }
 
   .student-nav-btn {

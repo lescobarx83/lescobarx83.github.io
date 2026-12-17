@@ -1,14 +1,19 @@
 /* Scoped styles for the Student Menu to override global defaults */
 #student-menu {
-  /* Set the internal variable, but let the host be transparent so the backdrop works */
-  --background: var(--ion-background-color, #ffffff);
+  --background: var(--ion-background-color);
+  background: var(--ion-background-color);
+  border-right: 1px solid var(--arenai-border-subtle, rgba(0, 0, 0, 0.08));
   box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
+
+#student-menu::part(container) {
+  background: var(--ion-background-color);
 }
 
 /* Ensure content background adapts to theme */
 #student-menu ion-content {
-  --background: var(--ion-background-color, #ffffff);
-  background: var(--ion-background-color, #ffffff);
+  --background: var(--ion-background-color);
+  background: var(--ion-background-color);
 }
 
 .student-menu-header {
@@ -90,22 +95,27 @@ ion-list-header {
   padding-right: 16px;
 }
 
-ion-item {
+#student-menu ion-item {
   --background: transparent;
-  --background-hover: var(--ion-color-primary-tint);
+  --background-hover: rgba(var(--ion-color-primary-rgb), 0.14);
   --background-activated: var(--ion-color-primary-shade);
   --color: var(--ion-text-color);
-  margin: 2px 8px;
-  border-radius: 8px;
+  margin: 3px 8px;
+  border-radius: 10px;
   --min-height: 48px;
   --padding-start: 12px;
   --inner-padding-end: 12px;
 }
 
-ion-item.selected {
-  --background: var(--ion-color-primary-tint);
-  --color: var(--ion-color-primary-contrast);
-  font-weight: 500;
+#student-menu ion-item ion-label {
+  color: var(--ion-text-color);
+}
+
+#student-menu ion-item.selected {
+  --background: rgba(var(--ion-color-primary-rgb), 0.22);
+  --color: var(--ion-text-color);
+  border-left: 3px solid var(--ion-color-primary);
+  font-weight: 600;
 }
 
 ion-item.selected-theme {

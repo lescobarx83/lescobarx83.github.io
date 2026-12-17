@@ -42,10 +42,8 @@ ion-toolbar {
 .prof-card {
   background: var(--ion-card-background, #fff);
   border-radius: 20px;
-  /* Matching Student aesthetic */
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-  /* More pronounced shadow */
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: var(--arenai-card-shadow, 0 4px 16px rgba(0, 0, 0, 0.08));
+  border: 1px solid var(--arenai-border-subtle, rgba(0, 0, 0, 0.05));
   overflow: hidden;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -127,8 +125,8 @@ ion-toolbar {
   align-items: center;
   gap: 15px;
   margin-top: 24px;
-  background: var(--ion-item-background, rgba(0, 0, 0, 0.03));
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  background: var(--arenai-surface-subtle, rgba(0, 0, 0, 0.03));
+  border: 1px solid var(--arenai-border-subtle, rgba(0, 0, 0, 0.05));
   padding: 6px 16px;
   border-radius: 30px;
   width: fit-content;
@@ -169,8 +167,8 @@ ion-toolbar {
   background: var(--ion-card-background);
   border-radius: 16px;
   padding: 18px;
-  border: none;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--arenai-border-subtle, transparent);
+  box-shadow: var(--arenai-card-shadow, 0 2px 8px rgba(0, 0, 0, 0.06));
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -208,7 +206,7 @@ ion-toolbar {
 
 .mini-progress {
   height: 6px;
-  background: rgba(0, 0, 0, 0.05);
+  background: var(--arenai-surface-subtle, rgba(0, 0, 0, 0.05));
   border-radius: 3px;
   overflow: hidden;
 }
@@ -282,6 +280,7 @@ ion-toolbar {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
+  padding-right: 12px;
   line-height: 1;
 }
 

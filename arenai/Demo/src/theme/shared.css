@@ -130,8 +130,8 @@ body.theme-original-alter ion-card {
     box-shadow: var(--arenai-card-shadow, 0 10px 28px rgba(0, 0, 0, 0.35));
 }
 
-body.arenai-dark ion-item,
-body.theme-original-alter ion-item {
+body.arenai-dark ion-item:not(#professor-menu ion-item):not(#student-menu ion-item),
+body.theme-original-alter ion-item:not(#professor-menu ion-item):not(#student-menu ion-item) {
     --background: var(--ion-item-background);
     --color: var(--ion-text-color);
     --border-color: var(--arenai-border-subtle, rgba(255, 255, 255, 0.12));
