@@ -61,21 +61,21 @@
 }
 
 .bot-bubble {
-    background: #ffffff;
-    color: #444;
+    background: var(--ion-card-background, #ffffff);
+    color: var(--ion-text-color, #444);
     border-bottom-left-radius: 4px; /* Tail */
-    border: 1px solid rgba(0,0,0,0.02);
+    border: 1px solid var(--arenai-border-subtle, rgba(0,0,0,0.06));
 }
 
 .user-bubble {
-    background: var(--ion-color-primary); /* Use Primary (Brown) or Secondary if desired */
+    background: var(--ion-color-primary);
     color: var(--ion-color-primary-contrast);
     border-bottom-right-radius: 4px; /* Tail */
 }
 
 .message-timestamp {
     font-size: 0.7rem;
-    opacity: 0.6;
+    opacity: 0.65;
     margin-top: 6px;
     text-align: right;
     display: block;
@@ -85,7 +85,7 @@
 .chat-footer-prof {
     --background: transparent;
     padding: 10px;
-    background: var(--ion-background-color); /* Fallback */
+    background: var(--ion-background-color);
     border-top: none;
 }
 
@@ -95,30 +95,109 @@
 }
 
 .input-container-prof {
-    background: #ffffff;
+    background: var(--ion-card-background, #ffffff);
     border-radius: 30px;
     padding: 4px 8px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.08); /* Student style shadow */
-    border: 1px solid rgba(0,0,0,0.05);
-    /* Override old vars */
-    --background: #ffffff;
+    box-shadow: var(--arenai-card-shadow, 0 4px 20px rgba(0,0,0,0.08));
+    border: 1px solid var(--arenai-border-subtle, rgba(0,0,0,0.08));
+    --background: var(--ion-card-background, #ffffff);
+    --color: var(--ion-text-color);
     margin: 0;
 }
 
 .message-input-prof {
     --padding-start: 12px;
     --padding-end: 12px;
-    --placeholder-opacity: 0.5;
+    --color: var(--ion-text-color);
+    --placeholder-opacity: 0.6;
     font-size: 0.95rem;
     --background: transparent;
+}
+
+.prof-input-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
 }
 
 .send-btn, .mic-btn {
     --padding-start: 8px;
     --padding-end: 8px;
+    --color: var(--ion-color-primary);
     color: var(--ion-color-primary);
     width: 40px;
     height: 40px;
+    border-radius: 50%;
+}
+
+.chat-footer-prof .mic-btn.is-listening {
+    --color: #fff;
+    --background: #d93025;
+    background: #d93025;
+    color: #fff;
+    box-shadow: 0 0 0 4px rgba(217, 48, 37, 0.35);
+    animation: profMicPulse 1.35s ease-out infinite;
+}
+
+@keyframes profMicPulse {
+    0% { box-shadow: 0 0 0 0 rgba(217, 48, 37, 0.65); }
+    70% { box-shadow: 0 0 0 10px rgba(217, 48, 37, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(217, 48, 37, 0); }
+}
+
+.prof-voice-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 8px 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #fff;
+    background: #d93025;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    max-width: calc(100% - 16px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.prof-voice-chip.processing {
+    background: var(--ion-color-primary);
+}
+
+.prof-voice-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #fff;
+    flex-shrink: 0;
+}
+
+body.arenai-dark .bot-bubble {
+    background: rgba(255, 255, 255, 0.08);
+    color: #f3f4f6;
+    border-color: rgba(255, 255, 255, 0.14);
+}
+
+body.arenai-dark .input-container-prof {
+    background: rgba(255, 255, 255, 0.08);
+    --background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.18);
+}
+
+body.arenai-dark .send-btn,
+body.arenai-dark .mic-btn {
+    --color: #ffffff;
+    color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .chat-footer-prof .mic-btn.is-listening {
+        animation: none;
+        box-shadow: 0 0 0 3px rgba(217, 48, 37, 0.85);
+    }
 }
 
 /* Typing indicator */

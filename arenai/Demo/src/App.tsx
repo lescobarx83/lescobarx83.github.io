@@ -38,9 +38,15 @@ import ProfessorAdmin from "./pages/ProfessorAdmin";
 import ProfessorProfile from "./pages/ProfessorProfile";
 import ProfessorChat from "./pages/ProfessorChat";
 import ProfessorSettings from "./pages/ProfessorSettings";
+import TopicDetail from "./pages/TopicDetail";
+import ProfessorTopicDetail from "./pages/ProfessorTopicDetail";
+import AIQuizGenerator from "./pages/AIQuizGenerator";
+import QuizPreview from "./pages/QuizPreview";
+import StartClassSession from "./pages/StartClassSession";
 import { ThemeProvider } from "./context/ThemeContext";
 import { AvatarProvider } from "./context/AvatarContext";
 import { SoundProvider } from "./context/SoundContext";
+import { ProfilePictureProvider } from "./context/ProfilePictureContext";
 
 /* Core CSS required for Ionic components to work properly */
 import "@ionic/react/css/core.css";
@@ -148,6 +154,7 @@ const App: React.FC = () => {
 
   return (
     <IonApp>
+      <ProfilePictureProvider>
       <AvatarProvider>
         <ThemeProvider>
           <SoundProvider>
@@ -240,6 +247,22 @@ const App: React.FC = () => {
                   <Route path="/subject/:name" exact={true}>
                     {userRole === "student" ? <SubjectDetail /> : <Redirect to="/login" />}
                   </Route>
+                  <Route path="/page/topic/:id" exact={true}>
+                    {userRole === "student" ? (
+                      <TopicDetail />
+                    ) : userRole === "professor" ? (
+                      <ProfessorTopicDetail />
+                    ) : (
+                      <Redirect to="/login" />
+                    )}
+                  </Route>
+                  <Route path="/page/class-topic/:id" exact={true}>
+                    {userRole === "professor" ? (
+                      <ProfessorTopicDetail />
+                    ) : (
+                      <Redirect to="/login" />
+                    )}
+                  </Route>
                   <Route path="/profile" exact={true}>
                     {userRole === "student" ? <StudentProfile /> : <Redirect to="/login" />}
                   </Route>
@@ -286,6 +309,15 @@ const App: React.FC = () => {
                   <Route path="/professor-settings" exact={true}>
                     {userRole === "professor" ? <ProfessorSettings /> : <Redirect to="/login" />}
                   </Route>
+                  <Route path="/page/ai-quiz-generator" exact={true}>
+                    {userRole === "professor" ? <AIQuizGenerator /> : <Redirect to="/login" />}
+                  </Route>
+                  <Route path="/page/quiz-preview" exact={true}>
+                    {userRole === "professor" ? <QuizPreview /> : <Redirect to="/login" />}
+                  </Route>
+                  <Route path="/start-class-session" exact={true}>
+                    {userRole === "professor" ? <StartClassSession /> : <Redirect to="/login" />}
+                  </Route>
 
                   {/* Join by Code or QR */}
                   <Route path="/join/:code?" exact={true}>
@@ -297,6 +329,7 @@ const App: React.FC = () => {
           </SoundProvider>
         </ThemeProvider>
       </AvatarProvider>
+      </ProfilePictureProvider>
     </IonApp>
   );
 };

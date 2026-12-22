@@ -38,16 +38,66 @@ export interface StoredTopicScore {
   topic_name: string;
   subject_name: string;
   score: number | null;
+  last_updated?: string;
+}
+
+export interface StoredQuizAttempt {
+  id_attempt?: string;
+  subject_name: string;
+  topic_name?: string;
+  accuracy_pct: number;
+  correct_count?: number;
+  total_questions?: number;
+  xp_gained?: number;
+  completed_at: string;
+}
+
+export interface TopicHistoryPoint {
+  id_class?: number;
+  class_name?: string;
+  date: string;
+  score: number;
+  source?: "quiz" | "battle" | "session" | "seed";
+}
+
+export interface StoredClassTemplate {
+  id: number;
+  name: string;
+  subject_id?: number;
+  subject_name: string;
+  grade: string;
+  section: string;
+  topic_ids?: number[];
+  description?: string;
+  created_at?: string;
+}
+
+export interface StoredLiveSession {
+  id: number;
+  template_id?: number;
+  name: string;
+  subject_name: string;
+  grade: string;
+  section: string;
+  id_section?: number;
+  id_professor?: number;
+  id_topic?: number;
+  started_at: string;
+  status: "running" | "finished";
 }
 
 export interface StoredStudentProfile {
   learningStyle: string;
   mascotType: string;
+  mascotName?: string;
+  profilePicture?: string;
+  xp?: number;
   winStreak: number;
   utilizationIndex: number;
   battlesPlayed: number;
   battlesWon: number;
   quizzesCompleted?: number;
+  quizHistory?: StoredQuizAttempt[];
 }
 
 export interface StoredProfessorProfile {
@@ -90,10 +140,16 @@ export interface StoredClassSession {
   title_es: string;
   id_section: number;
   id_classroom: number;
+  id_professor?: number;
   id_subject: number;
+  id_topic?: number;
   schedule_slot: string;
   modality: string;
   attendance_pct: number;
+  status?: "scheduled" | "running" | "finished";
+  start_time?: string;
+  end_time?: string;
+  score_average?: number;
 }
 
 export interface StoredAssignment {
@@ -206,6 +262,10 @@ export interface StandaloneDatabaseSchema {
   clanState?: StoredClanState;
   chatHistory?: Record<string, any[]>;
   supportTickets?: StoredSupportTicket[];
+  quizHistory?: StoredQuizAttempt[];
+  topicHistory?: Record<string, TopicHistoryPoint[]>;
+  classTemplates?: StoredClassTemplate[];
+  activeClassSession?: StoredLiveSession | null;
   battleStats: {
     winStreak: number;
     utilizationIndex: number;
@@ -215,6 +275,30 @@ export interface StandaloneDatabaseSchema {
 }
 
 const DB_STORAGE_KEY = "arenai_standalone_db_v1";
+const PFP_BACKUP_KEY = "arenai_profile_pictures_v1";
+const VALID_PFP_IDS = new Set(["axolotl", "fox", "owl"]);
+
+function readPfpBackupMap(): Record<string, string> {
+  try {
+    const raw = localStorage.getItem(PFP_BACKUP_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function writePfpBackup(userId: number, pictureId: string): void {
+  if (!VALID_PFP_IDS.has(pictureId)) return;
+  try {
+    const map = readPfpBackupMap();
+    map[String(userId)] = pictureId;
+    localStorage.setItem(PFP_BACKUP_KEY, JSON.stringify(map));
+  } catch {
+    // ignore storage errors
+  }
+}
 
 const INITIAL_SEED: StandaloneDatabaseSchema = {
   institutions: [
@@ -337,9 +421,19 @@ function loadDb(): StandaloneDatabaseSchema {
   }
 }
 
+let isNotifyingDbUpdate = false;
+
 function saveDb(db: StandaloneDatabaseSchema): void {
   try {
     localStorage.setItem(DB_STORAGE_KEY, JSON.stringify(db));
+    if (!isNotifyingDbUpdate && typeof window !== "undefined") {
+      isNotifyingDbUpdate = true;
+      try {
+        window.dispatchEvent(new CustomEvent("arenai-db-updated"));
+      } finally {
+        isNotifyingDbUpdate = false;
+      }
+    }
   } catch (err) {
     console.warn("[StandaloneDB] Failed to persist state:", err);
   }
@@ -348,10 +442,12 @@ function saveDb(db: StandaloneDatabaseSchema): void {
 export function subscribeDbHydration(callback: () => void): () => void {
   const handler = () => callback();
   window.addEventListener("arenai-db-hydrated", handler);
+  window.addEventListener("arenai-db-updated", handler);
   window.addEventListener("arenai-auth-change", handler);
   window.addEventListener("storage", handler);
   return () => {
     window.removeEventListener("arenai-db-hydrated", handler);
+    window.removeEventListener("arenai-db-updated", handler);
     window.removeEventListener("arenai-auth-change", handler);
     window.removeEventListener("storage", handler);
   };
@@ -382,12 +478,20 @@ export const localDb = {
   getStudentProfile(userId?: number): StoredStudentProfile {
     const db = loadDb();
     const uid = String(userId ?? this.getActiveUserId());
+    const backup = readPfpBackupMap();
+    const backupPic =
+      backup[uid] && VALID_PFP_IDS.has(backup[uid]) ? backup[uid] : undefined;
     if (db.studentProfilesMap && db.studentProfilesMap[uid]) {
-      return db.studentProfilesMap[uid];
+      const stored = db.studentProfilesMap[uid];
+      if (!stored.profilePicture && backupPic) {
+        return { ...stored, profilePicture: backupPic };
+      }
+      return stored;
     }
     return {
       learningStyle: "Visual",
       mascotType: "capybara",
+      profilePicture: backupPic,
       winStreak: db.battleStats?.winStreak ?? 5,
       utilizationIndex: db.battleStats?.utilizationIndex ?? 82,
       battlesPlayed: db.battleStats?.battlesPlayed ?? 14,
@@ -403,11 +507,25 @@ export const localDb = {
     const db = loadDb();
     if (!db.studentProfilesMap) db.studentProfilesMap = {};
     const prev = this.getStudentProfile(userId);
-    const next: StoredStudentProfile = { ...prev, ...patch };
+    const { first_login, profilePicture, xp, mascotName, ...rest } = patch;
+    const next: StoredStudentProfile = { ...prev, ...rest };
+    if (typeof profilePicture === "string") {
+      const trimmed = profilePicture.trim();
+      if (VALID_PFP_IDS.has(trimmed)) {
+        next.profilePicture = trimmed;
+        writePfpBackup(userId, trimmed);
+      }
+    }
+    if (typeof xp === "number" && Number.isFinite(xp)) {
+      next.xp = Math.max(0, Math.round(xp));
+    }
+    if (typeof mascotName === "string" && mascotName.trim()) {
+      next.mascotName = mascotName.trim();
+    }
     db.studentProfilesMap[String(userId)] = next;
-    if (typeof patch.first_login === "boolean") {
+    if (typeof first_login === "boolean") {
       const u = db.users.find((x) => x.id_user === userId);
-      if (u) u.first_login = patch.first_login;
+      if (u) u.first_login = first_login;
     }
     saveDb(db);
     return next;
@@ -521,6 +639,8 @@ export const localDb = {
       db.studentProfilesMap[String(nextId)] = {
         learningStyle: "Visual",
         mascotType: "capybara",
+        profilePicture: ["axolotl", "fox", "owl"][Math.abs(nextId) % 3],
+        xp: 0,
         winStreak: 0,
         utilizationIndex: 50,
         battlesPlayed: 0,
@@ -680,5 +800,295 @@ export const localDb = {
       winStreak: db.battleStats.winStreak,
       utilizationIndex: db.battleStats.utilizationIndex,
     };
+  },
+
+  getEnrichedTopicRelations(): StoredTopicRelation[] {
+    const db = loadDb();
+    const base = Array.isArray(db.topicRelations) ? [...db.topicRelations] : [];
+    const extra: StoredTopicRelation[] = [
+      { id_father_topic: 12, id_son_topic: 14, correlation_coefficient: 0.72 },
+      { id_father_topic: 14, id_son_topic: 15, correlation_coefficient: 0.78 },
+      { id_father_topic: 13, id_son_topic: 15, correlation_coefficient: 0.75 },
+      { id_father_topic: 19, id_son_topic: 16, correlation_coefficient: 0.80 },
+      { id_father_topic: 19, id_son_topic: 18, correlation_coefficient: 0.76 },
+      { id_father_topic: 17, id_son_topic: 20, correlation_coefficient: 0.86 },
+      { id_father_topic: 18, id_son_topic: 20, correlation_coefficient: 0.79 },
+      { id_father_topic: 2, id_son_topic: 6, correlation_coefficient: 0.71 },
+      { id_father_topic: 6, id_son_topic: 3, correlation_coefficient: 0.80 },
+      { id_father_topic: 7, id_son_topic: 8, correlation_coefficient: 0.70 },
+      { id_father_topic: 8, id_son_topic: 9, correlation_coefficient: 0.73 },
+    ];
+    extra.forEach((rel) => {
+      if (
+        !base.some(
+          (r) =>
+            Number(r.id_father_topic) === rel.id_father_topic &&
+            Number(r.id_son_topic) === rel.id_son_topic
+        )
+      ) {
+        base.push(rel);
+      }
+    });
+    return base;
+  },
+
+  appendTopicHistory(
+    userId: number,
+    topicId: number,
+    score: number,
+    source: "quiz" | "battle" | "session" | "seed" = "quiz",
+    className?: string
+  ): void {
+    const db = loadDb();
+    if (!db.topicHistory) db.topicHistory = {};
+    const key = `${userId}_${topicId}`;
+    const list = db.topicHistory[key] ? [...db.topicHistory[key]] : [];
+    list.unshift({
+      date: new Date().toISOString().slice(0, 10),
+      score: Math.max(0, Math.min(100, Math.round(score))),
+      source,
+      class_name: className,
+    });
+    db.topicHistory[key] = list.slice(0, 16);
+    saveDb(db);
+  },
+
+  saveGeneratedQuiz(payload: {
+    quizName: string;
+    subject: string;
+    topicName?: string;
+    gradeLevel?: string;
+    questions: Array<{
+      text: string;
+      topic?: string;
+      points?: number;
+      answers: Array<{ text: string; isCorrect: boolean }>;
+      hint?: string;
+    }>;
+  }): StoredQuiz {
+    const db = loadDb();
+    if (!Array.isArray(db.quizzes)) db.quizzes = [];
+    const nextQuizId = db.quizzes.reduce((m, q) => Math.max(m, Number(q.id_quiz) || 0), 100) + 1;
+    let qSeq = nextQuizId * 100;
+    const subjNorm =
+      payload.subject === "SocialStudies" ? "Social Studies" : payload.subject || "Math";
+    const storedQuestions: StoredQuizQuestion[] = payload.questions.map((q) => {
+      qSeq += 1;
+      const letters = ["A", "B", "C", "D", "E", "F"];
+      const opts = q.answers.map((a, idx) => {
+        const clean = a.text.replace(/^[A-F]\.\s*/, "");
+        return `${letters[idx] || String(idx + 1)}. ${clean}`;
+      });
+      const correctIdx = Math.max(0, q.answers.findIndex((a) => a.isCorrect));
+      const hint =
+        q.hint ||
+        `Break down "${q.topic || subjNorm}" step by step before picking your answer.`;
+      return {
+        id_question: qSeq,
+        prompt_en: q.text,
+        prompt_es: q.text,
+        correct_option: letters[correctIdx] || "A",
+        options_en: opts,
+        options_es: opts,
+        correct_index: correctIdx,
+        socratic_hint_en: hint,
+        socratic_hint_es: hint,
+      };
+    });
+    const newQuiz: StoredQuiz = {
+      id_quiz: nextQuizId,
+      title_en: payload.quizName,
+      title_es: payload.quizName,
+      subject_name: subjNorm,
+      topic_name: payload.topicName || payload.questions[0]?.topic || subjNorm,
+      time_limit_min: Math.max(5, Math.ceil(storedQuestions.length * 1.5)),
+      questions: storedQuestions,
+    };
+    db.quizzes.unshift(newQuiz);
+    saveDb(db);
+    return newQuiz;
+  },
+
+  getClassTemplates(): StoredClassTemplate[] {
+    const db = loadDb();
+    if (Array.isArray(db.classTemplates) && db.classTemplates.length > 0) {
+      return db.classTemplates;
+    }
+    const seedSubjects = [
+      { id: 1, name: "Math", topic: "Algebra", grade: "7", sec: "1" },
+      { id: 1, name: "Math", topic: "Geometry", grade: "8", sec: "1" },
+      { id: 1, name: "Math", topic: "Calculus", grade: "11", sec: "1" },
+      { id: 2, name: "Science", topic: "Cell Biology", grade: "7", sec: "2" },
+      { id: 2, name: "Science", topic: "Chemical Bonding", grade: "9", sec: "1" },
+      { id: 2, name: "Science", topic: "Newtonian Mechanics", grade: "10", sec: "1" },
+      { id: 3, name: "Social Studies", topic: "Costa Rican History", grade: "7", sec: "1" },
+      { id: 3, name: "Social Studies", topic: "Civic Institutions", grade: "10", sec: "2" },
+      { id: 3, name: "Social Studies", topic: "World Geography", grade: "8", sec: "1" },
+      { id: 4, name: "Spanish", topic: "Morphosyntax", grade: "9", sec: "1" },
+      { id: 4, name: "Spanish", topic: "Argumentative Essay", grade: "11", sec: "2" },
+      { id: 4, name: "Spanish", topic: "Reading Comprehension", grade: "7", sec: "1" },
+    ];
+    const seeded: StoredClassTemplate[] = seedSubjects.map((item, idx) => {
+      const matchedTopic = (db.topics || []).find(
+        (tp) => tp.name_en.toLowerCase() === item.topic.toLowerCase()
+      );
+      return {
+        id: idx + 1,
+        name: `${item.topic} — ${item.grade}-${item.sec}`,
+        subject_id: item.id,
+        subject_name: item.name,
+        grade: item.grade,
+        section: item.sec,
+        topic_ids: matchedTopic ? [matchedTopic.id_topic] : [],
+        description: `Interactive session focusing on ${item.topic} (${item.name}).`,
+        created_at: new Date().toISOString(),
+      };
+    });
+    db.classTemplates = seeded;
+    saveDb(db);
+    return seeded;
+  },
+
+  createClassTemplate(payload: {
+    name: string;
+    subject_name: string;
+    grade: string;
+    section: string;
+    description?: string;
+    topic_ids?: number[];
+  }): StoredClassTemplate {
+    const db = loadDb();
+    const list = Array.isArray(db.classTemplates) && db.classTemplates.length > 0
+      ? [...db.classTemplates]
+      : [...this.getClassTemplates()];
+    const nextId = list.reduce((m, t) => Math.max(m, Number(t.id) || 0), 0) + 1;
+    const subjIdMap: Record<string, number> = {
+      Math: 1,
+      Science: 2,
+      "Social Studies": 3,
+      Spanish: 4,
+    };
+    const subjNorm =
+      payload.subject_name === "SocialStudies" ? "Social Studies" : payload.subject_name || "Math";
+    const tpl: StoredClassTemplate = {
+      id: nextId,
+      name: payload.name.trim(),
+      subject_id: subjIdMap[subjNorm] || 1,
+      subject_name: subjNorm,
+      grade: payload.grade || "7",
+      section: payload.section || "1",
+      topic_ids: payload.topic_ids || [],
+      description: payload.description || `${subjNorm} session template`,
+      created_at: new Date().toISOString(),
+    };
+    list.unshift(tpl);
+    db.classTemplates = list;
+    saveDb(db);
+    return tpl;
+  },
+
+  startLiveClassSession(payload: {
+    template_id?: number;
+    name: string;
+    subject_name: string;
+    grade: string;
+    section: string;
+    id_professor?: number;
+    id_topic?: number;
+  }): StoredLiveSession {
+    const db = loadDb();
+    const sec = (db.sections || []).find(
+      (s) => String(s.grade) === String(payload.grade) && String(s.name) === String(payload.section)
+    );
+    const live: StoredLiveSession = {
+      id: Date.now(),
+      template_id: payload.template_id,
+      name: payload.name.trim() || `${payload.subject_name} Live`,
+      subject_name: payload.subject_name,
+      grade: payload.grade,
+      section: payload.section,
+      id_section: sec?.id_section,
+      id_professor: payload.id_professor,
+      id_topic: payload.id_topic,
+      started_at: new Date().toISOString(),
+      status: "running",
+    };
+    db.activeClassSession = live;
+    saveDb(db);
+    return live;
+  },
+
+  renameLiveClassSession(sessionId: number, newName: string): StoredLiveSession | null {
+    const db = loadDb();
+    if (db.activeClassSession && Number(db.activeClassSession.id) === Number(sessionId)) {
+      db.activeClassSession = {
+        ...db.activeClassSession,
+        name: newName.trim() || db.activeClassSession.name,
+      };
+      saveDb(db);
+      return db.activeClassSession;
+    }
+    return null;
+  },
+
+  endLiveClassSession(sessionId: number): StoredClassSession | null {
+    const db = loadDb();
+    const active = db.activeClassSession;
+    if (!active || (sessionId && Number(active.id) !== Number(sessionId))) {
+      return null;
+    }
+    const nextClassId =
+      (db.classSessions || []).reduce((m, cs) => Math.max(m, Number(cs.id_class) || 0), 50) + 1;
+    const subjIdMap: Record<string, number> = {
+      Math: 1,
+      Science: 2,
+      "Social Studies": 3,
+      Spanish: 4,
+    };
+    const startDt = new Date(active.started_at);
+    const endDt = new Date();
+    const pad = (n: number) => String(n).padStart(2, "0");
+    const startStr = `${pad(startDt.getHours())}:${pad(startDt.getMinutes())}`;
+    const endStr = `${pad(endDt.getHours())}:${pad(endDt.getMinutes())}`;
+
+    // Compute real cohort avg score from SQLite progress
+    const secStudents = (db.userSections || [])
+      .filter((us) => active.id_section && Number(us.id_section) === Number(active.id_section) && us.role_in_section === "student")
+      .map((us) => us.id_user);
+    const ids = secStudents.length
+      ? secStudents
+      : (db.users || []).filter((u) => u.role === "student").map((u) => u.id_user);
+    const vals: number[] = [];
+    ids.forEach((uid) => {
+      (db.studentProgressMap?.[String(uid)] || []).forEach((row) => {
+        if (String(row.subject_name).toLowerCase() === active.subject_name.toLowerCase() && row.score !== null) {
+          vals.push(Number(row.score));
+        }
+      });
+    });
+    const avgScore = vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : 78;
+
+    const record: StoredClassSession = {
+      id_class: nextClassId,
+      title_en: active.name,
+      title_es: active.name,
+      id_section: active.id_section || 1,
+      id_classroom: 1,
+      id_professor: active.id_professor,
+      id_subject: subjIdMap[active.subject_name] || 1,
+      id_topic: active.id_topic,
+      schedule_slot: `Today ${startStr}–${endStr}`,
+      modality: "Live Arena",
+      attendance_pct: 94,
+      status: "finished",
+      start_time: startStr,
+      end_time: endStr,
+      score_average: avgScore,
+    };
+    if (!Array.isArray(db.classSessions)) db.classSessions = [];
+    db.classSessions.unshift(record);
+    db.activeClassSession = null;
+    saveDb(db);
+    return record;
   },
 };

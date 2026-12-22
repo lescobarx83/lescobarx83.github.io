@@ -8,6 +8,8 @@ export interface UserData {
     role?: string;
     userRole?: string;
     avatar?: string;
+    profilePicture?: string;
+    profile_picture_name?: string;
     first_login?: boolean;
     institution?: {
         id: number;

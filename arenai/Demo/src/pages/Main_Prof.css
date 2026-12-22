@@ -449,3 +449,282 @@ ion-toolbar {
   color: var(--ion-text-color);
   margin: 0;
 }
+
+.topic-mini-card-btn {
+  border: 1px solid var(--arenai-border-subtle, rgba(0, 0, 0, 0.08));
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.topic-mini-card-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+}
+
+.topic-mini-card-btn:focus-visible {
+  outline: 2px solid var(--ion-color-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topic-mini-card-btn {
+    transition: none !important;
+  }
+  .topic-mini-card-btn:hover {
+    transform: none !important;
+  }
+}
+
+/* ---- M4: Live session banner, schedule row, AI diagnostics & timeline modal ---- */
+.live-session-banner {
+  width: 100%;
+  border: 1px solid rgba(46, 125, 50, 0.35);
+  background: rgba(46, 125, 50, 0.12);
+  color: var(--ion-text-color);
+  border-radius: 16px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  text-align: left;
+  font-weight: 600;
+}
+
+.live-session-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #1b5e20;
+  color: #fff;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.live-session-name {
+  flex: 1;
+  font-size: 0.95rem;
+}
+
+.live-session-arrow {
+  font-size: 18px;
+  color: var(--ion-color-primary);
+}
+
+.session-focus-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: rgba(var(--ion-color-primary-rgb), 0.1);
+  border: 1px solid rgba(var(--ion-color-primary-rgb), 0.25);
+  color: var(--ion-text-color);
+  font-size: 0.9rem;
+}
+
+.exit-review-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: var(--ion-color-primary);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.prof-schedule-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.prof-quick-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.prof-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--arenai-border-subtle, rgba(0, 0, 0, 0.14));
+  background: var(--ion-card-background);
+  color: var(--ion-text-color);
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.prof-action-btn:hover {
+  transform: translateY(-1px);
+}
+
+.prof-action-btn.primary {
+  background: var(--ion-color-primary);
+  color: #fff;
+  border-color: transparent;
+}
+
+.prof-action-btn.secondary {
+  background: rgba(var(--ion-color-secondary-rgb, 114, 155, 121), 0.18);
+  color: var(--ion-text-color);
+  border-color: rgba(var(--ion-color-secondary-rgb, 114, 155, 121), 0.35);
+}
+
+.ms-topic-summary-container {
+  overflow: visible;
+}
+
+.ms-students-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--arenai-surface-subtle, rgba(0, 0, 0, 0.06));
+  color: var(--ion-text-color);
+}
+
+.ms-summary-lead {
+  margin: 0 0 16px;
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: var(--ion-text-color);
+}
+
+.ms-summary-column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ms-summary-heading {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ion-text-color);
+}
+
+.ms-summary-tags {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ms-summary-tag {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.ms-summary-tag.issue {
+  background: rgba(211, 47, 47, 0.1);
+  border: 1px solid rgba(211, 47, 47, 0.28);
+  color: #d32f2f;
+}
+
+.ms-summary-tag.action {
+  background: rgba(27, 94, 32, 0.1);
+  border: 1px solid rgba(27, 94, 32, 0.26);
+  color: #1b5e20;
+}
+
+body.arenai-dark .ms-summary-tag.issue {
+  background: rgba(255, 138, 128, 0.14);
+  border-color: rgba(255, 138, 128, 0.36);
+  color: #ff8a80;
+}
+
+body.arenai-dark .ms-summary-tag.action {
+  background: rgba(129, 230, 168, 0.14);
+  border-color: rgba(129, 230, 168, 0.36);
+  color: #81e6a8;
+}
+
+.ms-summary-cta-row {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ms-timeline-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(0, 0, 0, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.ms-timeline-popup {
+  width: 100%;
+  max-width: 560px;
+  max-height: 82vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--ion-card-background, #fff);
+  color: var(--ion-text-color);
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.ms-timeline-popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.ms-timeline-popup-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ion-color-primary);
+}
+
+.ms-timeline-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: var(--arenai-surface-subtle, rgba(0, 0, 0, 0.08));
+  color: var(--ion-text-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prof-action-btn {
+    transition: none !important;
+  }
+  .prof-action-btn:hover {
+    transform: none !important;
+  }
+}

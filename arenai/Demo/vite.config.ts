@@ -11,5 +11,21 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     emptyOutDir: true,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (
+            id.includes('node_modules/three/') ||
+            id.includes('node_modules/three-stdlib/') ||
+            id.includes('node_modules/troika-') ||
+            id.includes('node_modules/maath/') ||
+            id.includes('node_modules/meshline/') ||
+            id.includes('node_modules/camera-controls/')
+          ) {
+            return 'three-vendor';
+          }
+        },
+      },
+    },
   },
 });

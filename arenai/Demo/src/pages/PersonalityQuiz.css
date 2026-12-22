@@ -344,15 +344,15 @@
     color: var(--ion-color-medium);
 }
 
-/* Dark mode adjustments */
-@media (prefers-color-scheme: dark) {
+/* Class-based Dark Mode Adjustments */
+body.arenai-dark .personality-question-card-container,
+body.theme-original-alter .personality-question-card-container,
+body.arenai-dark .personality-results-card,
+body.theme-original-alter .personality-results-card {
+    background: var(--ion-card-background);
+}
 
-    .personality-question-card-container,
-    .personality-results-card {
-        background: #1e1e1e;
-    }
-
-    .personality-traits-container {
-        background: rgba(255, 255, 255, 0.05);
-    }
+body.arenai-dark .personality-traits-container,
+body.theme-original-alter .personality-traits-container {
+    background: rgba(255, 255, 255, 0.05);
 }

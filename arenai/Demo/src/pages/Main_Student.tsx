@@ -12,12 +12,17 @@ import {
   settingsOutline,
   homeOutline,
   americanFootballOutline,
+  globeOutline,
+  gridOutline,
 } from "ionicons/icons";
 import { useTranslation } from "react-i18next";
 import "./Main_Student.css";
 import StudentHeader from "../components/StudentHeader";
 import AnimatedMascot from "../components/AnimatedMascot";
+import TopicBubble from "../components/TopicBubble";
+import TopicGlobeView from "../components/TopicGlobeView";
 import { CalendarSelector } from "../components/CalendarSelector";
+import { useAnimatedScore } from "../hooks/useAnimatedScore";
 import { studentService } from "../services/studentService";
 import { localDb, subscribeDbHydration } from "../services/localDb";
 import { TopicProgress } from "../types/student";
@@ -41,6 +46,7 @@ const Main_Student: React.FC = () => {
   const avatarAssets = getAvatarAssets();
 
   const [overallPerformance, setOverallPerformance] = useState(0);
+  const animatedOverall = useAnimatedScore(overallPerformance, 750);
   const [selectedSubject, setSelectedSubject] = useState(() => {
     return localStorage.getItem("selectedSubject") || "Math";
   });
@@ -50,6 +56,7 @@ const Main_Student: React.FC = () => {
   const [scheduleTitle, setScheduleTitle] = useState<string>("");
 
   const [viewMode, setViewMode] = useState<"rec" | "que">("rec");
+  const [topicDisplayMode, setTopicDisplayMode] = useState<"2d" | "3d">("2d");
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
 
   useEffect(() => {
@@ -69,8 +76,22 @@ const Main_Student: React.FC = () => {
         studentService.getWeeks(),
         studentService.getStudentStats(),
       ]);
-      setTopics(subjectData.topics);
-      setOverallPerformance(calculateOverallPerformance(subjectData.topics));
+      const today = new Date();
+      const isToday =
+        selectedDate.getFullYear() === today.getFullYear() &&
+        selectedDate.getMonth() === today.getMonth() &&
+        selectedDate.getDate() === today.getDate();
+      const dayDelta = isToday
+        ? 0
+        : -Math.min(8, Math.max(-4, (today.getDay() - selectedDate.getDay()) * 2));
+      const adjustedTopics = subjectData.topics.map((tp, idx) => ({
+        ...tp,
+        percentage: isToday
+          ? tp.percentage
+          : Math.max(20, Math.min(100, tp.percentage + dayDelta + ((idx % 2) === 0 ? 1 : -1))),
+      }));
+      setTopics(adjustedTopics);
+      setOverallPerformance(calculateOverallPerformance(adjustedTopics));
 
       const db = localDb.getDb();
       const sessions = db.classSessions || [];
@@ -171,7 +192,7 @@ const Main_Student: React.FC = () => {
                   <div
                     className="ms-progress-circle"
                     style={{
-                      border: `6px solid ${getColorForPercentage(overallPerformance)}`,
+                      border: `6px solid ${getColorForPercentage(Math.round(animatedOverall ?? 0))}`,
                       boxShadow: `inset 0 0 0 3px white`,
                       color: "white",
                       width: "70px",
@@ -185,34 +206,58 @@ const Main_Student: React.FC = () => {
                       backgroundColor: "var(--ion-color-secondary)",
                     }}
                   >
-                    {overallPerformance}%
+                    {Math.round(animatedOverall ?? 0)}%
                   </div>
                 </div>
 
+                <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: "8px" }}>
+                  <div className="view-mode-toggle" role="group" aria-label={t("topicGlobe.toggle3D")}>
+                    <button
+                      type="button"
+                      className={`view-mode-btn ${topicDisplayMode === "2d" ? "active" : ""}`}
+                      onClick={() => setTopicDisplayMode("2d")}
+                      aria-pressed={topicDisplayMode === "2d"}
+                    >
+                      <IonIcon icon={gridOutline} /> {t("topicGlobe.toggle2D")}
+                    </button>
+                    <button
+                      type="button"
+                      className={`view-mode-btn ${topicDisplayMode === "3d" ? "active" : ""}`}
+                      onClick={() => setTopicDisplayMode("3d")}
+                      aria-pressed={topicDisplayMode === "3d"}
+                    >
+                      <IonIcon icon={globeOutline} /> {t("topicGlobe.toggle3D")}
+                    </button>
+                  </div>
+                </div>
+
+                {topicDisplayMode === "3d" ? (
+                  <TopicGlobeView
+                    mode="student"
+                    selectedSubject={selectedSubject}
+                    onTopicClick={(topicId) => navigateTo(`/page/topic/${topicId}`)}
+                  />
+                ) : (
                 <div className="ms-topics-scroll-container">
                   <div className="ms-topics-track">
                     {topics.map((topic, index) => (
-                      <div
+                      <TopicBubble
                         key={topic.id_topic || index}
-                        className="ms-topic-btn"
-                        onClick={() => navigateTo(`/subject/${normalizedSubjectKey}`)}
-                      >
-                        <div className="ms-topic-fill-box">
-                          <div
-                            className="ms-topic-fill"
-                            style={{
-                              height: `${topic.percentage}%`,
-                              backgroundColor:
-                                topic.percentage < 60 ? "#FFC107" : "#78B8B0",
-                            }}
-                          ></div>
-                          <div className="ms-topic-icon">{topic.icon || "•"}</div>
-                        </div>
-                        <span className="ms-topic-label">{t(topic.nameKey, topic.name)}</span>
-                      </div>
+                        topic={topic}
+                        getColorForPercentage={(p) => (p < 60 ? "#FFC107" : "#78B8B0")}
+                        onTopicClick={(tp) => {
+                          const targetId = tp.id_topic ?? tp.id;
+                          if (targetId) {
+                            navigateTo(`/page/topic/${targetId}`);
+                          } else {
+                            navigateTo(`/subject/${normalizedSubjectKey}`);
+                          }
+                        }}
+                      />
                     ))}
                   </div>
                 </div>
+                )}
 
                 <div className="ms-bottom-section">
                   <div className="ms-switch-container">

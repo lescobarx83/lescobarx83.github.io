@@ -228,20 +228,63 @@ ion-item:hover {
   }
 }
 
-/* Dark mode support */
-@media (prefers-color-scheme: dark) {
-  ion-item {
-    --color: var(--ion-text-color);
-    --background-hover: rgba(255, 255, 255, 0.05);
+.sidebar-mascot-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+
+.sidebar-profile-avatar-link {
+  display: inline-flex;
+  border-radius: 50%;
+  outline-offset: 3px;
+}
+
+.sidebar-profile-img {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  border: 3px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+  display: block;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sidebar-profile-avatar-link:hover .sidebar-profile-img,
+.sidebar-profile-avatar-link:focus-visible .sidebar-profile-img {
+  transform: scale(1.04);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+/* Class-based dark mode support (NEVER @media prefers-color-scheme) */
+body.arenai-dark #student-menu ion-item,
+body.theme-original-alter #student-menu ion-item {
+  --color: var(--ion-text-color);
+  --background-hover: rgba(255, 255, 255, 0.05);
+}
+
+body.arenai-dark #student-menu .menu-footer,
+body.theme-original-alter #student-menu .menu-footer {
+  border-top-color: var(--ion-color-primary-shade);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+body.arenai-dark #student-menu .app-version,
+body.theme-original-alter #student-menu .app-version {
+  color: var(--ion-text-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-profile-img,
+  #student-menu ion-item {
+    transition: none !important;
   }
 
-  .menu-footer {
-    border-top-color: var(--ion-color-primary-shade);
-    background: rgba(255, 255, 255, 0.02);
-  }
-
-  .app-version {
-    color: var(--ion-text-color);
+  .sidebar-profile-avatar-link:hover .sidebar-profile-img,
+  .sidebar-profile-avatar-link:focus-visible .sidebar-profile-img {
+    transform: none !important;
   }
 }
 

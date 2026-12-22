@@ -98,8 +98,9 @@ ion-content.chat-content {
   height: 60px;
   margin-left: 12px;
   border-radius: 50%;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
+  border: 2px solid rgba(var(--ion-color-primary-rgb), 0.35);
   background: transparent;
   display: block;
   flex-shrink: 0;
@@ -217,14 +218,14 @@ ion-content.chat-content {
   padding-bottom: env(safe-area-inset-bottom);
   border-top-left-radius: 20px;
   border-top-right-radius: 20px;
-  overflow: hidden;
+  overflow: visible;
   z-index: 1000;
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
   height: auto;
-  max-height: 120px;
+  max-height: 180px;
 }
 
 .chat-footer ion-toolbar {
@@ -268,9 +269,74 @@ ion-content.chat-content {
 
 .send-btn,
 .mic-btn {
-  --padding-start: 12px;
-  --padding-end: 12px;
+  --padding-start: 10px;
+  --padding-end: 10px;
   --color: var(--ion-color-primary-contrast);
+  border-radius: 50%;
+}
+
+.chat-input-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.mic-btn.is-listening {
+  --color: #fff;
+  --background: #d93025;
+  background: #d93025;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(217, 48, 37, 0.38);
+  animation: micPulse 1.35s ease-out infinite;
+}
+
+@keyframes micPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(217, 48, 37, 0.65);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(217, 48, 37, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(217, 48, 37, 0);
+  }
+}
+
+.voice-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 16px 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(217, 48, 37, 0.92);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  max-width: calc(100% - 32px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.voice-status-chip.processing {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.voice-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mic-btn.is-listening {
+    animation: none;
+    box-shadow: 0 0 0 3px rgba(217, 48, 37, 0.85);
+  }
 }
 
 @media (max-width: 768px) {

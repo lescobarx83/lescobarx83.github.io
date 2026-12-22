@@ -454,26 +454,30 @@
     }
 }
 
-/* Dark mode */
-@media (prefers-color-scheme: dark) {
-    .student-detail-content {
-        --background: #1a1a1a;
-    }
+/* Class-based Dark Mode */
+body.arenai-dark .student-detail-content,
+body.theme-original-alter .student-detail-content {
+    --background: var(--ion-background-color);
+}
 
-    .stat-value {
-        color: #e5e5e5;
-    }
+body.arenai-dark .student-detail-content .stat-value,
+body.theme-original-alter .student-detail-content .stat-value {
+    color: var(--ion-text-color);
+}
 
-    .stat-label {
-        color: #9ca3af;
-    }
+body.arenai-dark .student-detail-content .stat-label,
+body.theme-original-alter .student-detail-content .stat-label {
+    color: var(--ion-text-color-step-400);
+}
 
-    .chart-card ion-card-title {
-        color: #e5e5e5;
-    }
+body.arenai-dark .student-detail-content .chart-card ion-card-title,
+body.theme-original-alter .student-detail-content .chart-card ion-card-title {
+    color: var(--ion-text-color);
+}
 
-    .stat-card,
-    .chart-card {
-        background-color: #2d2d2d;
-    }
+body.arenai-dark .student-detail-content .stat-card,
+body.theme-original-alter .student-detail-content .stat-card,
+body.arenai-dark .student-detail-content .chart-card,
+body.theme-original-alter .student-detail-content .chart-card {
+    background-color: var(--ion-card-background);
 }

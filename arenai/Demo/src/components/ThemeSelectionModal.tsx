@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
     IonModal,
     IonContent,
@@ -7,7 +7,7 @@ import {
 } from '@ionic/react';
 import { checkmarkCircle } from 'ionicons/icons';
 import { useTranslation } from 'react-i18next';
-import { useTheme, Theme } from '../context/ThemeContext';
+import { useTheme, Theme, THEME_REGISTRY, getThemeInfo } from '../context/ThemeContext';
 import './ThemeSelectionModal.css';
 
 interface ThemeSelectionModalProps {
@@ -18,31 +18,42 @@ interface ThemeSelectionModalProps {
 
 const ThemeSelectionModal: React.FC<ThemeSelectionModalProps> = ({
     isOpen,
+    onDismiss,
     onThemeSelected
 }) => {
     const { t } = useTranslation();
-    const { theme, availableThemes, setTheme } = useTheme();
+    const { theme, setTheme } = useTheme();
     const [selectedTheme, setSelectedTheme] = useState<Theme>(theme);
+
+    useEffect(() => {
+        if (isOpen) {
+            setSelectedTheme(theme);
+        }
+    }, [isOpen, theme]);
 
     const handleConfirm = () => {
         setTheme(selectedTheme);
         onThemeSelected(selectedTheme);
     };
 
-    const handleSelect = (theme: Theme) => {
-        setSelectedTheme(theme);
-        setTheme(theme);
+    const handleSelect = (nextTheme: Theme) => {
+        setSelectedTheme(nextTheme);
+        setTheme(nextTheme);
     };
 
-    const formatThemeLabel = (name: string) => {
-        if (name === 'original') return 'Original';
-        if (name === 'original-alter') return 'Dark (Obsidian)';
-        return name.charAt(0).toUpperCase() + name.slice(1);
+    const handleCardKeyDown = (e: React.KeyboardEvent, nextTheme: Theme) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handleSelect(nextTheme);
+        }
     };
+
+    const selectedInfo = getThemeInfo(selectedTheme) || THEME_REGISTRY[0];
 
     return (
         <IonModal
             isOpen={isOpen}
+            onDidDismiss={onDismiss}
             className="theme-selection-modal"
             backdropDismiss={false}
         >
@@ -54,22 +65,44 @@ const ThemeSelectionModal: React.FC<ThemeSelectionModalProps> = ({
                     </div>
 
                     <div className="theme-grid">
-                        {availableThemes.map((themeName) => (
-                            <div
-                                key={themeName}
-                                className={`theme-card ${selectedTheme === themeName ? 'selected' : ''}`}
-                                onClick={() => handleSelect(themeName)}
-                            >
-                                <div className={`theme-preview-box theme-preview-${themeName}`}>
-                                    <div className="preview-primary-circle primary"></div>
-                                    <div className="preview-secondary-bar secondary"></div>
-                                    <div className="preview-tertiary-bar tertiary"></div>
+                        {THEME_REGISTRY.map((themeInfo) => {
+                            const isSelected = selectedTheme === themeInfo.id;
+                            const label = t(themeInfo.nameKey);
+                            return (
+                                <div
+                                    key={themeInfo.id}
+                                    role="button"
+                                    tabIndex={0}
+                                    aria-pressed={isSelected}
+                                    aria-label={label}
+                                    className={`theme-card ${isSelected ? 'selected' : ''}`}
+                                    onClick={() => handleSelect(themeInfo.id)}
+                                    onKeyDown={(e) => handleCardKeyDown(e, themeInfo.id)}
+                                >
+                                    <div
+                                        className={`theme-preview-box theme-preview-${themeInfo.id}`}
+                                        style={{ background: themeInfo.swatches.bg }}
+                                    >
+                                        <span className="theme-preview-emoji" aria-hidden="true">
+                                            {themeInfo.emoji}
+                                        </span>
+                                        <div
+                                            className="preview-primary-circle primary"
+                                            style={{ background: themeInfo.swatches.primary }}
+                                        />
+                                        <div
+                                            className="preview-secondary-bar secondary"
+                                            style={{ background: themeInfo.swatches.secondary }}
+                                        />
+                                        <div
+                                            className="preview-tertiary-bar tertiary"
+                                            style={{ background: themeInfo.swatches.tertiary }}
+                                        />
+                                    </div>
+                                    <p className="theme-name">{label}</p>
                                 </div>
-                                <p className="theme-name">
-                                    {formatThemeLabel(themeName)}
-                                </p>
-                            </div>
-                        ))}
+                            );
+                        })}
                     </div>
 
                     <div className="theme-modal-footer">
@@ -78,7 +111,7 @@ const ThemeSelectionModal: React.FC<ThemeSelectionModalProps> = ({
                             className="select-button"
                             onClick={handleConfirm}
                         >
-                            {t('themeModal.continueWith', { theme: formatThemeLabel(selectedTheme) })}
+                            {t('themeModal.continueWith', { theme: t(selectedInfo.nameKey) })}
                             <IonIcon slot="end" icon={checkmarkCircle} />
                         </IonButton>
                     </div>

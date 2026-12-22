@@ -11,7 +11,7 @@ import {
   IonNote,
 } from "@ionic/react";
 import { useTranslation } from "react-i18next";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import {
   homeOutline,
   homeSharp,
@@ -46,8 +46,7 @@ import {
 } from "ionicons/icons";
 import { AppPage } from "../types/user";
 import { getUserData } from "../utils/userUtils";
-import AnimatedMascot from "./AnimatedMascot";
-import { useAvatar } from "../context/AvatarContext";
+import { useProfilePicture } from "../context/ProfilePictureContext";
 import { localDb, subscribeDbHydration } from "../services/localDb";
 import "./StudentSidebar.css";
 
@@ -163,8 +162,7 @@ const META_DIARIA = 100;
 
 const StudentSidebar: React.FC<StudentSidebarProps> = ({ onLogout }) => {
   const { t } = useTranslation();
-  const { getAvatarAssets } = useAvatar();
-  const avatarAssets = getAvatarAssets();
+  const { getProfilePicPath } = useProfilePicture();
   const location = useLocation();
 
   const [currentUser, setCurrentUser] = useState(() => getUserData());
@@ -212,22 +210,20 @@ const StudentSidebar: React.FC<StudentSidebarProps> = ({ onLogout }) => {
     <IonMenu contentId="main" id="student-menu">
       <IonContent>
         <div className="student-menu-header">
-          <div
-            className="sidebar-mascot-wrapper"
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              marginBottom: "5px",
-              marginLeft: "0",
-            }}
-          >
-            <AnimatedMascot
-              openSrc={avatarAssets.open}
-              closedSrc={avatarAssets.closed}
-              winkSrc={avatarAssets.wink}
-              className="sidebar-mascot-img"
-              style={{ width: "120px", height: "120px", objectFit: "contain" }}
-            />
+          <div className="sidebar-mascot-wrapper">
+            <IonMenuToggle autoHide={false}>
+              <Link
+                to="/profile"
+                className="sidebar-profile-avatar-link"
+                aria-label={t("sidebar.profile")}
+              >
+                <img
+                  src={getProfilePicPath()}
+                  alt={currentUser.name || t("sidebar.profile")}
+                  className="sidebar-mascot-img sidebar-profile-img"
+                />
+              </Link>
+            </IonMenuToggle>
           </div>
           <div className="student-info">
             <div className="student-details">

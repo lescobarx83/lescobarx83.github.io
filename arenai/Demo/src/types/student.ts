@@ -12,7 +12,9 @@ export interface StudentStats {
 }
 
 export interface TopicProgress {
+    id?: number;
     id_topic?: number;
+    aiSummary?: string;
     name: string; // e.g., "Algebra"
     name_en?: string;
     name_es?: string;

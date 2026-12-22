@@ -207,17 +207,18 @@
     font-size: 18px;
 }
 
-/* Dark Mode Adjustments */
-@media (prefers-color-scheme: dark) {
-    .sd-topic-card {
-        background: var(--ion-item-background, #1e1e1e);
-    }
+/* Class-based Dark Mode Adjustments */
+body.arenai-dark .sd-topic-card,
+body.theme-original-alter .sd-topic-card {
+    background: var(--ion-item-background, #1e1e1e);
+}
 
-    .sd-formula-box {
-        background: rgba(255, 255, 255, 0.05);
-    }
+body.arenai-dark .sd-formula-box,
+body.theme-original-alter .sd-formula-box {
+    background: rgba(255, 255, 255, 0.05);
+}
 
-    .sd-action-btn {
-        background: transparent;
-    }
+body.arenai-dark .sd-action-btn,
+body.theme-original-alter .sd-action-btn {
+    background: transparent;
 }

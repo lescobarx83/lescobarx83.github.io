@@ -1,3 +1,6 @@
+import { QuizQuestionBanks, QuizQuestionBanksEn, BattleQuestions, BattleQuestionsEn } from "../data/questions";
+import { localDb } from "./localDb";
+
 export interface AiChatRequestPayload {
   prompt: string;
   userData?: {
@@ -149,4 +152,242 @@ export function generateLocalAiResponse(payload: AiChatRequestPayload): string {
   }
 
   return `${animalEmoji} ¡Qué buena pregunta sobre **${subject}**, ${firstName}! Dividámoslo en 3 pasos:\n\n1. **Datos:** ¿Qué pistas da "${promptText}"?\n2. **Conexión:** ¿A qué tema (${payload.context?.currentTopics || subject}) se parece?\n3. **Tu hipótesis:** ¿Cuál sería tu primer paso?`;
+}
+
+export interface GenerateQuizRequest {
+  subject: string;
+  level?: string;
+  topics: Array<{ id?: number; name: string }>;
+  questionCount: number;
+  language?: string;
+  customPrompt?: string;
+}
+
+export interface GeneratedQuizQuestion {
+  id: string;
+  text: string;
+  topic: string;
+  topicId?: number;
+  points: number;
+  allowMultipleSelection: boolean;
+  hint: string;
+  answers: Array<{ id: string; text: string; isCorrect: boolean }>;
+}
+
+function mapSubjectBankKey(subj: string): keyof typeof QuizQuestionBanks {
+  const low = (subj || "").toLowerCase();
+  if (low.includes("sci")) return "Science";
+  if (low.includes("span")) return "Spanish";
+  if (low.includes("social")) return "SocialStudies";
+  return "Math";
+}
+
+export function generateLocalQuiz(params: GenerateQuizRequest): { questions: GeneratedQuizQuestion[] } {
+  const isEs = (params.language || "en").toLowerCase().startsWith("es");
+  const count = Math.max(1, Math.min(30, Number(params.questionCount) || 5));
+  const bankKey = mapSubjectBankKey(params.subject);
+  const subjDisplay = bankKey === "SocialStudies" ? "Social Studies" : bankKey;
+  const grade = params.level || "7";
+  const selectedTopics =
+    params.topics && params.topics.length > 0
+      ? params.topics
+      : [{ id: undefined, name: subjDisplay }];
+  const focusHint = (params.customPrompt || "").trim();
+
+  const pool: GeneratedQuizQuestion[] = [];
+  const seen = new Set<string>();
+  const pushUnique = (q: GeneratedQuizQuestion) => {
+    const sig = q.text.trim().toLowerCase();
+    if (seen.has(sig)) return;
+    seen.add(sig);
+    pool.push(q);
+  };
+
+  // 1. Existing SQLite quizzes for this subject
+  const db = localDb.getDb();
+  (db.quizzes || [])
+    .filter((qz) => qz.subject_name.toLowerCase() === subjDisplay.toLowerCase())
+    .forEach((qz, qzIdx) => {
+      (qz.questions || []).forEach((q, qi) => {
+        const text = isEs ? q.prompt_es : q.prompt_en;
+        const opts = isEs ? q.options_es : q.options_en;
+        if (!text || !Array.isArray(opts) || opts.length < 2) return;
+        const correctIdx = Number(q.correct_index) || 0;
+        const matchedTopic = selectedTopics[qi % selectedTopics.length];
+        pushUnique({
+          id: `sql-${qzIdx}-${qi}-${q.id_question}`,
+          text,
+          topic: matchedTopic?.name || qz.topic_name || subjDisplay,
+          topicId: matchedTopic?.id,
+          points: 10,
+          allowMultipleSelection: false,
+          hint: isEs ? q.socratic_hint_es : q.socratic_hint_en,
+          answers: opts.map((opt, oi) => ({
+            id: `sql-a-${qzIdx}-${qi}-${oi}`,
+            text: opt.replace(/^[A-F]\.\s*/, ""),
+            isCorrect: oi === correctIdx,
+          })),
+        });
+      });
+    });
+
+  // 2. Curated question banks from questions.ts
+  const bank = isEs ? QuizQuestionBanks[bankKey] : QuizQuestionBanksEn[bankKey];
+  (bank || []).forEach((item, idx) => {
+    const matchedTopic = selectedTopics[idx % selectedTopics.length];
+    const cleanText = item.question.replace(/\{name\},?\s*/g, "");
+    pushUnique({
+      id: `bank-${idx}-${item.id}`,
+      text: cleanText,
+      topic: matchedTopic?.name || subjDisplay,
+      topicId: matchedTopic?.id,
+      points: 10,
+      allowMultipleSelection: false,
+      hint:
+        item.hint ||
+        (isEs
+          ? `Repasa los fundamentos de ${matchedTopic?.name || subjDisplay} antes de responder.`
+          : `Review the core rules of ${matchedTopic?.name || subjDisplay} before selecting.`),
+      answers: item.options.map((opt, oi) => ({
+        id: `bank-a-${idx}-${oi}`,
+        text: opt.replace(/^[A-F]\.\s*/, ""),
+        isCorrect: oi === item.correctAnswer,
+      })),
+    });
+  });
+
+  if (bankKey === "SocialStudies") {
+    const bq = isEs ? BattleQuestions : BattleQuestionsEn;
+    bq.forEach((item, idx) => {
+      const matchedTopic = selectedTopics[idx % selectedTopics.length];
+      pushUnique({
+        id: `battle-${idx}-${item.id}`,
+        text: item.question,
+        topic: matchedTopic?.name || subjDisplay,
+        topicId: matchedTopic?.id,
+        points: 10,
+        allowMultipleSelection: false,
+        hint: isEs
+          ? "Conecta el evento histórico con su impacto institucional en Costa Rica."
+          : "Connect the historical milestone with its institutional impact in Costa Rica.",
+        answers: item.options.map((opt, oi) => ({
+          id: `battle-a-${idx}-${oi}`,
+          text: opt.replace(/^[A-F]\.\s*/, ""),
+          isCorrect: oi === item.correctAnswer,
+        })),
+      });
+    });
+  }
+
+  // 3. Synthesize curriculum-grounded items from db.topics + db.topicResources + customPrompt
+  let synthIdx = 0;
+  while (pool.length < count && synthIdx < 60) {
+    const topicObj = selectedTopics[synthIdx % selectedTopics.length];
+    const tName = topicObj.name || subjDisplay;
+    const matchedDbTopic = (db.topics || []).find(
+      (tp) =>
+        (topicObj.id && Number(tp.id_topic) === Number(topicObj.id)) ||
+        tp.name_en.toLowerCase() === tName.toLowerCase() ||
+        tp.name_es.toLowerCase() === tName.toLowerCase()
+    );
+    const res = matchedDbTopic
+      ? (db.topicResources || []).find((r) => Number(r.id_topic) === Number(matchedDbTopic.id_topic))
+      : undefined;
+    const variant = synthIdx % 4;
+    const focusClause = focusHint ? (isEs ? ` (${focusHint})` : ` (${focusHint})`) : "";
+
+    let text = "";
+    let answers: Array<{ id: string; text: string; isCorrect: boolean }> = [];
+    let hint = "";
+
+    if (variant === 0 && res) {
+      text = isEs
+        ? `[${grade}.°] Según el enfoque de "${res.title_es}" en ${tName}, ¿cuál estrategia describe mejor el dominio del concepto${focusClause}?`
+        : `[Grade ${grade}] Based on "${res.title_en}" for ${tName}, which strategy best demonstrates mastery${focusClause}?`;
+      answers = isEs
+        ? [
+            { id: `s-${synthIdx}-0`, text: "Conectar el principio central con ejemplos verificables y pasos ordenados", isCorrect: true },
+            { id: `s-${synthIdx}-1`, text: "Memorizar una única fórmula sin comprobar condiciones", isCorrect: false },
+            { id: `s-${synthIdx}-2`, text: "Ignorar las relaciones con temas previos de la unidad", isCorrect: false },
+            { id: `s-${synthIdx}-3`, text: "Responder al azar sin analizar los datos dados", isCorrect: false },
+          ]
+        : [
+            { id: `s-${synthIdx}-0`, text: "Link the core principle to verifiable examples and ordered steps", isCorrect: true },
+            { id: `s-${synthIdx}-1`, text: "Memorize one isolated rule without checking constraints", isCorrect: false },
+            { id: `s-${synthIdx}-2`, text: "Ignore prerequisite connections within the unit", isCorrect: false },
+            { id: `s-${synthIdx}-3`, text: "Guess without examining the provided data", isCorrect: false },
+          ];
+      hint = isEs ? res.summary_es : res.summary_en;
+    } else if (variant === 1) {
+      const a = 3 + (synthIdx % 5);
+      const b = 4 + synthIdx;
+      const expected = a * b;
+      text = isEs
+        ? `[${grade}.° · ${tName}] En un ejercicio de verificación rápida${focusClause}, si ${a} grupos tienen ${b} elementos cada uno, ¿cuál es el total?`
+        : `[Grade ${grade} · ${tName}] In a quick verification check${focusClause}, if ${a} equal groups each contain ${b} units, what is the total?`;
+      answers = [
+        { id: `s-${synthIdx}-0`, text: String(expected), isCorrect: true },
+        { id: `s-${synthIdx}-1`, text: String(expected + a), isCorrect: false },
+        { id: `s-${synthIdx}-2`, text: String(expected - b), isCorrect: false },
+        { id: `s-${synthIdx}-3`, text: String(a + b), isCorrect: false },
+      ];
+      hint = isEs
+        ? `Multiplica el número de grupos (${a}) por los elementos en cada grupo (${b}).`
+        : `Multiply the number of groups (${a}) by units per group (${b}).`;
+    } else if (variant === 2) {
+      text = isEs
+        ? `[${grade}.° · ${tName}] ¿Cuál es el primer paso recomendado al resolver un problema nuevo de ${tName}${focusClause}?`
+        : `[Grade ${grade} · ${tName}] What is the recommended first step when tackling a new ${tName} problem${focusClause}?`;
+      answers = isEs
+        ? [
+            { id: `s-${synthIdx}-0`, text: "Identificar los datos conocidos, la incógnita y la regla aplicable", isCorrect: true },
+            { id: `s-${synthIdx}-1`, text: "Saltar directamente a la conclusión final", isCorrect: false },
+            { id: `s-${synthIdx}-2`, text: "Omitir la comprobación de unidades o contexto", isCorrect: false },
+            { id: `s-${synthIdx}-3`, text: "Descartar los prerrequisitos de la lección anterior", isCorrect: false },
+          ]
+        : [
+            { id: `s-${synthIdx}-0`, text: "Identify given data, target unknown, and applicable rule", isCorrect: true },
+            { id: `s-${synthIdx}-1`, text: "Jump straight to the final numeric choice", isCorrect: false },
+            { id: `s-${synthIdx}-2`, text: "Skip checking units or contextual constraints", isCorrect: false },
+            { id: `s-${synthIdx}-3`, text: "Discard prerequisites from earlier units", isCorrect: false },
+          ];
+      hint = isEs
+        ? `En el método socrático, primero se delimitan los datos y luego se plantea una hipótesis.`
+        : `In the Socratic method, list what is given before proposing a solution hypothesis.`;
+    } else {
+      text = isEs
+        ? `[${grade}.° · ${tName}] Al revisar un error común en ${tName}${focusClause}, ¿qué acción fortalece mejor el aprendizaje?`
+        : `[Grade ${grade} · ${tName}] When reviewing a common mistake in ${tName}${focusClause}, which action builds mastery best?`;
+      answers = isEs
+        ? [
+            { id: `s-${synthIdx}-0`, text: "Explicar por qué falló el paso y reintentar con un caso similar", isCorrect: true },
+            { id: `s-${synthIdx}-1`, text: "Ocultar la retroalimentación y avanzar sin corregir", isCorrect: false },
+            { id: `s-${synthIdx}-2`, text: "Copiar la respuesta sin justificar el proceso", isCorrect: false },
+            { id: `s-${synthIdx}-3`, text: "Evitar practicar el tema nuevamente", isCorrect: false },
+          ]
+        : [
+            { id: `s-${synthIdx}-0`, text: "Explain why the step failed and retry on a similar case", isCorrect: true },
+            { id: `s-${synthIdx}-1`, text: "Hide feedback and advance without correction", isCorrect: false },
+            { id: `s-${synthIdx}-2`, text: "Copy the answer key without justifying reasoning", isCorrect: false },
+            { id: `s-${synthIdx}-3`, text: "Avoid revisiting the topic altogether", isCorrect: false },
+          ];
+      hint = isEs
+        ? "Analizar la causa del error consolida la comprensión conceptual."
+        : "Diagnosing why an error occurred strengthens long-term conceptual transfer.";
+    }
+
+    pushUnique({
+      id: `synth-${synthIdx}-${Date.now()}`,
+      text,
+      topic: tName,
+      topicId: matchedDbTopic?.id_topic || topicObj.id,
+      points: 10,
+      allowMultipleSelection: false,
+      hint,
+      answers,
+    });
+    synthIdx += 1;
+  }
+
+  return { questions: pool.slice(0, count) };
 }

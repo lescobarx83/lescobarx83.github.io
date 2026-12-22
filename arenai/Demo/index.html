@@ -174,11 +174,16 @@
         <select id="demo-palette-select" aria-label="Color palette">
           <option value="original">Original</option>
           <option value="original-alter">Dark (Obsidian)</option>
-          <option value="navy">Navy</option>
-          <option value="sage">Sage</option>
-          <option value="burgundy">Burgundy</option>
-          <option value="bamboo">Bamboo</option>
-          <option value="earth">Earth</option>
+          <option value="navy">Navy Scholar</option>
+          <option value="sage">Sage Wisdom</option>
+          <option value="burgundy">Burgundy Library</option>
+          <option value="bamboo">Bamboo Garden</option>
+          <option value="earth">Warm Earth</option>
+          <option value="ocean">Deep Ocean</option>
+          <option value="sunset">Golden Sunset</option>
+          <option value="lavender">Lavender Mist</option>
+          <option value="forest">Deep Forest</option>
+          <option value="arctic">Arctic Crystal</option>
         </select>
         <a href="../../index.html" id="arenai-back-link" style="display:none;">Audit</a>
         <a href="../../../index.html" id="arenai-home-link" style="display:none;">Portfolio</a>
@@ -241,13 +246,15 @@
         safeSet('i18nextLng', activeLang);
         document.documentElement.setAttribute('lang', activeLang);
 
-        var savedDark = safeGet('arenai-dark-mode');
+        var VALID_PALETTES = ['original','original-alter','navy','sage','burgundy','bamboo','earth','ocean','sunset','lavender','forest','arctic'];
         var pTheme = safeGet('portfolio_theme');
+        var savedDark = safeGet('arenai-dark-mode');
         var curPalette = safeGet('arenai-theme');
-        var activeTheme = (savedDark === 'dark' || savedDark === 'light')
-          ? savedDark
-          : ((pTheme === 'dark' || pTheme === 'light')
-              ? pTheme
+        if (VALID_PALETTES.indexOf(curPalette) === -1) curPalette = null;
+        var activeTheme = (pTheme === 'dark' || pTheme === 'light')
+          ? pTheme
+          : ((savedDark === 'dark' || savedDark === 'light')
+              ? savedDark
               : (curPalette === 'original-alter'
                   ? 'dark'
                   : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')));
@@ -255,21 +262,40 @@
         if (!curPalette) {
           curPalette = activeTheme === 'dark' ? 'original-alter' : 'original';
           safeSet('arenai-theme', curPalette);
+        } else if (curPalette === 'original' && activeTheme === 'dark') {
+          curPalette = 'original-alter';
+          safeSet('arenai-theme', curPalette);
+        } else if (curPalette === 'original-alter' && activeTheme === 'light') {
+          curPalette = 'original';
+          safeSet('arenai-theme', curPalette);
         }
         document.documentElement.classList.toggle('ion-palette-dark', activeTheme === 'dark');
         document.documentElement.setAttribute('data-bar-theme', activeTheme);
         document.documentElement.style.colorScheme = activeTheme;
+        document.body.classList.toggle('arenai-dark', activeTheme === 'dark');
+        if (curPalette !== 'original') document.body.classList.add('theme-' + curPalette);
 
-        // Background hydration from shared Git SQLite seed if < 15 users or missing extended 17-table collections
+        // Background hydration from shared Git SQLite seed if < 15 users or missing extended 17-table collections/columns
         (function hydrateFromSqliteIfNeeded() {
           try {
             var cur = JSON.parse(safeGet(DB_NS) || '{}');
+            var hasExtendedSessions =
+              Array.isArray(cur.classSessions) &&
+              cur.classSessions.length > 0 &&
+              cur.classSessions[0].id_professor !== undefined &&
+              cur.classSessions[0].id_topic !== undefined;
+            var hasExtendedScores =
+              Array.isArray(cur.topicScores) &&
+              cur.topicScores.length > 0 &&
+              cur.topicScores[0].last_updated !== undefined;
             if (
               Array.isArray(cur.users) && cur.users.length >= 15 &&
               Array.isArray(cur.topics) && cur.topics.length >= 10 &&
               Array.isArray(cur.topicResources) && cur.topicResources.length >= 10 &&
               Array.isArray(cur.quizzes) && cur.quizzes.length >= 4 &&
-              Array.isArray(cur.battleHistory)
+              Array.isArray(cur.battleHistory) &&
+              hasExtendedSessions &&
+              hasExtendedScores
             ) {
               return;
             }
@@ -294,7 +320,7 @@
                   return o;
                 });
               };
-              var allTopicScores = execObjs('SELECT id_user, id_topic, topic_name, subject_name, score FROM student_topic_score ORDER BY id_user, id_topic');
+              var allTopicScores = execObjs('SELECT id_user, id_topic, topic_name, subject_name, score, last_updated FROM student_topic_score ORDER BY id_user, id_topic');
               var studentProgressMap = {};
               allTopicScores.forEach(function (r) {
                 var k = String(r.id_user);
@@ -365,7 +391,7 @@
                 studentProfilesMap: studentProfilesMap,
                 professorProfilesMap: professorProfilesMap,
                 assignments: execObjs('SELECT id_assignment, title_en, title_es, id_section, id_topic, due_date, completion_rate, avg_score FROM assignment ORDER BY id_assignment'),
-                classSessions: execObjs('SELECT id_class, title_en, title_es, id_section, id_classroom, id_subject, schedule_slot, modality, attendance_pct FROM class_session ORDER BY id_class'),
+                classSessions: execObjs('SELECT id_class, title_en, title_es, id_section, id_classroom, id_professor, id_subject, id_topic, schedule_slot, modality, attendance_pct FROM class_session ORDER BY id_class'),
                 topics: execObjs('SELECT t.id_topic, t.id_subject, s.name_en AS subject_name, t.name_en, t.name_es, t.grade_level, t.difficulty FROM topic t JOIN subject s ON s.id_subject = t.id_subject ORDER BY t.id_topic'),
                 topicRelations: execObjs('SELECT id_father_topic, id_son_topic, correlation_coefficient FROM topic_father_son_relation ORDER BY id_father_topic, id_son_topic'),
                 topicResources: execObjs('SELECT id_resource, id_topic, title_en, title_es, resource_type, summary_en, summary_es, duration_min FROM topic_resource ORDER BY id_resource'),
@@ -381,8 +407,11 @@
               try { existing = JSON.parse(safeGet(DB_NS) || '{}'); } catch (e) {}
               if (Array.isArray(existing.users)) {
                 existing.users.forEach(function (eu) {
-                  if (!payload.users.some(function (pu) { return String(pu.username).toLowerCase() === String(eu.username).toLowerCase(); })) {
+                  var match = payload.users.find(function (pu) { return String(pu.username).toLowerCase() === String(eu.username).toLowerCase(); });
+                  if (!match) {
                     payload.users.push(eu);
+                  } else if (eu.first_login === false) {
+                    match.first_login = false;
                   }
                 });
               }
@@ -393,10 +422,31 @@
                   }
                 });
               }
+              if (Array.isArray(existing.userSections)) {
+                existing.userSections.forEach(function (eus) {
+                  if (!payload.userSections.some(function (pus) { return Number(pus.id_user) === Number(eus.id_user) && Number(pus.id_section) === Number(eus.id_section); })) {
+                    payload.userSections.push(eus);
+                  }
+                });
+              }
               if (Array.isArray(existing.assignments)) {
                 existing.assignments.forEach(function (ea) {
                   if (!payload.assignments.some(function (pa) { return String(pa.title_en) === String(ea.title_en); })) {
                     payload.assignments.unshift(ea);
+                  }
+                });
+              }
+              if (Array.isArray(existing.quizzes)) {
+                existing.quizzes.forEach(function (eq) {
+                  if (!payload.quizzes.some(function (pq) { return Number(pq.id_quiz) === Number(eq.id_quiz); })) {
+                    payload.quizzes.unshift(eq);
+                  }
+                });
+              }
+              if (Array.isArray(existing.classSessions)) {
+                existing.classSessions.forEach(function (ecs) {
+                  if (!payload.classSessions.some(function (pcs) { return Number(pcs.id_class) === Number(ecs.id_class); })) {
+                    payload.classSessions.push(ecs);
                   }
                 });
               }
@@ -407,7 +457,92 @@
                   }
                 });
               }
-              ['attendanceMap', 'shopState', 'clanState', 'chatHistory', 'supportTickets'].forEach(function (ck) {
+              if (existing.studentProgressMap && typeof existing.studentProgressMap === 'object') {
+                Object.keys(existing.studentProgressMap).forEach(function (uidKey) {
+                  var exList = existing.studentProgressMap[uidKey];
+                  if (!Array.isArray(exList)) return;
+                  var seedList = payload.studentProgressMap[uidKey] || [];
+                  var merged = seedList.slice();
+                  exList.forEach(function (er) {
+                    var idx = merged.findIndex(function (sr) { return Number(sr.id_topic) === Number(er.id_topic); });
+                    if (idx >= 0) {
+                      merged[idx] = Object.assign({}, merged[idx], er, {
+                        last_updated: er.last_updated || merged[idx].last_updated
+                      });
+                    } else {
+                      merged.push(er);
+                    }
+                  });
+                  payload.studentProgressMap[uidKey] = merged;
+                });
+                if (Array.isArray(payload.studentProgressMap['999'])) {
+                  payload.topicScores = payload.studentProgressMap['999'];
+                }
+              }
+              if (existing.studentProfilesMap && typeof existing.studentProfilesMap === 'object') {
+                Object.keys(existing.studentProfilesMap).forEach(function (uidKey) {
+                  var exP = existing.studentProfilesMap[uidKey];
+                  if (!exP || typeof exP !== 'object') return;
+                  var sP = payload.studentProfilesMap[uidKey] || {
+                    learningStyle: 'Visual',
+                    mascotType: 'capybara',
+                    winStreak: 0,
+                    utilizationIndex: 50,
+                    battlesPlayed: 0,
+                    battlesWon: 0
+                  };
+                  var mergedP = Object.assign({}, sP, {
+                    learningStyle: exP.learningStyle || sP.learningStyle,
+                    mascotType: exP.mascotType || sP.mascotType,
+                    mascotName: exP.mascotName || sP.mascotName,
+                    profilePicture: exP.profilePicture || sP.profilePicture,
+                    xp: (typeof exP.xp === 'number' && Number.isFinite(exP.xp)) ? exP.xp : sP.xp,
+                    quizzesCompleted: (typeof exP.quizzesCompleted === 'number') ? exP.quizzesCompleted : sP.quizzesCompleted,
+                    quizHistory: Array.isArray(exP.quizHistory) ? exP.quizHistory : sP.quizHistory,
+                    battlesPlayed: Math.max(Number(sP.battlesPlayed || 0), Number(exP.battlesPlayed || 0)),
+                    battlesWon: Math.max(Number(sP.battlesWon || 0), Number(exP.battlesWon || 0)),
+                    winStreak: (typeof exP.winStreak === 'number') ? exP.winStreak : sP.winStreak,
+                    utilizationIndex: Math.max(Number(sP.utilizationIndex || 0), Number(exP.utilizationIndex || 0))
+                  });
+                  payload.studentProfilesMap[uidKey] = mergedP;
+                });
+              }
+              try {
+                var pfpBackupRaw = safeGet('arenai_profile_pictures_v1');
+                if (pfpBackupRaw) {
+                  var pfpBackup = JSON.parse(pfpBackupRaw);
+                  if (pfpBackup && typeof pfpBackup === 'object') {
+                    Object.keys(pfpBackup).forEach(function (bk) {
+                      var bPic = pfpBackup[bk];
+                      if (bPic === 'axolotl' || bPic === 'fox' || bPic === 'owl') {
+                        if (!payload.studentProfilesMap[bk]) {
+                          payload.studentProfilesMap[bk] = {
+                            learningStyle: 'Visual',
+                            mascotType: 'capybara',
+                            winStreak: 0,
+                            utilizationIndex: 50,
+                            battlesPlayed: 0,
+                            battlesWon: 0
+                          };
+                        }
+                        if (!payload.studentProfilesMap[bk].profilePicture) {
+                          payload.studentProfilesMap[bk].profilePicture = bPic;
+                        }
+                      }
+                    });
+                  }
+                }
+              } catch (e) {}
+              if (payload.studentProfilesMap['999']) {
+                var sp999 = payload.studentProfilesMap['999'];
+                payload.battleStats = {
+                  winStreak: sp999.winStreak,
+                  utilizationIndex: sp999.utilizationIndex,
+                  battlesPlayed: sp999.battlesPlayed,
+                  battlesWon: sp999.battlesWon
+                };
+              }
+              ['attendanceMap', 'shopState', 'clanState', 'chatHistory', 'supportTickets', 'quizHistory', 'topicHistory', 'classTemplates', 'activeClassSession'].forEach(function (ck) {
                 if (existing && existing[ck] !== undefined) {
                   payload[ck] = existing[ck];
                 }
@@ -434,7 +569,21 @@
             home: 'Portfolio',
             langBtn: 'ES',
             themeDark: 'Dark',
-            themeLight: 'Light'
+            themeLight: 'Light',
+            palettes: {
+              original: 'Original',
+              'original-alter': 'Dark (Obsidian)',
+              navy: 'Navy Scholar',
+              sage: 'Sage Wisdom',
+              burgundy: 'Burgundy Library',
+              bamboo: 'Bamboo Garden',
+              earth: 'Warm Earth',
+              ocean: 'Deep Ocean',
+              sunset: 'Golden Sunset',
+              lavender: 'Lavender Mist',
+              forest: 'Deep Forest',
+              arctic: 'Arctic Crystal'
+            }
           },
           es: {
             toggle: 'Controles Demo',
@@ -446,7 +595,21 @@
             home: 'Portafolio',
             langBtn: 'EN',
             themeDark: 'Oscuro',
-            themeLight: 'Claro'
+            themeLight: 'Claro',
+            palettes: {
+              original: 'Original',
+              'original-alter': 'Oscuro (Obsidiana)',
+              navy: 'Azul Marino',
+              sage: 'Salvia',
+              burgundy: 'Borgoña',
+              bamboo: 'Bambú',
+              earth: 'Tierra Cálida',
+              ocean: 'Océano Profundo',
+              sunset: 'Atardecer Dorado',
+              lavender: 'Lavanda Suave',
+              forest: 'Bosque Profundo',
+              arctic: 'Cristal Ártico'
+            }
           }
         };
 
@@ -470,8 +633,21 @@
           if (homeLink) homeLink.textContent = t.home;
           if (barLangBtn) barLangBtn.textContent = t.langBtn;
           if (barThemeBtn) barThemeBtn.textContent = activeTheme === 'dark' ? t.themeLight : t.themeDark;
+          if (paletteSelect && t.palettes) {
+            Array.prototype.forEach.call(paletteSelect.options, function (opt) {
+              if (t.palettes[opt.value]) opt.textContent = t.palettes[opt.value];
+            });
+          }
         }
         renderBarCopy();
+
+        window.addEventListener('arenai-theme-change', function (ev) {
+          var detail = ev && ev.detail ? ev.detail : null;
+          if (!detail) return;
+          activeTheme = detail.isDark ? 'dark' : 'light';
+          if (detail.theme && paletteSelect) paletteSelect.value = detail.theme;
+          renderBarCopy();
+        });
 
         if (window.innerWidth < 640 && bar) {
           bar.classList.add('is-collapsed');
@@ -535,13 +711,32 @@
               activeTheme = activeTheme === 'dark' ? 'light' : 'dark';
               safeSet('portfolio_theme', activeTheme);
               safeSet('arenai-dark-mode', activeTheme);
-              safeSet('arenai-theme', activeTheme === 'dark' ? 'original-alter' : 'original');
+              var pCur = safeGet('arenai-theme');
+              if (!pCur || pCur === 'original' || pCur === 'original-alter') {
+                safeSet('arenai-theme', activeTheme === 'dark' ? 'original-alter' : 'original');
+              }
               document.documentElement.classList.toggle('ion-palette-dark', activeTheme === 'dark');
               document.documentElement.setAttribute('data-bar-theme', activeTheme);
               renderBarCopy();
               window.location.reload();
             }
           });
+        }
+
+        function resolveStoredProfilePic(dbObj, userId) {
+          var pics = ['axolotl', 'fox', 'owl'];
+          var uidKey = String(userId);
+          var sp = dbObj && dbObj.studentProfilesMap && dbObj.studentProfilesMap[uidKey];
+          if (sp && pics.indexOf(sp.profilePicture) !== -1) return sp.profilePicture;
+          try {
+            var bRaw = safeGet('arenai_profile_pictures_v1');
+            if (bRaw) {
+              var bMap = JSON.parse(bRaw);
+              if (bMap && pics.indexOf(bMap[uidKey]) !== -1) return bMap[uidKey];
+            }
+          } catch (e) {}
+          var n = Number(userId);
+          return isFinite(n) ? pics[Math.abs(Math.trunc(n)) % pics.length] : pics[0];
         }
 
         // 1-Click Quick Session Switcher
@@ -576,9 +771,16 @@
             }
             var preset = QUICK_SESSIONS[key];
             if (!preset) return;
-            safeSet('userRole', preset.user.role);
-            safeSet('userData', JSON.stringify(preset.user));
-            safeSet('authToken', 'standalone-jwt-token-' + preset.user.username);
+            var d = {};
+            try { d = JSON.parse(safeGet(DB_NS) || '{}'); } catch (e) {}
+            var picId = resolveStoredProfilePic(d, preset.user.id_user);
+            var userPayload = Object.assign({}, preset.user, {
+              profilePicture: picId,
+              profile_picture_name: picId
+            });
+            safeSet('userRole', userPayload.role);
+            safeSet('userData', JSON.stringify(userPayload));
+            safeSet('authToken', 'standalone-jwt-token-' + userPayload.username);
             window.dispatchEvent(new CustomEvent('arenai-auth-change'));
             window.location.hash = preset.route;
             window.location.reload();
@@ -614,6 +816,7 @@
               var d = JSON.parse(safeGet(DB_NS) || '{}');
               var u = (d.users || []).find(function (x) { return x.username === uname; });
               if (!u) return;
+              var picId = resolveStoredProfilePic(d, u.id_user);
               safeSet('userRole', u.role);
               safeSet('userData', JSON.stringify({
                 id: u.id_user,
@@ -623,6 +826,8 @@
                 role: u.role,
                 name: u.name,
                 lastName: u.last_name || null,
+                profilePicture: picId,
+                profile_picture_name: picId,
                 first_login: Boolean(u.first_login),
                 institution: { id: u.id_institution || 1, name: u.institution_name || 'Liceo de Costa Rica' }
               }));

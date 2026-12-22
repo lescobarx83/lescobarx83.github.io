@@ -8,15 +8,17 @@ import {
   IonGrid,
   IonRow,
   IonCol,
-  IonModal,
   useIonViewWillLeave,
   useIonViewWillEnter,
 } from "@ionic/react";
-import { arrowForward, close } from "ionicons/icons";
+import { close } from "ionicons/icons";
 import { useTranslation } from "react-i18next";
 import { useLocation, useHistory } from "react-router-dom";
 import { socketService } from "../services/socket";
 import StudentHeader from "../components/StudentHeader";
+import BattleResultModal from "../components/BattleResultModal";
+import { useProfilePicture } from "../context/ProfilePictureContext";
+import { getFrontSprite, getBackSprite } from "../utils/avatarUtils";
 import "./BattleMinigame.css";
 import { getBattleQuestions, Question } from "../data/questions";
 import { getUserData } from "../utils/userUtils";
@@ -25,19 +27,14 @@ interface BattlePlayer {
   id: string;
   name: string;
   avatarName: string;
+  profilePicture?: string;
   health: number;
   maxHealth: number;
   score: number;
 }
 
 function resolveBattleSprite(avatarName: string, side: "front" | "back"): string {
-  const low = String(avatarName || "").toLowerCase();
-  if (low.includes("sloth")) {
-    return "assets/profile_picture_sloth_eyes_open.png";
-  }
-  return side === "front"
-    ? "assets/battle_sprite_front_capybara.png"
-    : "assets/battle_sprite_back_capybara.png";
+  return side === "front" ? getFrontSprite(avatarName) : getBackSprite(avatarName);
 }
 
 const BattleMinigame: React.FC = () => {
@@ -54,11 +51,13 @@ const BattleMinigame: React.FC = () => {
 
   const questions: Question[] = getBattleQuestions(i18n.language || "en", battleSubject);
   const currentUser = getUserData();
+  const { currentProfilePic } = useProfilePicture();
 
   const [player, setPlayer] = useState<BattlePlayer>({
     id: "me",
     name: (currentUser.name || "Student").split(" ")[0],
     avatarName: location.state?.myAvatar || localStorage.getItem("user_avatar") || "capybara",
+    profilePicture: currentProfilePic,
     health: 100,
     maxHealth: 100,
     score: 0,
@@ -68,6 +67,7 @@ const BattleMinigame: React.FC = () => {
     id: "op",
     name: location.state?.opponent?.name || "Bot",
     avatarName: location.state?.opponent?.avatar || "capybara",
+    profilePicture: location.state?.opponent?.profilePicture || "axolotl",
     health: 100,
     maxHealth: 100,
     score: 0,
@@ -91,6 +91,8 @@ const BattleMinigame: React.FC = () => {
   const [isTimerActive, setIsTimerActive] = useState(false);
   const [showCritical, setShowCritical] = useState(false);
   const [winStreak, setWinStreak] = useState(0);
+  const [winRate, setWinRate] = useState(0);
+  const [xpGained, setXpGained] = useState(0);
   const [utilizationIndex, setUtilizationIndex] = useState(0);
   const [disconnectMessage, setDisconnectMessage] = useState("");
 
@@ -203,15 +205,22 @@ const BattleMinigame: React.FC = () => {
         (data: {
           winnerId: string;
           reason?: string;
-          stats?: { winStreak: number; utilizationIndex: number };
+          xpGained?: number;
+          stats?: { winStreak: number; utilizationIndex: number; winRate?: number };
         }) => {
           setIsTimerActive(false);
           if (data.reason === "disconnect") {
             setDisconnectMessage(t("battle.opponentDisconnected"));
           }
+          if (typeof data.xpGained === "number") {
+            setXpGained(data.xpGained);
+          }
           if (data.stats) {
             setWinStreak(data.stats.winStreak);
             setUtilizationIndex(data.stats.utilizationIndex);
+            if (typeof data.stats.winRate === "number") {
+              setWinRate(data.stats.winRate);
+            }
           }
           setTimeout(() => {
             setWinner(
@@ -536,46 +545,20 @@ const BattleMinigame: React.FC = () => {
           )}
         </div>
 
-        <IonModal isOpen={showResults} className="results-modal" backdropDismiss={false}>
-          <div className="premium-results-container">
-            <div className={`result-header ${winner}`}>
-              {disconnectMessage && <div className="disconnect-badge">{disconnectMessage}</div>}
-              <div className="result-title">
-                {winner === "player"
-                  ? t("battle.victory")
-                  : winner === "opponent"
-                    ? t("battle.defeat")
-                    : t("battle.draw")}
-              </div>
-            </div>
-
-            <div className="result-stats-grid">
-              <div className="stat-box">
-                <span className="stat-label">{t("battle.score")}</span>
-                <span className="stat-value">{player.score}</span>
-              </div>
-              {winner === "player" && (
-                <>
-                  <div className="stat-box highlight">
-                    <span className="stat-label">{t("battle.winStreak")}</span>
-                    <span className="stat-value">🔥 {winStreak}</span>
-                  </div>
-                  <div className="stat-box highlight">
-                    <span className="stat-label">{t("battle.utilizationIndex")}</span>
-                    <span className="stat-value">⚡ {utilizationIndex}</span>
-                  </div>
-                </>
-              )}
-            </div>
-
-            <div className="result-actions">
-              <IonButton expand="block" className="premium-lobby-btn" onClick={handleBackToMenu}>
-                {t("battle.backToLobby")}
-                <IonIcon icon={arrowForward} slot="end" />
-              </IonButton>
-            </div>
-          </div>
-        </IonModal>
+        <BattleResultModal
+          isOpen={showResults}
+          winnerId={winner === "player" ? "me" : winner === "opponent" ? "opponent" : "draw"}
+          myId="me"
+          players={{
+            me: { name: player.name, profilePicture: currentProfilePic },
+            opponent: { name: opponent.name, profilePicture: opponent.profilePicture },
+          }}
+          battleStats={{ winRate, streak: winStreak }}
+          xpGained={xpGained || (winner === "player" ? 100 : winner === "draw" ? 50 : 25)}
+          disconnectMessage={disconnectMessage || undefined}
+          onDismiss={() => setShowResults(false)}
+        />
+        <span style={{ display: "none" }}>{utilizationIndex}</span>
       </IonContent>
     </IonPage>
   );

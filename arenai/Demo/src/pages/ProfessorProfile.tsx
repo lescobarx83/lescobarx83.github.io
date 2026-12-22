@@ -30,14 +30,14 @@ import {
   colorPaletteOutline,
   checkmarkCircle,
 } from 'ionicons/icons';
-import { useTheme } from '../context/ThemeContext';
+import { useTheme, THEME_REGISTRY } from '../context/ThemeContext';
 import { useTranslation } from 'react-i18next';
 import { getUserData, saveUserData } from '../utils/userUtils';
 import { localDb, subscribeDbHydration } from '../services/localDb';
 import './ProfessorProfile.css';
 
 const ProfessorProfile: React.FC = () => {
-  const { theme, setTheme, availableThemes } = useTheme();
+  const { theme, isDark, setTheme, setDarkMode } = useTheme();
   const { t } = useTranslation();
   const router = useIonRouter();
 
@@ -142,6 +142,16 @@ const ProfessorProfile: React.FC = () => {
             <h3 className="settings-section-title">{t('professor.profile.appearance')}</h3>
             <IonList className="settings-list">
               <IonItem className="settings-item" lines="full">
+                <IonIcon icon={moonOutline} slot="start" />
+                <IonLabel>{t('settings.darkMode')}</IonLabel>
+                <IonToggle
+                  slot="end"
+                  checked={isDark}
+                  color="primary"
+                  onIonChange={(e) => setDarkMode(!!e.detail.checked)}
+                />
+              </IonItem>
+              <IonItem className="settings-item" lines="none">
                 <IonIcon icon={colorPaletteOutline} slot="start" />
                 <IonLabel>{t('professor.profile.theme')}</IonLabel>
                 <IonSelect
@@ -150,11 +160,9 @@ const ProfessorProfile: React.FC = () => {
                   onIonChange={(e) => setTheme(e.detail.value)}
                   className="theme-select"
                 >
-                  {availableThemes.map((th) => (
-                    <IonSelectOption key={th} value={th}>
-                      {th === 'original-alter'
-                        ? 'Original (ALTER)'
-                        : th.charAt(0).toUpperCase() + th.slice(1)}
+                  {THEME_REGISTRY.map((info) => (
+                    <IonSelectOption key={info.id} value={info.id}>
+                      {info.emoji} {t(info.nameKey)}
                     </IonSelectOption>
                   ))}
                 </IonSelect>

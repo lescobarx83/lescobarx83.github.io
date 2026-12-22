@@ -1,0 +1,123 @@
+.tc-graph-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.tc-svg-canvas {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  overflow: visible;
+  display: block;
+}
+
+.tc-node-clickable {
+  cursor: pointer;
+}
+
+.tc-node-clickable:focus-visible {
+  outline: none;
+}
+
+.tc-node-clickable:focus-visible circle {
+  stroke: var(--ion-color-primary, #1e6495);
+  stroke-width: 5;
+}
+
+.tc-score-text {
+  fill: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  pointer-events: none;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.tc-hero-score {
+  fill: #ffffff;
+  font-size: 22px;
+  font-weight: 900;
+  pointer-events: none;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+}
+
+.tc-label-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2px 6px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #1e293b;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+body.arenai-dark .tc-label-content,
+body.theme-original-alter .tc-label-content,
+html.ion-palette-dark .tc-label-content {
+  background: rgba(24, 29, 38, 0.94);
+  color: #f1f5f9;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.tc-label-name {
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 118px;
+}
+
+.tc-label-role {
+  font-size: 8.5px;
+  font-weight: 600;
+  opacity: 0.8;
+  line-height: 1.1;
+}
+
+.tc-hero-label {
+  width: 100%;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--ion-card-background, #ffffff);
+  color: var(--ion-text-color, #1e293b);
+  border: 1px solid var(--arenai-border-subtle, rgba(0, 0, 0, 0.12));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tc-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ion-text-color-step-400);
+}
+
+.tc-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tc-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}

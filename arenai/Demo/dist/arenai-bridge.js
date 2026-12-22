@@ -58,6 +58,9 @@
   function writeDb(db) {
     try {
       localStorage.setItem(DB_NS, JSON.stringify(db));
+      if (typeof window !== 'undefined' && typeof CustomEvent !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('arenai-db-updated'));
+      }
     } catch {
       // Ignore storage quota errors
     }
@@ -407,12 +410,14 @@
     const scoreVal = Math.max(0, Math.min(100, Math.round(Number(accuracyPct) || 75)));
 
     const list = ensureUserTopicList(db, uid);
+    const todayIso = new Date().toISOString().slice(0, 10);
     let matchedAny = false;
     list.forEach((t) => {
       const sameSubj = normalizeSubject(t.subject_name).toLowerCase() === subjNorm.toLowerCase();
       const sameTopic = !topicName || String(t.topic_name).toLowerCase() === String(topicName).toLowerCase();
       if (sameSubj && sameTopic) {
         t.score = Math.min(100, Math.round((Number(t.score || 60) + scoreVal) / 2));
+        t.last_updated = todayIso;
         matchedAny = true;
       }
     });
@@ -430,7 +435,8 @@
           id_topic: targetTopic.id_topic,
           topic_name: targetTopic.name_en,
           subject_name: subjNorm,
-          score: scoreVal
+          score: scoreVal,
+          last_updated: todayIso
         });
       }
     }
@@ -464,6 +470,15 @@
       db.battleStats.utilizationIndex = Math.min(100, Number(db.battleStats.utilizationIndex || 75) + 3);
     }
 
+    const histTarget = list.find((t) => normalizeSubject(t.subject_name).toLowerCase() === subjNorm.toLowerCase() && (!topicName || String(t.topic_name).toLowerCase() === String(topicName).toLowerCase()));
+    if (histTarget && histTarget.id_topic) {
+      if (!db.topicHistory || typeof db.topicHistory !== 'object') db.topicHistory = {};
+      const hk = `${uid}_${histTarget.id_topic}`;
+      if (!Array.isArray(db.topicHistory[hk])) db.topicHistory[hk] = [];
+      db.topicHistory[hk].unshift({ date: todayIso, score: scoreVal, source: 'quiz' });
+      db.topicHistory[hk] = db.topicHistory[hk].slice(0, 16);
+    }
+
     const shop = ensureShopEntry(db, uid);
     shop.gold = Number(shop.gold || 0) + (scoreVal >= 80 ? 75 : 35);
 
@@ -476,6 +491,9 @@
     const uid = Number(info.id_player_one || getActiveUserId());
     const didWin = Boolean(info.didWin);
     const subjNorm = normalizeSubject(info.subject_name || info.subject || 'Math');
+    const xpDelta = Number.isFinite(Number(info.xpGained))
+      ? Math.max(0, Math.round(Number(info.xpGained)))
+      : (didWin ? 100 : (info.isDraw ? 50 : 25));
 
     if (!Array.isArray(db.battleHistory)) db.battleHistory = [];
     const roomCode = String(info.room_code || `ROOM-${uid}-${Date.now()}`);
@@ -510,12 +528,21 @@
       battlesPlayed: 0,
       battlesWon: 0
     };
+    const prevWon = Number(prev.battlesWon || 0);
+    const prevUtil = Number(prev.utilizationIndex || 50);
+    const baseXp = typeof prev.xp === 'number' && Number.isFinite(prev.xp)
+      ? prev.xp
+      : Math.max(0, prevWon * 120 + prevUtil * 15);
+    const nextPlayed = Number(prev.battlesPlayed || 0) + 1;
+    const nextWon = prevWon + (didWin ? 1 : 0);
     const nextStats = {
       ...prev,
-      battlesPlayed: Number(prev.battlesPlayed || 0) + 1,
-      battlesWon: Number(prev.battlesWon || 0) + (didWin ? 1 : 0),
+      battlesPlayed: nextPlayed,
+      battlesWon: nextWon,
       winStreak: didWin ? Number(prev.winStreak || 0) + 1 : 0,
-      utilizationIndex: Math.min(100, Number(prev.utilizationIndex || 50) + (didWin ? 10 : 2))
+      utilizationIndex: Math.min(100, prevUtil + (didWin ? 10 : 2)),
+      xp: Math.max(0, Math.round(baseXp + xpDelta)),
+      winRate: nextPlayed > 0 ? Math.round((nextWon / nextPlayed) * 100) : 0
     };
     db.studentProfilesMap[String(uid)] = nextStats;
 
@@ -526,6 +553,26 @@
         battlesPlayed: nextStats.battlesPlayed,
         battlesWon: nextStats.battlesWon
       };
+    }
+
+    const battleTopicName = String(info.topic_name || defaultTopic);
+    const topicList = getUserTopicList(db, uid);
+    const histMatch = topicList.find((t) =>
+      normalizeSubject(t.subject_name).toLowerCase() === subjNorm.toLowerCase() &&
+      String(t.topic_name).toLowerCase() === battleTopicName.toLowerCase()
+    ) || (Array.isArray(db.topics) ? db.topics.find((t) =>
+      normalizeSubject(t.subject_name).toLowerCase() === subjNorm.toLowerCase() &&
+      (String(t.name_en || '').toLowerCase() === battleTopicName.toLowerCase() ||
+       String(t.name_es || '').toLowerCase() === battleTopicName.toLowerCase())
+    ) : null);
+    if (histMatch && histMatch.id_topic) {
+      if (!db.topicHistory || typeof db.topicHistory !== 'object') db.topicHistory = {};
+      const hk = `${uid}_${histMatch.id_topic}`;
+      if (!Array.isArray(db.topicHistory[hk])) db.topicHistory[hk] = [];
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const battleScore = Math.max(0, Math.min(100, didWin ? Math.max(85, Number(histMatch.score || 80) + 4) : Math.max(40, Number(histMatch.score || 60) - 2)));
+      db.topicHistory[hk].unshift({ date: todayIso, score: battleScore, source: 'battle' });
+      db.topicHistory[hk] = db.topicHistory[hk].slice(0, 16);
     }
 
     const shop = ensureShopEntry(db, uid);
@@ -563,6 +610,31 @@
     }
     if (patch && patch.mascotType) {
       next.mascotType = String(patch.mascotType).toLowerCase().includes('sloth') ? 'sloth' : 'capybara';
+    }
+    if (patch && typeof patch.profilePicture === 'string') {
+      const trimmedPic = patch.profilePicture.trim();
+      if (trimmedPic === 'axolotl' || trimmedPic === 'fox' || trimmedPic === 'owl') {
+        next.profilePicture = trimmedPic;
+        try {
+          const pfpMapRaw = localStorage.getItem('arenai_profile_pictures_v1');
+          const pfpMap = pfpMapRaw ? JSON.parse(pfpMapRaw) : {};
+          if (pfpMap && typeof pfpMap === 'object') {
+            pfpMap[String(uid)] = trimmedPic;
+            localStorage.setItem('arenai_profile_pictures_v1', JSON.stringify(pfpMap));
+          }
+        } catch {
+          // ignore storage errors
+        }
+      }
+    }
+    if (patch && typeof patch.xp === 'number' && Number.isFinite(patch.xp)) {
+      next.xp = Math.max(0, Math.round(patch.xp));
+    }
+    if (patch && typeof patch.mascotName === 'string' && patch.mascotName.trim()) {
+      next.mascotName = patch.mascotName.trim();
+    }
+    if (patch && Array.isArray(patch.quizHistory)) {
+      next.quizHistory = patch.quizHistory;
     }
     if (patch && typeof patch.first_login === 'boolean' && Array.isArray(db.users)) {
       const u = db.users.find((x) => Number(x.id_user) === uid);

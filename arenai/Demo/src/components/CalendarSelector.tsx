@@ -8,6 +8,8 @@ interface CalendarSelectorProps {
   onDateSelect?: (date: Date) => void;
   title?: string;
   activeWeekdays?: number[];
+  sessionMarkers?: Record<string, number>;
+  selectedDateValue?: Date;
 }
 
 const WEEKDAY_LABELS: Record<string, string[]> = {
@@ -16,18 +18,34 @@ const WEEKDAY_LABELS: Record<string, string[]> = {
   zh: ["日", "一", "二", "三", "四", "五", "六"],
 };
 
+function toDateKey(d: Date): string {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
 const CalendarSelector: React.FC<CalendarSelectorProps> = ({
   onDateSelect,
   title,
   activeWeekdays = [],
+  sessionMarkers,
+  selectedDateValue,
 }) => {
   const { i18n, t } = useTranslation();
-  const [currentDate, setCurrentDate] = useState(new Date());
-  const [selectedDate, setSelectedDate] = useState(new Date());
+  const [currentDate, setCurrentDate] = useState(selectedDateValue || new Date());
+  const [selectedDate, setSelectedDate] = useState(selectedDateValue || new Date());
   const [weekDates, setWeekDates] = useState<Date[]>([]);
 
   const langBase = (i18n.language || "en").split("-")[0];
   const resolvedTitle = title || t("mainStudent.classSchedule", "Class Schedule");
+
+  useEffect(() => {
+    if (selectedDateValue) {
+      setSelectedDate(selectedDateValue);
+      setCurrentDate(selectedDateValue);
+    }
+  }, [selectedDateValue]);
 
   useEffect(() => {
     generateWeek(currentDate);
@@ -67,13 +85,13 @@ const CalendarSelector: React.FC<CalendarSelectorProps> = ({
     }
   };
 
-  const isSelected = (date: Date) => {
-    return (
-      date.getDate() === selectedDate.getDate() &&
-      date.getMonth() === selectedDate.getMonth() &&
-      date.getFullYear() === selectedDate.getFullYear()
-    );
-  };
+  const isSameDay = (a: Date, b: Date) =>
+    a.getDate() === b.getDate() &&
+    a.getMonth() === b.getMonth() &&
+    a.getFullYear() === b.getFullYear();
+
+  const isSelected = (date: Date) => isSameDay(date, selectedDate);
+  const isToday = (date: Date) => isSameDay(date, new Date());
 
   const formatMonthYear = (date: Date) => {
     const locale = langBase === "es" ? "es-ES" : langBase === "zh" ? "zh-CN" : "en-US";
@@ -90,13 +108,23 @@ const CalendarSelector: React.FC<CalendarSelectorProps> = ({
       </div>
 
       <div className="cs-month-nav">
-        <div className="cs-nav-btn" onClick={handlePrevWeek}>
+        <button
+          type="button"
+          className="cs-nav-btn"
+          onClick={handlePrevWeek}
+          aria-label={t("calendar.prevWeek", "Previous week")}
+        >
           <IonIcon icon={chevronBack} />
-        </div>
+        </button>
         <span className="cs-month-year">{formatMonthYear(currentDate)}</span>
-        <div className="cs-nav-btn" onClick={handleNextWeek}>
+        <button
+          type="button"
+          className="cs-nav-btn"
+          onClick={handleNextWeek}
+          aria-label={t("calendar.nextWeek", "Next week")}
+        >
           <IonIcon icon={chevronForward} />
-        </div>
+        </button>
       </div>
 
       <div className="cs-body">
@@ -110,15 +138,26 @@ const CalendarSelector: React.FC<CalendarSelectorProps> = ({
         <div className="cs-dates-row">
           {weekDates.map((date, index) => {
             const hasClass = activeWeekdays.includes(date.getDay());
+            const dateKey = toDateKey(date);
+            const markerCount = sessionMarkers ? (sessionMarkers[dateKey] || 0) : 0;
+            const selected = isSelected(date);
+            const today = isToday(date);
             return (
-              <div
+              <button
+                type="button"
                 key={index}
-                className={`cs-date-cell ${isSelected(date) ? "selected" : ""}`}
+                className={`cs-date-cell ${selected ? "selected" : ""} ${today ? "today" : ""}`}
                 onClick={() => handleDateClick(date)}
+                aria-pressed={selected}
+                aria-label={`${date.toLocaleDateString(langBase === "es" ? "es-CR" : "en-US")}${
+                  markerCount ? ` (${markerCount})` : ""
+                }`}
               >
                 {date.getDate()}
-                {(isSelected(date) || hasClass) && <div className="cs-dot"></div>}
-              </div>
+                {(selected || hasClass || markerCount > 0) && (
+                  <div className={`cs-dot ${markerCount > 0 && !selected ? "marker" : ""}`} />
+                )}
+              </button>
             );
           })}
         </div>

@@ -19,8 +19,6 @@ import {
   peopleSharp,
   createOutline,
   createSharp,
-  analyticsOutline,
-  analyticsSharp,
   documentTextOutline,
   settingsOutline,
   settingsSharp,
@@ -30,6 +28,8 @@ import {
   exitSharp,
   clipboardOutline,
   glassesOutline,
+  sparklesOutline,
+  playCircleOutline,
 } from "ionicons/icons";
 import { getUserData } from "../utils/userUtils";
 import { subscribeDbHydration } from "../services/localDb";
@@ -79,10 +79,16 @@ const ProfessorSidebar: React.FC<{ onLogout: () => void }> = ({ onLogout }) => {
       mdIcon: clipboardOutline,
     },
     {
-      titleKey: "professor.sidebar.studentSections",
-      url: "/student-section",
-      iosIcon: analyticsOutline,
-      mdIcon: analyticsSharp,
+      titleKey: "professor.sidebar.quizGenerator",
+      url: "/page/ai-quiz-generator",
+      iosIcon: sparklesOutline,
+      mdIcon: sparklesOutline,
+    },
+    {
+      titleKey: "professor.sidebar.startLiveClass",
+      url: "/start-class-session",
+      iosIcon: playCircleOutline,
+      mdIcon: playCircleOutline,
     },
     {
       titleKey: "professor.sidebar.teacherAdmin",

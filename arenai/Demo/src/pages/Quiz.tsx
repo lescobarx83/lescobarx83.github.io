@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import {
   IonContent,
   IonPage,
@@ -13,13 +13,17 @@ import {
   IonCardContent,
   useIonRouter,
 } from "@ionic/react";
-import { arrowForward, bulbOutline } from "ionicons/icons";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { arrowForward, bulbOutline, trophy } from "ionicons/icons";
 import { useTranslation } from "react-i18next";
 import "./Quiz.css";
 import StudentHeader from "../components/StudentHeader";
 import { getUserData } from "../utils/userUtils";
 import PageTransition from "../components/PageTransition";
 import { useSound } from "../context/SoundContext";
+import { useAvatar } from "../context/AvatarContext";
+import { getQuestionSprite } from "../utils/avatarUtils";
+import { useAnimatedScore } from "../hooks/useAnimatedScore";
 import { triggerConfetti } from "../utils/confettiUtils";
 import { QuizQuestionBanks, getQuizQuestions, Question } from "../data/questions";
 import { subscribeDbHydration } from "../services/localDb";
@@ -28,9 +32,22 @@ import { getSubjectKey } from "../utils/subjectUtils";
 const Quiz: React.FC = () => {
   const { t, i18n } = useTranslation();
   const router = useIonRouter();
-  const { playSuccess } = useSound();
+  const { playSuccess, isMuted } = useSound();
+  const { currentAvatar } = useAvatar();
+  const prefersReducedMotion = useReducedMotion();
 
   const currentUser = getUserData();
+  const correctAudioRef = useRef<HTMLAudioElement | null>(null);
+  const wrongAudioRef = useRef<HTMLAudioElement | null>(null);
+
+  useEffect(() => {
+    correctAudioRef.current = new Audio("assets/correct-answer.mp3");
+    wrongAudioRef.current = new Audio("assets/wrong-answer.mp3");
+    return () => {
+      correctAudioRef.current = null;
+      wrongAudioRef.current = null;
+    };
+  }, []);
 
   const resolveBankKey = (sub: string | null): keyof typeof QuizQuestionBanks => {
     if (sub === "Math") return "Math";
@@ -57,6 +74,9 @@ const Quiz: React.FC = () => {
   const [showResults, setShowResults] = useState(false);
   const [correctAnswers, setCorrectAnswers] = useState(0);
 
+  const animatedScore = useAnimatedScore(score, 500);
+  const displayScore = Math.round(animatedScore ?? 0);
+
   const reloadQuestions = useCallback(() => {
     const subKey = resolveBankKey(localStorage.getItem("selectedSubject"));
     setSelectedSubject(subKey);
@@ -72,6 +92,15 @@ const Quiz: React.FC = () => {
   const activeQuestionList = activeQuestions.length ? activeQuestions : QuizQuestionBanks.Math;
   const currentQ = activeQuestionList[Math.min(currentQuestion, activeQuestionList.length - 1)];
 
+  const playAnswerAudio = (isCorrect: boolean) => {
+    if (isMuted) return;
+    const ref = isCorrect ? correctAudioRef.current : wrongAudioRef.current;
+    if (ref) {
+      ref.currentTime = 0;
+      ref.play().catch(() => {});
+    }
+  };
+
   const handleAnswerSelect = (answerIndex: number) => {
     if (isAnswered) return;
 
@@ -81,6 +110,7 @@ const Quiz: React.FC = () => {
 
     setSelectedAnswer(answerIndex);
     setIsAnswered(true);
+    playAnswerAudio(isCorrect);
 
     const nextCorrect = isCorrect ? correctAnswers + 1 : correctAnswers;
     if (isCorrect) {
@@ -99,7 +129,7 @@ const Quiz: React.FC = () => {
 
       setTimeout(() => {
         setScore((prev) => prev + pointsEarned);
-      }, 300);
+      }, 250);
     } else {
       setScore((prev) => Math.max(0, prev - 25));
     }
@@ -125,7 +155,7 @@ const Quiz: React.FC = () => {
         playSuccess();
         triggerConfetti();
       }
-    }, 1200);
+    }, 1150);
   };
 
   const getButtonColor = (index: number) => {
@@ -164,11 +194,26 @@ const Quiz: React.FC = () => {
     router.push("/page/student", "back", "pop");
   };
 
-  const displaySubject = t(getSubjectKey(selectedSubject === "SocialStudies" ? "Social Studies" : selectedSubject));
+  const displaySubject = t(
+    getSubjectKey(selectedSubject === "SocialStudies" ? "Social Studies" : selectedSubject)
+  );
+  const mascotName =
+    localStorage.getItem("avatarName") ||
+    (currentAvatar === "sloth" ? t("avatars.sloth") : "Aren");
 
   return (
     <IonPage>
-      <StudentHeader pageTitle="quiz.title" showNotch={false} />
+      <StudentHeader
+        pageTitle="quiz.title"
+        showNotch={true}
+        showBackButton={true}
+        onBack={() => router.push("/page/student", "back", "pop")}
+        notchContent={
+          <span className="sh-subject-text" aria-live="polite">
+            {displayScore} pts
+          </span>
+        }
+      />
 
       <IonContent fullscreen className="quiz-content">
         <PageTransition variant="fade">
@@ -187,7 +232,7 @@ const Quiz: React.FC = () => {
                 <div className="stat-label">{t("quiz.questions")}</div>
               </div>
               <div className="stat-box">
-                <div className="stat-number">{score} pts</div>
+                <div className="stat-number">{displayScore} pts</div>
                 <div className="stat-label">{t("quiz.points")}</div>
               </div>
               <div className="stat-box">
@@ -198,55 +243,73 @@ const Quiz: React.FC = () => {
 
             <div className="image-section">
               <img
-                src="assets/capybara_sprite_normal.png"
-                alt="ArenAI Capybara"
+                src={getQuestionSprite(currentAvatar)}
+                alt={mascotName}
                 className="quiz-image"
               />
               <div className="character-name-hexagon">
                 <IonText>
-                  <p className="character-name">Aren</p>
+                  <p className="character-name">{mascotName}</p>
                 </IonText>
               </div>
             </div>
 
-            <div className="question-section">
-              <div className="question-card">
-                <IonText>
-                  <h2 className="question-title">{getQuestionText()}</h2>
-                </IonText>
-                {currentQ.hint && (
-                  <div style={{ marginTop: 8 }}>
-                    <IonButton
-                      size="small"
-                      fill="clear"
-                      onClick={() => setShowHint((v) => !v)}
-                    >
-                      <IonIcon icon={bulbOutline} slot="start" />
-                      {t("quiz.hintBtn")}
-                    </IonButton>
-                    {showHint && (
-                      <p style={{ fontSize: "0.85rem", opacity: 0.9, margin: "4px 0 0" }}>
-                        {currentQ.hint}
-                      </p>
-                    )}
-                  </div>
-                )}
-              </div>
-            </div>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`q-${currentQuestion}`}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={prefersReducedMotion ? undefined : { opacity: 0, y: -10 }}
+                transition={{ duration: prefersReducedMotion ? 0 : 0.28 }}
+                className="question-section"
+              >
+                <div className="question-card">
+                  <IonText>
+                    <h2 className="question-title">{getQuestionText()}</h2>
+                  </IonText>
+                  {currentQ.hint && (
+                    <div style={{ marginTop: 8 }}>
+                      <IonButton
+                        size="small"
+                        fill="clear"
+                        onClick={() => setShowHint((v) => !v)}
+                      >
+                        <IonIcon icon={bulbOutline} slot="start" />
+                        {t("quiz.hintBtn")}
+                      </IonButton>
+                      {showHint && (
+                        <p style={{ fontSize: "0.85rem", opacity: 0.9, margin: "4px 0 0" }}>
+                          {currentQ.hint}
+                        </p>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </motion.div>
+            </AnimatePresence>
 
             <div className="options-section">
               <IonGrid>
                 <IonRow>
                   {currentQ.options.map((option, index) => (
-                    <IonCol size="12" key={index}>
-                      <IonButton
-                        expand="block"
-                        className={`option-button ${getButtonColor(index)}`}
-                        onClick={() => handleAnswerSelect(index)}
-                        disabled={isAnswered}
+                    <IonCol size="12" key={`${currentQuestion}-${index}`}>
+                      <motion.div
+                        initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.97 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{
+                          duration: prefersReducedMotion ? 0 : 0.22,
+                          delay: prefersReducedMotion ? 0 : index * 0.04,
+                        }}
                       >
-                        {option}
-                      </IonButton>
+                        <IonButton
+                          expand="block"
+                          className={`option-button ${getButtonColor(index)}`}
+                          onClick={() => handleAnswerSelect(index)}
+                          disabled={isAnswered}
+                        >
+                          {option}
+                        </IonButton>
+                      </motion.div>
                     </IonCol>
                   ))}
                 </IonRow>
@@ -261,76 +324,93 @@ const Quiz: React.FC = () => {
 
         <IonModal isOpen={showResults} className="results-modal">
           <div className="results-container">
-            <IonCard className="results-card">
-              <IonCardContent>
-                <div className="score-rating-section">
-                  <IonText>
-                    <h2
-                      className="score-rating"
-                      style={{ color: getScoreRating().color }}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: prefersReducedMotion ? 0 : 0.35 }}
+            >
+              <IonCard className="results-card">
+                <IonCardContent>
+                  <div className="score-rating-section">
+                    <motion.div
+                      initial={prefersReducedMotion ? false : { scale: 0.6, rotate: -10 }}
+                      animate={{ scale: 1, rotate: 0 }}
+                      transition={{ type: "spring", stiffness: 260, damping: 18 }}
+                      style={{ marginBottom: 8 }}
                     >
-                      {getScoreRating().text}
-                    </h2>
-                  </IonText>
-                  <IonText>
-                    <p className="congratulations-text">
-                      {t("quiz.congrats", {
-                        name: currentUser.name,
-                        score: score,
-                      })}
-                    </p>
-                  </IonText>
-                </div>
+                      <IonIcon
+                        icon={trophy}
+                        style={{ fontSize: 42, color: getScoreRating().color }}
+                      />
+                    </motion.div>
+                    <IonText>
+                      <h2
+                        className="score-rating"
+                        style={{ color: getScoreRating().color }}
+                      >
+                        {getScoreRating().text}
+                      </h2>
+                    </IonText>
+                    <IonText>
+                      <p className="congratulations-text">
+                        {t("quiz.congrats", {
+                          name: currentUser.name,
+                          score: displayScore,
+                        })}
+                      </p>
+                    </IonText>
+                  </div>
 
-                <div className="performance-section">
-                  <div className="circle-wrapper">
-                    <div
-                      className="performance-ring-chart"
-                      style={
-                        {
-                          "--percentage": `${calculatePerformancePercentage()}%`,
-                          "--ring-color": getRingChartColor(
-                            calculatePerformancePercentage()
-                          ),
-                        } as React.CSSProperties
-                      }
-                    >
-                      <div className="ring-center">
+                  <div className="performance-section">
+                    <div className="circle-wrapper">
+                      <div
+                        className="performance-ring-chart"
+                        style={
+                          {
+                            "--percentage": `${calculatePerformancePercentage()}%`,
+                            "--ring-color": getRingChartColor(
+                              calculatePerformancePercentage()
+                            ),
+                          } as React.CSSProperties
+                        }
+                      >
+                        <div className="ring-center">
+                          <IonText>
+                            <h2 className="performance-percentage">
+                              {calculatePerformancePercentage()}%
+                            </h2>
+                          </IonText>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="topics-section">
+                    <IonText>
+                      <h3 className="topics-title">{t("quiz.topicsToReinforce")}</h3>
+                    </IonText>
+                    <div className="topics-grid">
+                      <div className="topic-item">
                         <IonText>
-                          <h2 className="performance-percentage">
-                            {calculatePerformancePercentage()}%
-                          </h2>
+                          <p className="topic-name">{displaySubject}</p>
                         </IonText>
                       </div>
                     </div>
                   </div>
-                </div>
 
-                <div className="topics-section">
-                  <IonText>
-                    <h3 className="topics-title">{t("quiz.topicsToReinforce")}</h3>
-                  </IonText>
-                  <div className="topics-grid">
-                    <div className="topic-item">
-                      <IonText>
-                        <p className="topic-name">{displaySubject}</p>
-                      </IonText>
-                    </div>
+                  <div className="action-section">
+                    <IonButton
+                      expand="block"
+                      className="menu-button-primary"
+                      onClick={handleBackToMenu}
+                    >
+                      <IonIcon icon={arrowForward} slot="end" />
+                      {t("quiz.backToMenu")}
+                    </IonButton>
                   </div>
-                </div>
-
-                <div className="action-section">
-                  <IonButton
-                    expand="block"
-                    className="menu-button-primary"
-                    onClick={handleBackToMenu}
-                  >
-                    <IonIcon icon={arrowForward} slot="end" />
-                    {t("quiz.backToMenu")}
-                  </IonButton>
-                </div>
-              </IonCardContent>
-            </IonCard>
+                </IonCardContent>
+              </IonCard>
+            </motion.div>
           </div>
         </IonModal>
       </IonContent>

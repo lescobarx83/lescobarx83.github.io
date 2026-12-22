@@ -6,13 +6,16 @@ import {
   IonList,
   IonPage,
   IonTextarea,
+  IonToast,
   IonToolbar,
   IonFooter,
 } from "@ionic/react";
-import { micOutline, send } from "ionicons/icons";
-import React, { useState, useRef, useEffect } from "react";
+import { micOutline, send, stopCircleOutline } from "ionicons/icons";
+import React, { useState, useRef, useEffect, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { useAvatar } from "../context/AvatarContext";
+import { useProfilePicture } from "../context/ProfilePictureContext";
+import { useVoiceInput } from "../hooks/useVoiceInput";
 import "./Chatbot.css";
 import StudentHeader from "../components/StudentHeader";
 import AnimatedMascot from "../components/AnimatedMascot";
@@ -33,6 +36,7 @@ interface Message {
 const Chat: React.FC = () => {
   const { t, i18n } = useTranslation();
   const { getAvatarAssets, currentAvatar } = useAvatar();
+  const { getProfilePicPath } = useProfilePicture();
   const avatarAssets = getAvatarAssets();
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputMessage, setInputMessage] = useState("");
@@ -45,6 +49,29 @@ const Chat: React.FC = () => {
   const messageIdCounter = useRef(1);
 
   const [currentTopics, setCurrentTopics] = useState<string[]>([]);
+  const [voiceToast, setVoiceToast] = useState<string | null>(null);
+
+  const handleVoiceTranscript = useCallback((transcript: string) => {
+    setInputMessage((prev) => (prev.trim() ? `${prev.trim()} ${transcript}` : transcript));
+  }, []);
+
+  const handleVoiceError = useCallback(
+    (key: string) => {
+      setVoiceToast(t(key));
+    },
+    [t]
+  );
+
+  const {
+    voiceState,
+    isListening,
+    interimTranscript,
+    toggleListening,
+  } = useVoiceInput({
+    language: i18n.language,
+    onFinalTranscript: handleVoiceTranscript,
+    onErrorMessage: handleVoiceError,
+  });
 
   const userContext = getUserData();
   const effectiveRole = localStorage.getItem("userRole") || userContext.role || "student";
@@ -337,8 +364,8 @@ const Chat: React.FC = () => {
                   <div className="avatar-container">
                     <img
                       className="user-avatar-image"
-                      src="assets/Capy_pfp.png"
-                      alt="User"
+                      src={getProfilePicPath()}
+                      alt={userContext.name || t("sidebar.student")}
                     />
                   </div>
                 )}
@@ -351,6 +378,21 @@ const Chat: React.FC = () => {
 
       <IonFooter className="chat-footer">
         <IonToolbar>
+          {(isListening || voiceState === "processing") && (
+            <div
+              className={`voice-status-chip ${voiceState === "processing" ? "processing" : ""}`}
+              aria-live="polite"
+            >
+              <span className="voice-status-dot" />
+              <span>
+                {voiceState === "processing"
+                  ? t("chat.voice.processing")
+                  : interimTranscript
+                  ? `${t("chat.voice.listening")}: ${interimTranscript}`
+                  : t("chat.voice.listening")}
+              </span>
+            </div>
+          )}
           <IonItem lines="none" className="input-container">
             <IonTextarea
               rows={1}
@@ -362,24 +404,39 @@ const Chat: React.FC = () => {
               className="message-input"
             />
 
-            {inputMessage.trim() ? (
-              <IonButton
-                fill="clear"
-                slot="end"
-                className="send-btn"
-                onClick={handleSendMessage}
-                disabled={!inputMessage.trim()}
-              >
-                <IonIcon icon={send} />
-              </IonButton>
-            ) : (
-              <IonButton fill="clear" slot="end" className="mic-btn" aria-label="Voice">
-                <IonIcon icon={micOutline} />
-              </IonButton>
-            )}
+            <div slot="end" className="chat-input-actions">
+              {(isListening || !inputMessage.trim()) && (
+                <IonButton
+                  fill="clear"
+                  className={`mic-btn ${isListening ? "is-listening" : ""}`}
+                  onClick={toggleListening}
+                  aria-label={isListening ? t("chat.voice.stop") : t("chat.voice.start")}
+                  aria-pressed={isListening}
+                >
+                  <IonIcon icon={isListening ? stopCircleOutline : micOutline} />
+                </IonButton>
+              )}
+              {inputMessage.trim() && (
+                <IonButton
+                  fill="clear"
+                  className="send-btn"
+                  onClick={handleSendMessage}
+                  disabled={!inputMessage.trim()}
+                >
+                  <IonIcon icon={send} />
+                </IonButton>
+              )}
+            </div>
           </IonItem>
         </IonToolbar>
       </IonFooter>
+      <IonToast
+        isOpen={Boolean(voiceToast)}
+        message={voiceToast || ""}
+        duration={3000}
+        position="top"
+        onDidDismiss={() => setVoiceToast(null)}
+      />
     </IonPage>
   );
 };

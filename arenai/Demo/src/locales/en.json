@@ -41,7 +41,9 @@
       "logout": "Log Out",
       "teaching": "Teaching",
       "account": "Account",
-      "professorRole": "Professor"
+      "professorRole": "Professor",
+      "quizGenerator": "AI Quiz Generator",
+      "startLiveClass": "Start Live Class"
     },
     "menu": {
       "allClasses": "All Classes",
@@ -148,7 +150,20 @@
         }
       },
       "teacherLabel": "Teacher",
-      "adminLabel": "Admin"
+      "adminLabel": "Admin",
+      "selectSession": "Select Session",
+      "exitReview": "Exit Review",
+      "classSchedule": "Class Schedule",
+      "sectionMastery": "Section Mastery",
+      "keyIssues": "Key Issues",
+      "recommendedActions": "Recommended Actions",
+      "liveSession": "ACTIVE",
+      "viewSchedule": "View Daily Schedule",
+      "launchLiveClass": "Launch Live Class",
+      "generateAiQuiz": "Generate AI Quiz",
+      "noSessionsDay": "No recorded class sessions for this date.",
+      "studentsAnalyzed": "students analyzed",
+      "aiDiagnosticsTitle": "Live Section Diagnostics"
     },
     "createTask": {
       "title": "Create New Task",
@@ -281,6 +296,35 @@
       "progressTime": "Progress Over Time",
       "strengths": "Strengths",
       "improvements": "Areas for Improvement"
+    },
+    "liveClass": {
+      "title": "Start Live Class",
+      "subtitle": "Pick a lesson template or create a new one to launch a tracked live session.",
+      "readyBadge": "READY",
+      "liveBadge": "LIVE",
+      "subjectLabel": "Subject",
+      "gradeLabel": "Grade",
+      "sectionLabel": "Section",
+      "sessionNameLabel": "Session Name",
+      "sessionNamePlaceholder": "e.g., Algebra Practice Lab",
+      "defaultSessionPrefix": "Live Session",
+      "templatesTitle": "Lesson Templates",
+      "quickCreateTemplate": "Quick Create Template",
+      "templateNameLabel": "Template Name",
+      "templateNamePlaceholder": "e.g., Geometry Review Workshop",
+      "templateDescLabel": "Description",
+      "launchBtn": "Launch Live Class",
+      "endBtn": "End Class & Save",
+      "renameLabel": "Rename live session",
+      "renameBtn": "Rename",
+      "elapsedTime": "Elapsed",
+      "liveMetrics": "Real-Time Section Mastery",
+      "goToDashboard": "Professor Dashboard",
+      "startedToast": "Live class session started!",
+      "endedToast": "Class saved to Daily Schedule history.",
+      "renameSuccess": "Session name updated.",
+      "templateCreatedToast": "Template created and selected.",
+      "endError": "Could not update session. Please try again."
     }
   },
   "mainStudent": {
@@ -392,7 +436,64 @@
     "outlineButton": "Outline Button",
     "listItem": "List Item",
     "listDesc": "With secondary text",
-    "sounds": "Sound Effects"
+    "sounds": "Sound Effects",
+    "darkMode": "Dark Mode",
+    "themeCategories": {
+      "warm": "Warm",
+      "cool": "Cool",
+      "nature": "Nature",
+      "neutral": "Neutral"
+    },
+    "themes": {
+      "original": {
+        "name": "Original",
+        "description": "Warm coffee & sage palette"
+      },
+      "original-alter": {
+        "name": "Dark (Obsidian)",
+        "description": "High-contrast charcoal & warm mocha"
+      },
+      "navy": {
+        "name": "Navy Scholar",
+        "description": "Deep academic blue"
+      },
+      "sage": {
+        "name": "Sage Wisdom",
+        "description": "Calming natural sage green"
+      },
+      "burgundy": {
+        "name": "Burgundy Library",
+        "description": "Warm mahogany & amber"
+      },
+      "bamboo": {
+        "name": "Bamboo Garden",
+        "description": "Fresh natural bamboo green"
+      },
+      "earth": {
+        "name": "Warm Earth",
+        "description": "Earthy terracotta & sand"
+      },
+      "ocean": {
+        "name": "Deep Ocean",
+        "description": "Calming deep sea blue & teal"
+      },
+      "sunset": {
+        "name": "Golden Sunset",
+        "description": "Warm amber & dusk coral"
+      },
+      "lavender": {
+        "name": "Lavender Mist",
+        "description": "Modern lavender & mint"
+      },
+      "forest": {
+        "name": "Deep Forest",
+        "description": "Organic woodland emerald"
+      },
+      "arctic": {
+        "name": "Arctic Crystal",
+        "description": "Clean cool glacial blue"
+      }
+    }
   },
   "quiz": {
     "title": "Quiz",
@@ -427,7 +528,17 @@
     "utilizationIndex": "Utilization Index",
     "opponentDisconnected": "Opponent Disconnected!",
     "backToLobby": "Back to Lobby",
-    "critical": "CRITICAL!"
+    "critical": "CRITICAL!",
+    "youWon": "Victory!",
+    "youLost": "Defeat",
+    "quoteWin": "Sharp thinking! Your mastery keeps climbing.",
+    "quoteDraw": "Evenly matched! One more round to break the tie.",
+    "quoteLoss": "Great effort! Review the hints and bounce back stronger.",
+    "winRate": "Win Rate",
+    "streak": "Streak",
+    "xp": "XP",
+    "opponent": "Opponent",
+    "you": "You"
   },
   "battleLobby": {
     "title": "Battle Arena",
@@ -488,7 +599,18 @@
     "winRate": "WIN RATE",
     "streak": "STREAK",
     "enterFriendName": "Enter friend username or name",
-    "friendEmpty": "Enter a classmate name to challenge directly (or leave empty for bot)."
+    "friendEmpty": "Enter a classmate name to challenge directly (or leave empty for bot).",
+    "lobbyHost": "Host",
+    "lobbySubject": "Subject",
+    "lobbySchool": "School",
+    "lobbySection": "Section",
+    "noGamesAvailable": "No open rooms match this filter yet. Create one to start!",
+    "waitingForOpponent": "Waiting for opponent...",
+    "joinRoom": "Join",
+    "createRoom": "Create Room",
+    "openRoomsCount": "{{count}} open rooms",
+    "statusOpen": "Open",
+    "liveLobby": "Live Lobby"
   },
   "personalityQuiz": {
     "title": "Discover Your Learning Style",
@@ -1076,7 +1198,9 @@
       "story": "Story",
       "voices": "Voice Lines",
       "friendship": "Friendship"
-    }
+    },
+    "capybara": "Capybara",
+    "sloth": "Sloth"
   },
   "ui": {
     "back": "Back",
@@ -1092,7 +1216,17 @@
     "welcome": "Hello! I am Aren, your Socratic AI companion. What topic are we exploring today?",
     "placeholder": "Ask me anything...",
     "error": "⚠️ Unable to reach the AI engine. Please try again.",
-    "serverError": "Sorry, I could not process your request right now."
+    "serverError": "Sorry, I could not process your request right now.",
+    "voice": {
+      "start": "Start voice input",
+      "stop": "Stop listening",
+      "listening": "Listening",
+      "processing": "Processing voice...",
+      "unsupported": "Voice input is not supported in this browser.",
+      "permissionDenied": "Microphone permission was denied.",
+      "noSpeech": "No speech detected. Try again.",
+      "error": "Voice recognition encountered an error."
+    }
   },
   "subjectDetail": {
     "companionSubtitle": "Class Companion",
@@ -1479,6 +1613,41 @@
       "streak_master": "Unstoppable",
       "quiz_master": "Quiz Master",
       "bookworm": "Bookworm"
+    },
+    "title": "Profile",
+    "levelBadge": "Level {{level}}",
+    "xpProgressText": "{{current}} / {{next}} XP",
+    "xpProgressAria": "Experience progress to next level",
+    "winRate": "Win Rate",
+    "avgMastery": "Avg. Mastery",
+    "choosePicture": "Choose your profile picture",
+    "changePictureAria": "Change profile picture",
+    "pictureAlt": "Profile picture of {{name}}",
+    "pictureUpdated": "Profile picture updated",
+    "pictures": {
+      "axolotl": "Axolotl",
+      "fox": "Fox",
+      "owl": "Owl"
+    },
+    "stats": {
+      "bestSubject": "Best Subject",
+      "average": "Average",
+      "averageDetail": "{{score}}% average mastery",
+      "topicsCount": "{{count}} topics",
+      "learningStats": "Learning Stats",
+      "topicsAssessed": "Topics Assessed",
+      "avgMastery": "Avg. Mastery",
+      "highestScore": "Highest Score",
+      "emptyBestTitle": "Start your first assessment",
+      "emptyBestDesc": "Complete a quiz or battle to unlock subject mastery insights.",
+      "startQuizCta": "Start Quiz"
+    },
+    "companionCard": {
+      "title": "Companion Deck",
+      "subtitle": "Active: {{companion}} · View habitats & stats"
+    },
+    "achievementsCard": {
+      "subtitle": "View full Hall of Achievements"
     }
   },
   "characterDetail": {
@@ -1550,5 +1719,100 @@
   "avatarSelector": {
     "title": "Select Your Avatar",
     "select": "Select Avatar"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "back": "Back",
+    "close": "Close",
+    "loading": "Loading...",
+    "error": "Error",
+    "noData": "No data yet",
+    "returnToToday": "Return to Today",
+    "exitReview": "Exit Review",
+    "refresh": "Refresh"
+  },
+  "topicDetail": {
+    "pageTitle": "Topic Detail",
+    "masteryLabel": "Mastery",
+    "descriptionTitle": "Recommended Resources",
+    "insightTitle": "Adaptive Insight",
+    "insightPlaceholder": "Complete quizzes in this topic to unlock personalized insights.",
+    "historyTitle": "Mastery Evolution",
+    "connectionsTitle": "Topic Connections",
+    "prerequisite": "Prerequisite",
+    "nextStep": "Next step",
+    "noHistoryYet": "No history recorded yet.",
+    "loading": "Loading topic insights...",
+    "error": "Could not load topic details.",
+    "nowLabel": "Now",
+    "permanentMastery": "Section Avg.",
+    "legendCorrelation": "r = prerequisite correlation"
+  },
+  "calendar": {
+    "prevWeek": "Previous week",
+    "nextWeek": "Next week"
+  },
+  "quizGenerator": {
+    "title": "AI Quiz Generator",
+    "subtitle": "Build curriculum-aligned adaptive quizzes powered by your SQLite topic catalog.",
+    "quizTitleLabel": "Quiz Title",
+    "quizTitlePlaceholder": "e.g., Algebra Foundations Check",
+    "subjectLabel": "Subject",
+    "gradeLabel": "Grade Level",
+    "gradeOption": "Grade {{grade}}",
+    "questionCountLabel": "Question Count",
+    "topicsLabel": "Selected Topics",
+    "searchPlaceholder": "Search topics...",
+    "customPromptLabel": "Focus Instructions (Optional)",
+    "customPromptPlaceholder": "e.g., Emphasize word problems and conceptual reasoning",
+    "generateBtn": "Generate Adaptive Quiz",
+    "generatingTitle": "Building Your Quiz",
+    "step1": "Analyzing selected topics and section mastery gaps...",
+    "step2": "Drafting {{count}} grade-{{grade}} questions and distractors...",
+    "step3": "Validating answer keys and Socratic hints...",
+    "selectTopicWarning": "Select at least one topic to generate a quiz.",
+    "errorToast": "Could not generate quiz. Please try again.",
+    "savedQuizzes": "Saved Quizzes",
+    "itemsLabel": "questions",
+    "previewBtn": "Preview & Edit"
+  },
+  "quizPreview": {
+    "title": "Quiz Preview & Editor",
+    "enterName": "Enter quiz name",
+    "totalPoints": "Total Points",
+    "questionLabel": "Question",
+    "pointsRange": "Points",
+    "editQuestion": "Edit question text",
+    "editAnswer": "Edit answer option",
+    "correctAnswer": "Mark as correct answer",
+    "addQuestion": "Add Question",
+    "regenerate": "Back to Generator",
+    "save": "Save Quiz to Library",
+    "savedToast": "Quiz saved! Students can now play it in Quiz mode.",
+    "newQuestionDefault": "Write your question prompt here...",
+    "answerDefault": "Option",
+    "emptyDraft": "No quiz draft loaded. Generate or pick a saved quiz to edit."
+  },
+  "topicGlobe": {
+    "toggle2D": "2D Topics",
+    "toggle3D": "3D Globe",
+    "scopeSubject": "Current Subject",
+    "scopeAll": "All Subjects",
+    "pause": "Pause",
+    "rotate": "Rotate",
+    "legendTitle": "Mastery",
+    "excellent": "Strong ≥80%",
+    "regular": "Developing 60–79%",
+    "needsFocus": "Needs Focus <60%",
+    "instructions": "Drag to orbit, pinch or scroll to zoom, and click any node or chip to open its topic profile.",
+    "loading": "Loading 3D Topic Globe...",
+    "webglFallbackTitle": "Interactive 2D Constellation Mode",
+    "webglFallbackDesc": "WebGL is unavailable on this device, so topics are displayed in a lightweight 2D constellation.",
+    "openTopic": "Open Topic",
+    "selectedScore": "Mastery {{score}}%",
+    "allSubjectsLabel": "All 4 subjects"
   }
 }

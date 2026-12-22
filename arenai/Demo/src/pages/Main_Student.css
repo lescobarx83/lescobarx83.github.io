@@ -61,6 +61,7 @@
 }
 
 .ms-progress-circle {
+  position: relative;
   width: 60px;
   height: 60px;
   background-color: var(--ion-color-secondary);
@@ -83,6 +84,7 @@
   bottom: 5px;
   border: 3px solid rgba(255, 255, 255, 0.3);
   border-radius: 50%;
+  pointer-events: none;
 }
 
 /* Topics Grid (Scrollable) */
@@ -107,6 +109,9 @@
 }
 
 .ms-topic-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -114,6 +119,21 @@
   cursor: pointer;
   scroll-snap-align: start;
   min-width: 70px;
+}
+
+.ms-topic-percentage-badge {
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.58);
+  color: #ffffff;
+  line-height: 1.2;
+  z-index: 3;
 }
 
 .ms-topic-fill-box {

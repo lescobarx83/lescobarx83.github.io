@@ -230,11 +230,10 @@
     white-space: nowrap;
 }
 
-/* Dark mode Text adjust for gold */
-@media (prefers-color-scheme: dark) {
-    .ach-reward-badge {
-        color: #ffd700;
-        /* Brighter gold on dark */
-        background: rgba(255, 215, 0, 0.2);
-    }
+/* Class-based Dark Mode Text adjust for gold */
+body.arenai-dark .ach-reward-badge,
+body.theme-original-alter .ach-reward-badge {
+    color: #ffd700;
+    /* Brighter gold on dark */
+    background: rgba(255, 215, 0, 0.2);
 }

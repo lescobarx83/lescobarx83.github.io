@@ -169,6 +169,26 @@ ion-content {
       left: 280px;
       right: 355px;
     }
+
+    .chat-footer,
+    .chat-footer-prof {
+      left: 0;
+      right: 0;
+      width: auto;
+      padding-inline-end: 355px;
+    }
+
+    .preview-footer,
+    .ss-footer {
+      justify-content: flex-start;
+      padding-inline-end: 355px;
+    }
+
+    .quiz-gen-content,
+    .quiz-preview-content,
+    .start-session-content {
+      --padding-bottom: 220px;
+    }
   }
 
   .student-nav-btn {
@@ -255,12 +275,19 @@ ion-content {
   .ach-content,
   .cd-content,
   .profile-hero-card,
+  .profile-content-container,
   .profile-content-premium .xp-status-container,
   .profile-content-premium .badges-section-premium,
   .subject-detail-container,
+  .sd-container,
+  .td-scroll-container,
   .help-container {
     max-inline-size: var(--arenai-desktop-max);
     margin-inline: auto;
+  }
+
+  .theme-selection-modal .theme-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .shop-grid {
@@ -318,7 +345,7 @@ ion-content {
   }
 }
 
-/* Professor Views: Dashboard, Admin, StudentScores, CreateTask, ClassCreation */
+/* Professor Views: Dashboard, Admin, StudentScores, CreateTask, ClassCreation, AI Quiz & Live Class */
 @media (min-width: 768px) {
   .dashboard-container,
   .admin-container,
@@ -327,9 +354,20 @@ ion-content {
   .class-creation-container,
   .class-join-container,
   .student-detail-container,
-  .prof-profile-container {
+  .prof-profile-container,
+  .preview-container,
+  .ss-container,
+  .topic-globe-wrapper {
     max-inline-size: var(--arenai-desktop-max);
     margin-inline: auto;
     padding-inline: 24px;
+  }
+}
+
+@media (min-width: 992px) {
+  .preview-footer,
+  .ss-footer,
+  .quiz-container {
+    padding-bottom: 56px;
   }
 }

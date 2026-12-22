@@ -41,7 +41,9 @@
       "logout": "Cerrar Sesión",
       "teaching": "Enseñanza",
       "account": "Cuenta",
-      "professorRole": "Docente"
+      "professorRole": "Docente",
+      "quizGenerator": "Generador de Quizzes IA",
+      "startLiveClass": "Iniciar clase en vivo"
     },
     "menu": {
       "allClasses": "Todas las Clases",
@@ -148,7 +150,20 @@
         }
       },
       "teacherLabel": "Docente",
-      "adminLabel": "Admin"
+      "adminLabel": "Admin",
+      "selectSession": "Sesión seleccionada",
+      "exitReview": "Salir de revisión",
+      "classSchedule": "Horario de clases",
+      "sectionMastery": "Dominio de sección",
+      "keyIssues": "Puntos críticos",
+      "recommendedActions": "Acciones recomendadas",
+      "liveSession": "ACTIVA",
+      "viewSchedule": "Ver horario diario",
+      "launchLiveClass": "Iniciar clase en vivo",
+      "generateAiQuiz": "Generar quiz IA",
+      "noSessionsDay": "No hay sesiones registradas para esta fecha.",
+      "studentsAnalyzed": "estudiantes analizados",
+      "aiDiagnosticsTitle": "Diagnóstico en vivo de sección"
     },
     "createTask": {
       "title": "Crear Nueva Tarea",
@@ -281,6 +296,35 @@
       "progressTime": "Progreso en el Tiempo",
       "strengths": "Fortalezas",
       "improvements": "Áreas de Mejora"
+    },
+    "liveClass": {
+      "title": "Iniciar clase en vivo",
+      "subtitle": "Elige una plantilla de lección o crea una nueva para lanzar una sesión en vivo.",
+      "readyBadge": "LISTA",
+      "liveBadge": "EN VIVO",
+      "subjectLabel": "Materia",
+      "gradeLabel": "Nivel",
+      "sectionLabel": "Sección",
+      "sessionNameLabel": "Nombre de la sesión",
+      "sessionNamePlaceholder": "ej., Taller de práctica de Álgebra",
+      "defaultSessionPrefix": "Sesión en vivo",
+      "templatesTitle": "Plantillas de clase",
+      "quickCreateTemplate": "Crear plantilla rápida",
+      "templateNameLabel": "Nombre de la plantilla",
+      "templateNamePlaceholder": "ej., Repaso guiado de Geometría",
+      "templateDescLabel": "Descripción",
+      "launchBtn": "Lanzar clase en vivo",
+      "endBtn": "Finalizar y guardar",
+      "renameLabel": "Renombrar sesión en vivo",
+      "renameBtn": "Renombrar",
+      "elapsedTime": "Transcurrido",
+      "liveMetrics": "Dominio real de la sección",
+      "goToDashboard": "Panel docente",
+      "startedToast": "¡Clase en vivo iniciada!",
+      "endedToast": "Clase guardada en el historial del horario diario.",
+      "renameSuccess": "Nombre de la sesión actualizado.",
+      "templateCreatedToast": "Plantilla creada y seleccionada.",
+      "endError": "No se pudo actualizar la sesión. Intenta de nuevo."
     }
   },
   "mainStudent": {
@@ -392,7 +436,64 @@
     "outlineButton": "Botón de Borde",
     "listItem": "Elemento de Lista",
     "listDesc": "Con texto secundario",
-    "sounds": "Efectos de Sonido"
+    "sounds": "Efectos de Sonido",
+    "darkMode": "Modo Oscuro",
+    "themeCategories": {
+      "warm": "Cálidos",
+      "cool": "Fríos",
+      "nature": "Naturaleza",
+      "neutral": "Neutros"
+    },
+    "themes": {
+      "original": {
+        "name": "Original",
+        "description": "Paleta cálida de café y salvia"
+      },
+      "original-alter": {
+        "name": "Oscuro (Obsidiana)",
+        "description": "Carbón de alto contraste y moka cálido"
+      },
+      "navy": {
+        "name": "Azul Marino",
+        "description": "Azul académico profundo"
+      },
+      "sage": {
+        "name": "Salvia",
+        "description": "Verde salvia natural y sereno"
+      },
+      "burgundy": {
+        "name": "Borgoña",
+        "description": "Caoba cálida y ámbar"
+      },
+      "bamboo": {
+        "name": "Bambú",
+        "description": "Verde bambú fresco y natural"
+      },
+      "earth": {
+        "name": "Tierra Cálida",
+        "description": "Terracota terrosa y arena"
+      },
+      "ocean": {
+        "name": "Océano Profundo",
+        "description": "Azul marino sereno y turquesa"
+      },
+      "sunset": {
+        "name": "Atardecer Dorado",
+        "description": "Ámbar cálido y coral de ocaso"
+      },
+      "lavender": {
+        "name": "Lavanda Suave",
+        "description": "Lavanda moderna y menta"
+      },
+      "forest": {
+        "name": "Bosque Profundo",
+        "description": "Verde esmeralda de bosque"
+      },
+      "arctic": {
+        "name": "Cristal Ártico",
+        "description": "Azul glacial limpio y fresco"
+      }
+    }
   },
   "quiz": {
     "title": "Cuestionario",
@@ -471,7 +572,18 @@
     "winRate": "VICTORIAS",
     "streak": "RACHA",
     "enterFriendName": "Nombre o usuario del amigo",
-    "friendEmpty": "Ingresa el nombre de un compañero para retarlo directamente."
+    "friendEmpty": "Ingresa el nombre de un compañero para retarlo directamente.",
+    "lobbyHost": "Anfitrión",
+    "lobbySubject": "Materia",
+    "lobbySchool": "Institución",
+    "lobbySection": "Sección",
+    "noGamesAvailable": "No hay salas abiertas para este filtro. ¡Crea una para empezar!",
+    "waitingForOpponent": "Esperando rival...",
+    "joinRoom": "Unirse",
+    "createRoom": "Crear Sala",
+    "openRoomsCount": "{{count}} salas abiertas",
+    "statusOpen": "Abierta",
+    "liveLobby": "Sala en vivo"
   },
   "personalityQuiz": {
     "title": "Descubre tu Estilo de Aprendizaje",
@@ -970,6 +1082,10 @@
       "first_login": {
         "title": "Buen Comienzo",
         "description": "Inicia sesión por primera vez."
+      },
+      "math_wizard": {
+        "title": "Mago de las Matemáticas",
+        "description": "Obtén una puntuación perfecta en un cuestionario de Matemáticas."
       }
     },
     "ui": {
@@ -1055,7 +1171,9 @@
       "story": "Historia",
       "voices": "Voces",
       "friendship": "Amistad"
-    }
+    },
+    "capybara": "Capibara",
+    "sloth": "Perezoso"
   },
   "battle": {
     "title": "Batalla",
@@ -1072,7 +1190,17 @@
     "utilizationIndex": "Utilización",
     "opponentDisconnected": "¡Oponente desconectado!",
     "backToLobby": "Volver al Lobby",
-    "critical": "¡CRÍTICO!"
+    "critical": "¡CRÍTICO!",
+    "youWon": "¡Victoria!",
+    "youLost": "Derrota",
+    "quoteWin": "¡Mente brillante! Tu dominio sigue subiendo.",
+    "quoteDraw": "¡Duelo parejo! Otra ronda para desempatar.",
+    "quoteLoss": "¡Buen intento! Repasa las pistas y vuelve más fuerte.",
+    "winRate": "% Victoria",
+    "streak": "Racha",
+    "xp": "XP",
+    "opponent": "Rival",
+    "you": "Tú"
   },
   "ui": {
     "back": "Volver",
@@ -1088,7 +1216,17 @@
     "welcome": "¡Hola! Soy Aren, tu tutor socrático de IA. ¿Qué tema exploramos hoy?",
     "placeholder": "Pregúntame lo que quieras...",
     "error": "⚠️ Ocurrió un error al conectar con la IA. Por favor intenta de nuevo.",
-    "serverError": "Lo siento, no pude procesar tu solicitud en este momento."
+    "serverError": "Lo siento, no pude procesar tu solicitud en este momento.",
+    "voice": {
+      "start": "Iniciar entrada por voz",
+      "stop": "Detener dictado",
+      "listening": "Escuchando",
+      "processing": "Procesando voz...",
+      "unsupported": "La entrada por voz no es compatible con este navegador.",
+      "permissionDenied": "Se denegó el permiso del micrófono.",
+      "noSpeech": "No se detectó voz. Intenta de nuevo.",
+      "error": "Ocurrió un error con el reconocimiento de voz."
+    }
   },
   "subjectDetail": {
     "companionSubtitle": "Guía de Estudio",
@@ -1475,6 +1613,41 @@
       "streak_master": "Imparable",
       "quiz_master": "Maestro del Quiz",
       "bookworm": "Bibliotecario"
+    },
+    "title": "Perfil",
+    "levelBadge": "Nivel {{level}}",
+    "xpProgressText": "{{current}} / {{next}} XP",
+    "xpProgressAria": "Progreso de experiencia hacia el siguiente nivel",
+    "winRate": "% Victoria",
+    "avgMastery": "Dominio Prom.",
+    "choosePicture": "Elige tu foto de perfil",
+    "changePictureAria": "Cambiar foto de perfil",
+    "pictureAlt": "Foto de perfil de {{name}}",
+    "pictureUpdated": "Foto de perfil actualizada",
+    "pictures": {
+      "axolotl": "Ajolote",
+      "fox": "Zorro",
+      "owl": "Búho"
+    },
+    "stats": {
+      "bestSubject": "Mejor Materia",
+      "average": "Promedio",
+      "averageDetail": "{{score}}% de dominio promedio",
+      "topicsCount": "{{count}} temas",
+      "learningStats": "Estadísticas de Aprendizaje",
+      "topicsAssessed": "Temas Evaluados",
+      "avgMastery": "Dominio Prom.",
+      "highestScore": "Mejor Puntaje",
+      "emptyBestTitle": "Comienza tu primera evaluación",
+      "emptyBestDesc": "Completa un cuestionario o batalla para desbloquear tu dominio por materia.",
+      "startQuizCta": "Iniciar Quiz"
+    },
+    "companionCard": {
+      "title": "Operadores IA",
+      "subtitle": "Activo: {{companion}} · Ver hábitats y estadísticas"
+    },
+    "achievementsCard": {
+      "subtitle": "Ver la Sala de Logros completa"
     }
   },
   "characterDetail": {
@@ -1546,5 +1719,100 @@
   "avatarSelector": {
     "title": "Selecciona tu Avatar",
     "select": "Seleccionar Avatar"
+  },
+  "common": {
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "back": "Volver",
+    "close": "Cerrar",
+    "loading": "Cargando...",
+    "error": "Error",
+    "noData": "Sin datos aún",
+    "returnToToday": "Volver a Hoy",
+    "exitReview": "Salir de Revisión",
+    "refresh": "Actualizar"
+  },
+  "topicDetail": {
+    "pageTitle": "Detalle del Tema",
+    "masteryLabel": "Dominio",
+    "descriptionTitle": "Recursos Recomendados",
+    "insightTitle": "Análisis Adaptativo",
+    "insightPlaceholder": "Completa cuestionarios en este tema para desbloquear recomendaciones personalizadas.",
+    "historyTitle": "Evolución de Dominio",
+    "connectionsTitle": "Conexiones de Temas",
+    "prerequisite": "Prerrequisito",
+    "nextStep": "Siguiente paso",
+    "noHistoryYet": "Aún no hay historial registrado.",
+    "loading": "Cargando información del tema...",
+    "error": "No se pudo cargar el detalle del tema.",
+    "nowLabel": "Hoy",
+    "permanentMastery": "Prom. Sección",
+    "legendCorrelation": "r = correlación de prerrequisito"
+  },
+  "calendar": {
+    "prevWeek": "Semana anterior",
+    "nextWeek": "Semana siguiente"
+  },
+  "quizGenerator": {
+    "title": "Generador de Quizzes IA",
+    "subtitle": "Crea evaluaciones adaptativas alineadas al currículo usando tu catálogo SQLite de temas.",
+    "quizTitleLabel": "Título del Quiz",
+    "quizTitlePlaceholder": "ej., Repaso base de Álgebra",
+    "subjectLabel": "Materia",
+    "gradeLabel": "Nivel",
+    "gradeOption": "{{grade}}.° año",
+    "questionCountLabel": "Cantidad de preguntas",
+    "topicsLabel": "Temas seleccionados",
+    "searchPlaceholder": "Buscar temas...",
+    "customPromptLabel": "Enfoque pedagógico (opcional)",
+    "customPromptPlaceholder": "ej., Enfatizar problemas aplicados y razonamiento conceptual",
+    "generateBtn": "Generar quiz adaptativo",
+    "generatingTitle": "Construyendo tu quiz",
+    "step1": "Analizando temas seleccionados y brechas de dominio...",
+    "step2": "Redactando {{count}} preguntas de {{grade}}.° año y distractores...",
+    "step3": "Validando claves de respuesta y pistas socráticas...",
+    "selectTopicWarning": "Selecciona al menos un tema para generar un quiz.",
+    "errorToast": "No se pudo generar el quiz. Intenta de nuevo.",
+    "savedQuizzes": "Quizzes guardados",
+    "itemsLabel": "preguntas",
+    "previewBtn": "Ver y editar"
+  },
+  "quizPreview": {
+    "title": "Vista previa y editor del quiz",
+    "enterName": "Escribe el nombre del quiz",
+    "totalPoints": "Puntos totales",
+    "questionLabel": "Pregunta",
+    "pointsRange": "Puntos",
+    "editQuestion": "Editar enunciado",
+    "editAnswer": "Editar opción de respuesta",
+    "correctAnswer": "Marcar como respuesta correcta",
+    "addQuestion": "Agregar pregunta",
+    "regenerate": "Volver al generador",
+    "save": "Guardar quiz en biblioteca",
+    "savedToast": "¡Quiz guardado! Ya está disponible en modo Quiz para estudiantes.",
+    "newQuestionDefault": "Escribe el enunciado de tu pregunta aquí...",
+    "answerDefault": "Opción",
+    "emptyDraft": "No hay borrador cargado. Genera o elige un quiz guardado para editar."
+  },
+  "topicGlobe": {
+    "toggle2D": "Temas 2D",
+    "toggle3D": "Globo 3D",
+    "scopeSubject": "Materia actual",
+    "scopeAll": "Todas las materias",
+    "pause": "Pausar",
+    "rotate": "Rotar",
+    "legendTitle": "Dominio",
+    "excellent": "Alto ≥80%",
+    "regular": "En progreso 60–79%",
+    "needsFocus": "Reforzar <60%",
+    "instructions": "Arrastra para rotar, haz zoom con gesto o rueda y toca un nodo o etiqueta para abrir su perfil.",
+    "loading": "Cargando Globo 3D de temas...",
+    "webglFallbackTitle": "Constelación interactiva 2D",
+    "webglFallbackDesc": "WebGL no está disponible en este dispositivo, así que los temas se muestran en una constelación 2D ligera.",
+    "openTopic": "Abrir tema",
+    "selectedScore": "Dominio {{score}}%",
+    "allSubjectsLabel": "Las 4 materias"
   }
 }

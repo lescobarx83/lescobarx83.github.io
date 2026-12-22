@@ -15,6 +15,9 @@
   --arenai-card-shadow: 0 8px 24px rgba(24, 34, 46, 0.08);
   --arenai-input-bg: #ffffff;
   --arenai-input-border: rgba(44, 62, 80, 0.18);
+  --ion-color-surface: #ffffff;
+  --ion-color-surface-elevated: #ffffff;
+  --ion-border-color: rgba(44, 62, 80, 0.14);
 
   /* Brown - Header & Bars (Estimated from Image) */
   --ion-color-primary: #8d6b56;
@@ -186,8 +189,167 @@ body.theme-earth {
   --ion-color-tertiary-contrast: #ffffff;
   --ion-color-tertiary-contrast-rgb: 255, 255, 255;
   --ion-color-tertiary-shade: #7a623e;
-  --ion-color-tertiary-shade: #7a623e;
   --ion-color-tertiary-tint: #977d59;
+}
+
+body.theme-ocean {
+  --ion-background-color: #eaf1f8;
+  --ion-item-background: #ffffff;
+  --ion-card-background: #ffffff;
+  --ion-text-color: #162638;
+  --ion-text-color-step-150: #2a3f56;
+  --ion-text-color-step-400: #4b647a;
+  --ion-color-primary: #1e6495;
+  --ion-color-primary-rgb: 30, 100, 149;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #18547e;
+  --ion-color-primary-tint: #3076a6;
+  --ion-color-secondary: #1f7a8c;
+  --ion-color-secondary-rgb: 31, 122, 140;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #196777;
+  --ion-color-secondary-tint: #328c9e;
+  --ion-color-secondary-soft: rgba(var(--ion-color-secondary-rgb), 0.18);
+  --ion-color-tertiary: #4b5b96;
+  --ion-color-tertiary-rgb: 75, 91, 150;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #3f4d80;
+  --ion-color-tertiary-tint: #5e6ea8;
+  --ion-color-surface: #f3f8fc;
+  --ion-color-surface-elevated: #ffffff;
+  --ion-border-color: #b8cde0;
+  --arenai-border-subtle: rgba(var(--ion-color-primary-rgb), 0.16);
+}
+
+body.theme-sunset {
+  --ion-background-color: #faf2ea;
+  --ion-item-background: #ffffff;
+  --ion-card-background: #ffffff;
+  --ion-text-color: #2b1f1b;
+  --ion-text-color-step-150: #46332d;
+  --ion-text-color-step-400: #6e554b;
+  --ion-color-primary: #9e5814;
+  --ion-color-primary-rgb: 158, 88, 20;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #874b10;
+  --ion-color-primary-tint: #b06a26;
+  --ion-color-secondary: #a64d5e;
+  --ion-color-secondary-rgb: 166, 77, 94;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #8f404f;
+  --ion-color-secondary-tint: #b85f70;
+  --ion-color-secondary-soft: rgba(var(--ion-color-secondary-rgb), 0.18);
+  --ion-color-tertiary: #7e5454;
+  --ion-color-tertiary-rgb: 126, 84, 84;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #6b4646;
+  --ion-color-tertiary-tint: #916666;
+  --ion-color-surface: #fcf7f2;
+  --ion-color-surface-elevated: #ffffff;
+  --ion-border-color: #dfc7b3;
+  --arenai-border-subtle: rgba(var(--ion-color-primary-rgb), 0.16);
+}
+
+body.theme-lavender {
+  --ion-background-color: #f3eff9;
+  --ion-item-background: #ffffff;
+  --ion-card-background: #ffffff;
+  --ion-text-color: #241c30;
+  --ion-text-color-step-150: #3c314e;
+  --ion-text-color-step-400: #5d5070;
+  --ion-color-primary: #674f96;
+  --ion-color-primary-rgb: 103, 79, 150;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #574280;
+  --ion-color-primary-tint: #7962a8;
+  --ion-color-secondary: #2b7a5b;
+  --ion-color-secondary-rgb: 43, 122, 91;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #23674c;
+  --ion-color-secondary-tint: #3d8c6d;
+  --ion-color-secondary-soft: rgba(var(--ion-color-secondary-rgb), 0.18);
+  --ion-color-tertiary: #356e9c;
+  --ion-color-tertiary-rgb: 53, 110, 156;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #2c5d85;
+  --ion-color-tertiary-tint: #4780ad;
+  --ion-color-surface: #f8f5fc;
+  --ion-color-surface-elevated: #ffffff;
+  --ion-border-color: #cbc0df;
+  --arenai-border-subtle: rgba(var(--ion-color-primary-rgb), 0.16);
+}
+
+body.theme-forest {
+  --ion-background-color: #edf4ee;
+  --ion-item-background: #ffffff;
+  --ion-card-background: #ffffff;
+  --ion-text-color: #162619;
+  --ion-text-color-step-150: #2a3e2d;
+  --ion-text-color-step-400: #49634d;
+  --ion-color-primary: #2e6e46;
+  --ion-color-primary-rgb: 46, 110, 70;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #255c3a;
+  --ion-color-primary-tint: #3f8057;
+  --ion-color-secondary: #33754c;
+  --ion-color-secondary-rgb: 51, 117, 76;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #2a6340;
+  --ion-color-secondary-tint: #45875e;
+  --ion-color-secondary-soft: rgba(var(--ion-color-secondary-rgb), 0.18);
+  --ion-color-tertiary: #7f5c24;
+  --ion-color-tertiary-rgb: 127, 92, 36;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #6b4d1d;
+  --ion-color-tertiary-tint: #916d36;
+  --ion-color-surface: #f4faf5;
+  --ion-color-surface-elevated: #ffffff;
+  --ion-border-color: #b8cfb9;
+  --arenai-border-subtle: rgba(var(--ion-color-primary-rgb), 0.16);
+}
+
+body.theme-arctic {
+  --ion-background-color: #eef3f8;
+  --ion-item-background: #ffffff;
+  --ion-card-background: #ffffff;
+  --ion-text-color: #18222c;
+  --ion-text-color-step-150: #2d3b49;
+  --ion-text-color-step-400: #4e6070;
+  --ion-color-primary: #2e6692;
+  --ion-color-primary-rgb: 46, 102, 146;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #25557c;
+  --ion-color-primary-tint: #4078a4;
+  --ion-color-secondary: #26738a;
+  --ion-color-secondary-rgb: 38, 115, 138;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #1f6175;
+  --ion-color-secondary-tint: #38859c;
+  --ion-color-secondary-soft: rgba(var(--ion-color-secondary-rgb), 0.18);
+  --ion-color-tertiary: #66558c;
+  --ion-color-tertiary-rgb: 102, 85, 140;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #564777;
+  --ion-color-tertiary-tint: #78679e;
+  --ion-color-surface: #f5f9fc;
+  --ion-color-surface-elevated: #ffffff;
+  --ion-border-color: #bfcedc;
+  --arenai-border-subtle: rgba(var(--ion-color-primary-rgb), 0.16);
 }
 
 /* Dark Mode Default + Original Alter (Clean Slate Charcoal & Warm Mocha) */
@@ -215,6 +377,9 @@ body.arenai-dark {
   --arenai-card-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
   --arenai-input-bg: #222630;
   --arenai-input-border: rgba(255, 255, 255, 0.16);
+  --ion-color-surface: #1e222b;
+  --ion-color-surface-elevated: #252a35;
+  --ion-border-color: rgba(255, 255, 255, 0.14);
 
   /* Primary: Rich Warm Mocha (AA/AAA white text contrast) */
   --ion-color-primary: #8b6852;
@@ -343,6 +508,253 @@ body.arenai-dark.theme-earth {
   --ion-text-color-step-400: #a6998c;
   --arenai-surface-elevated: rgba(37, 32, 27, 0.96);
   --arenai-input-bg: #2f2822;
+}
+
+body.arenai-dark.theme-ocean {
+  --ion-background-color: #0c1828;
+  --ion-background-color-rgb: 12, 24, 40;
+  --ion-item-background: #16253a;
+  --ion-card-background: #16253a;
+  --ion-toolbar-background: #101f33;
+  --ion-tab-bar-background: var(--ion-toolbar-background);
+  --ion-text-color: #eaf0f6;
+  --ion-text-color-step-150: #c8d6e5;
+  --ion-text-color-step-400: #93a8be;
+  --ion-color-primary: #2c76ad;
+  --ion-color-primary-rgb: 44, 118, 173;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #236494;
+  --ion-color-primary-tint: #3f88be;
+  --ion-color-secondary: #25807e;
+  --ion-color-secondary-rgb: 37, 128, 126;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #1e6d6b;
+  --ion-color-secondary-tint: #389391;
+  --ion-color-secondary-soft: rgba(var(--ion-color-secondary-rgb), 0.2);
+  --ion-color-tertiary: #5e72aa;
+  --ion-color-tertiary-rgb: 94, 114, 170;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #4f6194;
+  --ion-color-tertiary-tint: #7285bc;
+  --ion-color-surface: #16253a;
+  --ion-color-surface-elevated: #1f334f;
+  --ion-border-color: #2a4466;
+  --arenai-surface-elevated: rgba(22, 37, 58, 0.96);
+  --arenai-input-bg: #1c2f4a;
+}
+
+body.arenai-dark.theme-sunset {
+  --ion-background-color: #1a141e;
+  --ion-background-color-rgb: 26, 20, 30;
+  --ion-item-background: #261e2e;
+  --ion-card-background: #261e2e;
+  --ion-toolbar-background: #201926;
+  --ion-tab-bar-background: var(--ion-toolbar-background);
+  --ion-text-color: #f4ece6;
+  --ion-text-color-step-150: #ddd0c6;
+  --ion-text-color-step-400: #b3a194;
+  --ion-color-primary: #ad641a;
+  --ion-color-primary-rgb: 173, 100, 26;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #945414;
+  --ion-color-primary-tint: #bf762d;
+  --ion-color-secondary: #b25266;
+  --ion-color-secondary-rgb: 178, 82, 102;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #994456;
+  --ion-color-secondary-tint: #c46579;
+  --ion-color-secondary-soft: rgba(var(--ion-color-secondary-rgb), 0.2);
+  --ion-color-tertiary: #4e7e56;
+  --ion-color-tertiary-rgb: 78, 126, 86;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #416b48;
+  --ion-color-tertiary-tint: #619169;
+  --ion-color-surface: #261e2e;
+  --ion-color-surface-elevated: #32283d;
+  --ion-border-color: #453852;
+  --arenai-surface-elevated: rgba(38, 30, 46, 0.96);
+  --arenai-input-bg: #2f2539;
+}
+
+body.arenai-dark.theme-lavender {
+  --ion-background-color: #141320;
+  --ion-background-color-rgb: 20, 19, 32;
+  --ion-item-background: #201e33;
+  --ion-card-background: #201e33;
+  --ion-toolbar-background: #191829;
+  --ion-tab-bar-background: var(--ion-toolbar-background);
+  --ion-text-color: #eeeaf6;
+  --ion-text-color-step-150: #d4cce6;
+  --ion-text-color-step-400: #a59bbe;
+  --ion-color-primary: #7a64b3;
+  --ion-color-primary-rgb: 122, 100, 179;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #68549c;
+  --ion-color-primary-tint: #8c76c4;
+  --ion-color-secondary: #2c8260;
+  --ion-color-secondary-rgb: 44, 130, 96;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #246e51;
+  --ion-color-secondary-tint: #3e9472;
+  --ion-color-secondary-soft: rgba(var(--ion-color-secondary-rgb), 0.2);
+  --ion-color-tertiary: #3e79ad;
+  --ion-color-tertiary-rgb: 62, 121, 173;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #336796;
+  --ion-color-tertiary-tint: #528bbf;
+  --ion-color-surface: #201e33;
+  --ion-color-surface-elevated: #2b2845;
+  --ion-border-color: #3b375c;
+  --arenai-surface-elevated: rgba(32, 30, 51, 0.96);
+  --arenai-input-bg: #282640;
+}
+
+body.arenai-dark.theme-forest {
+  --ion-background-color: #0d1a12;
+  --ion-background-color-rgb: 13, 26, 18;
+  --ion-item-background: #172a1e;
+  --ion-card-background: #172a1e;
+  --ion-toolbar-background: #112117;
+  --ion-tab-bar-background: var(--ion-toolbar-background);
+  --ion-text-color: #e8f2ec;
+  --ion-text-color-step-150: #c8ddd0;
+  --ion-text-color-step-400: #92b09c;
+  --ion-color-primary: #3a7f53;
+  --ion-color-primary-rgb: 58, 127, 83;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #306c46;
+  --ion-color-primary-tint: #4c9165;
+  --ion-color-secondary: #a66326;
+  --ion-color-secondary-rgb: 166, 99, 38;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #8e531e;
+  --ion-color-secondary-tint: #b87539;
+  --ion-color-secondary-soft: rgba(var(--ion-color-secondary-rgb), 0.2);
+  --ion-color-tertiary: #417d78;
+  --ion-color-tertiary-rgb: 65, 125, 120;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #366b66;
+  --ion-color-tertiary-tint: #54908b;
+  --ion-color-surface: #172a1e;
+  --ion-color-surface-elevated: #203a2a;
+  --ion-border-color: #2d4f3a;
+  --arenai-surface-elevated: rgba(23, 42, 30, 0.96);
+  --arenai-input-bg: #1e3627;
+}
+
+body.arenai-dark.theme-arctic {
+  --ion-background-color: #11161d;
+  --ion-background-color-rgb: 17, 22, 29;
+  --ion-item-background: #1c242e;
+  --ion-card-background: #1c242e;
+  --ion-toolbar-background: #161d26;
+  --ion-tab-bar-background: var(--ion-toolbar-background);
+  --ion-text-color: #ecf0f5;
+  --ion-text-color-step-150: #cdd6e0;
+  --ion-text-color-step-400: #96a6b6;
+  --ion-color-primary: #3a76a5;
+  --ion-color-primary-rgb: 58, 118, 165;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #30648e;
+  --ion-color-primary-tint: #4d88b7;
+  --ion-color-secondary: #2d7e97;
+  --ion-color-secondary-rgb: 45, 126, 151;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #256b81;
+  --ion-color-secondary-tint: #4090a9;
+  --ion-color-secondary-soft: rgba(var(--ion-color-secondary-rgb), 0.2);
+  --ion-color-tertiary: #7865a3;
+  --ion-color-tertiary-rgb: 120, 101, 163;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #66558c;
+  --ion-color-tertiary-tint: #8a77b5;
+  --ion-color-surface: #1c242e;
+  --ion-color-surface-elevated: #26313f;
+  --ion-border-color: #334152;
+  --arenai-surface-elevated: rgba(28, 36, 46, 0.96);
+  --arenai-input-bg: #232d3a;
+}
+
+/* Semantic Component Tokens (--st-*) — Evaluated on :root AND body so body.theme-* / body.arenai-dark propagate */
+:root,
+body {
+  --st-header-bg:          var(--ion-color-primary);
+  --st-header-text:        var(--ion-color-primary-contrast, #ffffff);
+
+  --st-card-bg:            var(--ion-card-background);
+  --st-card-border:        var(--ion-border-color, var(--arenai-border-subtle, rgba(0, 0, 0, 0.1)));
+  --st-card-shadow:        var(--arenai-card-shadow, 0 4px 12px rgba(0, 0, 0, 0.08));
+  --st-card-header-accent: var(--ion-color-primary);
+
+  --st-modal-bg:           var(--ion-background-color);
+  --st-modal-card-bg:      var(--ion-card-background);
+  --st-modal-border:       var(--ion-color-primary);
+  --st-modal-text:         var(--ion-text-color);
+  --st-modal-text-muted:   var(--ion-text-color-step-400);
+
+  --st-input-bg:           var(--arenai-input-bg, var(--ion-color-surface, #ffffff));
+  --st-input-border:       var(--arenai-input-border, var(--ion-border-color, rgba(0, 0, 0, 0.14)));
+  --st-input-text:         var(--ion-text-color);
+  --st-input-placeholder:  var(--ion-text-color-step-400);
+
+  --st-cancel-btn-bg:      rgba(0, 0, 0, 0.06);
+  --st-cancel-btn-text:    var(--ion-text-color-step-150);
+  --st-cancel-btn-border:  var(--ion-border-color, rgba(0, 0, 0, 0.15));
+
+  --st-dropdown-bg:        var(--ion-card-background);
+  --st-dropdown-text:      var(--ion-text-color);
+  --st-dropdown-border:    var(--ion-border-color, rgba(0, 0, 0, 0.1));
+  --st-dropdown-hover-bg:  rgba(var(--ion-color-primary-rgb, 141, 107, 86), 0.08);
+
+  --st-btn-primary-bg:     var(--ion-color-primary);
+  --st-btn-primary-text:   var(--ion-color-primary-contrast, #ffffff);
+  --st-btn-secondary-bg:   var(--ion-color-secondary);
+  --st-btn-secondary-text: var(--ion-color-secondary-contrast, #ffffff);
+
+  --st-progress-fill:      var(--ion-color-secondary);
+  --st-progress-track:     rgba(var(--ion-color-primary-rgb, 141, 107, 86), 0.14);
+  --st-highlight-bg:       var(--ion-color-tertiary);
+  --st-highlight-text:     var(--ion-color-tertiary-contrast, #ffffff);
+
+  --st-badge-bg:           var(--ion-color-tertiary);
+  --st-badge-text:         var(--ion-color-tertiary-contrast, #ffffff);
+  --st-chip-bg:            var(--ion-color-secondary);
+  --st-chip-text:          var(--ion-color-secondary-contrast, #ffffff);
+  --st-chip-outline:       var(--ion-color-primary);
+
+  --st-link-color:         var(--ion-color-primary);
+  --st-focus-ring:         var(--ion-color-secondary);
+
+  --st-container-soft-bg:  var(--ion-color-secondary-soft, rgba(var(--ion-color-secondary-rgb, 144, 190, 171), 0.2));
+  --st-surface:            var(--ion-color-surface, #ffffff);
+  --st-surface-elevated:   var(--ion-color-surface-elevated, #ffffff);
+}
+
+/* Class-based Dark Mode Semantic Overrides (NEVER @media prefers-color-scheme) */
+body.arenai-dark,
+body.theme-original-alter {
+  --st-card-shadow:        0 6px 20px rgba(0, 0, 0, 0.38);
+  --st-cancel-btn-bg:      rgba(255, 255, 255, 0.1);
+  --st-cancel-btn-text:    var(--ion-text-color);
+  --st-cancel-btn-border:  rgba(255, 255, 255, 0.2);
+  --st-dropdown-hover-bg:  rgba(255, 255, 255, 0.08);
+  --st-input-bg:           var(--arenai-input-bg, rgba(255, 255, 255, 0.06));
+  --st-progress-track:     rgba(255, 255, 255, 0.12);
 }
 
 /* Ensure ion-app inherits body theme tokens without cyclic self-reference */

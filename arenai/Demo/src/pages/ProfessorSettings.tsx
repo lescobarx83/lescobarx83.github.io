@@ -16,13 +16,13 @@ import {
   IonToggle,
 } from "@ionic/react";
 import { useTranslation } from "react-i18next";
-import { useTheme } from "../context/ThemeContext";
+import { useTheme, THEME_REGISTRY } from "../context/ThemeContext";
 import StudentHeader from "../components/StudentHeader";
 import PageTransition from "../components/PageTransition";
 import "./StudentSettings.css";
 
 const ProfessorSettings: React.FC = () => {
-  const { theme, isDark, setTheme, setDarkMode, availableThemes } = useTheme();
+  const { theme, isDark, setTheme, setDarkMode } = useTheme();
   const { t, i18n } = useTranslation();
   const { isMuted, toggleMute } = useSound();
 
@@ -52,7 +52,7 @@ const ProfessorSettings: React.FC = () => {
         <PageTransition variant="fade">
           <IonList inset>
             <IonItem>
-              <IonLabel>{i18n.language?.startsWith("es") ? "Modo Oscuro" : "Dark Mode"}</IonLabel>
+              <IonLabel>{t("settings.darkMode")}</IonLabel>
               <IonToggle
                 checked={isDark}
                 onIonChange={(e) => setDarkMode(!!e.detail.checked)}
@@ -62,11 +62,9 @@ const ProfessorSettings: React.FC = () => {
             <IonItem>
               <IonLabel>{t("settings.theme")}</IonLabel>
               <IonSelect value={theme} onIonChange={handleThemeChange}>
-                {availableThemes.map((themeName) => (
-                  <IonSelectOption key={themeName} value={themeName}>
-                    {themeName === "original-alter"
-                      ? "Dark (Obsidian)"
-                      : themeName.charAt(0).toUpperCase() + themeName.slice(1)}
+                {THEME_REGISTRY.map((info) => (
+                  <IonSelectOption key={info.id} value={info.id}>
+                    {info.emoji} {t(info.nameKey)}
                   </IonSelectOption>
                 ))}
               </IonSelect>

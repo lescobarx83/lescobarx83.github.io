@@ -1,0 +1,196 @@
+.battle-result-modal {
+  --width: fit-content;
+  --max-width: 92vw;
+  --height: auto;
+  --background: transparent;
+  --box-shadow: none;
+}
+
+.new-result-container {
+  width: min(440px, calc(100vw - 28px));
+  background: var(--ion-card-background, #ffffff);
+  color: var(--ion-text-color, #222222);
+  border: 1px solid var(--st-card-border, rgba(0, 0, 0, 0.12));
+  border-radius: 28px;
+  padding: 22px 20px 24px 20px;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.35);
+  text-align: center;
+  animation: brmPopIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.brm-disconnect-badge {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: rgba(244, 67, 54, 0.16);
+  color: #b71c1c;
+}
+
+body.arenai-dark .brm-disconnect-badge,
+body.theme-original-alter .brm-disconnect-badge {
+  color: #ff8a80;
+}
+
+.matchup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #4e342e 0%, #3e2723 100%);
+  color: #fff3e0;
+  margin-bottom: 18px;
+}
+
+body.arenai-dark .matchup-header,
+body.theme-original-alter .matchup-header {
+  background: linear-gradient(135deg, #27222b 0%, #1c1821 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.player-side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.player-avatar {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  border: 3px solid rgba(255, 243, 224, 0.8);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.player-name-left,
+.player-name-right {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff3e0;
+  max-width: 120px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vs-icon {
+  font-size: 1.7rem;
+  flex-shrink: 0;
+}
+
+.battle-outcome {
+  font-size: 1.85rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+.battle-outcome.win {
+  color: #2e7d32;
+}
+
+.battle-outcome.loss {
+  color: #c62828;
+}
+
+.battle-outcome.tie {
+  color: var(--ion-color-primary);
+}
+
+body.arenai-dark .battle-outcome.win,
+body.theme-original-alter .battle-outcome.win {
+  color: #81e6a8;
+}
+
+body.arenai-dark .battle-outcome.loss,
+body.theme-original-alter .battle-outcome.loss {
+  color: #ff8a80;
+}
+
+.motivational-text {
+  margin: 0 0 18px 0;
+  font-size: 0.92rem;
+  color: var(--ion-text-color-step-400);
+  line-height: 1.45;
+}
+
+.brm-stats-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.brm-stat-card {
+  padding: 12px 8px;
+  border-radius: 16px;
+  background: var(--ion-color-surface, rgba(0, 0, 0, 0.04));
+  border: 1px solid var(--arenai-border-subtle, rgba(0, 0, 0, 0.08));
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+body.arenai-dark .brm-stat-card,
+body.theme-original-alter .brm-stat-card {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.brm-stat-card.xp-card {
+  background: linear-gradient(135deg, #fde68a 0%, #f59e0b 100%);
+  color: #1a1207;
+  border-color: transparent;
+}
+
+body.arenai-dark .brm-stat-card.xp-card,
+body.theme-original-alter .brm-stat-card.xp-card {
+  background: linear-gradient(135deg, #8a5607 0%, #633b04 100%);
+  color: #fef3c7;
+  border: 1px solid rgba(244, 200, 66, 0.45);
+}
+
+.brm-stat-value {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.brm-stat-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.lobby-return-btn {
+  --border-radius: 16px;
+  --background: var(--ion-color-primary);
+  --color: var(--ion-color-primary-contrast, #ffffff);
+  font-weight: 700;
+  height: 48px;
+}
+
+@keyframes brmPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .new-result-container {
+    animation: none !important;
+  }
+}

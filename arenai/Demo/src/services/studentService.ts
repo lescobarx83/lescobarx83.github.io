@@ -41,37 +41,37 @@ const FALLBACK_SUBJECTS: Record<string, SubjectData> = {
         name: "Math",
         key: "Math",
         topics: [
-            { name: "Algebra", nameKey: "mainStudent.topics.Algebra", percentage: 85, icon: "∑" },
-            { name: "Geometry", nameKey: "mainStudent.topics.Geometry", percentage: 45, icon: "📐" },
-            { name: "Calculus", nameKey: "mainStudent.topics.Calculus", percentage: 92, icon: "∫" },
-            { name: "Statistics", nameKey: "mainStudent.topics.Statistics", percentage: 60, icon: "📊" },
+            { id: 1, id_topic: 1, name: "Algebra", nameKey: "mainStudent.topics.Algebra", percentage: 85, icon: "∑" },
+            { id: 2, id_topic: 2, name: "Geometry", nameKey: "mainStudent.topics.Geometry", percentage: 45, icon: "📐" },
+            { id: 3, id_topic: 3, name: "Calculus", nameKey: "mainStudent.topics.Calculus", percentage: 92, icon: "∫" },
+            { id: 4, id_topic: 4, name: "Statistics", nameKey: "mainStudent.topics.Statistics", percentage: 60, icon: "📊" },
         ]
     },
     Science: {
         name: "Science",
         key: "Science",
         topics: [
-            { name: "Cell Biology", nameKey: "mainStudent.topics.Cell Biology", percentage: 78, icon: "🧬" },
-            { name: "Chemical Bonding", nameKey: "mainStudent.topics.Chemical Bonding", percentage: 68, icon: "🧪" },
-            { name: "Newtonian Mechanics", nameKey: "mainStudent.topics.Newtonian Mechanics", percentage: 72, icon: "⚛️" },
+            { id: 7, id_topic: 7, name: "Cell Biology", nameKey: "mainStudent.topics.Cell Biology", percentage: 78, icon: "🧬" },
+            { id: 8, id_topic: 8, name: "Chemical Bonding", nameKey: "mainStudent.topics.Chemical Bonding", percentage: 68, icon: "🧪" },
+            { id: 9, id_topic: 9, name: "Newtonian Mechanics", nameKey: "mainStudent.topics.Newtonian Mechanics", percentage: 72, icon: "⚛️" },
         ]
     },
     "Social Studies": {
         name: "Social Studies",
         key: "SocialStudies",
         topics: [
-            { name: "Costa Rican History", nameKey: "mainStudent.topics.Costa Rican History", percentage: 88, icon: "📜" },
-            { name: "Civic Institutions", nameKey: "mainStudent.topics.Civic Institutions", percentage: 75, icon: "🏛️" },
-            { name: "World Geography", nameKey: "mainStudent.topics.World Geography", percentage: 70, icon: "🗺️" },
+            { id: 12, id_topic: 12, name: "Costa Rican History", nameKey: "mainStudent.topics.Costa Rican History", percentage: 88, icon: "📜" },
+            { id: 13, id_topic: 13, name: "Civic Institutions", nameKey: "mainStudent.topics.Civic Institutions", percentage: 75, icon: "🏛️" },
+            { id: 14, id_topic: 14, name: "World Geography", nameKey: "mainStudent.topics.World Geography", percentage: 70, icon: "🗺️" },
         ]
     },
     Spanish: {
         name: "Spanish",
         key: "Spanish",
         topics: [
-            { name: "Morphosyntax", nameKey: "mainStudent.topics.Morphosyntax", percentage: 81, icon: "📝" },
-            { name: "Argumentative Essay", nameKey: "mainStudent.topics.Argumentative Essay", percentage: 84, icon: "✍️" },
-            { name: "Reading Comprehension", nameKey: "mainStudent.topics.Reading Comprehension", percentage: 90, icon: "📖" },
+            { id: 16, id_topic: 16, name: "Morphosyntax", nameKey: "mainStudent.topics.Morphosyntax", percentage: 81, icon: "📝" },
+            { id: 17, id_topic: 17, name: "Argumentative Essay", nameKey: "mainStudent.topics.Argumentative Essay", percentage: 84, icon: "✍️" },
+            { id: 19, id_topic: 19, name: "Reading Comprehension", nameKey: "mainStudent.topics.Reading Comprehension", percentage: 90, icon: "📖" },
         ]
     }
 };
@@ -92,13 +92,19 @@ class StudentService {
         const util = prof.utilizationIndex ?? db.battleStats?.utilizationIndex ?? 82;
         const winRate = played > 0 ? Math.round((won / played) * 100) : 0;
 
-        const userScores = (db.studentProgressMap && db.studentProgressMap[String(uid)]) || db.topicScores || [];
+        const userScores = db.studentProgressMap
+            ? (db.studentProgressMap[String(uid)] ?? [])
+            : (db.topicScores || []).filter((r) => Number(r.id_user) === Number(uid));
         const overallPerformance = userScores.length
             ? Math.round(userScores.reduce((acc, r) => acc + Number(r.score || 0), 0) / userScores.length)
-            : util;
+            : 0;
 
-        const level = Math.max(1, Math.floor((util + won * 12) / 25));
-        const points = won * 120 + util * 15;
+        const baseXp = Math.max(0, won * 120 + util * 15);
+        const points =
+            typeof prof.xp === "number" && Number.isFinite(prof.xp)
+                ? Math.max(0, Math.round(prof.xp))
+                : baseXp;
+        const level = Math.max(1, Math.floor(points / 300) + 1);
 
         return {
             winRate,
