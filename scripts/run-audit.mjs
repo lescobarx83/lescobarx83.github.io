@@ -1105,10 +1105,11 @@ async function runE2ESuite(browser, baseUrl, consoleErrors) {
         await rPage.click('#research-lang-toggle');
         await rPage.click('#research-theme-toggle');
         await rPage.waitForFunction(() => document.documentElement.getAttribute('lang') === 'es' && document.documentElement.getAttribute('data-theme') === 'dark', { timeout: 5000 });
+        await rPage.waitForTimeout(220);
         const axeCatEs = await new AxeBuilder({ page: rPage }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
         assertCondition(
           axeCatEs.violations.length === 0,
-          `Expected 0 Axe violations on /research/ catalog (ES Dark), got ${axeCatEs.violations.length}: ${axeCatEs.violations.map((v) => v.id).join(', ')}`
+          `Expected 0 Axe violations on /research/ catalog (ES Dark), got ${axeCatEs.violations.length}: ${axeCatEs.violations.map((v) => `${v.id}(${v.nodes.length})`).join(', ')}`
         );
 
         await rPage.click('#research-lang-toggle');
@@ -1133,16 +1134,17 @@ async function runE2ESuite(browser, baseUrl, consoleErrors) {
         const axeSplitEn = await new AxeBuilder({ page: rPage }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
         assertCondition(
           axeSplitEn.violations.length === 0,
-          `Expected 0 Axe violations on /research/ split reader (EN Light), got ${axeSplitEn.violations.length}: ${axeSplitEn.violations.map((v) => v.id).join(', ')}`
+          `Expected 0 Axe violations on /research/ split reader (EN Light), got ${axeSplitEn.violations.length}: ${axeSplitEn.violations.map((v) => `${v.id}(${v.nodes.length})`).join(', ')}`
         );
 
         await rPage.click('#research-lang-toggle');
         await rPage.click('#research-theme-toggle');
         await rPage.waitForFunction(() => document.documentElement.getAttribute('lang') === 'es' && document.documentElement.getAttribute('data-theme') === 'dark', { timeout: 5000 });
+        await rPage.waitForTimeout(220);
         const axeSplitEs = await new AxeBuilder({ page: rPage }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
         assertCondition(
           axeSplitEs.violations.length === 0,
-          `Expected 0 Axe violations on /research/ split reader (ES Dark), got ${axeSplitEs.violations.length}: ${axeSplitEs.violations.map((v) => v.id).join(', ')}`
+          `Expected 0 Axe violations on /research/ split reader (ES Dark), got ${axeSplitEs.violations.length}: ${axeSplitEs.violations.map((v) => `${v.id}(${v.nodes.length})`).join(', ')}`
         );
 
         await rPage.goto(`${researchUrl}?paper=does-not-exist`, { waitUntil: 'networkidle', timeout: 25000 });

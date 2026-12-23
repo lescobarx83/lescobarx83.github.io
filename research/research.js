@@ -355,6 +355,10 @@
   const backToTopBtn = document.getElementById('back-to-top');
 
   function applyTheme(theme) {
+    const prev = root.getAttribute('data-theme');
+    if (prev && prev !== theme) {
+      root.setAttribute('data-theme-switching', 'true');
+    }
     root.setAttribute('data-theme', theme);
     root.style.colorScheme = theme;
     safeSet('portfolio_theme', theme);
@@ -362,6 +366,10 @@
     const dict = I18N[lang];
     if (themeText) themeText.textContent = theme === 'dark' ? dict.theme_light : dict.theme_dark;
     if (themeBtn) themeBtn.setAttribute('aria-pressed', String(theme === 'dark'));
+    if (prev && prev !== theme) {
+      void root.offsetHeight;
+      requestAnimationFrame(() => root.removeAttribute('data-theme-switching'));
+    }
   }
 
   function applyFontScale(scale) {

@@ -53,6 +53,10 @@ html[data-theme="dark"] {
   --match-active-fg: #111615;
 }
 
+html[data-theme-switching] * {
+  transition-duration: 0s !important;
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
 }
