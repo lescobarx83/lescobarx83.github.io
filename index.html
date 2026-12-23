@@ -7,7 +7,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self' mailto:; base-uri 'self';">
   <title>Leonardo Escobar | AI, Database &amp; Infrastructure Engineer</title>
-  <meta name="description" content="Portfolio of Leonardo Josué Escobar Solís — AI, Database &amp; ICT Infrastructure Engineer at Huawei Technologies. Administers ~10 HA Oracle, GaussDB &amp; PostgreSQL clusters (100s of TB, ~100% SLA), Apache Spark pipelines, and creator of ArenAI.">
+  <meta name="description" content="Portfolio of Leonardo Josué Escobar Solís: AI, Database &amp; ICT Infrastructure Engineer at Huawei Technologies. Administers ~10 HA Oracle, GaussDB &amp; PostgreSQL clusters (100s of TB, ~100% SLA), Apache Spark pipelines, and creator of ArenAI.">
   <meta name="author" content="Leonardo Josué Escobar Solís">
   <meta name="theme-color" content="#f4f5f4" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#111615" media="(prefers-color-scheme: dark)">
@@ -25,7 +25,7 @@
   <meta property="og:image" content="https://lescobarx83.github.io/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Leonardo Josué Escobar Solís — AI, Database and Infrastructure Engineer">
+  <meta property="og:image:alt" content="Leonardo Josué Escobar Solís: AI, Database and Infrastructure Engineer">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="es_CR">
 
@@ -292,6 +292,12 @@
       color: var(--text-primary);
     }
 
+    .primary-nav a[aria-current="location"] {
+      color: var(--accent);
+      font-weight: 600;
+      border-bottom: 2px solid var(--accent);
+    }
+
     .header-controls {
       display: flex;
       align-items: center;
@@ -486,56 +492,7 @@
       max-width: 55ch;
     }
 
-    .split-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: var(--space-4);
-      align-items: start;
-    }
-
-    .split-sidebar {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: var(--space-4);
-      align-items: start;
-    }
-
-    .split-grid > *,
-    .split-sidebar > * {
-      min-width: 0;
-    }
-
-    /* Filter Controls & Data Tables */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: var(--space-2);
-    }
-
-    .filter-btn {
-      appearance: none;
-      border: none;
-      background-color: var(--bg-page);
-      color: var(--text-secondary);
-      font-family: var(--font-sans);
-      font-size: 0.875rem;
-      font-weight: 600;
-      min-height: 38px;
-      padding: 0.375rem 0.875rem;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      font-variant-numeric: tabular-nums;
-      transition: background-color 0.18s ease-out, color 0.18s ease-out;
-    }
-
-    .filter-btn.is-active,
-    .filter-btn:hover {
-      background-color: var(--accent);
-      color: var(--accent-contrast);
-    }
-
-    /* Role Focus Selector & Non-Destructive Highlighting */
+    /* Role Focus Selector (Above-the-fold in Hero) */
     .focus-bar {
       display: flex;
       flex-wrap: wrap;
@@ -577,276 +534,7 @@
       color: var(--text-primary);
     }
 
-    tr[data-cluster-row] td:first-child {
-      border-inline-start: 4px solid transparent;
-    }
-
-    #arenai,
-    .stack-block,
-    .lab-details {
-      border-inline-start: 4px solid transparent;
-    }
-
-    .is-focus-match {
-      border-inline-start: 4px solid var(--accent);
-    }
-
-    tr[data-cluster-row].is-focus-match {
-      border-inline-start: none;
-      background-color: var(--bg-surface-strong);
-    }
-
-    tr[data-cluster-row].is-focus-match td:first-child {
-      border-inline-start: 4px solid var(--accent);
-    }
-
-    .role-item.is-focus-match {
-      background-color: var(--bg-surface);
-    }
-
-    #arenai.is-focus-match,
-    .stack-block.is-focus-match,
-    .lab-details.is-focus-match,
-    .pub-item.is-focus-match {
-      background-color: var(--bg-surface-strong);
-    }
-
-    .is-focus-muted {
-      opacity: 0.85;
-    }
-
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-variant-numeric: tabular-nums;
-    }
-
-    caption {
-      text-align: left;
-      font-size: 0.875rem;
-      color: var(--text-secondary);
-      margin-bottom: 0.75rem;
-    }
-
-    th, td {
-      padding: 0.875rem 0.75rem;
-      border-bottom: 1px solid var(--table-line);
-      vertical-align: top;
-      font-size: 1rem;
-    }
-
-    th {
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-
-    /* Figures & Architecture Plates */
-    figure {
-      margin: 0;
-    }
-
-    figure img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: var(--radius-md);
-      background-color: var(--bg-surface-strong);
-    }
-
-    figcaption {
-      font-size: 0.875rem;
-      color: var(--text-secondary);
-      margin-top: 0.625rem;
-      max-width: 65ch;
-    }
-
-    .arch-svg {
-      display: block;
-      width: 100%;
-      height: auto;
-      margin-top: var(--space-2);
-      border-radius: var(--radius-md);
-      background-color: var(--bg-surface);
-      padding: var(--space-2);
-    }
-
-    /* Experience Timeline Rows */
-    .role-list {
-      display: flex;
-      flex-direction: column;
-      gap: 2.25rem;
-    }
-
-    .role-item {
-      padding: var(--space-2) var(--space-3);
-      border-inline-start: 4px solid transparent;
-      border-radius: var(--radius-md);
-    }
-
-    .role-item ul {
-      margin: 0.5rem 0 0 0;
-      padding-left: 1.25rem;
-    }
-
-    .role-item li {
-      margin-bottom: 0.5rem;
-      max-width: 65ch;
-    }
-
-    .role-item li:last-child {
-      margin-bottom: 0;
-    }
-
-    /* Stack 2x2 Pairs & Collapsible Lab */
-    .stack-pair {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: var(--space-3);
-      margin-bottom: var(--space-3);
-    }
-
-    .stack-block {
-      padding: var(--space-3);
-      background-color: var(--bg-surface);
-      border-radius: var(--radius-md);
-    }
-
-    .lab-details {
-      background-color: var(--bg-surface);
-      border-radius: var(--radius-md);
-      padding: var(--space-3);
-    }
-
-    .lab-details summary {
-      font-size: 1.125rem;
-      font-weight: 600;
-      cursor: pointer;
-      color: var(--text-primary);
-      list-style-position: inside;
-    }
-
-    .lab-columns {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: var(--space-3);
-      margin-top: var(--space-2);
-    }
-
-    .lab-columns ul {
-      margin: 0;
-      padding-left: 1.25rem;
-    }
-
-    .lab-columns li {
-      margin-bottom: 0.5rem;
-    }
-
-    /* Research & Publications List */
-    .pub-list {
-      display: flex;
-      flex-direction: column;
-      gap: 2.25rem;
-    }
-
-    .pub-item {
-      padding: var(--space-2) var(--space-3);
-      border-inline-start: 4px solid transparent;
-      border-radius: var(--radius-md);
-    }
-
-    .pub-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-2);
-      margin-top: var(--space-2);
-    }
-
-    .pub-links a {
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--accent);
-    }
-
-    /* Education & Awards */
-    .cred-group {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-3);
-      margin-bottom: var(--space-4);
-    }
-
-    .cred-item {
-      padding: var(--space-3);
-      background-color: var(--bg-surface);
-      border-radius: var(--radius-md);
-    }
-
-    /* Contact Dl */
-    .contact-dl {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: var(--space-2);
-      margin: 0;
-      padding: var(--space-3);
-      background-color: var(--bg-page);
-      border-radius: var(--radius-md);
-    }
-
-    .contact-row {
-      padding-bottom: 0.75rem;
-    }
-
-    .contact-row dt {
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      margin-bottom: 0.25rem;
-    }
-
-    .contact-row dd {
-      margin: 0;
-      font-size: 1rem;
-      font-weight: 500;
-      word-break: break-word;
-    }
-
-    .site-footer {
-      padding-block: var(--space-4);
-      background-color: var(--bg-page);
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-2);
-    }
-
-    .stack-intro-grid {
-      margin-bottom: var(--space-4);
-    }
-
-    .note-top-gap {
-      margin-top: var(--space-2);
-    }
-
-    .lab-intro-text {
-      margin-top: 0.75rem;
-    }
-
-    .footer-meta {
-      margin: 0;
-    }
-
-    /* Responsive Breakpoints */
+    /* Above-the-fold Desktop Breakpoint */
     @media (min-width: 768px) {
       .site-header {
         padding-block: 0.875rem;
@@ -872,29 +560,9 @@
       .hero-split {
         grid-template-columns: 7fr 5fr;
       }
-
-      .split-grid {
-        grid-template-columns: 6fr 6fr;
-      }
-
-      .split-sidebar {
-        grid-template-columns: 4fr 8fr;
-      }
-
-      .stack-pair {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .lab-columns {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .contact-dl {
-        grid-template-columns: 1fr 1fr;
-      }
     }
 
-    /* Subtle Motion (Strictly gated on prefers-reduced-motion: no-preference) */
+    /* Subtle Hero Entrance Motion */
     @media (prefers-reduced-motion: no-preference) {
       @keyframes heroArrive {
         from {
@@ -918,19 +586,6 @@
       .hero-animate-3 {
         animation: heroArrive 0.46s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
       }
-
-      .reveal-item {
-        transform: translateY(12px);
-        transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-
-      .reveal-item.is-visible {
-        transform: translateY(0);
-      }
-
-      .is-focus-muted {
-        transition: opacity 0.18s ease-out;
-      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -940,671 +595,8 @@
         scroll-behavior: auto !important;
       }
     }
-
-    .back-to-top {
-      position: fixed;
-      right: clamp(1rem, 3vw, 2rem);
-      bottom: clamp(1rem, 3vw, 2rem);
-      z-index: 90;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 44px;
-      min-height: 44px;
-      padding: 0.625rem;
-      border: none;
-      border-radius: var(--radius-sm);
-      background-color: var(--accent);
-      color: var(--accent-contrast);
-      cursor: pointer;
-    }
-
-    .back-to-top:hover {
-      background-color: var(--accent-hover);
-    }
-
-      .back-to-top[hidden] {
-        display: none;
-      }
-
-      /* Research Explorer Controls & Card Layouts */
-      .research-toolbar[data-ui] {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.75rem;
-        margin-bottom: var(--space-3);
-        padding: 0.75rem 1rem;
-        background-color: var(--bg-page);
-        border: 1px solid var(--table-line);
-        border-radius: var(--radius-md);
-      }
-
-      .research-search-wrap[data-ui] {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        flex: 1 1 240px;
-      }
-
-      input.research-search-input {
-        width: 100%;
-        min-height: 40px;
-        padding: 0.5rem 0.75rem;
-        border: 1px solid var(--table-line);
-        border-radius: var(--radius-sm);
-        background-color: var(--bg-surface);
-        color: var(--text-primary);
-        font-family: var(--font-sans);
-        font-size: 0.9375rem;
-      }
-
-      .research-toolbar-meta {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        flex-wrap: wrap;
-      }
-
-      .view-switch-group[data-ui] {
-        display: inline-flex;
-        gap: 0.25rem;
-        padding: 0.2rem;
-        background-color: var(--bg-surface);
-        border: 1px solid var(--table-line);
-        border-radius: var(--radius-sm);
-      }
-
-      .view-mode-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-width: 36px;
-        min-height: 36px;
-        padding: 0.375rem 0.625rem;
-        border: none;
-        border-radius: var(--radius-sm);
-        background-color: transparent;
-        color: var(--text-secondary);
-        font-family: var(--font-sans);
-        font-size: 0.875rem;
-        font-weight: 600;
-        cursor: pointer;
-        transition: background-color 0.16s ease-out, color 0.16s ease-out;
-      }
-
-      .view-mode-btn.is-active,
-      .view-mode-btn:hover {
-        background-color: var(--accent);
-        color: var(--accent-contrast);
-      }
-
-      .pub-list.is-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        gap: var(--space-3);
-      }
-
-      .pub-list.is-grid .pub-item {
-        background-color: var(--bg-page);
-        padding: var(--space-3);
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-      }
-
-      .pub-spotlight-badge[data-ui] {
-        display: inline-block;
-        padding: 0.1875rem 0.5rem;
-        margin-bottom: 0.5rem;
-        border-radius: var(--radius-sm);
-        background-color: var(--accent);
-        color: var(--accent-contrast);
-        font-size: 0.75rem;
-        font-weight: 700;
-        letter-spacing: 0.03em;
-        width: fit-content;
-      }
-
-      .pub-reader-btn {
-        appearance: none;
-        border: none;
-        background-color: var(--accent);
-        color: var(--accent-contrast);
-        font-family: var(--font-sans);
-        font-size: 0.875rem;
-        font-weight: 600;
-        min-height: 36px;
-        padding: 0.375rem 0.875rem;
-        border-radius: var(--radius-sm);
-        cursor: pointer;
-        transition: background-color 0.16s ease-out;
-      }
-
-      .pub-reader-btn:hover {
-        background-color: var(--accent-hover);
-      }
-
-      .pub-item[hidden] {
-        display: none;
-      }
-
-      /* Interactive Jonsbo N4 CAD Lab Explorer */
-      .lab-explorer[data-ui] {
-        margin-top: var(--space-3);
-        padding-top: var(--space-2);
-        border-top: 1px solid var(--table-line);
-      }
-
-      .lab-layer-tabs {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        margin-bottom: var(--space-2);
-      }
-
-      .lab-cad-grid {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: var(--space-3);
-        align-items: start;
-      }
-
-      @media (min-width: 768px) {
-        .lab-cad-grid {
-          grid-template-columns: 7fr 5fr;
-        }
-      }
-
-      .lab-cad-svg {
-        display: block;
-        width: 100%;
-        height: auto;
-        background-color: var(--bg-page);
-        border-radius: var(--radius-md);
-        padding: 0.75rem;
-      }
-
-      .cad-layer {
-        transition: opacity 0.2s ease-out;
-      }
-
-      .lab-cad-svg[data-active-layer="1"] .cad-layer:not([data-layer="1"]),
-      .lab-cad-svg[data-active-layer="2"] .cad-layer:not([data-layer="2"]),
-      .lab-cad-svg[data-active-layer="3"] .cad-layer:not([data-layer="3"]) {
-        opacity: 0.32;
-      }
-
-      .lab-layer-panel[data-ui] {
-        padding: var(--space-3);
-        background-color: var(--bg-page);
-        border: 1px solid var(--table-line);
-        border-radius: var(--radius-md);
-      }
-
-      .lab-status-pill[data-ui] {
-        display: inline-block;
-        padding: 0.2rem 0.55rem;
-        border-radius: var(--radius-sm);
-        font-size: 0.75rem;
-        font-weight: 700;
-        background-color: var(--accent);
-        color: var(--accent-contrast);
-        margin-bottom: 0.625rem;
-      }
-
-      /* Native Top-Layer Modal & Scroll Containment */
-      dialog:modal {
-        overscroll-behavior: contain;
-        max-width: none;
-        max-height: none;
-        color: var(--text-primary);
-        background-color: var(--bg-page);
-        padding: 0;
-        border: none;
-      }
-
-      dialog::backdrop {
-        background-color: rgba(12, 23, 21, 0.72);
-        overflow: hidden;
-        overscroll-behavior: contain;
-      }
-
-      /* Reader Modal (Paper / Split-Screen / Conceptual Guide) */
-      .reader-dialog[data-ui] {
-        width: min(1160px, 95vw);
-        height: min(90svh, 880px);
-        margin: auto;
-        border-radius: var(--radius-md);
-        border: 1px solid var(--table-line);
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
-        overflow: hidden;
-      }
-
-      .reader-dialog[open] {
-        display: flex;
-        flex-direction: column;
-      }
-
-      .reader-progress-track {
-        width: 100%;
-        height: 4px;
-        background-color: var(--bg-surface-strong);
-        flex-shrink: 0;
-      }
-
-      .reader-progress-fill {
-        width: 100%;
-        height: 100%;
-        background-color: var(--accent);
-        transform-origin: left center;
-        transform: scaleX(0);
-      }
-
-      .reader-header[data-ui] {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.75rem;
-        padding: 0.875rem 1.25rem;
-        background-color: var(--bg-surface);
-        border-bottom: 1px solid var(--table-line);
-      }
-
-      .reader-meta-badges {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.5rem;
-      }
-
-      .reader-badge[data-ui] {
-        padding: 0.2rem 0.55rem;
-        border-radius: var(--radius-sm);
-        background-color: var(--accent);
-        color: var(--accent-contrast);
-        font-size: 0.75rem;
-        font-weight: 700;
-      }
-
-      .reader-actions {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.5rem;
-      }
-
-      .reader-mode-bar[data-ui] {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.75rem;
-        padding: 0.625rem 1.25rem;
-        background-color: var(--bg-page);
-        border-bottom: 1px solid var(--table-line);
-      }
-
-      .reader-tabs {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-      }
-
-      .reader-workspace {
-        flex: 1 1 auto;
-        min-height: 0;
-        display: grid;
-        grid-template-columns: 1fr;
-      }
-
-      @media (min-width: 900px) {
-        .reader-workspace {
-          grid-template-columns: 240px 1fr;
-        }
-      }
-
-      .reader-toc[data-ui] {
-        display: none;
-        padding: 1rem;
-        background-color: var(--bg-surface);
-        border-right: 1px solid var(--table-line);
-        overflow-y: auto;
-      }
-
-      @media (min-width: 900px) {
-        .reader-toc[data-ui] {
-          display: flex;
-          flex-direction: column;
-          gap: 0.5rem;
-        }
-      }
-
-      .reader-toc a {
-        display: block;
-        font-size: 0.85rem;
-        text-decoration: none;
-        color: var(--text-secondary);
-        padding: 0.35rem 0.5rem;
-        border-radius: var(--radius-sm);
-      }
-
-      .reader-toc a:hover,
-      .reader-toc a.is-active {
-        background-color: var(--bg-surface-strong);
-        color: var(--accent);
-      }
-
-      .reader-scroll-pane {
-        overflow-y: auto;
-        padding: clamp(1.25rem, 3vw, 2rem);
-        min-height: 0;
-      }
-
-      .reader-scroll-pane[hidden],
-      .reader-split-grid[hidden] {
-        display: none;
-      }
-
-      .reader-split-grid {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 1rem;
-        min-height: 0;
-        overflow: hidden;
-        padding: 1rem;
-      }
-
-      @media (min-width: 820px) {
-        .reader-split-grid {
-          grid-template-columns: 1fr 1fr;
-        }
-      }
-
-      .reader-split-col[data-ui] {
-        display: flex;
-        flex-direction: column;
-        min-height: 0;
-        border: 1px solid var(--table-line);
-        border-radius: var(--radius-md);
-        background-color: var(--bg-surface);
-      }
-
-      .reader-split-col-head[data-ui] {
-        padding: 0.625rem 1rem;
-        border-bottom: 1px solid var(--table-line);
-        font-size: 0.8125rem;
-        font-weight: 700;
-        color: var(--accent);
-      }
-
-      .reader-split-scroll {
-        flex: 1 1 auto;
-        overflow-y: auto;
-        padding: 1rem 1.25rem;
-      }
-
-      .reader-doc-section {
-        margin-bottom: 1.5rem;
-      }
-
-      .reader-abstract[data-ui] {
-        padding: 1rem 1.25rem;
-        margin-bottom: 1.5rem;
-        border-left: 4px solid var(--accent);
-        background-color: var(--bg-surface);
-        border-radius: var(--radius-sm);
-      }
-
-      /* Executive Quick Profile Drawer */
-      .profile-drawer[data-ui] {
-        width: min(420px, 92vw);
-        height: 100svh;
-        margin: 0 0 0 auto;
-        border-left: 1px solid var(--table-line);
-        box-shadow: -16px 0 40px rgba(0, 0, 0, 0.25);
-        overflow-y: auto;
-        padding: 1.5rem;
-      }
-
-      .profile-drawer[open] {
-        display: flex;
-        flex-direction: column;
-        gap: 1.25rem;
-      }
-
-      .drawer-header[data-ui] {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-        padding-bottom: 0.75rem;
-        border-bottom: 1px solid var(--table-line);
-      }
-
-      .drawer-links {
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-      }
-
-      /* Accessible Toast Pill */
-      .toast-pill[data-ui] {
-        position: fixed;
-        left: 50%;
-        bottom: 1.5rem;
-        transform: translateX(-50%);
-        z-index: 200;
-        padding: 0.75rem 1.25rem;
-        border-radius: var(--radius-md);
-        background-color: var(--text-primary);
-        color: var(--bg-page);
-        border: 1px solid var(--table-line);
-        font-size: 0.9375rem;
-        font-weight: 600;
-        max-width: min(92vw, 480px);
-        text-align: center;
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.24);
-      }
-
-      .toast-pill[hidden] {
-        display: none;
-      }
-
-    /* 2-Page Executive CV Print Layout */
-    @media print {
-      @page {
-        size: letter;
-        margin: 8mm 10mm;
-      }
-
-      body {
-        background: #ffffff;
-        color: #000000;
-        font-size: 8pt;
-        line-height: 1.25;
-      }
-
-      .site-header,
-      .skip-link,
-      .cta-row,
-      .filter-bar,
-      .focus-bar,
-      .research-toolbar,
-      .lab-explorer,
-      figure,
-      .arch-svg,
-      .lab-details,
-      .pub-links,
-      [data-pub-field="summary"],
-      section:not(#hero) .lead-copy,
-      #copy-email-btn,
-      #print-cv-btn,
-      .back-to-top,
-      .toast-pill,
-      .site-footer,
-      body:not(.is-printing-article) dialog {
-        display: none;
-      }
-
-      body.is-printing-article .site-header,
-      body.is-printing-article main,
-      body.is-printing-article .site-footer,
-      body.is-printing-article .reader-progress-track,
-      body.is-printing-article .reader-header,
-      body.is-printing-article .reader-mode-bar,
-      body.is-printing-article .reader-toc {
-        display: none;
-      }
-
-      body.is-printing-article .reader-dialog[data-ui] {
-        position: static;
-        width: 100%;
-        height: auto;
-        border: none;
-        box-shadow: none;
-      }
-
-      body.is-printing-article .reader-workspace {
-        display: block;
-      }
-
-      body.is-printing-article .reader-scroll-pane,
-      body.is-printing-article .reader-split-scroll {
-        overflow: visible;
-        padding: 0;
-      }
-
-      .container {
-        max-width: 100%;
-        padding: 0;
-      }
-
-      section,
-      .section-surface,
-      .hero-section {
-        padding-block: 2.5pt;
-        background: transparent;
-      }
-
-      h1 {
-        font-size: 14pt;
-        margin-bottom: 1.5pt;
-      }
-
-      h2 {
-        font-size: 9.5pt;
-        margin-top: 3pt;
-        margin-bottom: 2pt;
-        border-bottom: 0.5pt solid #222222;
-        padding-bottom: 1pt;
-      }
-
-      h3 {
-        font-size: 8.5pt;
-        margin-bottom: 1pt;
-      }
-
-      p,
-      .lead-copy,
-      .meta-text {
-        font-size: 7.75pt;
-        margin-bottom: 2pt;
-        max-width: 100%;
-      }
-
-      .hero-split,
-      .split-grid,
-      .split-sidebar {
-        display: block;
-      }
-
-      .stack-intro-grid {
-        margin-bottom: 0;
-      }
-
-      .kpi-ledger {
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
-        gap: 4pt;
-        padding: 1pt 0;
-        background: transparent;
-      }
-
-      .kpi-value {
-        font-size: 8.5pt;
-      }
-
-      .kpi-desc {
-        font-size: 7.5pt;
-      }
-
-      .role-list,
-      .pub-list {
-        gap: 2.5pt;
-      }
-
-      .stack-pair,
-      .cred-group,
-      .contact-dl {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 4pt;
-        margin-bottom: 2pt;
-      }
-
-      .role-item,
-      .stack-block,
-      .cred-item,
-      .pub-item {
-        padding: 1pt 0;
-        background: transparent;
-        border-inline-start: none;
-        page-break-inside: avoid;
-      }
-
-      #arenai,
-      .lab-details {
-        border-inline-start: none;
-      }
-
-      .is-focus-match,
-      .is-focus-muted,
-      tr[data-cluster-row] td:first-child,
-      tr[data-cluster-row].is-focus-match,
-      tr[data-cluster-row].is-focus-match td:first-child,
-      .role-item.is-focus-match,
-      #arenai.is-focus-match,
-      .stack-block.is-focus-match,
-      .lab-details.is-focus-match,
-      .pub-item.is-focus-match {
-        background: transparent;
-        border-inline-start: none;
-        opacity: 1;
-      }
-
-      .role-item.is-focus-match,
-      .pub-item.is-focus-match {
-        padding: 1pt 0;
-      }
-
-      .role-item ul {
-        margin: 1pt 0 0 0;
-      }
-
-      .role-item li {
-        margin-bottom: 1pt;
-        max-width: 100%;
-      }
-
-      th, td {
-        padding: 1.5pt 3pt;
-        font-size: 7.5pt;
-      }
-    }
   </style>
+  <link rel="stylesheet" href="./assets/portfolio.css">
 </head>
 <body>
   <a href="#main-content" class="skip-link" data-i18n="skip_link">Skip to main content</a>
@@ -1754,6 +746,63 @@
             <figcaption data-i18n="fig_ha_caption">High-availability database topology (~5 Oracle, 3 GaussDB, 2 PostgreSQL clusters) and Apache Spark traffic pipeline.</figcaption>
           </figure>
         </div>
+
+        <h3 class="impact-cases-heading" data-i18n="impact_cases_h3">Selected Engineering Cases</h3>
+        <div class="impact-cases">
+          <article class="impact-case reveal-item" data-focus-tags="infra data">
+            <h3 data-i18n="ic1_title">HA Telecom Database Fleet</h3>
+            <dl class="impact-case-dl">
+              <div>
+                <dt data-i18n="ic_lbl_problem">Problem</dt>
+                <dd data-i18n="ic1_problem">Nearly all core network traffic depends on continuous uptime across multi-engine Oracle, GaussDB, and PostgreSQL clusters.</dd>
+              </div>
+              <div>
+                <dt data-i18n="ic_lbl_decision">Decision</dt>
+                <dd data-i18n="ic1_decision">Standardized failover validation, query tuning, and capacity health checks across ~10 HA clusters totaling hundreds of TB.</dd>
+              </div>
+              <div>
+                <dt data-i18n="ic_lbl_outcome">Outcome</dt>
+                <dd data-i18n="ic1_outcome">Sustained ~100% service-level availability with zero SLA penalties under direct operational responsibility.</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="impact-case reveal-item" data-focus-tags="data">
+            <h3 data-i18n="ic2_title">MEP Data Normalization &amp; Migration</h3>
+            <dl class="impact-case-dl">
+              <div>
+                <dt data-i18n="ic_lbl_problem">Problem</dt>
+                <dd data-i18n="ic2_problem">National institutional agreements were tracked in fragmented spreadsheets without relational integrity or unified KPIs.</dd>
+              </div>
+              <div>
+                <dt data-i18n="ic_lbl_decision">Decision</dt>
+                <dd data-i18n="ic2_decision">Normalized the inventory model, built a Power BI pipeline, and authored the migration strategy to SQL and PostgreSQL.</dd>
+              </div>
+              <div>
+                <dt data-i18n="ic_lbl_outcome">Outcome</dt>
+                <dd data-i18n="ic2_outcome">Delivered an auditable national reporting baseline and a clear technical path off spreadsheet workflows.</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="impact-case reveal-item" data-focus-tags="ai data">
+            <h3 data-i18n="ic3_title">ArenAI Real-Time Duels &amp; Socratic AI</h3>
+            <dl class="impact-case-dl">
+              <div>
+                <dt data-i18n="ic_lbl_problem">Problem</dt>
+                <dd data-i18n="ic3_problem">Generic AI tutors reveal direct answers, and synchronous 1v1 quizzes risk clock-skew and race conditions.</dd>
+              </div>
+              <div>
+                <dt data-i18n="ic_lbl_decision">Decision</dt>
+                <dd data-i18n="ic3_decision">Constrained Gemini/Ollama prompts by cognitive profile and built server-authoritative Socket.IO 8s Sudden Death duels over MySQL 8 / openGauss.</dd>
+              </div>
+              <div>
+                <dt data-i18n="ic_lbl_outcome">Outcome</dt>
+                <dd data-i18n="ic3_outcome">Huawei ICT Innovation Global Semifinalist (10th Ed.) and recognized before Costa Rica's Ministry of Public Education (MEP).</dd>
+              </div>
+            </dl>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -1825,13 +874,13 @@
               Conventional AI chat tools give students direct answers rather than building reasoning skills. ArenAI constrains LLM agents (via Gemini API and local Ollama models with Qwen and Gemma) using dynamic system prompts adapted to each student’s diagnosed cognitive profile, guiding learners through Socratic questioning without revealing solutions.
             </p>
             <p data-i18n="arenai_prob_p2">
-              Built with React 19, Ionic 8, and Capacitor 7 on the client and Node.js, Express, TypeScript, and Socket.IO on the backend over an 18+ entity MySQL 8 / openGauss schema. Features a race-condition-safe 1v1 multiplayer engine with an 8-second Sudden Death timer and a self-contained browser demo.
+              Built with React 19, Ionic 8, and Capacitor 7 on the client and Node.js, Express, TypeScript, and Socket.IO on the backend over an 18+ entity MySQL 8 / openGauss schema. Features a race-condition-safe 1v1 multiplayer engine with an 8-second Sudden Death timer plus a self-contained browser demo powered by a 17-table SQLite WASM database, interactive prerequisite graph, lazy 3D topic globe with 2D fallback, AI quiz generator, and Web Speech API voice input.
             </p>
             <p><strong data-i18n="arenai_recognition">Recognition: Global Semifinalist at the Huawei ICT Innovation Competition (10th Edition) and demonstrated before the Ministry of Public Education (MEP) of Costa Rica.</strong></p>
 
             <div class="cta-row">
-              <a href="/arenai/Demo/dist/" class="btn-primary" data-i18n="arenai_cta_demo">Launch Standalone App (/arenai/Demo/dist/)</a>
-              <a href="/arenai/" class="btn-secondary" data-i18n="arenai_cta_arch">Read Technical Audit (/arenai/)</a>
+              <a href="/arenai/Demo/dist/" class="btn-primary" data-i18n="arenai_cta_demo">Launch Live Demo</a>
+              <a href="/arenai/" class="btn-secondary" data-i18n="arenai_cta_arch">Read Technical Case Study</a>
             </div>
             <p class="meta-text note-top-gap" data-i18n="arenai_note">
               Note: Demo test accounts exist exclusively inside the /arenai/ sandbox environment and are isolated from production systems.
@@ -2039,11 +1088,12 @@
           <div class="reveal-item">
             <h2 id="research-heading" data-i18n="research_h2">Research &amp; Technical Writing</h2>
             <p class="lead-copy" data-i18n="research_lead">
-              Independent theoretical explorations and technical manuscripts hosted in Google Drive, examining photonic computing, molecular data storage, and neuromorphic wireless systems.
+              Independent theoretical explorations and technical manuscripts hosted in Google Drive, spanning photonics, molecular DNA storage, neuromorphic wireless, post-quantum cryptography, microgrids, BCI, agroecology, soft robotics, and materials labs.
             </p>
             <div class="cta-row">
-              <a href="https://drive.google.com/drive/folders/1AFnB0awOPpeSgigx5uD_qPeJJF53mXXK?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-primary" data-i18n="research_repo_link">Open Google Drive Research Folder</a>
-              <a href="./notes/" class="btn-secondary" data-i18n="research_notes_link">Engineering Notes Hub (/notes/)</a>
+              <a href="./research/" class="btn-primary" data-i18n="research_hub_cta">Explore Full Research Hub</a>
+              <a href="./notes/" class="btn-secondary" data-i18n="research_notes_link">Engineering Notes Hub</a>
+              <a href="https://drive.google.com/drive/folders/1AFnB0awOPpeSgigx5uD_qPeJJF53mXXK?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-secondary" data-i18n="research_repo_link">Open Google Drive Research Folder</a>
             </div>
           </div>
 
@@ -2051,11 +1101,11 @@
             <div class="research-toolbar" data-ui>
               <div class="research-search-wrap" data-ui>
                 <label for="research-search" class="sr-only" data-i18n="research_search_label">Search manuscripts</label>
-                <input type="search" id="research-search" class="research-search-input" placeholder="Search manuscripts (6G, DNA, D2NN, ISAC, RIS...)" autocomplete="off" data-i18n-placeholder="research_search_ph">
+                <input type="search" id="research-search" class="research-search-input" placeholder="Search manuscripts (6G, DNA, PINN, BCI, PQC, LoRaWAN...)" autocomplete="off" data-i18n-placeholder="research_search_ph">
                 <button type="button" id="research-search-clear" class="control-btn" hidden data-i18n="research_clear">Clear</button>
               </div>
               <div class="research-toolbar-meta">
-                <span id="research-count-badge" class="meta-text" data-i18n="research_count_all">3 of 3 manuscripts</span>
+                <span id="research-count-badge" class="meta-text" data-i18n="research_count_all">10 of 10 manuscripts</span>
                 <div class="view-switch-group" role="group" aria-label="Publication layout view" data-i18n-aria="research_view_label" data-ui>
                   <button type="button" id="research-view-list" class="view-mode-btn is-active" aria-pressed="true" data-view-mode="list" data-i18n-title="research_view_list" title="List view">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -2077,51 +1127,188 @@
             </div>
 
             <div class="pub-list" id="research-pub-list">
-              <article class="pub-item reveal-item" data-pub-id="6g-diffractive-photonics-2026" data-article-id="inv-1E6xgJYMVn" data-focus-tags="ai infra">
-                <div>
-                  <span class="pub-spotlight-badge" data-ui data-i18n="research_featured_badge">Featured Manuscript</span>
-                  <p class="meta-text" data-pub-field="category">2026-10-18 · Telecommunications &amp; 6G Photonics</p>
-                  <h3 data-pub-field="title">Diffractive Photonic Computing and Light-Speed Optical Inference in Zero-Latency 6G Terahertz Networks</h3>
-                  <p data-pub-field="summary">
-                    Investigates how analog photonic computing and Stacked Intelligent Metasurfaces (SIM) based on Diffractive Deep Neural Networks (D²NN) overcome the Von Neumann bottleneck in 0.1–1.0 THz 6G channels. Formulates three falsifiable hypotheses for 3D spin-multiplexed aperture orthogonalization, FBG-assisted optical LTI equalization, and saturable-graphene all-optical nonlinear activation.
-                  </p>
-                </div>
-                <div class="pub-links">
-                  <button type="button" class="pub-reader-btn" data-open-paper="inv-1E6xgJYMVn" data-i18n="pub_open_reader">Open Interactive Reader</button>
-                  <a href="https://docs.google.com/document/d/1CAkAw_223rDgMFlersWF9INxxyQnSqOlm_-6MzoBaY8/edit" target="_blank" rel="noopener noreferrer" data-pub-field="docLink" data-i18n="pub_doc_link">Read Manuscript (Google Docs)</a>
-                  <a href="https://drive.google.com/drive/folders/1E6xgJYMVnD-DWEK93rDwHs0-EtVC-T8q" target="_blank" rel="noopener noreferrer" data-pub-field="folderLink" data-i18n="pub_folder_link">Drive Folder</a>
-                </div>
-              </article>
-
-              <article class="pub-item reveal-item" data-pub-id="iobnt-molecular-dna-2026" data-article-id="inv-14XTygIFMG" data-focus-tags="ai data">
-                <div>
-                  <p class="meta-text" data-pub-field="category">2026-10-17 · Molecular Computing &amp; Data Storage</p>
-                  <h3 data-pub-field="title">Semantic Diffusive Molecular Communications and DNA Data Storage Assisted by Biochemical Neural Networks for the Zero-Energy Internet of Bio-Nano-Things</h3>
-                  <p data-pub-field="summary">
-                    Unifies identification theory over diffusive Poisson channels, semantic biomedical sensing, and error-correcting coding over insertion-deletion-substitution (IDS) DNA storage channels. Proposes analytical models and experimental falsification thresholds for closed-loop intersymbol interference mitigation and mass-action Chemical Reaction Network (CRN) decoders.
-                  </p>
-                </div>
-                <div class="pub-links">
-                  <button type="button" class="pub-reader-btn" data-open-paper="inv-14XTygIFMG" data-i18n="pub_open_reader">Open Interactive Reader</button>
-                  <a href="https://docs.google.com/document/d/1XsZOLf1TPywao3vuRJ5gzS4leEe7itKOZVfk0kbgvvc/edit" target="_blank" rel="noopener noreferrer" data-pub-field="docLink" data-i18n="pub_doc_link">Read Manuscript (Google Docs)</a>
-                  <a href="https://drive.google.com/drive/folders/14XTygIFMGywMFCQRVK88jL9w-Y49RgWk" target="_blank" rel="noopener noreferrer" data-pub-field="folderLink" data-i18n="pub_folder_link">Drive Folder</a>
-                </div>
-              </article>
-
-              <article class="pub-item reveal-item" data-pub-id="6g-neuromorphic-isac-2026" data-article-id="inv-1GuH6Op6iS" data-focus-tags="ai infra">
-                <div>
-                  <p class="meta-text" data-pub-field="category">2026-10-13 · Neuromorphic AI &amp; 6G-IoT Systems</p>
-                  <h3 data-pub-field="title">Over-the-Air Neuromorphic Inference and Goal-Oriented Semantic Communications in Dispersive Metasurface-Assisted ISAC Systems for Zero-Energy 6G-IoT Networks</h3>
-                  <p data-pub-field="summary">
-                    Examines the convergence of Neuromorphic Integrated Sensing and Communications (N-ISAC), Reconfigurable Intelligent Surface (RIS)-assisted Over-the-Air Computation (OAC), and goal-oriented semantic spike streams under microjoule energy budgets. Addresses Lorentzian chromatic dispersion, Cramér-Rao Bound (CRB) degradation under symbol uncertainty, and non-stationary channel phase drift.
-                  </p>
-                </div>
-                <div class="pub-links">
-                  <button type="button" class="pub-reader-btn" data-open-paper="inv-1GuH6Op6iS" data-i18n="pub_open_reader">Open Interactive Reader</button>
-                  <a href="https://docs.google.com/document/d/1MCYnEXRSIyqof3ozUV6SzMhN2EvjJ2lQIiTt6l90hG4/edit" target="_blank" rel="noopener noreferrer" data-pub-field="docLink" data-i18n="pub_doc_link">Read Manuscript (Google Docs)</a>
-                  <a href="https://drive.google.com/drive/folders/1GuH6Op6iSUKXhKaBDLBmGamLg-bVXFua" target="_blank" rel="noopener noreferrer" data-pub-field="folderLink" data-i18n="pub_folder_link">Drive Folder</a>
-                </div>
-              </article>
+          <!-- SYNC:RESEARCH:START -->
+          <article class="pub-item" data-pub-id="autonomous-materials-labs-2026" data-article-id="inv-19CULyuen2" data-category="autonomous-materials" data-focus-tags="ai data">
+            <div class="pub-header-row">
+              <span class="meta-text pub-cat-badge" data-pub-field="category">Autonomous Materials &amp; AI</span>
+              <span class="pub-badge-group">
+                <span class="pub-meta-tag">2026-12-16</span>
+                <span class="pub-meta-tag">~27 min</span>
+                <span class="pub-meta-tag">Paper + Guide</span>
+              </span>
+            </div>
+            <h3 data-pub-field="title">Equivariant Crystal Diffusion, Multimodal Bayesian Verification, and Edge Kinetic Control for Self-Driving Materials Labs</h3>
+            <p data-pub-field="summary">Analyzes the gap between inverse inorganic crystal generation via equivariant diffusion models and physical synthesis in robotic laboratories. Formulates three falsifiable hypotheses uniting multimodal Bayesian verification with edge kinetic control.</p>
+            <div class="pub-links">
+              <a class="pub-action-btn" data-open-paper="inv-19CULyuen2" data-paper-slug="autonomous-materials-labs-2026" href="./research/?paper=autonomous-materials-labs-2026&amp;mode=paper">Read Full Paper</a>
+              <a class="pub-action-btn pub-action-secondary" data-open-split="inv-19CULyuen2" data-paper-slug="autonomous-materials-labs-2026" href="./research/?paper=autonomous-materials-labs-2026&amp;mode=split">Split View</a>
+              <a href="https://docs.google.com/document/d/1FM63nMxnvb6PWh3TVkoajpb9t4OItCOp4By4FDUo9k8/edit" target="_blank" rel="noopener noreferrer" data-pub-field="docLink">Google Doc</a>
+              <a href="https://drive.google.com/drive/folders/19CULyuen2RNoVFZkb-5akYgpIk5KPT6a" target="_blank" rel="noopener noreferrer" data-pub-field="folderLink">Drive Folder</a>
+            </div>
+          </article>
+          <article class="pub-item" data-pub-id="autonomous-microgrids-pinn-2026" data-article-id="inv-166v4Vzuqo" data-category="energy-microgrids" data-focus-tags="ai infra">
+            <div class="pub-header-row">
+              <span class="meta-text pub-cat-badge" data-pub-field="category">Energy Microgrids &amp; PINNs</span>
+              <span class="pub-badge-group">
+                <span class="pub-meta-tag">2026-12-15</span>
+                <span class="pub-meta-tag">~17 min</span>
+                <span class="pub-meta-tag">Paper + Guide</span>
+              </span>
+            </div>
+            <h3 data-pub-field="title">Autonomous Microgrids, Physics-Informed Neural Networks (PINNs), and Federated Edge Control for the Energy Transition</h3>
+            <p data-pub-field="summary">Addresses real-time physical stability, economic dispatch, and privacy constraints in renewable-heavy decentralized microgrids. Evaluates physics-informed neural networks and federated edge control as alternatives to computationally expensive AC-OPF solvers.</p>
+            <div class="pub-links">
+              <a class="pub-action-btn" data-open-paper="inv-166v4Vzuqo" data-paper-slug="autonomous-microgrids-pinn-2026" href="./research/?paper=autonomous-microgrids-pinn-2026&amp;mode=paper">Read Full Paper</a>
+              <a class="pub-action-btn pub-action-secondary" data-open-split="inv-166v4Vzuqo" data-paper-slug="autonomous-microgrids-pinn-2026" href="./research/?paper=autonomous-microgrids-pinn-2026&amp;mode=split">Split View</a>
+              <a href="https://docs.google.com/document/d/1G8XL0GQIWKo0rU3_sAMyhlJx3lyiVDSfzMs0KtWOakQ/edit" target="_blank" rel="noopener noreferrer" data-pub-field="docLink">Google Doc</a>
+              <a href="https://drive.google.com/drive/folders/166v4VzuqoCi9o0OeltoLZZvbKiDXDSfb" target="_blank" rel="noopener noreferrer" data-pub-field="folderLink">Drive Folder</a>
+            </div>
+          </article>
+          <article class="pub-item" data-pub-id="non-invasive-bci-neuromorphic-2026" data-article-id="inv-1Ptapu6cEx" data-category="neurotech-bci" data-focus-tags="ai data">
+            <div class="pub-header-row">
+              <span class="meta-text pub-cat-badge" data-pub-field="category">Neurotech, BCI &amp; Neuromorphic Edge</span>
+              <span class="pub-badge-group">
+                <span class="pub-meta-tag">2026-12-10</span>
+                <span class="pub-meta-tag">~20 min</span>
+                <span class="pub-meta-tag">Paper + Guide</span>
+              </span>
+            </div>
+            <h3 data-pub-field="title">Neuro-Grounded EEG Decoding, Online Hebbian Learning on Spiking Networks, and Embedded Edge BCI Instrumentation</h3>
+            <p data-pub-field="summary">Examines the computational and energy gap between large EEG foundation models and embedded non-invasive brain-computer interfaces. Proposes falsifiable hypotheses for online Hebbian adaptation on spiking neural networks under non-stationary signals.</p>
+            <div class="pub-links">
+              <a class="pub-action-btn" data-open-paper="inv-1Ptapu6cEx" data-paper-slug="non-invasive-bci-neuromorphic-2026" href="./research/?paper=non-invasive-bci-neuromorphic-2026&amp;mode=paper">Read Full Paper</a>
+              <a class="pub-action-btn pub-action-secondary" data-open-split="inv-1Ptapu6cEx" data-paper-slug="non-invasive-bci-neuromorphic-2026" href="./research/?paper=non-invasive-bci-neuromorphic-2026&amp;mode=split">Split View</a>
+              <a href="https://docs.google.com/document/d/1VPVsmYgwPfJEhnYRNonQcEojBMNyl7qDqZ0ZcesxiOE/edit" target="_blank" rel="noopener noreferrer" data-pub-field="docLink">Google Doc</a>
+              <a href="https://drive.google.com/drive/folders/1Ptapu6cEx_pM0JcipqGl3cEKdOzXSpp9" target="_blank" rel="noopener noreferrer" data-pub-field="folderLink">Drive Folder</a>
+            </div>
+          </article>
+          <article class="pub-item" data-pub-id="precision-agroecology-tinyml-2026" data-article-id="inv-1Aa31RPTEj" data-category="precision-agroecology" data-focus-tags="ai infra data">
+            <div class="pub-header-row">
+              <span class="meta-text pub-cat-badge" data-pub-field="category">Precision Agroecology &amp; TinyML</span>
+              <span class="pub-badge-group">
+                <span class="pub-meta-tag">2026-12-08</span>
+                <span class="pub-meta-tag">~12 min</span>
+                <span class="pub-meta-tag">Paper + Guide</span>
+              </span>
+            </div>
+            <h3 data-pub-field="title">Foundation-Model-Informed Plant Electrophysiology, Bioelectronic TinyML, and LoRaWAN-Edge Networks for Precision Agroecology</h3>
+            <p data-pub-field="summary">Synthesizes bioelectrical modeling of plant action potentials, ultra-low-power TinyML inference, and intermittent LoRaWAN-Edge telemetry to detect water, thermal, and biotic stress before visual symptoms appear in rural plots.</p>
+            <div class="pub-links">
+              <a class="pub-action-btn" data-open-paper="inv-1Aa31RPTEj" data-paper-slug="precision-agroecology-tinyml-2026" href="./research/?paper=precision-agroecology-tinyml-2026&amp;mode=paper">Read Full Paper</a>
+              <a class="pub-action-btn pub-action-secondary" data-open-split="inv-1Aa31RPTEj" data-paper-slug="precision-agroecology-tinyml-2026" href="./research/?paper=precision-agroecology-tinyml-2026&amp;mode=split">Split View</a>
+              <a href="https://docs.google.com/document/d/1kqwX5byGhCMNFkkPBbRT7x_fS57r5e8wlDOni5WnmWY/edit" target="_blank" rel="noopener noreferrer" data-pub-field="docLink">Google Doc</a>
+              <a href="https://drive.google.com/drive/folders/1Aa31RPTEjrzXa1exfcUOew1vns40xCR6" target="_blank" rel="noopener noreferrer" data-pub-field="folderLink">Drive Folder</a>
+            </div>
+          </article>
+          <article class="pub-item" data-pub-id="soft-robotics-reservoir-edge-2026" data-article-id="inv-1StzxFfXVo" data-category="soft-robotics-edge" data-focus-tags="ai infra">
+            <div class="pub-header-row">
+              <span class="meta-text pub-cat-badge" data-pub-field="category">Soft Robotics &amp; Edge AI</span>
+              <span class="pub-badge-group">
+                <span class="pub-meta-tag">2026-12-01</span>
+                <span class="pub-meta-tag">~14 min</span>
+                <span class="pub-meta-tag">Paper + Guide</span>
+              </span>
+            </div>
+            <h3 data-pub-field="title">Co-Optimized Physical Reservoir Computing, Cosserat Physics-Informed Networks, and Piezoelectric Edge Skin for Autonomous Soft Robotics</h3>
+            <p data-pub-field="summary">Unifies domain-decoupled Cosserat physics-informed neural networks, physical reservoir computing in pneumatic bodies, and flexible P(VDF-TrFE) piezoelectric skin to replace external motion-capture cameras with sub-millijoule edge proprioception.</p>
+            <div class="pub-links">
+              <a class="pub-action-btn" data-open-paper="inv-1StzxFfXVo" data-paper-slug="soft-robotics-reservoir-edge-2026" href="./research/?paper=soft-robotics-reservoir-edge-2026&amp;mode=paper">Read Full Paper</a>
+              <a class="pub-action-btn pub-action-secondary" data-open-split="inv-1StzxFfXVo" data-paper-slug="soft-robotics-reservoir-edge-2026" href="./research/?paper=soft-robotics-reservoir-edge-2026&amp;mode=split">Split View</a>
+              <a href="https://docs.google.com/document/d/1jD3HRhRpO-6Cq1W41chaFOc9NaymK16WA61UulrgUdo/edit" target="_blank" rel="noopener noreferrer" data-pub-field="docLink">Google Doc</a>
+              <a href="https://drive.google.com/drive/folders/1StzxFfXVoXQimqGkneBF83tO5QSgH6C9" target="_blank" rel="noopener noreferrer" data-pub-field="folderLink">Drive Folder</a>
+            </div>
+          </article>
+          <article class="pub-item" data-pub-id="post-quantum-lattice-6g-2026" data-article-id="inv-1yRjjG-IZX" data-category="post-quantum-security" data-focus-tags="infra">
+            <div class="pub-header-row">
+              <span class="meta-text pub-cat-badge" data-pub-field="category">Post-Quantum Cryptography &amp; 6G</span>
+              <span class="pub-badge-group">
+                <span class="pub-meta-tag">2026-11-17</span>
+                <span class="pub-meta-tag">~32 min</span>
+                <span class="pub-meta-tag">Paper + Guide</span>
+              </span>
+            </div>
+            <h3 data-pub-field="title">Module-Lattice Post-Quantum Cryptography and Hybrid Physical-Quantum Security for Open Interfaces and Constrained 6G-IoT Nodes</h3>
+            <p data-pub-field="summary">Evaluates integrating ML-KEM (FIPS 203) and ML-DSA (FIPS 204) into disaggregated Open RAN, V2X, and constrained IoT nodes. Addresses packet fragmentation overhead and electromagnetic side-channel vulnerability in Fujisaki-Okamoto verification.</p>
+            <div class="pub-links">
+              <a class="pub-action-btn" data-open-paper="inv-1yRjjG-IZX" data-paper-slug="post-quantum-lattice-6g-2026" href="./research/?paper=post-quantum-lattice-6g-2026&amp;mode=paper">Read Full Paper</a>
+              <a class="pub-action-btn pub-action-secondary" data-open-split="inv-1yRjjG-IZX" data-paper-slug="post-quantum-lattice-6g-2026" href="./research/?paper=post-quantum-lattice-6g-2026&amp;mode=split">Split View</a>
+              <a href="https://docs.google.com/document/d/1Tm7XxMahWZi0qoQcAnhLezHoCFkdoa5lavCo8VXDFZg/edit" target="_blank" rel="noopener noreferrer" data-pub-field="docLink">Google Doc</a>
+              <a href="https://drive.google.com/drive/folders/1yRjjG-IZXBfNt4P3zIFXEHwEttqRZ3xu" target="_blank" rel="noopener noreferrer" data-pub-field="folderLink">Drive Folder</a>
+            </div>
+          </article>
+          <article class="pub-item" data-pub-id="thermodynamic-pbits-6g-2026" data-article-id="inv-1kOlHsCzmS" data-category="thermodynamic-computing" data-focus-tags="ai infra">
+            <div class="pub-header-row">
+              <span class="meta-text pub-cat-badge" data-pub-field="category">Thermodynamic Computing &amp; 6G</span>
+              <span class="pub-badge-group">
+                <span class="pub-meta-tag">2026-10-20</span>
+                <span class="pub-meta-tag">~30 min</span>
+                <span class="pub-meta-tag">Paper + Guide</span>
+              </span>
+            </div>
+            <h3 data-pub-field="title">Non-Equilibrium Thermodynamic Computing and Distributed Probabilistic-Bit Ising Machines for Bayesian Inference and Decoding in 6G-IoT at the Landauer Limit</h3>
+            <p data-pub-field="summary">Investigates stochastic processing units (SPUs), distributed probabilistic-bit (p-bit) Ising machines, and non-equilibrium mismatch cost bounds to run Bayesian edge inference closer to the Landauer thermodynamic limit than deterministic CMOS.</p>
+            <div class="pub-links">
+              <a class="pub-action-btn" data-open-paper="inv-1kOlHsCzmS" data-paper-slug="thermodynamic-pbits-6g-2026" href="./research/?paper=thermodynamic-pbits-6g-2026&amp;mode=paper">Read Full Paper</a>
+              <a class="pub-action-btn pub-action-secondary" data-open-split="inv-1kOlHsCzmS" data-paper-slug="thermodynamic-pbits-6g-2026" href="./research/?paper=thermodynamic-pbits-6g-2026&amp;mode=split">Split View</a>
+              <a href="https://docs.google.com/document/d/1RTvVEcbfYoa-wWQBzaIsAof-DcH1xSnNRyQgaJqLxN8/edit" target="_blank" rel="noopener noreferrer" data-pub-field="docLink">Google Doc</a>
+              <a href="https://drive.google.com/drive/folders/1kOlHsCzmSnJ1rBBBcobRtScfifXbXZa2" target="_blank" rel="noopener noreferrer" data-pub-field="folderLink">Drive Folder</a>
+            </div>
+          </article>
+          <article class="pub-item" data-pub-id="6g-diffractive-photonics-2026" data-article-id="inv-1E6xgJYMVn" data-category="telecom-photonics" data-focus-tags="ai infra">
+            <div class="pub-header-row">
+              <span class="meta-text pub-cat-badge" data-pub-field="category">Telecommunications &amp; 6G Photonics</span>
+              <span class="pub-badge-group">
+                <span class="pub-meta-tag">2026-10-18</span>
+                <span class="pub-meta-tag">~25 min</span>
+                <span class="pub-meta-tag">Paper + Guide</span>
+              </span>
+            </div>
+            <h3 data-pub-field="title">Diffractive Photonic Computing and Light-Speed Optical Inference in Zero-Latency 6G Terahertz Networks</h3>
+            <p data-pub-field="summary">Investigates how analog photonic computing and Stacked Intelligent Metasurfaces (SIM) based on Diffractive Deep Neural Networks (D²NN) overcome the Von Neumann bottleneck in 0.1–1.0 THz 6G channels. Formulates three falsifiable hypotheses for 3D spin-multiplexed aperture orthogonalization, FBG-assisted optical LTI equalization, and saturable-graphene all-optical nonlinear activation.</p>
+            <div class="pub-links">
+              <a class="pub-action-btn" data-open-paper="inv-1E6xgJYMVn" data-paper-slug="6g-diffractive-photonics-2026" href="./research/?paper=6g-diffractive-photonics-2026&amp;mode=paper">Read Full Paper</a>
+              <a class="pub-action-btn pub-action-secondary" data-open-split="inv-1E6xgJYMVn" data-paper-slug="6g-diffractive-photonics-2026" href="./research/?paper=6g-diffractive-photonics-2026&amp;mode=split">Split View</a>
+              <a href="https://docs.google.com/document/d/1CAkAw_223rDgMFlersWF9INxxyQnSqOlm_-6MzoBaY8/edit" target="_blank" rel="noopener noreferrer" data-pub-field="docLink">Google Doc</a>
+              <a href="https://drive.google.com/drive/folders/1E6xgJYMVnD-DWEK93rDwHs0-EtVC-T8q" target="_blank" rel="noopener noreferrer" data-pub-field="folderLink">Drive Folder</a>
+            </div>
+          </article>
+          <article class="pub-item" data-pub-id="iobnt-molecular-dna-2026" data-article-id="inv-14XTygIFMG" data-category="molecular-computing" data-focus-tags="ai data">
+            <div class="pub-header-row">
+              <span class="meta-text pub-cat-badge" data-pub-field="category">Molecular Computing &amp; Data Storage</span>
+              <span class="pub-badge-group">
+                <span class="pub-meta-tag">2026-10-17</span>
+                <span class="pub-meta-tag">~32 min</span>
+                <span class="pub-meta-tag">Paper + Guide</span>
+              </span>
+            </div>
+            <h3 data-pub-field="title">Semantic Diffusive Molecular Communications and DNA Data Storage Assisted by Biochemical Neural Networks for the Zero-Energy Internet of Bio-Nano-Things</h3>
+            <p data-pub-field="summary">Unifies identification theory over diffusive Poisson channels, semantic biomedical sensing, and error-correcting coding over insertion-deletion-substitution (IDS) DNA storage channels. Proposes analytical models and experimental falsification thresholds for closed-loop intersymbol interference mitigation and mass-action Chemical Reaction Network (CRN) decoders.</p>
+            <div class="pub-links">
+              <a class="pub-action-btn" data-open-paper="inv-14XTygIFMG" data-paper-slug="iobnt-molecular-dna-2026" href="./research/?paper=iobnt-molecular-dna-2026&amp;mode=paper">Read Full Paper</a>
+              <a class="pub-action-btn pub-action-secondary" data-open-split="inv-14XTygIFMG" data-paper-slug="iobnt-molecular-dna-2026" href="./research/?paper=iobnt-molecular-dna-2026&amp;mode=split">Split View</a>
+              <a href="https://docs.google.com/document/d/1XsZOLf1TPywao3vuRJ5gzS4leEe7itKOZVfk0kbgvvc/edit" target="_blank" rel="noopener noreferrer" data-pub-field="docLink">Google Doc</a>
+              <a href="https://drive.google.com/drive/folders/14XTygIFMGywMFCQRVK88jL9w-Y49RgWk" target="_blank" rel="noopener noreferrer" data-pub-field="folderLink">Drive Folder</a>
+            </div>
+          </article>
+          <article class="pub-item" data-pub-id="6g-neuromorphic-isac-2026" data-article-id="inv-1GuH6Op6iS" data-category="neuromorphic-wireless" data-focus-tags="ai infra">
+            <div class="pub-header-row">
+              <span class="meta-text pub-cat-badge" data-pub-field="category">Neuromorphic AI &amp; 6G-IoT Systems</span>
+              <span class="pub-badge-group">
+                <span class="pub-meta-tag">2026-10-13</span>
+                <span class="pub-meta-tag">~34 min</span>
+                <span class="pub-meta-tag">Paper + Guide</span>
+              </span>
+            </div>
+            <h3 data-pub-field="title">Over-the-Air Neuromorphic Inference and Goal-Oriented Semantic Communications in Dispersive Metasurface-Assisted ISAC Systems for Zero-Energy 6G-IoT Networks</h3>
+            <p data-pub-field="summary">Examines the convergence of Neuromorphic Integrated Sensing and Communications (N-ISAC), Reconfigurable Intelligent Surface (RIS)-assisted Over-the-Air Computation (OAC), and goal-oriented semantic spike streams under microjoule energy budgets. Addresses Lorentzian chromatic dispersion, Cramér-Rao Bound (CRB) degradation under symbol uncertainty, and non-stationary channel phase drift.</p>
+            <div class="pub-links">
+              <a class="pub-action-btn" data-open-paper="inv-1GuH6Op6iS" data-paper-slug="6g-neuromorphic-isac-2026" href="./research/?paper=6g-neuromorphic-isac-2026&amp;mode=paper">Read Full Paper</a>
+              <a class="pub-action-btn pub-action-secondary" data-open-split="inv-1GuH6Op6iS" data-paper-slug="6g-neuromorphic-isac-2026" href="./research/?paper=6g-neuromorphic-isac-2026&amp;mode=split">Split View</a>
+              <a href="https://docs.google.com/document/d/1MCYnEXRSIyqof3ozUV6SzMhN2EvjJ2lQIiTt6l90hG4/edit" target="_blank" rel="noopener noreferrer" data-pub-field="docLink">Google Doc</a>
+              <a href="https://drive.google.com/drive/folders/1GuH6Op6iSUKXhKaBDLBmGamLg-bVXFua" target="_blank" rel="noopener noreferrer" data-pub-field="folderLink">Drive Folder</a>
+            </div>
+          </article>
+          <!-- SYNC:RESEARCH:END -->
             </div>
             <p id="research-empty-state" class="meta-text note-top-gap" hidden data-i18n="research_empty">No manuscripts match your search query.</p>
           </div>
@@ -2240,63 +1427,13 @@
         Leonardo Josué Escobar Solís · Alajuela, Costa Rica · Built with semantic HTML, CSS tokens, and zero external runtime dependencies.
       </p>
       <div class="pub-links">
+        <a href="./research/" class="meta-text" data-i18n="footer_research">Research Hub</a>
         <a href="./notes/" class="meta-text" data-i18n="footer_notes">Technical Notes</a>
-        <a href="./arenai/" class="meta-text" data-i18n="footer_arenai">ArenAI Audit &amp; SQLite</a>
+        <a href="./arenai/" class="meta-text" data-i18n="footer_arenai">ArenAI Case Study</a>
         <a href="#hero" class="meta-text" data-i18n="footer_top">Top</a>
       </div>
     </div>
   </footer>
-
-  <!-- Interactive Research Reader Modal (Native Dialog + Paper / Split-Screen / Conceptual Guide) -->
-  <dialog id="paper-reader-dialog" class="reader-dialog" closedby="any" aria-labelledby="reader-doc-title" data-ui>
-    <div class="reader-progress-track" aria-hidden="true">
-      <div id="reader-progress-fill" class="reader-progress-fill"></div>
-    </div>
-    <div class="reader-header" data-ui>
-      <div class="reader-meta-badges">
-        <span id="reader-doc-badge" class="reader-badge" data-ui>RESEARCH PAPER</span>
-        <span id="reader-doc-ref" class="meta-text">REF: DRIVE</span>
-      </div>
-      <div class="reader-actions">
-        <button type="button" id="reader-share-btn" class="control-btn" data-i18n="reader_share">Share Link</button>
-        <button type="button" id="reader-cite-btn" class="control-btn" data-i18n="reader_bibtex">BibTeX</button>
-        <a href="https://drive.google.com/drive/folders/1AFnB0awOPpeSgigx5uD_qPeJJF53mXXK?usp=sharing" target="_blank" rel="noopener noreferrer" id="reader-ext-link" class="control-btn" data-i18n="reader_open_drive">Google Docs</a>
-        <button type="button" id="reader-print-btn" class="control-btn" data-i18n="reader_print">Print</button>
-        <button type="button" id="reader-close-btn" class="btn-primary" autofocus data-i18n="reader_close">Close</button>
-      </div>
-    </div>
-
-    <div class="reader-mode-bar" data-ui>
-      <div class="reader-tabs" role="tablist" aria-label="Document reading mode" data-i18n-aria="reader_mode_aria">
-        <button type="button" id="tab-mode-paper" class="filter-btn is-active" role="tab" aria-selected="true" aria-controls="reader-paper-body" data-reader-tab="paper" data-i18n="reader_tab_paper">Technical Paper</button>
-        <button type="button" id="tab-mode-split" class="filter-btn" role="tab" aria-selected="false" aria-controls="reader-split-body" data-reader-tab="split" data-i18n="reader_tab_split">Split-Screen (Paper + Guide)</button>
-        <button type="button" id="tab-mode-guide" class="filter-btn" role="tab" aria-selected="false" aria-controls="reader-paper-body" data-reader-tab="guide" data-i18n="reader_tab_guide">Conceptual Guide &amp; Glossary</button>
-      </div>
-      <button type="button" id="reader-sync-btn" class="control-btn" hidden aria-pressed="true" data-i18n="reader_sync_on">Synced Scroll: ON</button>
-    </div>
-
-    <div class="reader-workspace">
-      <aside class="reader-toc" data-ui>
-        <strong data-i18n="reader_toc_heading">Contents</strong>
-        <nav id="reader-toc-nav" aria-label="Document sections" data-i18n-aria="reader_toc_aria"></nav>
-      </aside>
-
-      <div id="reader-paper-body" class="reader-scroll-pane" role="tabpanel" aria-labelledby="tab-mode-paper">
-        <h2 id="reader-doc-title">Loading manuscript...</h2>
-      </div>
-
-      <div id="reader-split-body" class="reader-split-grid" role="tabpanel" aria-labelledby="tab-mode-split" hidden>
-        <div class="reader-split-col" data-ui>
-          <div class="reader-split-col-head" data-ui data-i18n="reader_split_left">Formal Scientific Paper</div>
-          <div id="split-paper-scroll" class="reader-split-scroll"></div>
-        </div>
-        <div class="reader-split-col" data-ui>
-          <div class="reader-split-col-head" data-ui data-i18n="reader_split_right">Conceptual Guide &amp; Glossary</div>
-          <div id="split-guide-scroll" class="reader-split-scroll"></div>
-        </div>
-      </div>
-    </div>
-  </dialog>
 
   <!-- Executive Quick Profile Drawer -->
   <dialog id="about-drawer" class="profile-drawer" closedby="any" aria-labelledby="about-drawer-title" data-ui>
@@ -2326,8 +1463,9 @@
     </dl>
     <p class="meta-text" data-i18n="drawer_langs">Human Languages: Spanish (Native) · English (Advanced C1)</p>
     <div class="drawer-links">
-      <a href="./notes/" class="btn-secondary" data-i18n="research_notes_link">Engineering Notes Hub (/notes/)</a>
-      <a href="./arenai/" class="btn-secondary" data-i18n="arenai_audit_cta">Read ArenAI Technical Audit</a>
+      <a href="./research/" class="btn-secondary" data-i18n="research_hub_cta">Explore Full Research Hub</a>
+      <a href="./notes/" class="btn-secondary" data-i18n="research_notes_link">Engineering Notes Hub</a>
+      <a href="./arenai/" class="btn-secondary" data-i18n="arenai_audit_cta">Read Technical Case Study</a>
       <a href="./Leonardo-Escobar-CV.pdf" class="btn-primary" download="Leonardo-Escobar-CV.pdf" data-drawer-cv-link data-i18n="cta_cv">Download CV (PDF)</a>
       <button type="button" id="drawer-copy-email-btn" class="btn-secondary" data-i18n="contact_copy_btn">Copy Email</button>
     </div>

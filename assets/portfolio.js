@@ -78,6 +78,22 @@ const TRANSLATIONS = {
     td_spark_role: 'Processes a continuous copy of core network traffic for service assurance',
     td_spark_sla: 'Continuous stream processing',
     fig_ha_caption: 'High-availability database topology (~5 Oracle, 3 GaussDB, 2 PostgreSQL clusters) and Apache Spark traffic pipeline.',
+    impact_cases_h3: 'Selected Engineering Cases',
+    ic_lbl_problem: 'Problem',
+    ic_lbl_decision: 'Decision',
+    ic_lbl_outcome: 'Outcome',
+    ic1_title: 'HA Telecom Database Fleet',
+    ic1_problem: 'Nearly all core network traffic depends on continuous uptime across multi-engine Oracle, GaussDB, and PostgreSQL clusters.',
+    ic1_decision: 'Standardized failover validation, query tuning, and capacity health checks across ~10 HA clusters totaling hundreds of TB.',
+    ic1_outcome: 'Sustained ~100% service-level availability with zero SLA penalties under direct operational responsibility.',
+    ic2_title: 'MEP Data Normalization & Migration',
+    ic2_problem: 'National institutional agreements were tracked in fragmented spreadsheets without relational integrity or unified KPIs.',
+    ic2_decision: 'Normalized the inventory model, built a Power BI pipeline, and authored the migration strategy to SQL and PostgreSQL.',
+    ic2_outcome: 'Delivered an auditable national reporting baseline and a clear technical path off spreadsheet workflows.',
+    ic3_title: 'ArenAI Real-Time Duels & Socratic AI',
+    ic3_problem: 'Generic AI tutors reveal direct answers, and synchronous 1v1 quizzes risk clock-skew and race conditions.',
+    ic3_decision: 'Constrained Gemini/Ollama prompts by cognitive profile and built server-authoritative Socket.IO 8s Sudden Death duels over MySQL 8 / openGauss.',
+    ic3_outcome: "Huawei ICT Innovation Global Semifinalist (10th Ed.) and recognized before Costa Rica's Ministry of Public Education (MEP).",
 
     exp_h2: 'Professional Experience',
     exp_lead:
@@ -116,14 +132,14 @@ const TRANSLATIONS = {
     arenai_prob_p1:
       'Conventional AI chat tools give students direct answers rather than building reasoning skills. ArenAI constrains LLM agents (via Gemini API and local Ollama models with Qwen and Gemma) using dynamic system prompts adapted to each student’s diagnosed cognitive profile, guiding learners through Socratic questioning without revealing solutions.',
     arenai_prob_p2:
-      'Built with React 19, Ionic 8, and Capacitor 7 on the client and Node.js, Express, TypeScript, and Socket.IO on the backend over an 18+ entity MySQL 8 / openGauss schema. Features a race-condition-safe 1v1 multiplayer engine with an 8-second Sudden Death timer and a self-contained browser demo.',
+      'Built with React 19, Ionic 8, and Capacitor 7 on the client and Node.js, Express, TypeScript, and Socket.IO on the backend over an 18+ entity MySQL 8 / openGauss schema. Features a race-condition-safe 1v1 multiplayer engine with an 8-second Sudden Death timer plus a self-contained browser demo powered by a 17-table SQLite WASM database, interactive prerequisite graph, lazy 3D topic globe with 2D fallback, AI quiz generator, and Web Speech API voice input.',
     arenai_recognition:
       'Recognition: Global Semifinalist at the Huawei ICT Innovation Competition (10th Edition) and demonstrated before the Ministry of Public Education (MEP) of Costa Rica.',
-    arenai_cta_demo: 'Launch Standalone App (/arenai/Demo/dist/)',
-    arenai_cta_arch: 'Read Technical Audit (/arenai/)',
+    arenai_cta_demo: 'Launch Live Demo',
+    arenai_cta_arch: 'Read Technical Case Study',
     arenai_note:
       'Note: Demo test accounts exist exclusively inside the /arenai/ sandbox environment and are isolated from production systems.',
-    arenai_audit_cta: 'Read Technical Audit (/arenai/)',
+    arenai_audit_cta: 'Read Technical Case Study',
     fig_arenai_caption: 'ArenAI multi-role client-server architecture and standalone browser execution layer.',
 
     profile_drawer_btn: 'Profile',
@@ -175,42 +191,24 @@ const TRANSLATIONS = {
 
     research_h2: 'Research & Technical Writing',
     research_lead:
-      'Independent theoretical explorations and technical manuscripts hosted in Google Drive, examining photonic computing, molecular data storage, and neuromorphic wireless systems.',
+      'Independent theoretical explorations and technical manuscripts hosted in Google Drive, spanning photonics, molecular DNA storage, neuromorphic wireless, post-quantum cryptography, microgrids, BCI, agroecology, soft robotics, and materials labs.',
+    research_hub_cta: 'Explore Full Research Hub',
     research_repo_link: 'Open Google Drive Research Folder',
-    research_notes_link: 'Engineering Notes Hub (/notes/)',
+    research_notes_link: 'Engineering Notes Hub',
     research_search_label: 'Search manuscripts',
-    research_search_ph: 'Search manuscripts (6G, DNA, D2NN, ISAC, RIS...)',
+    research_search_ph: 'Search manuscripts (6G, DNA, PINN, BCI, PQC, LoRaWAN...)',
     research_clear: 'Clear',
+    research_count_all: '10 of 10 manuscripts',
     research_count_tpl: '{shown} of {total} manuscripts',
     research_view_label: 'Publication layout view',
     research_view_list: 'List view',
     research_view_grid: 'Grid view',
-    research_featured_badge: 'Featured Manuscript',
     research_empty: 'No manuscripts match your search query.',
-    pub_open_reader: 'Open Interactive Reader',
-    pub_doc_link: 'Read Manuscript (Google Docs)',
+    pub_open_paper: 'Read Full Paper',
+    pub_open_split: 'Split View',
+    pub_doc_link: 'Google Doc',
     pub_folder_link: 'Drive Folder',
-    reader_share: 'Share Link',
-    reader_bibtex: 'BibTeX',
-    reader_open_drive: 'Google Docs',
-    reader_print: 'Print',
     reader_close: 'Close',
-    reader_mode_aria: 'Document reading mode',
-    reader_tab_paper: 'Technical Paper',
-    reader_tab_split: 'Split-Screen (Paper + Guide)',
-    reader_tab_guide: 'Conceptual Guide & Glossary',
-    reader_sync_on: 'Synced Scroll: ON',
-    reader_sync_off: 'Synced Scroll: OFF',
-    reader_toc_heading: 'Contents',
-    reader_toc_aria: 'Document sections',
-    reader_split_left: 'Formal Scientific Paper',
-    reader_split_right: 'Conceptual Guide & Glossary',
-    reader_abstract_label: 'ABSTRACT',
-    reader_refs_label: 'Scientific References',
-    reader_loading: 'Loading manuscript...',
-    reader_load_error: 'Unable to load offline manuscript bundle. Open directly in Google Docs.',
-    reader_copied_bib: 'BibTeX citation copied to clipboard',
-    reader_copied_link: 'Direct manuscript link copied to clipboard',
 
     edu_h2: 'Awards & Academic Background',
     edu_lead:
@@ -246,8 +244,9 @@ const TRANSLATIONS = {
     contact_cv_label: 'Curriculum Vitae',
     contact_print_btn: 'Print 2-Page CV',
     footer_copy: 'Leonardo Josué Escobar Solís · Alajuela, Costa Rica · Built with semantic HTML, CSS tokens, and zero external runtime dependencies.',
+    footer_research: 'Research Hub',
     footer_notes: 'Technical Notes',
-    footer_arenai: 'ArenAI Audit & SQLite',
+    footer_arenai: 'ArenAI Case Study',
     footer_top: 'Top',
     back_to_top: 'Back to top'
   },
@@ -324,6 +323,22 @@ const TRANSLATIONS = {
     td_spark_role: 'Procesa una copia continua del tráfico de red para aseguramiento de calidad',
     td_spark_sla: 'Procesamiento continuo',
     fig_ha_caption: 'Topología de bases de datos en alta disponibilidad (~5 Oracle, 3 GaussDB, 2 PostgreSQL) y pipeline de tráfico en Apache Spark.',
+    impact_cases_h3: 'Casos de Ingeniería Seleccionados',
+    ic_lbl_problem: 'Problema',
+    ic_lbl_decision: 'Decisión',
+    ic_lbl_outcome: 'Resultado',
+    ic1_title: 'Flota de Bases de Datos Telecom HA',
+    ic1_problem: 'Casi todo el tráfico central de red depende de continuidad operativa en clústeres Oracle, GaussDB y PostgreSQL.',
+    ic1_decision: 'Estandaricé validaciones de conmutación, ajuste de consultas y chequeos de capacidad en ~10 clústeres HA de cientos de TB.',
+    ic1_outcome: 'Disponibilidad sostenida de ~100% SLA con cero multas bajo responsabilidad operativa directa.',
+    ic2_title: 'Normalización y Migración en el MEP',
+    ic2_problem: 'El inventario nacional de convenios se administraba en hojas de cálculo fragmentadas sin integridad relacional ni KPIs unificados.',
+    ic2_decision: 'Normalicé el modelo de datos, construí un pipeline en Power BI y redacté la estrategia de migración hacia SQL y PostgreSQL.',
+    ic2_outcome: 'Base auditable para reportes nacionales y hoja de ruta técnica clara para abandonar hojas de cálculo.',
+    ic3_title: 'ArenAI: Duelos 1v1 e IA Socrática',
+    ic3_problem: 'Los chats de IA genéricos revelan respuestas directas y los duelos 1v1 síncronos sufren desfase de reloj y carreras.',
+    ic3_decision: 'Restringí prompts de Gemini/Ollama por perfil cognitivo y diseñé duelos Socket.IO con Sudden Death de 8s sobre MySQL 8 / openGauss.',
+    ic3_outcome: 'Semifinalista Global en Huawei ICT Innovation Competition (10.ª Ed.) y presentada ante el MEP de Costa Rica.',
 
     exp_h2: 'Experiencia Profesional',
     exp_lead:
@@ -362,14 +377,14 @@ const TRANSLATIONS = {
     arenai_prob_p1:
       'Los chats de IA convencionales entregan respuestas directas en lugar de desarrollar el razonamiento del alumno. ArenAI restringe los agentes LLM (mediante Gemini API y modelos locales en Ollama con Qwen y Gemma) usando prompts dinámicos adaptados al perfil cognitivo diagnosticado del estudiante, guiándolo mediante preguntas socráticas.',
     arenai_prob_p2:
-      'Construida con React 19, Ionic 8 y Capacitor 7 en el cliente y Node.js, Express, TypeScript y Socket.IO en el servidor sobre un esquema de 18+ entidades en MySQL 8 / openGauss. Incluye un motor multijugador 1v1 con temporizador Sudden Death de 8 segundos y una demo autónoma en navegador.',
+      'Construida con React 19, Ionic 8 y Capacitor 7 en el cliente y Node.js, Express, TypeScript y Socket.IO en el servidor sobre un esquema de 18+ entidades en MySQL 8 / openGauss. Incluye un motor multijugador 1v1 con temporizador Sudden Death de 8 segundos y una demo autónoma en navegador con base de datos SQLite WASM de 17 tablas, grafo interactivo de prerrequisitos, globo 3D diferido con respaldo 2D, generador de quizzes IA y entrada por voz Web Speech API.',
     arenai_recognition:
       'Reconocimiento: Semifinalista Global en Huawei ICT Innovation Competition (10.ª Edición) y presentada ante el Ministerio de Educación Pública (MEP) de Costa Rica.',
-    arenai_cta_demo: 'Abrir App Autónoma (/arenai/Demo/dist/)',
-    arenai_cta_arch: 'Ver Auditoría Técnica (/arenai/)',
+    arenai_cta_demo: 'Abrir Demo Interactiva',
+    arenai_cta_arch: 'Leer Caso de Estudio Técnico',
     arenai_note:
       'Nota: Las cuentas de prueba de demostración se encuentran únicamente dentro del entorno /arenai/ y son exclusivas para fines de demo.',
-    arenai_audit_cta: 'Ver Auditoría Técnica (/arenai/)',
+    arenai_audit_cta: 'Leer Caso de Estudio Técnico',
     fig_arenai_caption: 'Arquitectura cliente-servidor multi-rol de ArenAI y capa de ejecución autónoma en navegador.',
 
     profile_drawer_btn: 'Perfil',
@@ -421,42 +436,24 @@ const TRANSLATIONS = {
 
     research_h2: 'Investigación y Publicaciones',
     research_lead:
-      'Exploraciones teóricas independientes y manuscritos técnicos alojados en Google Drive sobre computación fotónica, almacenamiento molecular en ADN y sistemas inalámbricos neuromórficos.',
+      'Exploraciones teóricas independientes y manuscritos técnicos alojados en Google Drive sobre fotónica, almacenamiento molecular en ADN, redes neuromórficas, criptografía post-cuántica, microrredes, BCI, agroecología, robótica blanda y laboratorios autónomos de materiales.',
+    research_hub_cta: 'Explorar Repositorio de Investigación',
     research_repo_link: 'Abrir Carpeta de Investigación en Google Drive',
-    research_notes_link: 'Notas Técnicas (/notes/)',
+    research_notes_link: 'Hub de Notas Técnicas',
     research_search_label: 'Buscar manuscritos',
-    research_search_ph: 'Buscar manuscritos (6G, ADN, D2NN, ISAC, RIS...)',
+    research_search_ph: 'Buscar manuscritos (6G, ADN, PINN, BCI, PQC, LoRaWAN...)',
     research_clear: 'Limpiar',
+    research_count_all: '10 de 10 manuscritos',
     research_count_tpl: '{shown} de {total} manuscritos',
     research_view_label: 'Vista de publicaciones',
     research_view_list: 'Vista de lista',
     research_view_grid: 'Vista de cuadrícula',
-    research_featured_badge: 'Investigación Destacada',
     research_empty: 'Ningún manuscrito coincide con la búsqueda.',
-    pub_open_reader: 'Abrir Lector Interactivo',
-    pub_doc_link: 'Leer Manuscrito (Google Docs)',
+    pub_open_paper: 'Leer Paper Completo',
+    pub_open_split: 'Vista Dividida',
+    pub_doc_link: 'Documento Google',
     pub_folder_link: 'Carpeta en Drive',
-    reader_share: 'Compartir Enlace',
-    reader_bibtex: 'BibTeX',
-    reader_open_drive: 'Google Docs',
-    reader_print: 'Imprimir',
     reader_close: 'Cerrar',
-    reader_mode_aria: 'Modo de lectura del documento',
-    reader_tab_paper: 'Paper Técnico',
-    reader_tab_split: 'Visor Dividido (Paper + Guía)',
-    reader_tab_guide: 'Guía Conceptual y Glosario',
-    reader_sync_on: 'Scroll Sincronizado: ON',
-    reader_sync_off: 'Scroll Sincronizado: OFF',
-    reader_toc_heading: 'Contenido',
-    reader_toc_aria: 'Secciones del documento',
-    reader_split_left: 'Paper Científico Formal',
-    reader_split_right: 'Guía Conceptual y Diccionario',
-    reader_abstract_label: 'RESUMEN',
-    reader_refs_label: 'Referencias Científicas',
-    reader_loading: 'Cargando manuscrito...',
-    reader_load_error: 'No se pudo cargar el paquete offline del manuscrito. Ábrelo directamente en Google Docs.',
-    reader_copied_bib: 'Cita BibTeX copiada al portapapeles',
-    reader_copied_link: 'Enlace directo al manuscrito copiado al portapapeles',
 
     edu_h2: 'Premios y Formación Académica',
     edu_lead:
@@ -492,14 +489,32 @@ const TRANSLATIONS = {
     contact_cv_label: 'Curriculum Vitae',
     contact_print_btn: 'Imprimir CV (2 Páginas)',
     footer_copy: 'Leonardo Josué Escobar Solís · Alajuela, Costa Rica · Construido con HTML semántico, tokens CSS y cero dependencias externas.',
+    footer_research: 'Repositorio de Investigación',
     footer_notes: 'Notas Técnicas',
-    footer_arenai: 'Auditoría ArenAI y SQLite',
+    footer_arenai: 'Caso Técnico ArenAI',
     footer_top: 'Inicio',
     back_to_top: 'Volver arriba'
   }
 };
 
 (function initPortfolio() {
+  const bootParams = new URLSearchParams(window.location.search);
+  const legacyPaper = bootParams.get('paper');
+  if (legacyPaper) {
+    const target = new URL('./research/', window.location.href);
+    target.searchParams.set('paper', legacyPaper);
+    const mode = bootParams.get('mode');
+    if (mode === 'paper' || mode === 'split' || mode === 'guide') {
+      target.searchParams.set('mode', mode);
+    }
+    const langParam = bootParams.get('lang');
+    if (langParam === 'en' || langParam === 'es') {
+      target.searchParams.set('lang', langParam);
+    }
+    window.location.replace(target.href);
+    return;
+  }
+
   const root = document.documentElement;
   const announcer = document.getElementById('live-announcer');
   const toastEl = document.getElementById('toast-notification');
@@ -609,11 +624,21 @@ const TRANSLATIONS = {
       const catEl = card.querySelector('[data-pub-field="category"]');
       const titleEl = card.querySelector('[data-pub-field="title"]');
       const sumEl = card.querySelector('[data-pub-field="summary"]');
+      const openPaper = card.querySelector('[data-open-paper]');
+      const openSplit = card.querySelector('[data-open-split]');
       const docLink = card.querySelector('[data-pub-field="docLink"]');
       const folderLink = card.querySelector('[data-pub-field="folderLink"]');
-      if (catEl && pub.category) catEl.textContent = `${pub.date} · ${pub.category[lang] || pub.category.en}`;
+      if (catEl && pub.category) catEl.textContent = pub.category[lang] || pub.category.en;
       if (titleEl && pub.title) titleEl.textContent = pub.title[lang] || pub.title.en;
       if (sumEl && pub.summary) sumEl.textContent = pub.summary[lang] || pub.summary.en;
+      if (openPaper) {
+        openPaper.textContent = dict.pub_open_paper;
+        openPaper.setAttribute('href', `./research/?paper=${pub.id}&mode=paper${lang === 'es' ? '&lang=es' : ''}`);
+      }
+      if (openSplit) {
+        openSplit.textContent = dict.pub_open_split;
+        openSplit.setAttribute('href', `./research/?paper=${pub.id}&mode=split${lang === 'es' ? '&lang=es' : ''}`);
+      }
       if (docLink) docLink.textContent = dict.pub_doc_link;
       if (folderLink) folderLink.textContent = dict.pub_folder_link;
     });
@@ -670,7 +695,6 @@ const TRANSLATIONS = {
     if (isUiModulesReady) {
       updateLabLayerView();
       filterResearchItems();
-      refreshReaderChrome();
     }
   }
 
@@ -1010,7 +1034,7 @@ const TRANSLATIONS = {
     });
   }
 
-  // 10. Research Hub Search, Grid/List Toggle & Lazy Interactive Reader
+  // 10. Research Hub Search & Grid/List Toggle (strictly uses lightweight publications.json)
   const researchList = document.getElementById('research-pub-list');
   const researchSearch = document.getElementById('research-search');
   const researchClear = document.getElementById('research-search-clear');
@@ -1019,41 +1043,18 @@ const TRANSLATIONS = {
   const researchCards = Array.from(document.querySelectorAll('#research-pub-list .pub-item'));
   const viewModeBtns = Array.from(document.querySelectorAll('[data-view-mode]'));
 
-  let cachedArticlesBundle = null;
-  let articlesFetchPromise = null;
-
-  function loadArticlesBundle() {
-    if (cachedArticlesBundle) return Promise.resolve(cachedArticlesBundle);
-    if (articlesFetchPromise) return articlesFetchPromise;
-    const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
-    const tid = ctrl ? setTimeout(() => ctrl.abort(), 8000) : null;
-    articlesFetchPromise = fetch('./data/articles.json', ctrl ? { signal: ctrl.signal } : undefined)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((list) => {
-        if (Array.isArray(list)) {
-          cachedArticlesBundle = list;
-        }
-        return cachedArticlesBundle;
-      })
-      .catch(() => null)
-      .finally(() => {
-        if (tid) clearTimeout(tid);
-      });
-    return articlesFetchPromise;
-  }
-
   function filterResearchItems() {
     const query = (researchSearch?.value || '').trim().toLowerCase();
     if (researchClear) researchClear.hidden = !query;
     let shown = 0;
     const total = researchCards.length;
+    const pubs = Array.isArray(cachedPublications?.publications) ? cachedPublications.publications : [];
     researchCards.forEach((card) => {
-      const artId = card.getAttribute('data-article-id') || '';
-      let extraText = '';
-      if (cachedArticlesBundle) {
-        const found = cachedArticlesBundle.find((a) => a.id === artId);
-        if (found) extraText = `${found.abstract || ''} ${found.abstract_en || ''} ${(found.tags || []).join(' ')}`;
-      }
+      const pubId = card.getAttribute('data-pub-id') || '';
+      const pub = pubs.find((p) => p.id === pubId);
+      const extraText = pub
+        ? `${pub.title?.en || ''} ${pub.title?.es || ''} ${pub.category?.en || ''} ${pub.category?.es || ''} ${pub.summary?.en || ''} ${pub.summary?.es || ''} ${(pub.tags || []).join(' ')}`
+        : '';
       const haystack = `${card.textContent || ''} ${extraText}`.toLowerCase();
       const match = !query || haystack.includes(query);
       card.hidden = !match;
@@ -1068,14 +1069,7 @@ const TRANSLATIONS = {
 
   if (researchSearch) {
     filterResearchItems();
-    researchSearch.addEventListener('input', () => {
-      filterResearchItems();
-      if (researchSearch.value.trim().length >= 2 && !cachedArticlesBundle) {
-        loadArticlesBundle().then((data) => {
-          if (data) filterResearchItems();
-        });
-      }
-    });
+    researchSearch.addEventListener('input', filterResearchItems);
   }
 
   if (researchClear && researchSearch) {
@@ -1100,318 +1094,69 @@ const TRANSLATIONS = {
     });
   });
 
-  // 11. Interactive Native <dialog> Manuscript Reader + Split-Screen + TOC + BibTeX
-  const readerDialog = document.getElementById('paper-reader-dialog');
-  const readerProgress = document.getElementById('reader-progress-fill');
-  const readerDocBadge = document.getElementById('reader-doc-badge');
-  const readerDocRef = document.getElementById('reader-doc-ref');
-  const readerShareBtn = document.getElementById('reader-share-btn');
-  const readerCiteBtn = document.getElementById('reader-cite-btn');
-  const readerExtLink = document.getElementById('reader-ext-link');
-  const readerPrintBtn = document.getElementById('reader-print-btn');
-  const readerCloseBtn = document.getElementById('reader-close-btn');
-  const readerTabs = Array.from(document.querySelectorAll('[data-reader-tab]'));
-  const readerSyncBtn = document.getElementById('reader-sync-btn');
-  const readerTocNav = document.getElementById('reader-toc-nav');
-  const readerSinglePane = document.getElementById('reader-paper-body');
-  const readerSplitPane = document.getElementById('reader-split-body');
-  const splitPaperScroll = document.getElementById('split-paper-scroll');
-  const splitGuideScroll = document.getElementById('split-guide-scroll');
+  // 11. Primary Navigation Scroll-Spy (aria-current="location")
+  const navLinks = Array.from(document.querySelectorAll('.primary-nav a[href^="#"]'));
+  const navTargetMap = new Map();
+  navLinks.forEach((a) => {
+    const id = a.getAttribute('href').slice(1);
+    if (id) navTargetMap.set(id, a);
+  });
 
-  let activeArticle = null;
-  let activeReaderTab = 'paper';
-  let isSyncScroll = true;
-  let ignoreSyncEvent = false;
-
-  const ALLOWED_TAGS = new Set(['BR', 'STRONG', 'EM', 'B', 'I', 'CODE']);
-
-  function appendSanitizedText(parent, rawHtml) {
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(`<div>${String(rawHtml || '')}</div>`, 'text/html');
-    const sourceRoot = doc.body.firstElementChild;
-    if (!sourceRoot) return;
-
-    function cloneSafe(node) {
-      if (node.nodeType === Node.TEXT_NODE) {
-        return document.createTextNode(node.textContent || '');
-      }
-      if (node.nodeType === Node.ELEMENT_NODE) {
-        if (ALLOWED_TAGS.has(node.tagName)) {
-          const cleanEl = document.createElement(node.tagName.toLowerCase());
-          node.childNodes.forEach((child) => cleanEl.appendChild(cloneSafe(child)));
-          return cleanEl;
-        }
-        const span = document.createElement('span');
-        node.childNodes.forEach((child) => span.appendChild(cloneSafe(child)));
-        return span;
-      }
-      return document.createDocumentFragment();
-    }
-
-    sourceRoot.childNodes.forEach((child) => parent.appendChild(cloneSafe(child)));
-  }
-
-  function renderArticleColumn(targetEl, docData, isGuide, withToc) {
-    if (!targetEl) return;
-    targetEl.textContent = '';
-    if (withToc && readerTocNav) readerTocNav.textContent = '';
-
-    const dict = TRANSLATIONS[currentLang];
-    const h2Title = document.createElement('h2');
-    h2Title.id = withToc ? 'reader-doc-title' : '';
-    h2Title.textContent = (currentLang === 'en' && docData.title_en ? docData.title_en : docData.title) || 'Manuscript';
-    targetEl.appendChild(h2Title);
-
-    const metaP = document.createElement('p');
-    metaP.className = 'meta-text';
-    metaP.textContent = `${docData.author || 'Leonardo Escobar'} · ${docData.date || '2026'} · ${docData.readTime || '~15 min'}`;
-    targetEl.appendChild(metaP);
-
-    const absText = (currentLang === 'en' && docData.abstract_en ? docData.abstract_en : docData.abstract) || '';
-    if (absText) {
-      const absBox = document.createElement('div');
-      absBox.className = 'reader-abstract';
-      absBox.setAttribute('data-ui', '');
-      const absLabel = document.createElement('strong');
-      absLabel.textContent = `${dict.reader_abstract_label}: `;
-      const absBody = document.createElement('span');
-      appendSanitizedText(absBody, absText);
-      absBox.appendChild(absLabel);
-      absBox.appendChild(absBody);
-      targetEl.appendChild(absBox);
-    }
-
-    const sections = Array.isArray(docData.sections) ? docData.sections : [];
-    sections.forEach((sec, idx) => {
-      const secWrap = document.createElement('section');
-      secWrap.className = 'reader-doc-section';
-      const anchorId = `${isGuide ? 'guide' : 'paper'}-sec-${idx}`;
-      const h3 = document.createElement('h3');
-      h3.id = anchorId;
-      h3.textContent = sec.heading || `Section ${idx + 1}`;
-      secWrap.appendChild(h3);
-
-      if (sec.content) {
-        const p = document.createElement('p');
-        appendSanitizedText(p, sec.content);
-        secWrap.appendChild(p);
-      }
-      targetEl.appendChild(secWrap);
-
-      if (withToc && readerTocNav) {
-        const link = document.createElement('a');
-        link.href = `#${anchorId}`;
-        link.textContent = sec.heading || `Section ${idx + 1}`;
-        link.addEventListener('click', (e) => {
-          e.preventDefault();
-          const headingNode = document.getElementById(anchorId);
-          if (headingNode) {
-            headingNode.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
-          }
-          readerTocNav.querySelectorAll('a').forEach((a) => a.classList.toggle('is-active', a === link));
-        });
-        readerTocNav.appendChild(link);
+  function setActiveNavSection(activeId) {
+    navLinks.forEach((a) => {
+      const id = a.getAttribute('href').slice(1);
+      if (activeId && id === activeId) {
+        a.setAttribute('aria-current', 'location');
+      } else {
+        a.removeAttribute('aria-current');
       }
     });
-
-    const refs = Array.isArray(docData.references) ? docData.references : [];
-    if (refs.length) {
-      const refSec = document.createElement('section');
-      refSec.className = 'reader-doc-section';
-      const refHeading = document.createElement('h3');
-      refHeading.textContent = dict.reader_refs_label;
-      refSec.appendChild(refHeading);
-      const ul = document.createElement('ul');
-      refs.forEach((ref) => {
-        const li = document.createElement('li');
-        li.textContent = ref;
-        ul.appendChild(li);
-      });
-      refSec.appendChild(ul);
-      targetEl.appendChild(refSec);
-    }
   }
 
-  function renderReaderContent() {
-    if (!activeArticle) return;
-    if (readerDocBadge) readerDocBadge.textContent = activeArticle.categoryLabel_en || activeArticle.categoryLabel || 'RESEARCH';
-    if (readerDocRef) readerDocRef.textContent = activeArticle.doi || 'REF: DRIVE';
-    if (readerExtLink) {
-      const targetUrl = activeReaderTab === 'guide' && activeArticle.guide?.guideUrl
-        ? activeArticle.guide.guideUrl
-        : (activeArticle.paperUrl || activeArticle.driveLink || 'https://drive.google.com/drive/folders/1AFnB0awOPpeSgigx5uD_qPeJJF53mXXK?usp=sharing');
-      readerExtLink.setAttribute('href', targetUrl);
-    }
+  const spyIds = ['hero', 'impact', 'experience', 'arenai', 'stack', 'research', 'education', 'contact'];
+  const spySections = spyIds.map((id) => document.getElementById(id)).filter(Boolean);
 
-    if (activeReaderTab === 'split') {
-      if (readerSinglePane) readerSinglePane.hidden = true;
-      if (readerSplitPane) readerSplitPane.hidden = false;
-      if (readerSyncBtn) readerSyncBtn.hidden = false;
-      renderArticleColumn(splitPaperScroll, activeArticle, false, true);
-      renderArticleColumn(splitGuideScroll, activeArticle.guide || activeArticle, true, false);
-    } else if (activeReaderTab === 'guide') {
-      if (readerSplitPane) readerSplitPane.hidden = true;
-      if (readerSinglePane) readerSinglePane.hidden = false;
-      if (readerSyncBtn) readerSyncBtn.hidden = true;
-      renderArticleColumn(readerSinglePane, activeArticle.guide || activeArticle, true, true);
-    } else {
-      if (readerSplitPane) readerSplitPane.hidden = true;
-      if (readerSinglePane) readerSinglePane.hidden = false;
-      if (readerSyncBtn) readerSyncBtn.hidden = true;
-      renderArticleColumn(readerSinglePane, activeArticle, false, true);
-    }
-    if (readerProgress) readerProgress.style.transform = 'scaleX(0)';
-    if (readerSinglePane) readerSinglePane.scrollTop = 0;
-    if (splitPaperScroll) splitPaperScroll.scrollTop = 0;
-    if (splitGuideScroll) splitGuideScroll.scrollTop = 0;
-  }
-
-  function refreshReaderChrome() {
-    const dict = TRANSLATIONS[currentLang];
-    if (readerSyncBtn) {
-      readerSyncBtn.textContent = isSyncScroll ? dict.reader_sync_on : dict.reader_sync_off;
-      readerSyncBtn.setAttribute('aria-pressed', String(isSyncScroll));
-    }
-    if (activeArticle && readerDialog?.open) {
-      renderReaderContent();
-    }
-  }
-
-  function selectReaderTab(mode) {
-    activeReaderTab = mode;
-    readerTabs.forEach((btn) => {
-      const isSelected = btn.getAttribute('data-reader-tab') === mode;
-      btn.classList.toggle('is-active', isSelected);
-      btn.setAttribute('aria-selected', String(isSelected));
-      btn.setAttribute('tabindex', isSelected ? '0' : '-1');
-    });
-    renderReaderContent();
-  }
-
-  async function openManuscriptReader(articleId) {
-    if (!readerDialog) return;
-    const dict = TRANSLATIONS[currentLang];
-    if (readerSinglePane) {
-      readerSinglePane.hidden = false;
-      readerSinglePane.textContent = dict.reader_loading;
-    }
-    if (readerSplitPane) readerSplitPane.hidden = true;
-    if (!readerDialog.open) readerDialog.showModal();
-
-    const bundle = await loadArticlesBundle();
-    if (!bundle) {
-      if (readerSinglePane) readerSinglePane.textContent = dict.reader_load_error;
+  function updateScrollSpyFallback() {
+    if (window.scrollY < 120) {
+      setActiveNavSection(null);
       return;
     }
-    const found = bundle.find((item) => item.id === articleId || item.paperId === articleId) || bundle[0];
-    if (!found) return;
-    activeArticle = found;
-    selectReaderTab(activeReaderTab || 'paper');
-  }
-
-  document.addEventListener('click', (e) => {
-    const trigger = e.target.closest('[data-open-paper]');
-    if (trigger) {
-      const artId = trigger.getAttribute('data-open-paper');
-      if (artId) openManuscriptReader(artId);
+    const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+    if (nearBottom) {
+      setActiveNavSection('contact');
+      return;
     }
-  });
-
-  readerTabs.forEach((btn, idx) => {
-    btn.addEventListener('click', () => {
-      selectReaderTab(btn.getAttribute('data-reader-tab') || 'paper');
-    });
-    btn.addEventListener('keydown', (e) => {
-      let nextIdx = -1;
-      if (e.key === 'ArrowRight') nextIdx = (idx + 1) % readerTabs.length;
-      else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + readerTabs.length) % readerTabs.length;
-      else if (e.key === 'Home') nextIdx = 0;
-      else if (e.key === 'End') nextIdx = readerTabs.length - 1;
-      if (nextIdx >= 0) {
-        e.preventDefault();
-        const target = readerTabs[nextIdx];
-        target.focus();
-        selectReaderTab(target.getAttribute('data-reader-tab') || 'paper');
+    const probeY = window.scrollY + Math.min(220, window.innerHeight * 0.3);
+    let currentId = null;
+    for (const sec of spySections) {
+      if (sec.offsetTop <= probeY) {
+        currentId = sec.id;
       }
-    });
-  });
-
-  if (readerSyncBtn) {
-    readerSyncBtn.addEventListener('click', () => {
-      isSyncScroll = !isSyncScroll;
-      refreshReaderChrome();
-    });
+    }
+    if (!currentId || currentId === 'hero') {
+      setActiveNavSection(null);
+    } else if (navTargetMap.has(currentId)) {
+      setActiveNavSection(currentId);
+    } else if (currentId === 'education') {
+      setActiveNavSection('research');
+    }
   }
 
-  function bindProgressScroll(pane, peerPane) {
-    if (!pane) return;
-    pane.addEventListener('scroll', () => {
-      const maxScroll = pane.scrollHeight - pane.clientHeight;
-      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, pane.scrollTop / maxScroll)) : 0;
-      if (readerProgress) readerProgress.style.transform = `scaleX(${ratio.toFixed(3)})`;
-      if (peerPane && isSyncScroll && !ignoreSyncEvent) {
-        ignoreSyncEvent = true;
-        const peerMax = peerPane.scrollHeight - peerPane.clientHeight;
-        if (peerMax > 0) peerPane.scrollTop = ratio * peerMax;
-        requestAnimationFrame(() => {
-          ignoreSyncEvent = false;
-        });
-      }
-    }, { passive: true });
-  }
-
-  bindProgressScroll(readerSinglePane, null);
-  bindProgressScroll(splitPaperScroll, splitGuideScroll);
-  bindProgressScroll(splitGuideScroll, splitPaperScroll);
-
-  if (readerCiteBtn) {
-    readerCiteBtn.addEventListener('click', () => {
-      if (!activeArticle) return;
-      const key = (activeArticle.id || 'escobar2026').replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
-      const bib = `@article{escobar2026_${key},\n  author = {Escobar, Leonardo},\n  title = {${activeArticle.title}},\n  year = {${(activeArticle.date || '2026').slice(0, 4)}},\n  note = {${activeArticle.doi || 'Google Drive Research Hub'}}\n}`;
-      copyTextAndAnnounce(bib, TRANSLATIONS[currentLang].reader_copied_bib, bib);
-    });
-  }
-
-  if (readerShareBtn) {
-    readerShareBtn.addEventListener('click', () => {
-      if (!activeArticle) return;
-      const share = new URL(window.location.href);
-      share.searchParams.set('paper', activeArticle.id);
-      share.hash = '#research';
-      const targetUrl = share.toString();
-      if (window.history && window.history.replaceState) {
-        window.history.replaceState(null, '', share.pathname + share.search + share.hash);
-      }
-      copyTextAndAnnounce(targetUrl, TRANSLATIONS[currentLang].reader_copied_link, targetUrl);
-    });
-  }
-
-  if (readerPrintBtn) {
-    readerPrintBtn.addEventListener('click', () => {
-      document.body.classList.add('is-printing-article');
-      window.print();
-    });
-    window.addEventListener('afterprint', () => {
-      document.body.classList.remove('is-printing-article');
-    });
-  }
-
-  if (readerCloseBtn && readerDialog) {
-    readerCloseBtn.addEventListener('click', () => readerDialog.close());
+  if (navLinks.length && spySections.length) {
+    window.addEventListener('scroll', updateScrollSpyFallback, { passive: true });
+    if ('IntersectionObserver' in window) {
+      const spyObserver = new IntersectionObserver(() => {
+        updateScrollSpyFallback();
+      }, { rootMargin: '-20% 0px -55% 0px', threshold: [0, 0.25, 0.6] });
+      spySections.forEach((sec) => spyObserver.observe(sec));
+    }
+    updateScrollSpyFallback();
   }
 
   // Mark UI sub-modules ready and run initial language/chrome sync
   isUiModulesReady = true;
   updateLabLayerView();
   filterResearchItems();
-  refreshReaderChrome();
-
-  // Deep-link initial manuscript (?paper=inv-...)
-  const initialPaper = urlParams.get('paper');
-  if (initialPaper) {
-    openManuscriptReader(initialPaper);
-  }
 
   // 12. Executive Quick Profile Drawer (<dialog id="about-drawer">)
   const aboutDrawer = document.getElementById('about-drawer');

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Leonardo Josué Escobar Solís">
+  <meta name="theme-color" content="#f4f5f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111615" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self';">
+  <title>Research Repository &amp; Reader | Leonardo Escobar</title>
+  <meta name="description" content="Scientific research repository and interactive Paper + Conceptual Guide reader by Leonardo Josué Escobar Solís, synchronized from Google Drive across 10 complete investigations.">
+  <link rel="canonical" href="https://lescobarx83.github.io/research/">
+  <link rel="alternate" hreflang="en" href="https://lescobarx83.github.io/research/">
+  <link rel="alternate" hreflang="es" href="https://lescobarx83.github.io/research/?lang=es">
+  <link rel="alternate" hreflang="x-default" href="https://lescobarx83.github.io/research/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Leonardo Escobar">
+  <meta property="og:title" content="Research Repository &amp; Interactive Reader | Leonardo Escobar">
+  <meta property="og:description" content="Explore 10 scientific investigations with full technical papers, structured hypotheses, APA references, and companion conceptual guides.">
+  <meta property="og:url" content="https://lescobarx83.github.io/research/">
+  <meta property="og:image" content="https://lescobarx83.github.io/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Leonardo Escobar Research Repository and Reader">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_CR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Research Repository &amp; Interactive Reader | Leonardo Escobar">
+  <meta name="twitter:description" content="Explore 10 scientific investigations with full technical papers, structured hypotheses, APA references, and companion conceptual guides.">
+  <meta name="twitter:image" content="https://lescobarx83.github.io/assets/og-image.png">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="../assets/init.js"></script>
+  <link rel="stylesheet" href="./research.css">
+</head>
+<body>
+  <a href="#research-main" class="skip-link" data-i18n="skip_link">Skip to research content</a>
+  <div id="research-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../" class="brand-link">Leonardo Escobar</a>
+      <nav class="nav-links" aria-label="Primary navigation" data-i18n-aria="nav_aria">
+        <a href="../" data-i18n="nav_portfolio">Portfolio</a>
+        <a href="../arenai/" data-i18n="nav_arenai">ArenAI</a>
+        <a href="./" aria-current="page" data-i18n="nav_research">Research</a>
+        <a href="../notes/" data-i18n="nav_notes">Technical Notes</a>
+      </nav>
+      <div class="header-controls">
+        <button type="button" id="research-lang-toggle" class="control-btn">
+          <span class="sr-only" data-i18n="lang_toggle_sr">Switch language: </span><span id="research-lang-code">ES</span>
+        </button>
+        <button type="button" id="research-theme-toggle" class="control-btn" aria-pressed="false">
+          <span class="sr-only" data-i18n="theme_toggle_sr">Toggle color theme: </span><span id="research-theme-text" data-i18n="theme_dark">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="research-main">
+    <!-- CATALOG VIEW -->
+    <div id="catalog-view" class="container">
+      <section class="hub-hero" aria-labelledby="hub-heading">
+        <nav class="breadcrumb" aria-label="Breadcrumb" data-i18n-aria="breadcrumb_aria">
+          <ol>
+            <li><a href="../" data-i18n="crumb_home">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" data-i18n="crumb_research">Research Repository</li>
+          </ol>
+        </nav>
+        <h1 id="hub-heading" data-i18n="hub_h1">Scientific Research Repository</h1>
+        <p class="lead-copy" data-i18n="hub_lead">
+          Ten complete investigations synchronized from Google Drive. Each entry pairs a formal technical paper (Spanish body with native English abstract and keywords) with a plain-language conceptual guide and glossary.
+        </p>
+        <div class="hub-stats-row">
+          <span id="hub-stats-summary" class="meta-text" data-i18n="hub_stats">10 Complete Investigations · Paper + Conceptual Guide</span>
+          <a href="https://drive.google.com/drive/folders/1AFnB0awOPpeSgigx5uD_qPeJJF53mXXK?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-secondary" data-i18n="hub_drive_btn">Open Google Drive Folder</a>
+        </div>
+
+        <div class="hub-toolbar" data-ui>
+          <div class="hub-search-row">
+            <div class="search-wrap" data-ui>
+              <label for="hub-search" class="sr-only" data-i18n="search_label">Search investigations</label>
+              <input type="search" id="hub-search" class="search-input" placeholder="Search title, topic, summary, or keywords (6G, PINN, BCI, DNA, PQC...)" autocomplete="off" data-i18n-placeholder="search_ph">
+              <button type="button" id="hub-search-clear" class="control-btn" hidden data-i18n="clear_btn">Clear</button>
+            </div>
+            <div class="toolbar-meta">
+              <span id="hub-count-badge" class="meta-text">10 of 10 investigations</span>
+              <div class="view-switch-group" role="group" aria-label="Catalog layout" data-i18n-aria="view_group_aria" data-ui>
+                <button type="button" id="hub-view-list" class="view-mode-btn is-active" aria-pressed="true" data-hub-view="list" title="List view" data-i18n-title="view_list">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+                  </svg>
+                  <span class="sr-only" data-i18n="view_list">List view</span>
+                </button>
+                <button type="button" id="hub-view-grid" class="view-mode-btn" aria-pressed="false" data-hub-view="grid" title="Grid view" data-i18n-title="view_grid">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" />
+                    <rect x="14" y="3" width="7" height="7" />
+                    <rect x="14" y="14" width="7" height="7" />
+                    <rect x="3" y="14" width="7" height="7" />
+                  </svg>
+                  <span class="sr-only" data-i18n="view_grid">Grid view</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div id="hub-category-filters" class="filter-group" role="group" aria-label="Filter by research domain" data-i18n-aria="filter_group_aria">
+            <button type="button" class="filter-btn is-active" data-cat-filter="all" aria-pressed="true" data-i18n="filter_all">All Domains</button>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="Investigation catalog" data-i18n-aria="catalog_section_aria">
+        <div id="hub-pub-list" class="pub-list">
+          <!-- SYNC:RESEARCH:START -->
+          <article class="pub-item" data-pub-id="autonomous-materials-labs-2026" data-article-id="inv-19CULyuen2" data-category="autonomous-materials" data-focus-tags="ai data">
+            <div class="pub-header-row">
+              <span class="meta-text pub-cat-badge" data-pub-field="category">Autonomous Materials &amp; AI</span>
+              <span class="pub-badge-group">
+                <span class="pub-meta-tag">2026-12-16</span>
+                <span class="pub-meta-tag">~27 min</span>
+                <span class="pub-meta-tag">Paper + Guide</span>
+              </span>
+            </div>
+            <h3 data-pub-field="title">Equivariant Crystal Diffusion, Multimodal Bayesian Verification, and Edge Kinetic Control for Self-Driving Materials Labs</h3>
+            <p data-pub-field="summary">Analyzes the gap between inverse inorganic crystal generation via equivariant diffusion models and physical synthesis in robotic laboratories. Formulates three falsifiable hypotheses uniting multimodal Bayesian verification with edge kinetic control.</p>
+            <div class="pub-links">
+              <a class="pub-action-btn" data-open-paper="inv-19CULyuen2" data-paper-slug="autonomous-materials-labs-2026" href="./?paper=autonomous-materials-labs-2026&amp;mode=paper">Read Full Paper</a>
+              <a class="pub-action-btn pub-action-secondary" data-open-split="inv-19CULyuen2" data-paper-slug="autonomous-materials-labs-2026" href="./?paper=autonomous-materials-labs-2026&amp;mode=split">Split View</a>
+              <a href="https://docs.google.com/document/d/1FM63nMxnvb6PWh3TVkoajpb9t4OItCOp4By4FDUo9k8/edit" target="_blank" rel="noopener noreferrer" data-pub-field="docLink">Google Doc</a>
+              <a href="https://drive.google.com/drive/folders/19CULyuen2RNoVFZkb-5akYgpIk5KPT6a" target="_blank" rel="noopener noreferrer" data-pub-field="folderLink">Drive Folder</a>
+            </div>
+          </article>
+          <article class="pub-item" data-pub-id="autonomous-microgrids-pinn-2026" data-article-id="inv-166v4Vzuqo" data-category="energy-microgrids" data-focus-tags="ai infra">
+            <div class="pub-header-row">
+              <span class="meta-text pub-cat-badge" data-pub-field="category">Energy Microgrids &amp; PINNs</span>
+              <span class="pub-badge-group">
+                <span class="pub-meta-tag">2026-12-15</span>
+                <span class="pub-meta-tag">~17 min</span>
+                <span class="pub-meta-tag">Paper + Guide</span>
+              </span>
+            </div>
+            <h3 data-pub-field="title">Autonomous Microgrids, Physics-Informed Neural Networks (PINNs), and Federated Edge Control for the Energy Transition</h3>
+            <p data-pub-field="summary">Addresses real-time physical stability, economic dispatch, and privacy constraints in renewable-heavy decentralized microgrids. Evaluates physics-informed neural networks and federated edge control as alternatives to computationally expensive AC-OPF solvers.</p>
+            <div class="pub-links">
+              <a class="pub-action-btn" data-open-paper="inv-166v4Vzuqo" data-paper-slug="autonomous-microgrids-pinn-2026" href="./?paper=autonomous-microgrids-pinn-2026&amp;mode=paper">Read Full Paper</a>
+              <a class="pub-action-btn pub-action-secondary" data-open-split="inv-166v4Vzuqo" data-paper-slug="autonomous-microgrids-pinn-2026" href="./?paper=autonomous-microgrids-pinn-2026&amp;mode=split">Split View</a>
+              <a href="https://docs.google.com/document/d/1G8XL0GQIWKo0rU3_sAMyhlJx3lyiVDSfzMs0KtWOakQ/edit" target="_blank" rel="noopener noreferrer" data-pub-field="docLink">Google Doc</a>
+              <a href="https://drive.google.com/drive/folders/166v4VzuqoCi9o0OeltoLZZvbKiDXDSfb" target="_blank" rel="noopener noreferrer" data-pub-field="folderLink">Drive Folder</a>
+            </div>
+          </article>
+          <article class="pub-item" data-pub-id="non-invasive-bci-neuromorphic-2026" data-article-id="inv-1Ptapu6cEx" data-category="neurotech-bci" data-focus-tags="ai data">
+            <div class="pub-header-row">
+              <span class="meta-text pub-cat-badge" data-pub-field="category">Neurotech, BCI &amp; Neuromorphic Edge</span>
+              <span class="pub-badge-group">
+                <span class="pub-meta-tag">2026-12-10</span>
+                <span class="pub-meta-tag">~20 min</span>
+                <span class="pub-meta-tag">Paper + Guide</span>
+              </span>
+            </div>
+            <h3 data-pub-field="title">Neuro-Grounded EEG Decoding, Online Hebbian Learning on Spiking Networks, and Embedded Edge BCI Instrumentation</h3>
+            <p data-pub-field="summary">Examines the computational and energy gap between large EEG foundation models and embedded non-invasive brain-computer interfaces. Proposes falsifiable hypotheses for online Hebbian adaptation on spiking neural networks under non-stationary signals.</p>
+            <div class="pub-links">
+              <a class="pub-action-btn" data-open-paper="inv-1Ptapu6cEx" data-paper-slug="non-invasive-bci-neuromorphic-2026" href="./?paper=non-invasive-bci-neuromorphic-2026&amp;mode=paper">Read Full Paper</a>
+              <a class="pub-action-btn pub-action-secondary" data-open-split="inv-1Ptapu6cEx" data-paper-slug="non-invasive-bci-neuromorphic-2026" href="./?paper=non-invasive-bci-neuromorphic-2026&amp;mode=split">Split View</a>
+              <a href="https://docs.google.com/document/d/1VPVsmYgwPfJEhnYRNonQcEojBMNyl7qDqZ0ZcesxiOE/edit" target="_blank" rel="noopener noreferrer" data-pub-field="docLink">Google Doc</a>
+              <a href="https://drive.google.com/drive/folders/1Ptapu6cEx_pM0JcipqGl3cEKdOzXSpp9" target="_blank" rel="noopener noreferrer" data-pub-field="folderLink">Drive Folder</a>
+            </div>
+          </article>
+          <article class="pub-item" data-pub-id="precision-agroecology-tinyml-2026" data-article-id="inv-1Aa31RPTEj" data-category="precision-agroecology" data-focus-tags="ai infra data">
+            <div class="pub-header-row">
+              <span class="meta-text pub-cat-badge" data-pub-field="category">Precision Agroecology &amp; TinyML</span>
+              <span class="pub-badge-group">
+                <span class="pub-meta-tag">2026-12-08</span>
+                <span class="pub-meta-tag">~12 min</span>
+                <span class="pub-meta-tag">Paper + Guide</span>
+              </span>
+            </div>
+            <h3 data-pub-field="title">Foundation-Model-Informed Plant Electrophysiology, Bioelectronic TinyML, and LoRaWAN-Edge Networks for Precision Agroecology</h3>
+            <p data-pub-field="summary">Synthesizes bioelectrical modeling of plant action potentials, ultra-low-power TinyML inference, and intermittent LoRaWAN-Edge telemetry to detect water, thermal, and biotic stress before visual symptoms appear in rural plots.</p>
+            <div class="pub-links">
+              <a class="pub-action-btn" data-open-paper="inv-1Aa31RPTEj" data-paper-slug="precision-agroecology-tinyml-2026" href="./?paper=precision-agroecology-tinyml-2026&amp;mode=paper">Read Full Paper</a>
+              <a class="pub-action-btn pub-action-secondary" data-open-split="inv-1Aa31RPTEj" data-paper-slug="precision-agroecology-tinyml-2026" href="./?paper=precision-agroecology-tinyml-2026&amp;mode=split">Split View</a>
+              <a href="https://docs.google.com/document/d/1kqwX5byGhCMNFkkPBbRT7x_fS57r5e8wlDOni5WnmWY/edit" target="_blank" rel="noopener noreferrer" data-pub-field="docLink">Google Doc</a>
+              <a href="https://drive.google.com/drive/folders/1Aa31RPTEjrzXa1exfcUOew1vns40xCR6" target="_blank" rel="noopener noreferrer" data-pub-field="folderLink">Drive Folder</a>
+            </div>
+          </article>
+          <article class="pub-item" data-pub-id="soft-robotics-reservoir-edge-2026" data-article-id="inv-1StzxFfXVo" data-category="soft-robotics-edge" data-focus-tags="ai infra">
+            <div class="pub-header-row">
+              <span class="meta-text pub-cat-badge" data-pub-field="category">Soft Robotics &amp; Edge AI</span>
+              <span class="pub-badge-group">
+                <span class="pub-meta-tag">2026-12-01</span>
+                <span class="pub-meta-tag">~14 min</span>
+                <span class="pub-meta-tag">Paper + Guide</span>
+              </span>
+            </div>
+            <h3 data-pub-field="title">Co-Optimized Physical Reservoir Computing, Cosserat Physics-Informed Networks, and Piezoelectric Edge Skin for Autonomous Soft Robotics</h3>
+            <p data-pub-field="summary">Unifies domain-decoupled Cosserat physics-informed neural networks, physical reservoir computing in pneumatic bodies, and flexible P(VDF-TrFE) piezoelectric skin to replace external motion-capture cameras with sub-millijoule edge proprioception.</p>
+            <div class="pub-links">
+              <a class="pub-action-btn" data-open-paper="inv-1StzxFfXVo" data-paper-slug="soft-robotics-reservoir-edge-2026" href="./?paper=soft-robotics-reservoir-edge-2026&amp;mode=paper">Read Full Paper</a>
+              <a class="pub-action-btn pub-action-secondary" data-open-split="inv-1StzxFfXVo" data-paper-slug="soft-robotics-reservoir-edge-2026" href="./?paper=soft-robotics-reservoir-edge-2026&amp;mode=split">Split View</a>
+              <a href="https://docs.google.com/document/d/1jD3HRhRpO-6Cq1W41chaFOc9NaymK16WA61UulrgUdo/edit" target="_blank" rel="noopener noreferrer" data-pub-field="docLink">Google Doc</a>
+              <a href="https://drive.google.com/drive/folders/1StzxFfXVoXQimqGkneBF83tO5QSgH6C9" target="_blank" rel="noopener noreferrer" data-pub-field="folderLink">Drive Folder</a>
+            </div>
+          </article>
+          <article class="pub-item" data-pub-id="post-quantum-lattice-6g-2026" data-article-id="inv-1yRjjG-IZX" data-category="post-quantum-security" data-focus-tags="infra">
+            <div class="pub-header-row">
+              <span class="meta-text pub-cat-badge" data-pub-field="category">Post-Quantum Cryptography &amp; 6G</span>
+              <span class="pub-badge-group">
+                <span class="pub-meta-tag">2026-11-17</span>
+                <span class="pub-meta-tag">~32 min</span>
+                <span class="pub-meta-tag">Paper + Guide</span>
+              </span>
+            </div>
+            <h3 data-pub-field="title">Module-Lattice Post-Quantum Cryptography and Hybrid Physical-Quantum Security for Open Interfaces and Constrained 6G-IoT Nodes</h3>
+            <p data-pub-field="summary">Evaluates integrating ML-KEM (FIPS 203) and ML-DSA (FIPS 204) into disaggregated Open RAN, V2X, and constrained IoT nodes. Addresses packet fragmentation overhead and electromagnetic side-channel vulnerability in Fujisaki-Okamoto verification.</p>
+            <div class="pub-links">
+              <a class="pub-action-btn" data-open-paper="inv-1yRjjG-IZX" data-paper-slug="post-quantum-lattice-6g-2026" href="./?paper=post-quantum-lattice-6g-2026&amp;mode=paper">Read Full Paper</a>
+              <a class="pub-action-btn pub-action-secondary" data-open-split="inv-1yRjjG-IZX" data-paper-slug="post-quantum-lattice-6g-2026" href="./?paper=post-quantum-lattice-6g-2026&amp;mode=split">Split View</a>
+              <a href="https://docs.google.com/document/d/1Tm7XxMahWZi0qoQcAnhLezHoCFkdoa5lavCo8VXDFZg/edit" target="_blank" rel="noopener noreferrer" data-pub-field="docLink">Google Doc</a>
+              <a href="https://drive.google.com/drive/folders/1yRjjG-IZXBfNt4P3zIFXEHwEttqRZ3xu" target="_blank" rel="noopener noreferrer" data-pub-field="folderLink">Drive Folder</a>
+            </div>
+          </article>
+          <article class="pub-item" data-pub-id="thermodynamic-pbits-6g-2026" data-article-id="inv-1kOlHsCzmS" data-category="thermodynamic-computing" data-focus-tags="ai infra">
+            <div class="pub-header-row">
+              <span class="meta-text pub-cat-badge" data-pub-field="category">Thermodynamic Computing &amp; 6G</span>
+              <span class="pub-badge-group">
+                <span class="pub-meta-tag">2026-10-20</span>
+                <span class="pub-meta-tag">~30 min</span>
+                <span class="pub-meta-tag">Paper + Guide</span>
+              </span>
+            </div>
+            <h3 data-pub-field="title">Non-Equilibrium Thermodynamic Computing and Distributed Probabilistic-Bit Ising Machines for Bayesian Inference and Decoding in 6G-IoT at the Landauer Limit</h3>
+            <p data-pub-field="summary">Investigates stochastic processing units (SPUs), distributed probabilistic-bit (p-bit) Ising machines, and non-equilibrium mismatch cost bounds to run Bayesian edge inference closer to the Landauer thermodynamic limit than deterministic CMOS.</p>
+            <div class="pub-links">
+              <a class="pub-action-btn" data-open-paper="inv-1kOlHsCzmS" data-paper-slug="thermodynamic-pbits-6g-2026" href="./?paper=thermodynamic-pbits-6g-2026&amp;mode=paper">Read Full Paper</a>
+              <a class="pub-action-btn pub-action-secondary" data-open-split="inv-1kOlHsCzmS" data-paper-slug="thermodynamic-pbits-6g-2026" href="./?paper=thermodynamic-pbits-6g-2026&amp;mode=split">Split View</a>
+              <a href="https://docs.google.com/document/d/1RTvVEcbfYoa-wWQBzaIsAof-DcH1xSnNRyQgaJqLxN8/edit" target="_blank" rel="noopener noreferrer" data-pub-field="docLink">Google Doc</a>
+              <a href="https://drive.google.com/drive/folders/1kOlHsCzmSnJ1rBBBcobRtScfifXbXZa2" target="_blank" rel="noopener noreferrer" data-pub-field="folderLink">Drive Folder</a>
+            </div>
+          </article>
+          <article class="pub-item" data-pub-id="6g-diffractive-photonics-2026" data-article-id="inv-1E6xgJYMVn" data-category="telecom-photonics" data-focus-tags="ai infra">
+            <div class="pub-header-row">
+              <span class="meta-text pub-cat-badge" data-pub-field="category">Telecommunications &amp; 6G Photonics</span>
+              <span class="pub-badge-group">
+                <span class="pub-meta-tag">2026-10-18</span>
+                <span class="pub-meta-tag">~25 min</span>
+                <span class="pub-meta-tag">Paper + Guide</span>
+              </span>
+            </div>
+            <h3 data-pub-field="title">Diffractive Photonic Computing and Light-Speed Optical Inference in Zero-Latency 6G Terahertz Networks</h3>
+            <p data-pub-field="summary">Investigates how analog photonic computing and Stacked Intelligent Metasurfaces (SIM) based on Diffractive Deep Neural Networks (D²NN) overcome the Von Neumann bottleneck in 0.1–1.0 THz 6G channels. Formulates three falsifiable hypotheses for 3D spin-multiplexed aperture orthogonalization, FBG-assisted optical LTI equalization, and saturable-graphene all-optical nonlinear activation.</p>
+            <div class="pub-links">
+              <a class="pub-action-btn" data-open-paper="inv-1E6xgJYMVn" data-paper-slug="6g-diffractive-photonics-2026" href="./?paper=6g-diffractive-photonics-2026&amp;mode=paper">Read Full Paper</a>
+              <a class="pub-action-btn pub-action-secondary" data-open-split="inv-1E6xgJYMVn" data-paper-slug="6g-diffractive-photonics-2026" href="./?paper=6g-diffractive-photonics-2026&amp;mode=split">Split View</a>
+              <a href="https://docs.google.com/document/d/1CAkAw_223rDgMFlersWF9INxxyQnSqOlm_-6MzoBaY8/edit" target="_blank" rel="noopener noreferrer" data-pub-field="docLink">Google Doc</a>
+              <a href="https://drive.google.com/drive/folders/1E6xgJYMVnD-DWEK93rDwHs0-EtVC-T8q" target="_blank" rel="noopener noreferrer" data-pub-field="folderLink">Drive Folder</a>
+            </div>
+          </article>
+          <article class="pub-item" data-pub-id="iobnt-molecular-dna-2026" data-article-id="inv-14XTygIFMG" data-category="molecular-computing" data-focus-tags="ai data">
+            <div class="pub-header-row">
+              <span class="meta-text pub-cat-badge" data-pub-field="category">Molecular Computing &amp; Data Storage</span>
+              <span class="pub-badge-group">
+                <span class="pub-meta-tag">2026-10-17</span>
+                <span class="pub-meta-tag">~32 min</span>
+                <span class="pub-meta-tag">Paper + Guide</span>
+              </span>
+            </div>
+            <h3 data-pub-field="title">Semantic Diffusive Molecular Communications and DNA Data Storage Assisted by Biochemical Neural Networks for the Zero-Energy Internet of Bio-Nano-Things</h3>
+            <p data-pub-field="summary">Unifies identification theory over diffusive Poisson channels, semantic biomedical sensing, and error-correcting coding over insertion-deletion-substitution (IDS) DNA storage channels. Proposes analytical models and experimental falsification thresholds for closed-loop intersymbol interference mitigation and mass-action Chemical Reaction Network (CRN) decoders.</p>
+            <div class="pub-links">
+              <a class="pub-action-btn" data-open-paper="inv-14XTygIFMG" data-paper-slug="iobnt-molecular-dna-2026" href="./?paper=iobnt-molecular-dna-2026&amp;mode=paper">Read Full Paper</a>
+              <a class="pub-action-btn pub-action-secondary" data-open-split="inv-14XTygIFMG" data-paper-slug="iobnt-molecular-dna-2026" href="./?paper=iobnt-molecular-dna-2026&amp;mode=split">Split View</a>
+              <a href="https://docs.google.com/document/d/1XsZOLf1TPywao3vuRJ5gzS4leEe7itKOZVfk0kbgvvc/edit" target="_blank" rel="noopener noreferrer" data-pub-field="docLink">Google Doc</a>
+              <a href="https://drive.google.com/drive/folders/14XTygIFMGywMFCQRVK88jL9w-Y49RgWk" target="_blank" rel="noopener noreferrer" data-pub-field="folderLink">Drive Folder</a>
+            </div>
+          </article>
+          <article class="pub-item" data-pub-id="6g-neuromorphic-isac-2026" data-article-id="inv-1GuH6Op6iS" data-category="neuromorphic-wireless" data-focus-tags="ai infra">
+            <div class="pub-header-row">
+              <span class="meta-text pub-cat-badge" data-pub-field="category">Neuromorphic AI &amp; 6G-IoT Systems</span>
+              <span class="pub-badge-group">
+                <span class="pub-meta-tag">2026-10-13</span>
+                <span class="pub-meta-tag">~34 min</span>
+                <span class="pub-meta-tag">Paper + Guide</span>
+              </span>
+            </div>
+            <h3 data-pub-field="title">Over-the-Air Neuromorphic Inference and Goal-Oriented Semantic Communications in Dispersive Metasurface-Assisted ISAC Systems for Zero-Energy 6G-IoT Networks</h3>
+            <p data-pub-field="summary">Examines the convergence of Neuromorphic Integrated Sensing and Communications (N-ISAC), Reconfigurable Intelligent Surface (RIS)-assisted Over-the-Air Computation (OAC), and goal-oriented semantic spike streams under microjoule energy budgets. Addresses Lorentzian chromatic dispersion, Cramér-Rao Bound (CRB) degradation under symbol uncertainty, and non-stationary channel phase drift.</p>
+            <div class="pub-links">
+              <a class="pub-action-btn" data-open-paper="inv-1GuH6Op6iS" data-paper-slug="6g-neuromorphic-isac-2026" href="./?paper=6g-neuromorphic-isac-2026&amp;mode=paper">Read Full Paper</a>
+              <a class="pub-action-btn pub-action-secondary" data-open-split="inv-1GuH6Op6iS" data-paper-slug="6g-neuromorphic-isac-2026" href="./?paper=6g-neuromorphic-isac-2026&amp;mode=split">Split View</a>
+              <a href="https://docs.google.com/document/d/1MCYnEXRSIyqof3ozUV6SzMhN2EvjJ2lQIiTt6l90hG4/edit" target="_blank" rel="noopener noreferrer" data-pub-field="docLink">Google Doc</a>
+              <a href="https://drive.google.com/drive/folders/1GuH6Op6iSUKXhKaBDLBmGamLg-bVXFua" target="_blank" rel="noopener noreferrer" data-pub-field="folderLink">Drive Folder</a>
+            </div>
+          </article>
+          <!-- SYNC:RESEARCH:END -->
+        </div>
+        <p id="hub-empty-state" class="lead-copy" hidden data-i18n="empty_msg">No investigations match the current filter or search query.</p>
+      </section>
+    </div>
+
+    <!-- FULL-VIEWPORT READER VIEW -->
+    <div id="reader-view" class="reader-shell" hidden>
+      <div class="reader-progress-track" aria-hidden="true">
+        <div id="reader-progress-fill" class="reader-progress-fill"></div>
+      </div>
+
+      <div class="reader-workbench" data-ui>
+        <div class="workbench-top">
+          <div class="workbench-left">
+            <button type="button" id="reader-back-btn" class="control-btn" data-i18n="btn_back_catalog">Back to Catalog</button>
+            <div class="reader-tabs" role="tablist" aria-label="Reading mode" data-i18n-aria="mode_aria">
+              <button type="button" id="tab-mode-paper" class="filter-btn is-active" role="tab" aria-selected="true" data-reader-mode="paper" data-i18n="mode_paper">Full Paper</button>
+              <button type="button" id="tab-mode-split" class="filter-btn" role="tab" aria-selected="false" data-reader-mode="split" data-i18n="mode_split">Split: Paper + Guide</button>
+              <button type="button" id="tab-mode-guide" class="filter-btn" role="tab" aria-selected="false" data-reader-mode="guide" data-i18n="mode_guide">Conceptual Guide</button>
+            </div>
+            <button type="button" id="sync-scroll-toggle" class="control-btn" hidden aria-pressed="true" data-i18n="sync_on">Sync Scroll: ON</button>
+          </div>
+
+          <div class="workbench-actions">
+            <div class="font-controls" role="group" aria-label="Text size controls" data-i18n-aria="font_aria" data-ui>
+              <button type="button" id="font-dec" class="mini-btn" aria-label="Decrease text size" data-i18n-aria="font_dec_aria">A-</button>
+              <button type="button" id="font-reset" class="mini-btn" aria-label="Reset text size" data-i18n-aria="font_reset_aria">100%</button>
+              <button type="button" id="font-inc" class="mini-btn" aria-label="Increase text size" data-i18n-aria="font_inc_aria">A+</button>
+            </div>
+            <button type="button" id="btn-copy-bibtex" class="control-btn" data-i18n="btn_bibtex">Copy BibTeX</button>
+            <button type="button" id="btn-copy-share" class="control-btn" data-i18n="btn_share">Share Link</button>
+            <a id="btn-open-gdoc" class="control-btn" href="https://drive.google.com/drive/folders/1AFnB0awOPpeSgigx5uD_qPeJJF53mXXK?usp=sharing" target="_blank" rel="noopener noreferrer" data-i18n="btn_gdoc">Google Doc</a>
+            <button type="button" id="btn-print-paper" class="btn-primary" data-i18n="btn_print">Print</button>
+          </div>
+        </div>
+
+        <div class="workbench-search">
+          <div class="doc-search-wrap" data-ui>
+            <label for="doc-search-input" class="sr-only" data-i18n="doc_search_label">Find in document</label>
+            <input type="search" id="doc-search-input" class="search-input" placeholder="Find in document..." autocomplete="off" data-i18n-placeholder="doc_search_ph">
+            <span id="doc-search-count" class="meta-text doc-search-count" aria-live="polite">0 / 0</span>
+            <button type="button" id="doc-search-prev" class="mini-btn" aria-label="Previous match" data-i18n-aria="match_prev" disabled>&uarr;</button>
+            <button type="button" id="doc-search-next" class="mini-btn" aria-label="Next match" data-i18n-aria="match_next" disabled>&darr;</button>
+            <button type="button" id="doc-search-clear" class="mini-btn" hidden data-i18n="clear_btn">Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="reader-not-found" class="container not-found-panel" hidden data-ui>
+        <h2 data-i18n="not_found_title">Investigation Not Found</h2>
+        <p class="lead-copy" data-i18n="not_found_desc">The requested research identifier does not match any synchronized investigation.</p>
+        <button type="button" id="not-found-back-btn" class="btn-primary" data-i18n="btn_back_catalog">Back to Catalog</button>
+      </div>
+
+      <div id="reader-loading" class="container loading-panel" hidden>
+        <p class="lead-copy" data-i18n="loading_msg">Loading investigation...</p>
+      </div>
+
+      <div id="reader-workspace" class="reader-workspace" hidden>
+        <aside id="reader-toc-aside" class="reader-toc" data-ui>
+          <strong class="toc-heading" data-i18n="toc_heading">Contents</strong>
+          <nav id="reader-toc-nav" aria-label="Document sections" data-i18n-aria="toc_aria"></nav>
+        </aside>
+
+        <article id="reader-single-pane" class="reader-single-pane" aria-label="Investigation document"></article>
+
+        <div id="reader-split-pane" class="reader-split-pane" hidden>
+          <section class="split-col" aria-label="Technical paper column" data-i18n-aria="split_paper_aria" data-ui>
+            <div class="split-col-head" data-i18n="split_paper_head">Formal Technical Paper</div>
+            <div id="split-paper-col" class="split-col-body" tabindex="0"></div>
+          </section>
+          <section class="split-col" aria-label="Conceptual guide column" data-i18n-aria="split_guide_aria" data-ui>
+            <div class="split-col-head" data-i18n="split_guide_head">Conceptual Guide &amp; Glossary</div>
+            <div id="split-guide-col" class="split-col-body" tabindex="0"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer_copy">Leonardo Josué Escobar Solís · Scientific Research Repository (GitHub Pages Static Edition)</span>
+      <div class="footer-links">
+        <a href="#research-main" data-i18n="footer_top">Top</a>
+        <a href="../notes/" data-i18n="nav_notes">Technical Notes</a>
+        <a href="../" data-i18n="footer_back">Back to Portfolio</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="research-toast" class="toast-pill" role="status" aria-live="polite" hidden data-ui></div>
+
+  <button type="button" id="back-to-top" class="back-to-top" hidden aria-label="Back to top" data-i18n-aria="back_to_top" data-ui>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+    <span class="sr-only" data-i18n="back_to_top">Back to top</span>
+  </button>
+
+  <script src="./research.js" defer></script>
+</body>
+</html>

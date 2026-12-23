@@ -66,7 +66,8 @@ let browser;
 try {
   browser = await chromium.launch({
     ...(executablePath ? { executablePath } : {}),
-    headless: true
+    headless: true,
+    args: process.platform === 'linux' ? ['--no-sandbox', '--disable-dev-shm-usage'] : []
   });
 
   for (const target of targets) {
@@ -80,8 +81,8 @@ try {
       await page.waitForFunction(
         ({ lang, expectedPubTitle }) =>
           document.documentElement.getAttribute('lang') === lang &&
-          (document.querySelector('[data-pub-field="title"]')?.textContent || '').includes(
-            expectedPubTitle
+          Array.from(document.querySelectorAll('[data-pub-field="title"]')).some((el) =>
+            (el.textContent || '').includes(expectedPubTitle)
           ),
         target,
         { timeout: 10000 }

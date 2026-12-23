@@ -48,6 +48,10 @@ html[data-theme="dark"] {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   background-color: var(--bg-page);
@@ -207,7 +211,7 @@ pre {
 }
 
 .notes-hero {
-  padding-block: clamp(2rem, 4vw, 3.5rem) var(--space-3, 1.5rem);
+  padding-block: clamp(2rem, 4vw, 3.5rem) 1.5rem;
 }
 
 .breadcrumb ol {
@@ -421,7 +425,58 @@ dialog::backdrop {
   color: var(--text-secondary);
 }
 
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.footer-links a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.back-to-top[data-ui] {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--table-line);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  cursor: pointer;
+  transition: background-color 0.16s ease-out, color 0.16s ease-out, transform 0.16s ease-out;
+}
+
+.back-to-top[data-ui]:hover {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+  transform: translateY(-2px);
+}
+
+.back-to-top[hidden] {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
@@ -434,7 +489,8 @@ dialog::backdrop {
   .notes-grid,
   .notes-dialog-head,
   .site-footer,
-  .toast-pill {
+  .toast-pill,
+  .back-to-top {
     display: none;
   }
 

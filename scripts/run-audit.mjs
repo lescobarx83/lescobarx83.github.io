@@ -263,6 +263,7 @@ async function measureHomeWeight(browser, baseUrl, consoleErrors) {
     // Ensure essential runtime files referenced by index.html are always counted even if browser defers/caches icon/manifest
     const baselineCandidates = [
       '/index.html',
+      '/assets/portfolio.css',
       '/assets/portfolio.js',
       '/data/publications.json',
       '/favicon.svg',
@@ -276,6 +277,10 @@ async function measureHomeWeight(browser, baseUrl, consoleErrors) {
         observedLocalPaths.add(rel);
       }
     }
+
+    const forbiddenHomeResources = [...observedLocalPaths].filter(
+      (p) => p.includes('/data/articles.json') || p.includes('/data/research/')
+    );
 
     const resources = [];
     let totalBytes = 0;
@@ -303,7 +308,8 @@ async function measureHomeWeight(browser, baseUrl, consoleErrors) {
       webpFallbackKb: Number((webpFallbackBytes / 1024).toFixed(2)),
       budgetBytes,
       budgetKb: 500,
-      passed: totalBytes < budgetBytes,
+      forbiddenHomeResources,
+      passed: totalBytes < budgetBytes && forbiddenHomeResources.length === 0,
       resources
     };
   } finally {
@@ -994,33 +1000,285 @@ async function runE2ESuite(browser, baseUrl, consoleErrors) {
     });
 
     await runCheck('research_reader_and_search', async (page) => {
-      await page.goto(baseUrl, { waitUntil: 'networkidle', timeout: 25000 });
-      await page.click('#research-view-grid');
-      const isGrid = await page.$eval('#research-pub-list', (el) => el.classList.contains('is-grid'));
-      assertCondition(isGrid, 'Expected #research-pub-list to switch to grid mode');
+      const forbiddenRequests = [];
+      const onResp = (resp) => {
+        const u = resp.url();
+        if (u.includes('/data/articles.json') || u.includes('/data/research/')) {
+          forbiddenRequests.push(u);
+        }
+      };
+      page.on('response', onResp);
+      try {
+        await page.goto(baseUrl, { waitUntil: 'networkidle', timeout: 25000 });
+        await page.click('#research-view-grid');
+        const isGrid = await page.$eval('#research-pub-list', (el) => el.classList.contains('is-grid'));
+        assertCondition(isGrid, 'Expected #research-pub-list to switch to grid mode');
 
-      await page.fill('#research-search', 'DNA');
-      await page.waitForFunction(() => document.querySelectorAll('#research-pub-list .pub-item:not([hidden])').length === 1);
-      await page.click('#research-search-clear');
-      await page.waitForFunction(() => document.querySelectorAll('#research-pub-list .pub-item:not([hidden])').length === 3);
+        await page.fill('#research-search', 'DNA');
+        await page.waitForFunction(() => document.querySelectorAll('#research-pub-list .pub-item:not([hidden])').length === 1);
+        await page.click('#research-search-clear');
+        await page.waitForFunction(() => document.querySelectorAll('#research-pub-list .pub-item:not([hidden])').length === 10);
+        assertCondition(
+          forbiddenRequests.length === 0,
+          `Expected lazy research bundles NOT to load on home page, saw: ${forbiddenRequests.join(', ')}`
+        );
+      } finally {
+        page.off('response', onResp);
+      }
 
-      await page.click('[data-open-paper="inv-1E6xgJYMVn"]');
-      await page.waitForFunction(() => {
-        const dlg = document.getElementById('paper-reader-dialog');
-        return Boolean(dlg && dlg.open && document.querySelectorAll('#reader-toc-nav a').length >= 4);
-      }, { timeout: 10000 });
+      await Promise.all([
+        page.waitForURL((u) => u.pathname.includes('/research/') && u.searchParams.get('paper') === '6g-diffractive-photonics-2026', { timeout: 15000 }),
+        page.click('[data-open-paper="inv-1E6xgJYMVn"]')
+      ]);
+      await page.waitForFunction(
+        () =>
+          document.querySelectorAll('#reader-toc-nav a').length >= 4 &&
+          document.querySelectorAll('#reader-single-pane .doc-section').length >= 4,
+        { timeout: 15000 }
+      );
+
+      const singleDups = await page.evaluate(() => {
+        const seen = new Set();
+        const dups = [];
+        document.querySelectorAll('[id]').forEach((el) => {
+          if (seen.has(el.id)) dups.push(el.id);
+          seen.add(el.id);
+        });
+        return dups;
+      });
+      assertCondition(singleDups.length === 0, `Duplicate IDs in Paper mode: ${singleDups.join(', ')}`);
 
       await page.click('#tab-mode-split');
-      const splitVisible = await page.evaluate(() => {
-        const split = document.getElementById('reader-split-body');
-        const guideCount = document.querySelectorAll('#split-guide-scroll h3').length;
+      await page.waitForFunction(() => {
+        const split = document.getElementById('reader-split-pane');
+        const guideCount = document.querySelectorAll('#split-guide-col h2').length;
         return Boolean(split && !split.hidden && guideCount >= 3);
+      }, { timeout: 10000 });
+
+      const splitDups = await page.evaluate(() => {
+        const seen = new Set();
+        const dups = [];
+        document.querySelectorAll('[id]').forEach((el) => {
+          if (seen.has(el.id)) dups.push(el.id);
+          seen.add(el.id);
+        });
+        return dups;
       });
-      assertCondition(splitVisible, 'Expected Split-Screen reader to display both formal paper and guide sections');
-      await page.click('#reader-close-btn');
-      const closed = await page.$eval('#paper-reader-dialog', (el) => !el.open);
-      assertCondition(closed, 'Expected #paper-reader-dialog to close');
-      return 'Verified Research search, Grid/List toggle, lazy articles.json loading, Split-Screen mode & TOC';
+      assertCondition(splitDups.length === 0, `Duplicate IDs in Split mode: ${splitDups.join(', ')}`);
+
+      await page.fill('#doc-search-input', '6G');
+      await page.waitForFunction(() => document.querySelectorAll('mark.doc-match').length >= 1, { timeout: 5000 });
+      await page.click('#doc-search-clear');
+
+      await page.click('#font-inc');
+      const scaled = await page.evaluate(() => parseFloat(localStorage.getItem('research_font_scale') || '1'));
+      assertCondition(scaled > 1, `Expected research_font_scale > 1 after #font-inc, got ${scaled}`);
+
+      await page.click('#btn-copy-bibtex');
+      await page.waitForFunction(() => {
+        const t = document.getElementById('research-toast');
+        return Boolean(t && !t.hidden);
+      }, { timeout: 5000 });
+
+      return 'Verified 10-card home #research (no lazy fetch), /research/ Photonics paper/split modes, unique IDs, in-doc search, font scale & BibTeX toast';
+    });
+
+    await runCheck('research_hub_e2e_and_a11y', async () => {
+      const rCtx = await browser.newContext({ viewport: { width: 1280, height: 800 }, colorScheme: 'light' });
+      const rPage = await rCtx.newPage();
+      attachErrorListeners(rPage, consoleErrors, 'e2e:research-hub');
+      try {
+        await rCtx.addInitScript(() => {
+          localStorage.setItem('portfolio_lang', 'en');
+          localStorage.setItem('portfolio_theme', 'light');
+        });
+        const researchUrl = new URL('./research/index.html', baseUrl).href;
+        await rPage.goto(researchUrl, { waitUntil: 'networkidle', timeout: 25000 });
+        await rPage.evaluate(() => document.fonts.ready);
+
+        const axeCatEn = await new AxeBuilder({ page: rPage }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+        assertCondition(
+          axeCatEn.violations.length === 0,
+          `Expected 0 Axe violations on /research/ catalog (EN Light), got ${axeCatEn.violations.length}: ${axeCatEn.violations.map((v) => v.id).join(', ')}`
+        );
+
+        await rPage.click('#research-lang-toggle');
+        await rPage.click('#research-theme-toggle');
+        await rPage.waitForFunction(() => document.documentElement.getAttribute('lang') === 'es' && document.documentElement.getAttribute('data-theme') === 'dark', { timeout: 5000 });
+        const axeCatEs = await new AxeBuilder({ page: rPage }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+        assertCondition(
+          axeCatEs.violations.length === 0,
+          `Expected 0 Axe violations on /research/ catalog (ES Dark), got ${axeCatEs.violations.length}: ${axeCatEs.violations.map((v) => v.id).join(', ')}`
+        );
+
+        await rPage.click('#research-lang-toggle');
+        await rPage.click('#research-theme-toggle');
+        await rPage.waitForFunction(() => document.documentElement.getAttribute('lang') === 'en' && document.documentElement.getAttribute('data-theme') === 'light', { timeout: 5000 });
+
+        await rPage.click('[data-cat-filter="energy-microgrids"]');
+        await rPage.waitForFunction(() => document.querySelectorAll('#hub-pub-list .pub-item:not([hidden])').length === 1, { timeout: 5000 });
+        await rPage.click('[data-cat-filter="all"]');
+        await rPage.waitForFunction(() => document.querySelectorAll('#hub-pub-list .pub-item:not([hidden])').length === 10, { timeout: 5000 });
+
+        await rPage.goto(`${researchUrl}?paper=autonomous-microgrids-pinn-2026&mode=split`, { waitUntil: 'networkidle', timeout: 25000 });
+        await rPage.waitForFunction(
+          () =>
+            document.querySelectorAll('#split-paper-col .doc-section').length >= 1 &&
+            document.querySelectorAll('#split-guide-col .doc-section').length >= 1,
+          { timeout: 15000 }
+        );
+        const hasCurrency = await rPage.$eval('#split-paper-col', (el) => (el.textContent || '').includes('$43,665'));
+        assertCondition(hasCurrency, 'Expected Microgrids currency "$43,665" to remain intact inside #split-paper-col');
+
+        const axeSplitEn = await new AxeBuilder({ page: rPage }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+        assertCondition(
+          axeSplitEn.violations.length === 0,
+          `Expected 0 Axe violations on /research/ split reader (EN Light), got ${axeSplitEn.violations.length}: ${axeSplitEn.violations.map((v) => v.id).join(', ')}`
+        );
+
+        await rPage.click('#research-lang-toggle');
+        await rPage.click('#research-theme-toggle');
+        await rPage.waitForFunction(() => document.documentElement.getAttribute('lang') === 'es' && document.documentElement.getAttribute('data-theme') === 'dark', { timeout: 5000 });
+        const axeSplitEs = await new AxeBuilder({ page: rPage }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+        assertCondition(
+          axeSplitEs.violations.length === 0,
+          `Expected 0 Axe violations on /research/ split reader (ES Dark), got ${axeSplitEs.violations.length}: ${axeSplitEs.violations.map((v) => v.id).join(', ')}`
+        );
+
+        await rPage.goto(`${researchUrl}?paper=does-not-exist`, { waitUntil: 'networkidle', timeout: 25000 });
+        await rPage.waitForFunction(() => {
+          const nf = document.getElementById('reader-not-found');
+          return Boolean(nf && !nf.hidden);
+        }, { timeout: 5000 });
+        await rPage.click('#not-found-back-btn');
+        await rPage.waitForFunction(() => {
+          const cv = document.getElementById('catalog-view');
+          return Boolean(cv && !cv.hidden);
+        }, { timeout: 5000 });
+
+        await rPage.goto(`${baseUrl}?paper=inv-1E6xgJYMVn`, { waitUntil: 'networkidle', timeout: 25000 });
+        await rPage.waitForURL((u) => u.pathname.includes('/research/'), { timeout: 15000 });
+        await rPage.waitForFunction(() => document.querySelectorAll('#reader-single-pane .doc-section').length >= 4, { timeout: 15000 });
+
+        return 'Verified /research/ Axe=0 (catalog & split, EN Light / ES Dark), category filter, $43,665 intact, not-found panel & legacy /?paper= redirect';
+      } finally {
+        await rCtx.close();
+      }
+    });
+
+    await runCheck('scroll_spy_and_impact_cases', async () => {
+      const spyCtx = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: 'light' });
+      const spyPage = await spyCtx.newPage();
+      attachErrorListeners(spyPage, consoleErrors, 'e2e:scroll-spy');
+      try {
+        await spyPage.goto(baseUrl, { waitUntil: 'networkidle', timeout: 25000 });
+        await spyPage.evaluate(() => document.fonts.ready);
+
+        const casesInfo = await spyPage.evaluate(() => ({
+          count: document.querySelectorAll('.impact-case').length,
+          display: getComputedStyle(document.querySelector('.impact-cases')).display
+        }));
+        assertCondition(casesInfo.count === 3 && casesInfo.display !== 'none', `Expected 3 visible .impact-case cards on screen, got ${JSON.stringify(casesInfo)}`);
+
+        await spyPage.evaluate(() => {
+          document.getElementById('research')?.scrollIntoView({ behavior: 'instant', block: 'start' });
+        });
+        await spyPage.waitForFunction(() => document.querySelector('.primary-nav a[aria-current="location"]') !== null, { timeout: 5000 });
+
+        await spyPage.evaluate(() => {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        });
+        await spyPage.waitForFunction(() => document.querySelector('.primary-nav a[aria-current="location"]') === null, { timeout: 5000 });
+
+        await spyPage.emulateMedia({ media: 'print' });
+        const printHidden = await spyPage.evaluate(() => ({
+          casesDisplay: getComputedStyle(document.querySelector('.impact-cases')).display,
+          fourthPubDisplay: getComputedStyle(document.querySelector('.pub-list .pub-item:nth-child(4)')).display
+        }));
+        assertCondition(
+          printHidden.casesDisplay === 'none' && printHidden.fourthPubDisplay === 'none',
+          `Expected .impact-cases and 4th+ .pub-item hidden in print media: ${JSON.stringify(printHidden)}`
+        );
+        await spyPage.emulateMedia({ media: 'screen' });
+        return 'Verified 3 impact mini-cases (hidden in print), 4th+ research item hidden in print, and primary nav scroll-spy';
+      } finally {
+        await spyCtx.close();
+      }
+    });
+
+    await runCheck('arenai_new_presets', async () => {
+      const aCtx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      const aPage = await aCtx.newPage();
+      attachErrorListeners(aPage, consoleErrors, 'e2e:arenai-presets');
+      try {
+        const arenaiUrl = new URL('./arenai/index.html', baseUrl).href;
+        await aPage.goto(arenaiUrl, { waitUntil: 'networkidle', timeout: 25000 });
+        const presetCount = await aPage.$$eval('[data-preset]', (els) => els.length);
+        assertCondition(presetCount === 21, `Expected 21 [data-preset] buttons (16 legacy + 5 new), got ${presetCount}`);
+
+        const expectedPresets = [
+          ['topic-detail', '/page/topic/5'],
+          ['ai-quiz-gen', '/page/ai-quiz-generator'],
+          ['start-class', '/start-class-session'],
+          ['student-profile', '/profile'],
+          ['companion-deck', '/character-detail']
+        ];
+        for (const [preset, route] of expectedPresets) {
+          await aPage.click(`[data-preset="${preset}"]`);
+          await aPage.waitForFunction(
+            ([p, r]) => {
+              const btn = document.querySelector(`[data-preset="${p}"]`);
+              const src = document.getElementById('arenaiLiveIframe')?.getAttribute('src') || '';
+              return btn?.getAttribute('aria-pressed') === 'true' && src.includes(r);
+            },
+            [preset, route],
+            { timeout: 10000 }
+          );
+        }
+
+        const iframeHandle = await aPage.$('#arenaiLiveIframe');
+        const frame = await iframeHandle.contentFrame();
+        assertCondition(Boolean(frame), 'Expected #arenaiLiveIframe contentFrame to be accessible');
+        await frame.waitForFunction(() => (document.body?.innerText || '').trim().length > 0, { timeout: 15000 });
+        return 'Verified all 21 ArenAI simulator presets and live iframe navigation for 5 new presets';
+      } finally {
+        await aCtx.close();
+      }
+    });
+
+    await runCheck('notes_deep_link_and_back_to_top', async () => {
+      const nCtx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      const nPage = await nCtx.newPage();
+      attachErrorListeners(nPage, consoleErrors, 'e2e:notes-deep-link');
+      try {
+        const notesUrl = new URL('./notes/index.html', baseUrl).href;
+        await nPage.goto(`${notesUrl}?note=paper-kunpeng`, { waitUntil: 'networkidle', timeout: 25000 });
+        await nPage.waitForFunction(() => document.getElementById('notes-reader-dialog')?.open === true, { timeout: 5000 });
+
+        await nPage.click('#notes-dialog-close');
+        await nPage.waitForFunction(() => !new URL(location.href).searchParams.get('note') && !document.getElementById('notes-reader-dialog')?.open, { timeout: 5000 });
+
+        const secondNoteId = await nPage.evaluate(() => document.querySelectorAll('[data-open-note]')[1]?.getAttribute('data-open-note') || '');
+        assertCondition(Boolean(secondNoteId), 'Expected a second [data-open-note] button on /notes/');
+        await nPage.click(`[data-open-note="${secondNoteId}"]`);
+        await nPage.waitForFunction(
+          (id) => new URL(location.href).searchParams.get('note') === id && document.getElementById('notes-reader-dialog')?.open === true,
+          secondNoteId,
+          { timeout: 5000 }
+        );
+
+        await nPage.goBack();
+        await nPage.waitForFunction(() => !document.getElementById('notes-reader-dialog')?.open, { timeout: 5000 });
+
+        await nPage.evaluate(() => window.scrollTo({ top: 900, behavior: 'instant' }));
+        await nPage.waitForFunction(() => {
+          const btn = document.getElementById('back-to-top');
+          return Boolean(btn && !btn.hidden);
+        }, { timeout: 5000 });
+        return 'Verified /notes/ ?note= deep-link open/close, popstate back navigation, and floating #back-to-top';
+      } finally {
+        await nCtx.close();
+      }
     });
 
     await runCheck('lab_cad_and_profile_drawer', async (page) => {
@@ -1460,6 +1718,9 @@ try {
   if (fs.existsSync(path.join(rootDir, 'notes', 'index.html'))) {
     pagesToCheck.push('/notes/index.html');
   }
+  if (fs.existsSync(path.join(rootDir, 'research', 'index.html'))) {
+    pagesToCheck.push('/research/index.html');
+  }
   const brokenLinks = await checkInternalLinksAndAnchors(browser, origin, pagesToCheck, consoleErrors);
   const { axeMatrix, allViolations } = await runAxeAndScreenshots(browser, baseUrl, consoleErrors);
   const e2e = await runE2ESuite(browser, baseUrl, consoleErrors);
@@ -1468,7 +1729,22 @@ try {
   browser = null;
 
   const htmlvalidate = new HtmlValidate({ extends: ['html-validate:recommended'] });
-  const htmlReport = await htmlvalidate.validateFile(path.join(rootDir, 'index.html'));
+  const htmlFiles = pagesToCheck.map((p) => path.join(rootDir, p.replace(/^\/+/, '')));
+  let htmlTotalErrors = 0;
+  let htmlTotalWarnings = 0;
+  const htmlSampleMessages = [];
+  for (const hf of htmlFiles) {
+    const rep = await htmlvalidate.validateFile(hf);
+    htmlTotalErrors += rep.errorCount;
+    htmlTotalWarnings += rep.warningCount;
+    for (const r of rep.results || []) {
+      for (const m of r.messages || []) {
+        if (htmlSampleMessages.length < 15) {
+          htmlSampleMessages.push({ file: path.relative(rootDir, hf), ...m });
+        }
+      }
+    }
+  }
 
   let lhMobile = null;
   let lhDesktop = null;
@@ -1481,11 +1757,14 @@ try {
   }
 
   const failures = [];
-  if (htmlReport.errorCount > 0) {
-    failures.push(`html-validate reported ${htmlReport.errorCount} error(s)`);
+  if (htmlTotalErrors > 0) {
+    failures.push(`html-validate reported ${htmlTotalErrors} error(s) across ${htmlFiles.length} files`);
   }
-  if (!homeWeight.passed) {
+  if (homeWeight.bytes >= homeWeight.budgetBytes) {
     failures.push(`Home weight ${homeWeight.kb} KB exceeds ${homeWeight.budgetKb} KB budget`);
+  }
+  if ((homeWeight.forbiddenHomeResources || []).length > 0) {
+    failures.push(`Lazy research resource(s) loaded on home page: ${homeWeight.forbiddenHomeResources.join(', ')}`);
   }
   if (brokenLinks.length > 0) {
     failures.push(`Found ${brokenLinks.length} broken internal link(s)/anchor(s)`);
@@ -1524,9 +1803,10 @@ try {
     axeViolationsCount: allViolations.length,
     axeViolations: allViolations,
     axeMatrix,
-    htmlValidateErrors: htmlReport.errorCount,
-    htmlValidateWarnings: htmlReport.warningCount,
-    htmlValidateSample: (htmlReport.results[0]?.messages || []).slice(0, 15),
+    htmlValidateFiles: pagesToCheck,
+    htmlValidateErrors: htmlTotalErrors,
+    htmlValidateWarnings: htmlTotalWarnings,
+    htmlValidateSample: htmlSampleMessages,
     brokenLinks,
     consoleErrors,
     e2e,

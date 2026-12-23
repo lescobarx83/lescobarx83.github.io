@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
@@ -1868,7 +1868,7 @@
                     </div>
                     <div class="rack-line">
                         <span data-i18n="rack_l2_k">Global Reactive Contexts</span>
-                        <span data-i18n="rack_l2_v">ThemeProvider (7 Palettes) • AvatarProvider • SoundProvider</span>
+                        <span data-i18n="rack_l2_v">ThemeProvider (12 Palettes) • AvatarProvider • SoundProvider</span>
                     </div>
                     <div class="rack-line">
                         <span><span data-i18n="rack_l3_k">Original Backend</span> (<code>backend/</code>)</span>
@@ -1938,7 +1938,7 @@
                             </svg>
                             <span data-i18n="bento_c2_h3">UI, Motion &amp; Data Viz</span>
                         </h3>
-                        <p><span data-i18n="bento_c2_p1">7 dynamic palettes, continuous RGB</span><sub>Red</sub> &rarr; RGB<sub>Teal</sub><span data-i18n="bento_c2_p2"> chromatic interpolation, reactive audio, and QR enrollment.</span></p>
+                        <p><span data-i18n="bento_c2_p1">12 dynamic palettes, continuous RGB</span><sub>Red</sub> &rarr; RGB<sub>Teal</sub><span data-i18n="bento_c2_p2"> chromatic interpolation, reactive audio, and QR enrollment.</span></p>
                         <div class="tag-cloud">
                             <span class="tech-pill">Framer Motion</span>
                             <span class="tech-pill">Recharts</span>
@@ -2216,6 +2216,43 @@
                                 </svg>
                                 <span data-i18n="preset_create_task">Assign Task / Quiz</span>
                             </button>
+                            <button type="button" class="preset-btn" data-preset="topic-detail" aria-pressed="false">
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="6" cy="18" r="3" />
+                                    <circle cx="18" cy="6" r="3" />
+                                    <circle cx="18" cy="18" r="3" />
+                                    <line x1="8.5" y1="16.5" x2="15.5" y2="7.5" />
+                                    <line x1="9" y1="18" x2="15" y2="18" />
+                                </svg>
+                                <span data-i18n="preset_topic_detail">Topic Detail (Trig)</span>
+                            </button>
+                            <button type="button" class="preset-btn" data-preset="ai-quiz-gen" aria-pressed="false">
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                                </svg>
+                                <span data-i18n="preset_ai_quiz_gen">AI Quiz Generator</span>
+                            </button>
+                            <button type="button" class="preset-btn" data-preset="start-class" aria-pressed="false">
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <polygon points="10 8 16 12 10 16 10 8" />
+                                </svg>
+                                <span data-i18n="preset_start_class">Start Live Class</span>
+                            </button>
+                            <button type="button" class="preset-btn" data-preset="student-profile" aria-pressed="false">
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                    <circle cx="12" cy="7" r="4" />
+                                </svg>
+                                <span data-i18n="preset_student_profile">Student Profile</span>
+                            </button>
+                            <button type="button" class="preset-btn" data-preset="companion-deck" aria-pressed="false">
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="3" y="4" width="12" height="16" rx="2" />
+                                    <path d="M15 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2" />
+                                </svg>
+                                <span data-i18n="preset_companion_deck">Companion Deck</span>
+                            </button>
                         </div>
                     </div>
 
@@ -2241,7 +2278,7 @@
                                 <span data-i18n="cred2_title">New Student (Onboarding)</span>
                             </strong>
                             <code>nuevo</code> / <code>ArenAI123</code>
-                            <p><span data-i18n="cred2_p1">Triggers the 7-palette theme modal and redirects to </span><code>/personality-quiz</code><span data-i18n="cred2_p2"> (≥ 25% threshold).</span></p>
+                            <p><span data-i18n="cred2_p1">Triggers the 12-palette theme modal and redirects to </span><code>/personality-quiz</code><span data-i18n="cred2_p2"> (≥ 25% threshold).</span></p>
                         </div>
                         <div class="cred-card cyan">
                             <strong>
@@ -2371,7 +2408,7 @@ const DOMAIN_MAP = { "mep.go.cr": "Ministerio de Educación Pública (MEP)" };</
                                 <span data-i18n="spec4_p1">Reactive visual architecture backed by a normalized relational schema on </span><strong data-i18n="spec4_p2">MySQL 8 / openGauss with TLS</strong>.
                             </p>
                             <ul class="tech-bullet-list">
-                                <li><strong data-i18n="spec4_b1_t">7 Hot-Swappable Palettes + RGB<sub>Red</sub> &rarr; RGB<sub>Teal</sub> Interpolation:</strong> <code>ThemeProvider</code> <span data-i18n="spec4_b1_p1">switches across 7 complete themes while </span><code>Main_Student.tsx</code> <span data-i18n="spec4_b1_p2">continuously interpolates topic card color based on mastery percentage.</span></li>
+                                <li><strong data-i18n="spec4_b1_t">12 Hot-Swappable Palettes + RGB<sub>Red</sub> &rarr; RGB<sub>Teal</sub> Interpolation:</strong> <code>ThemeProvider</code> <span data-i18n="spec4_b1_p1">switches across 12 complete themes while </span><code>Main_Student.tsx</code> <span data-i18n="spec4_b1_p2">continuously interpolates topic card color based on mastery percentage.</span></li>
                                 <li><strong data-i18n="spec4_b2_t">Stochastic Sprite Engine (<code>AnimatedMascot.tsx</code>):</strong> <span data-i18n="spec4_b2_p1">Randomized blink cycles every </span><code>4–6s</code> <span data-i18n="spec4_b2_p2">and tactile/hover feedback synchronized with </span><code>Howler.js</code>.</li>
                                 <li><strong data-i18n="spec4_b3_t">18+ Entities &amp; Curriculum Prerequisites:</strong> <span data-i18n="spec4_b3_p1">Flow </span><code>institution &rarr; section &rarr; user &rarr; subject &rarr; topic &rarr; class &rarr; quiz / battle_minigame / assignment</code> <span data-i18n="spec4_b3_p2">with hierarchical </span><code>topic_father_son_relation</code> <span data-i18n="spec4_b3_p3">and </span><code>topic_resource</code> <span data-i18n="spec4_b3_p4">study links.</span></li>
                             </ul>
@@ -2551,8 +2588,8 @@ CREATE TABLE topic_father_son_relation (
                                 <td data-i18n="inv_v_battle">1v1 Sudden Death duels with SQLite friend roster lookup, verified local mascot sprites (zero 404s), bilingual questions, and battle_minigame history recording.</td>
                             </tr>
                             <tr>
-                                <td><code>/subject/:name</code></td>
-                                <td><code>SubjectDetail.tsx</code></td>
+                                <td><code>/subject/:name</code>, <code>/page/topic/:id</code></td>
+                                <td><code>SubjectDetail.tsx</code>, <code>TopicDetail.tsx</code></td>
                                 <td data-i18n="inv_role_stu">Student</td>
                                 <td><span class="status-badge-fixed" data-i18n="inv_badge_transferred">Transferred</span></td>
                                 <td data-i18n="inv_v_subject">Displays topic mastery cards, topic_father_son_relation prerequisite graph, formulas, and in-app study resources from the SQLite topic_resource table.</td>
@@ -2579,8 +2616,8 @@ CREATE TABLE topic_father_son_relation (
                                 <td data-i18n="inv_v_help">Unlocked for both roles with bilingual searchable FAQs and persistent local supportTickets storage.</td>
                             </tr>
                             <tr>
-                                <td><code>/page/professor</code>, <code>/class-creation</code>, <code>/create-task</code></td>
-                                <td><code>Main_Prof.tsx</code>, <code>Class_Creation.tsx</code>, <code>CreateTask.tsx</code></td>
+                                <td><code>/page/professor</code>, <code>/class-creation</code>, <code>/create-task</code>, <code>/start-class-session</code></td>
+                                <td><code>Main_Prof.tsx</code>, <code>Class_Creation.tsx</code>, <code>CreateTask.tsx</code>, <code>StartClassSession.tsx</code></td>
                                 <td data-i18n="inv_role_prof">Professor</td>
                                 <td><span class="status-badge-fixed" data-i18n="inv_badge_transferred">Transferred</span></td>
                                 <td data-i18n="inv_v_prof_core">Live cohort topic averages from SQLite, pure client-side QRCode.toDataURL generation (no external qrserver API), and SQLite-backed task/quiz assignment creation.</td>
@@ -2593,11 +2630,11 @@ CREATE TABLE topic_father_son_relation (
                                 <td data-i18n="inv_v_prof_roster">Zero fake celebrity names; live SQLite section rosters across grades 7–11, Recharts analytics from real student scores, and persistent attendance/grade edits.</td>
                             </tr>
                             <tr>
-                                <td><code>/professor-profile</code>, <code>/professor-chat</code>, <code>/professor-settings</code>, <code>/folder/:name</code></td>
-                                <td><code>ProfessorProfile.tsx</code>, <code>ProfessorChat.tsx</code>, <code>ProfessorSettings.tsx</code>, <code>Page.tsx</code></td>
+                                <td><code>/professor-profile</code>, <code>/professor-chat</code>, <code>/professor-settings</code>, <code>/folder/:name</code>, <code>/page/class-topic/:id</code>, <code>/page/ai-quiz-generator</code>, <code>/page/quiz-preview</code></td>
+                                <td><code>ProfessorProfile.tsx</code>, <code>ProfessorChat.tsx</code>, <code>ProfessorSettings.tsx</code>, <code>Page.tsx</code>, <code>AIQuizGenerator.tsx</code>, <code>QuizPreview.tsx</code></td>
                                 <td data-i18n="inv_role_prof">Professor</td>
                                 <td><span class="status-badge-fixed" data-i18n="inv_badge_transferred">Transferred</span></td>
-                                <td data-i18n="inv_v_prof_ext">Live professor_profile metadata, local mascot assets (zero placehold.co URLs), synced language/theme controls, and repaired /folder/Students &amp; /folder/Help routing.</td>
+                                <td data-i18n="inv_v_prof_ext">Live professor_profile metadata, local mascot assets (zero placehold.co URLs), synced language/theme controls, AI quiz generator &amp; preview, and repaired /folder/Students &amp; /folder/Help routing.</td>
                             </tr>
                         </tbody>
                     </table>
@@ -2969,7 +3006,7 @@ CREATE TABLE topic_father_son_relation (
                     rack_l1_k: 'Frontend SPA & Mobile',
                     rack_l1_v: 'React 19 + Ionic 8 + Capacitor 7 + Vite',
                     rack_l2_k: 'Global Reactive Contexts',
-                    rack_l2_v: 'ThemeProvider (7 Palettes) • AvatarProvider • SoundProvider',
+                    rack_l2_v: 'ThemeProvider (12 Palettes) • AvatarProvider • SoundProvider',
                     rack_l3_k: 'Original Backend',
                     rack_l3_v: 'Node.js + Express + TypeScript (Cloud Run)',
                     rack_l4_k: 'AI Orchestration',
@@ -2990,7 +3027,7 @@ CREATE TABLE topic_father_son_relation (
                     bento_c1_p1: 'SPA and hybrid mobile app with role-protected routing (',
                     bento_c1_p2: ') in ',
                     bento_c2_h3: 'UI, Motion & Data Viz',
-                    bento_c2_p1: '7 dynamic palettes, continuous RGB',
+                    bento_c2_p1: '12 dynamic palettes, continuous RGB',
                     bento_c2_p2: ' chromatic interpolation, reactive audio, and QR enrollment.',
                     bento_c3_h3: 'Backend & Real-Time',
                     bento_c3_p1: 'RESTful API and synchronous duel server with ',
@@ -3023,11 +3060,16 @@ CREATE TABLE topic_father_son_relation (
                     preset_teacher_admin: 'Roster & Attendance',
                     preset_student_scores: 'Student Scores',
                     preset_create_task: 'Assign Task / Quiz',
+                    preset_topic_detail: 'Topic Detail (Trig)',
+                    preset_ai_quiz_gen: 'AI Quiz Generator',
+                    preset_start_class: 'Start Live Class',
+                    preset_student_profile: 'Student Profile',
+                    preset_companion_deck: 'Companion Deck',
                     cred1_title: 'Student with Progress',
                     cred1_p1: 'Dashboard with RGB',
                     cred1_p2: ' interpolation, reactive mascot, Socratic Tutor, Shop, Clan, and 1v1 Arena.',
                     cred2_title: 'New Student (Onboarding)',
-                    cred2_p1: 'Triggers the 7-palette theme modal and redirects to ',
+                    cred2_p1: 'Triggers the 12-palette theme modal and redirects to ',
                     cred2_p2: ' (≥ 25% threshold).',
                     cred3_title: 'Educator & Analytics',
                     cred3_p1: 'Topic analytics, QR section generator (',
@@ -3087,8 +3129,8 @@ CREATE TABLE topic_father_son_relation (
                     spec4_h3: '4. Reactive Design System, Chromatic Interpolation & 18+ Entity Relational Model',
                     spec4_p1: 'Reactive visual architecture backed by a normalized relational schema on ',
                     spec4_p2: 'MySQL 8 / openGauss with TLS',
-                    spec4_b1_t: '7 Hot-Swappable Palettes + RGB_Red → RGB_Teal Interpolation:',
-                    spec4_b1_p1: 'switches across 7 complete themes while ',
+                    spec4_b1_t: '12 Hot-Swappable Palettes + RGB_Red → RGB_Teal Interpolation:',
+                    spec4_b1_p1: 'switches across 12 complete themes while ',
                     spec4_b1_p2: 'continuously interpolates topic card color based on mastery percentage.',
                     spec4_b2_t: 'Stochastic Sprite Engine (AnimatedMascot.tsx):',
                     spec4_b2_p1: 'Randomized blink cycles every ',
@@ -3164,7 +3206,7 @@ CREATE TABLE topic_father_son_relation (
                     inv_v_help: 'Unlocked for both roles with bilingual searchable FAQs and persistent local supportTickets storage.',
                     inv_v_prof_core: 'Live cohort topic averages from SQLite, pure client-side QRCode.toDataURL generation (no external qrserver API), and SQLite-backed task/quiz assignment creation.',
                     inv_v_prof_roster: 'Zero fake celebrity names; live SQLite section rosters across grades 7–11, Recharts analytics from real student scores, and persistent attendance/grade edits.',
-                    inv_v_prof_ext: 'Live professor_profile metadata, local mascot assets (zero placehold.co URLs), synced language/theme controls, and repaired /folder/Students & /folder/Help routing.',
+                    inv_v_prof_ext: 'Live professor_profile metadata, local mascot assets (zero placehold.co URLs), synced language/theme controls, AI quiz generator & preview, and repaired /folder/Students & /folder/Help routing.',
                     inv_g2_title: '2. Backend, AI, Real-Time Engines & Explicit Security/Infra Exclusions',
                     inv_sys_caption: 'Inventory of simulated backend engines and explicitly excluded private/server components',
                     inv_th_subsystem: 'Subsystem / Original Path',
@@ -3302,7 +3344,7 @@ CREATE TABLE topic_father_son_relation (
                     rack_l1_k: 'Frontend SPA & Móvil',
                     rack_l1_v: 'React 19 + Ionic 8 + Capacitor 7 + Vite',
                     rack_l2_k: 'Contextos Reactivos Globales',
-                    rack_l2_v: 'ThemeProvider (7 Paletas) • AvatarProvider • SoundProvider',
+                    rack_l2_v: 'ThemeProvider (12 Paletas) • AvatarProvider • SoundProvider',
                     rack_l3_k: 'Backend Original',
                     rack_l3_v: 'Node.js + Express + TypeScript (Cloud Run)',
                     rack_l4_k: 'Orquestación IA',
@@ -3323,7 +3365,7 @@ CREATE TABLE topic_father_son_relation (
                     bento_c1_p1: 'SPA y aplicación móvil híbrida con enrutamiento protegido por rol (',
                     bento_c1_p2: ') en ',
                     bento_c2_h3: 'UI, Motion & Data Viz',
-                    bento_c2_p1: '7 paletas dinámicas, interpolación cromática continua RGB',
+                    bento_c2_p1: '12 paletas dinámicas, interpolación cromática continua RGB',
                     bento_c2_p2: ', audio reactivo e inscripción por QR.',
                     bento_c3_h3: 'Backend & Tiempo Real',
                     bento_c3_p1: 'API RESTful y servidor de duelos síncronos con colas ',
@@ -3356,11 +3398,16 @@ CREATE TABLE topic_father_son_relation (
                     preset_teacher_admin: 'Asistencia y Lista',
                     preset_student_scores: 'Notas de Estudiantes',
                     preset_create_task: 'Asignar Tarea / Quiz',
+                    preset_topic_detail: 'Detalle Tema (Trig)',
+                    preset_ai_quiz_gen: 'Generador Quiz IA',
+                    preset_start_class: 'Iniciar Clase en Vivo',
+                    preset_student_profile: 'Perfil Estudiante',
+                    preset_companion_deck: 'Mazo de Compañeros',
                     cred1_title: 'Estudiante con Progreso',
                     cred1_p1: 'Dashboard con interpolación RGB',
                     cred1_p2: ', mascota reactiva, Tutor Socrático, Tienda, Clan y Arena 1v1.',
                     cred2_title: 'Estudiante Nuevo (Onboarding)',
-                    cred2_p1: 'Dispara el modal de las 7 paletas cromáticas y redirige a ',
+                    cred2_p1: 'Dispara el modal de las 12 paletas cromáticas y redirige a ',
                     cred2_p2: ' (umbral ≥ 25%).',
                     cred3_title: 'Docente & Analítica',
                     cred3_p1: 'Analítica por tema, generador de secciones con QR (',
@@ -3420,8 +3467,8 @@ CREATE TABLE topic_father_son_relation (
                     spec4_h3: '4. Sistema de Diseño Reactivo, Interpolación Cromática & Modelo Relacional de 18+ Entidades',
                     spec4_p1: 'Arquitectura visual reactiva respaldada por un esquema relacional normalizado sobre ',
                     spec4_p2: 'MySQL 8 / openGauss con TLS',
-                    spec4_b1_t: '7 Paletas en Caliente + Interpolación RGB_Red → RGB_Teal:',
-                    spec4_b1_p1: 'alterna instantáneamente entre 7 temas completos mientras ',
+                    spec4_b1_t: '12 Paletas en Caliente + Interpolación RGB_Red → RGB_Teal:',
+                    spec4_b1_p1: 'alterna instantáneamente entre 12 temas completos mientras ',
                     spec4_b1_p2: 'interpola continuamente el color de cada tema según el porcentaje de dominio.',
                     spec4_b2_t: 'Motor de Sprites Estocástico (AnimatedMascot.tsx):',
                     spec4_b2_p1: 'Ciclos de parpadeo aleatorios cada ',
@@ -3497,7 +3544,7 @@ CREATE TABLE topic_father_son_relation (
                     inv_v_help: 'Habilitada para ambos roles con preguntas frecuentes bilingües con búsqueda y almacenamiento persistente en supportTickets.',
                     inv_v_prof_core: 'Promedios reales de cohorte desde SQLite, generación local de QR con QRCode.toDataURL (sin API externa qrserver) y creación de tareas/quizzes en SQLite.',
                     inv_v_prof_roster: 'Cero nombres ficticios; listas reales de sección en SQLite para grados 7–11, gráficas Recharts con notas reales y edición persistente de asistencia/notas.',
-                    inv_v_prof_ext: 'Metadatos reales de professor_profile, activos locales de mascota (cero URLs placehold.co), controles sincronizados de idioma/tema y rutas /folder/Students y /folder/Help reparadas.',
+                    inv_v_prof_ext: 'Metadatos reales de professor_profile, activos locales de mascota (cero URLs placehold.co), controles sincronizados de idioma/tema, generador y vista previa de quizzes IA y rutas /folder/Students y /folder/Help reparadas.',
                     inv_g2_title: '2. Motores Backend, IA, Tiempo Real y Exclusiones Explícitas de Seguridad/Infra',
                     inv_sys_caption: 'Inventario de motores backend simulados y componentes privados o de servidor excluidos',
                     inv_th_subsystem: 'Subsistema / Ruta Original',
@@ -3782,6 +3829,7 @@ CREATE TABLE topic_father_son_relation (
             const SEED_USERS = {
                 student: {
                     id: 2,
+                    id_user: 2,
                     username: 'leo',
                     email: 'leo@students.arenai',
                     role: 'student',
@@ -3792,6 +3840,7 @@ CREATE TABLE topic_father_son_relation (
                 },
                 nuevo: {
                     id: 3,
+                    id_user: 3,
                     username: 'nuevo',
                     email: 'nuevo@students.arenai',
                     role: 'student',
@@ -3802,6 +3851,7 @@ CREATE TABLE topic_father_son_relation (
                 },
                 professor: {
                     id: 888,
+                    id_user: 888,
                     username: 'professor',
                     email: 'prof@test.com',
                     role: 'professor',
@@ -3901,6 +3951,21 @@ CREATE TABLE topic_father_son_relation (
                             break;
                         case 'create-task':
                             setSessionAndNavigate('professor', '/create-task');
+                            break;
+                        case 'topic-detail':
+                            setSessionAndNavigate('student', '/page/topic/5');
+                            break;
+                        case 'ai-quiz-gen':
+                            setSessionAndNavigate('professor', '/page/ai-quiz-generator');
+                            break;
+                        case 'start-class':
+                            setSessionAndNavigate('professor', '/start-class-session');
+                            break;
+                        case 'student-profile':
+                            setSessionAndNavigate('student', '/profile');
+                            break;
+                        case 'companion-deck':
+                            setSessionAndNavigate('student', '/character-detail');
                             break;
                     }
                 });

@@ -10,14 +10,21 @@
       skip_link: 'Skip to engineering notes',
       nav_portfolio: 'Portfolio',
       nav_arenai: 'ArenAI',
+      nav_research: 'Research',
       nav_notes: 'Technical Notes',
+      nav_secondary_aria: 'Secondary navigation',
+      lang_toggle_sr: 'Switch language: ',
+      theme_toggle_sr: 'Toggle color theme: ',
+      breadcrumb_aria: 'Breadcrumb',
+      filter_group_aria: 'Filter notes by category',
+      cards_section_aria: 'Technical reference cards',
       theme_light: 'Light',
       theme_dark: 'Dark',
       crumb_home: 'Home',
       crumb_notes: 'Engineering Notes',
       hero_h1: 'Engineering Notes & Reference Runbooks',
       hero_lead:
-        'Bilingual architecture blueprints, Linux/ARM64 kernel tuning notes, high-availability fencing runbooks, and real-time distributed system guides curated by Leonardo Josue Escobar Solis.',
+        'Bilingual architecture blueprints, Linux/ARM64 kernel tuning notes, high-availability fencing runbooks, and real-time distributed system guides curated by Leonardo Josué Escobar Solís.',
       filter_all: 'All Topics',
       filter_os: 'Linux & OS',
       filter_db: 'Databases',
@@ -38,7 +45,9 @@
       refs_label: 'Technical References',
       copied_bib: 'BibTeX citation copied to clipboard',
       copied_link: 'Direct note link copied to clipboard',
-      footer_copy: 'Leonardo Josue Escobar Solis · Technical Reference Archive (GitHub Pages Static Edition)',
+      back_to_top: 'Back to top',
+      footer_top: 'Top',
+      footer_copy: 'Leonardo Josué Escobar Solís · Technical Reference Archive (GitHub Pages Static Edition)',
       footer_back: 'Back to Portfolio'
     },
     es: {
@@ -46,7 +55,14 @@
       skip_link: 'Saltar a las notas técnicas',
       nav_portfolio: 'Portafolio',
       nav_arenai: 'ArenAI',
+      nav_research: 'Investigación',
       nav_notes: 'Notas Técnicas',
+      nav_secondary_aria: 'Navegación secundaria',
+      lang_toggle_sr: 'Cambiar idioma: ',
+      theme_toggle_sr: 'Cambiar tema de color: ',
+      breadcrumb_aria: 'Ruta de navegación',
+      filter_group_aria: 'Filtrar notas por categoría',
+      cards_section_aria: 'Tarjetas de referencia técnica',
       theme_light: 'Claro',
       theme_dark: 'Oscuro',
       crumb_home: 'Inicio',
@@ -74,6 +90,8 @@
       refs_label: 'Referencias Técnicas',
       copied_bib: 'Cita BibTeX copiada al portapapeles',
       copied_link: 'Enlace directo copiado al portapapeles',
+      back_to_top: 'Volver arriba',
+      footer_top: 'Inicio',
       footer_copy: 'Leonardo Josué Escobar Solís · Archivo de Referencia Técnica (Edición Estática GitHub Pages)',
       footer_back: 'Volver al Portafolio'
     }
@@ -511,7 +529,49 @@ net.core.wmem_max = 67108864`
     if (!dialog.open) dialog.showModal();
   }
 
-  function applyLang(nextLang) {
+  function copyText(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+    }
+    return fallbackCopy(text);
+  }
+
+  function fallbackCopy(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    } catch {}
+    return Promise.resolve();
+  }
+
+  function syncNoteUrl(noteId, mode) {
+    try {
+      const u = new URL(window.location.href);
+      if (noteId) {
+        u.searchParams.set('note', noteId);
+      } else {
+        u.searchParams.delete('note');
+        if (u.hash && NOTES_DB[u.hash.slice(1)]) u.hash = '';
+      }
+      const next = u.pathname + u.search + u.hash;
+      const cur = window.location.pathname + window.location.search + window.location.hash;
+      if (next === cur) return;
+      if (mode === 'push') {
+        history.pushState?.({ note: noteId || null }, '', next);
+      } else {
+        history.replaceState?.({ note: noteId || null }, '', next);
+      }
+    } catch {}
+  }
+
+  function applyLang(nextLang, syncUrl = false) {
     lang = nextLang === 'es' ? 'es' : 'en';
     const dict = UI_I18N[lang];
     root.setAttribute('lang', lang);
@@ -527,6 +587,18 @@ net.core.wmem_max = 67108864`
       const key = el.getAttribute('data-i18n-placeholder');
       if (dict[key]) el.setAttribute('placeholder', dict[key]);
     });
+    document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-aria');
+      if (dict[key]) el.setAttribute('aria-label', dict[key]);
+    });
+    if (syncUrl) {
+      try {
+        const u = new URL(window.location.href);
+        if (lang === 'es') u.searchParams.set('lang', 'es');
+        else u.searchParams.delete('lang');
+        history.replaceState?.(history.state, '', u.pathname + u.search + u.hash);
+      } catch {}
+    }
     if (langCode) langCode.textContent = lang === 'en' ? 'ES' : 'EN';
     applyTheme(root.getAttribute('data-theme') || 'light');
     renderCards();
@@ -535,10 +607,10 @@ net.core.wmem_max = 67108864`
 
   const initTheme = root.getAttribute('data-theme') || safeGet('portfolio_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   applyTheme(initTheme);
-  applyLang(lang);
+  applyLang(lang, false);
 
   if (langBtn) {
-    langBtn.addEventListener('click', () => applyLang(lang === 'en' ? 'es' : 'en'));
+    langBtn.addEventListener('click', () => applyLang(lang === 'en' ? 'es' : 'en', true));
   }
   if (themeBtn) {
     themeBtn.addEventListener('click', () => applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
@@ -565,15 +637,26 @@ net.core.wmem_max = 67108864`
     });
   }
 
+  let handlingPopState = false;
+
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-open-note]');
     if (btn) {
       const id = btn.getAttribute('data-open-note');
-      if (id) renderDialog(id);
+      if (id && NOTES_DB[id]) {
+        renderDialog(id);
+        syncNoteUrl(id, 'push');
+      }
     }
   });
 
   if (dialogClose && dialog) dialogClose.addEventListener('click', () => dialog.close());
+  if (dialog) {
+    dialog.addEventListener('close', () => {
+      activeNoteId = null;
+      if (!handlingPopState) syncNoteUrl(null, 'push');
+    });
+  }
   if (dialogPrint) dialogPrint.addEventListener('click', () => window.print());
   if (dialogCite) {
     dialogCite.addEventListener('click', () => {
@@ -581,7 +664,7 @@ net.core.wmem_max = 67108864`
       if (!note) return;
       const key = activeNoteId.replace(/[^a-z0-9]/gi, '');
       const bib = `@misc{escobar2026_${key},\n  author = {Escobar, Leonardo},\n  title = {${note.title.en}},\n  year = {2026},\n  note = {${note.ref}}\n}`;
-      navigator.clipboard?.writeText(bib).catch(() => {});
+      copyText(bib);
       showToast(UI_I18N[lang].copied_bib);
     });
   }
@@ -590,9 +673,11 @@ net.core.wmem_max = 67108864`
       if (!activeNoteId) return;
       const u = new URL(window.location.href);
       u.searchParams.set('note', activeNoteId);
+      u.searchParams.set('lang', lang);
+      u.hash = '';
       const urlStr = u.toString();
-      history.replaceState?.(null, '', u.pathname + u.search);
-      navigator.clipboard?.writeText(urlStr).catch(() => {});
+      history.replaceState?.({ note: activeNoteId }, '', u.pathname + u.search);
+      copyText(urlStr);
       showToast(UI_I18N[lang].copied_link);
     });
   }
@@ -607,11 +692,52 @@ net.core.wmem_max = 67108864`
     dialog.addEventListener('pointerup', (e) => { if (downOut && outside(e)) dialog.close(); });
   }
 
+  function resolveUrlNoteId() {
+    const params = new URLSearchParams(window.location.search);
+    const qNote = params.get('note');
+    if (qNote && NOTES_DB[qNote]) return qNote;
+    const hashId = window.location.hash ? window.location.hash.slice(1) : '';
+    if (hashId && NOTES_DB[hashId]) return hashId;
+    return null;
+  }
+
+  window.addEventListener('popstate', () => {
+    handlingPopState = true;
+    try {
+      const nextNote = resolveUrlNoteId();
+      if (nextNote) {
+        renderDialog(nextNote);
+      } else if (dialog?.open) {
+        dialog.close();
+      }
+    } finally {
+      handlingPopState = false;
+    }
+  });
+
+  const backToTopBtn = document.getElementById('back-to-top');
+  if (backToTopBtn) {
+    const updateBackToTop = () => {
+      backToTopBtn.hidden = window.scrollY <= window.innerHeight * 0.6;
+    };
+    window.addEventListener('scroll', updateBackToTop, { passive: true });
+    updateBackToTop();
+    backToTopBtn.addEventListener('click', () => {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  }
+
   window.addEventListener('storage', (e) => {
-    if (e.key === 'portfolio_lang' && (e.newValue === 'en' || e.newValue === 'es')) applyLang(e.newValue);
+    if (e.key === 'portfolio_lang' && (e.newValue === 'en' || e.newValue === 'es')) applyLang(e.newValue, false);
     if (e.key === 'portfolio_theme' && (e.newValue === 'light' || e.newValue === 'dark')) applyTheme(e.newValue);
   });
 
-  const initialNote = new URLSearchParams(window.location.search).get('note');
-  if (initialNote && NOTES_DB[initialNote]) renderDialog(initialNote);
+  const initialNote = resolveUrlNoteId();
+  if (initialNote) {
+    renderDialog(initialNote);
+    if (!new URLSearchParams(window.location.search).get('note')) {
+      syncNoteUrl(initialNote, 'replace');
+    }
+  }
 })();

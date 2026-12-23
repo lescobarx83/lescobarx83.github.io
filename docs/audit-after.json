@@ -1,14 +1,15 @@
 {
   "phase": "after",
-  "mode": "e2e",
-  "htmlBytes": 93557,
+  "mode": "full",
+  "htmlBytes": 83575,
   "homeWeight": {
-    "bytes": 338450,
-    "kb": 330.52,
-    "webpFallbackBytes": 371492,
-    "webpFallbackKb": 362.79,
+    "bytes": 351742,
+    "kb": 343.5,
+    "webpFallbackBytes": 384784,
+    "webpFallbackKb": 375.77,
     "budgetBytes": 512000,
     "budgetKb": 500,
+    "forbiddenHomeResources": [],
     "passed": true,
     "resources": [
       {
@@ -40,29 +41,51 @@
         "bytes": 1296
       },
       {
+        "path": "/assets/portfolio.css",
+        "bytes": 16989
+      },
+      {
         "path": "/assets/portfolio.js",
-        "bytes": 71251
+        "bytes": 61062
       },
       {
         "path": "/data/publications.json",
-        "bytes": 5358
+        "bytes": 21862
       },
       {
         "path": "/favicon.svg",
-        "bytes": 235
+        "bytes": 232
       },
       {
         "path": "/index.html",
-        "bytes": 93557
+        "bytes": 83575
       },
       {
         "path": "/site.webmanifest",
-        "bytes": 727
+        "bytes": 700
       }
     ]
   },
-  "lhMobile": null,
-  "lhDesktop": null,
+  "lhMobile": {
+    "performance": 96,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "fcp": "1.4\u00a0s",
+    "lcp": "2.7\u00a0s",
+    "tbt": "60\u00a0ms",
+    "cls": "0"
+  },
+  "lhDesktop": {
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "fcp": "0.3\u00a0s",
+    "lcp": "0.6\u00a0s",
+    "tbt": "0\u00a0ms",
+    "cls": "0"
+  },
   "axeViolationsCount": 0,
   "axeViolations": [],
   "axeMatrix": [
@@ -131,6 +154,12 @@
       "violations": []
     }
   ],
+  "htmlValidateFiles": [
+    "/index.html",
+    "/arenai/index.html",
+    "/notes/index.html",
+    "/research/index.html"
+  ],
   "htmlValidateErrors": 0,
   "htmlValidateWarnings": 0,
   "htmlValidateSample": [],
@@ -182,7 +211,27 @@
       {
         "name": "research_reader_and_search",
         "passed": true,
-        "detail": "Verified Research search, Grid/List toggle, lazy articles.json loading, Split-Screen mode & TOC"
+        "detail": "Verified 10-card home #research (no lazy fetch), /research/ Photonics paper/split modes, unique IDs, in-doc search, font scale & BibTeX toast"
+      },
+      {
+        "name": "research_hub_e2e_and_a11y",
+        "passed": true,
+        "detail": "Verified /research/ Axe=0 (catalog & split, EN Light / ES Dark), category filter, $43,665 intact, not-found panel & legacy /?paper= redirect"
+      },
+      {
+        "name": "scroll_spy_and_impact_cases",
+        "passed": true,
+        "detail": "Verified 3 impact mini-cases (hidden in print), 4th+ research item hidden in print, and primary nav scroll-spy"
+      },
+      {
+        "name": "arenai_new_presets",
+        "passed": true,
+        "detail": "Verified all 21 ArenAI simulator presets and live iframe navigation for 5 new presets"
+      },
+      {
+        "name": "notes_deep_link_and_back_to_top",
+        "passed": true,
+        "detail": "Verified /notes/ ?note= deep-link open/close, popstate back navigation, and floating #back-to-top"
       },
       {
         "name": "lab_cad_and_profile_drawer",

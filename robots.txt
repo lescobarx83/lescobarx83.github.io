@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Allow: /arenai/
 Allow: /notes/
+Allow: /research/
 
 Sitemap: https://lescobarx83.github.io/sitemap.xml

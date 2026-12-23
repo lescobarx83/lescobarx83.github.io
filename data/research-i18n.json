@@ -1,0 +1,152 @@
+{
+  "19CULyuen2RNoVFZkb-5akYgpIk5KPT6a": {
+    "slug": "autonomous-materials-labs-2026",
+    "categoryId": "autonomous-materials",
+    "category": {
+      "en": "Autonomous Materials & AI",
+      "es": "Materiales Autónomos e IA"
+    },
+    "title_en": "Equivariant Crystal Diffusion, Multimodal Bayesian Verification, and Edge Kinetic Control for Self-Driving Materials Labs",
+    "guideTitle_en": "Conceptual Guide: Autonomous Materials Science Labs, Equivariant Crystal Diffusion, and Edge In Situ Characterization",
+    "summary": {
+      "en": "Analyzes the gap between inverse inorganic crystal generation via equivariant diffusion models and physical synthesis in robotic laboratories. Formulates three falsifiable hypotheses uniting multimodal Bayesian verification with edge kinetic control.",
+      "es": "Analiza la brecha entre la generación inversa de cristales inorgánicos mediante modelos de difusión equivariante y su síntesis física en laboratorios robotizados. Formula tres hipótesis falsables que combinan verificación bayesiana multimodal y control cinético en el borde."
+    },
+    "focusTags": ["ai", "data"]
+  },
+  "166v4VzuqoCi9o0OeltoLZZvbKiDXDSfb": {
+    "slug": "autonomous-microgrids-pinn-2026",
+    "categoryId": "energy-microgrids",
+    "category": {
+      "en": "Energy Microgrids & PINNs",
+      "es": "Microrredes Energéticas y PINNs"
+    },
+    "title_en": "Autonomous Microgrids, Physics-Informed Neural Networks (PINNs), and Federated Edge Control for the Energy Transition",
+    "guideTitle_en": "Conceptual Guide: Autonomous Microgrids, Physics-Informed Neural Networks (PINNs), and Federated Edge Control",
+    "summary": {
+      "en": "Addresses real-time physical stability, economic dispatch, and privacy constraints in renewable-heavy decentralized microgrids. Evaluates physics-informed neural networks and federated edge control as alternatives to computationally expensive AC-OPF solvers.",
+      "es": "Aborda la estabilidad física en tiempo real, el despacho económico y las restricciones de privacidad en microrredes descentralizadas con alta penetración renovable. Evalúa redes neuronales informadas por la física y control federado en el borde frente a los solucionadores AC-OPF clásicos."
+    },
+    "focusTags": ["ai", "infra"]
+  },
+  "1Ptapu6cEx_pM0JcipqGl3cEKdOzXSpp9": {
+    "slug": "non-invasive-bci-neuromorphic-2026",
+    "categoryId": "neurotech-bci",
+    "category": {
+      "en": "Neurotech, BCI & Neuromorphic Edge",
+      "es": "Neurotecnología, BCI y Borde Neuromórfico"
+    },
+    "title_en": "Neuro-Grounded EEG Decoding, Online Hebbian Learning on Spiking Networks, and Embedded Edge BCI Instrumentation",
+    "guideTitle_en": "Conceptual Guide: Non-Invasive Brain-Computer Interfaces, Neuro-Grounded Foundation Models, and Neuromorphic Edge Decoding",
+    "summary": {
+      "en": "Examines the computational and energy gap between large EEG foundation models and embedded non-invasive brain-computer interfaces. Proposes falsifiable hypotheses for online Hebbian adaptation on spiking neural networks under non-stationary signals.",
+      "es": "Examina la brecha computacional y energética entre los modelos fundacionales de EEG y las interfaces cerebro-computadora no invasivas embebidas. Propone hipótesis falsables para adaptación Hebbiana en línea sobre redes de impulsos ante señales no estacionarias."
+    },
+    "focusTags": ["ai", "data"]
+  },
+  "1Aa31RPTEjrzXa1exfcUOew1vns40xCR6": {
+    "slug": "precision-agroecology-tinyml-2026",
+    "categoryId": "precision-agroecology",
+    "category": {
+      "en": "Precision Agroecology & TinyML",
+      "es": "Agroecología de Precisión y TinyML"
+    },
+    "title_en": "Foundation-Model-Informed Plant Electrophysiology, Bioelectronic TinyML, and LoRaWAN-Edge Networks for Precision Agroecology",
+    "guideTitle_en": "Conceptual Guide: Precision Agroecology, Plant Electrophysiology with TinyML, and LoRaWAN-Edge Networks",
+    "summary": {
+      "en": "Synthesizes bioelectrical modeling of plant action potentials, ultra-low-power TinyML inference, and intermittent LoRaWAN-Edge telemetry to detect water, thermal, and biotic stress before visual symptoms appear in rural plots.",
+      "es": "Sintetiza la modelización bioeléctrica de potenciales de acción vegetal, la inferencia TinyML de ultrabajo consumo y la telemetría LoRaWAN-Edge para detectar estrés hídrico, térmico y biótico antes de que aparezcan síntomas visuales."
+    },
+    "focusTags": ["ai", "infra", "data"]
+  },
+  "1StzxFfXVoXQimqGkneBF83tO5QSgH6C9": {
+    "slug": "soft-robotics-reservoir-edge-2026",
+    "categoryId": "soft-robotics-edge",
+    "category": {
+      "en": "Soft Robotics & Edge AI",
+      "es": "Robótica Blanda e IA en el Borde"
+    },
+    "title_en": "Co-Optimized Physical Reservoir Computing, Cosserat Physics-Informed Networks, and Piezoelectric Edge Skin for Autonomous Soft Robotics",
+    "guideTitle_en": "Conceptual Guide: Self-Powered Soft Robotics, Physical Reservoir Computing, and Edge AI",
+    "summary": {
+      "en": "Unifies domain-decoupled Cosserat physics-informed neural networks, physical reservoir computing in pneumatic bodies, and flexible P(VDF-TrFE) piezoelectric skin to replace external motion-capture cameras with sub-millijoule edge proprioception.",
+      "es": "Unifica redes neuronales informadas por la física de Cosserat, computación de reservorio físico en cuerpos neumáticos y piel piezoeléctrica P(VDF-TrFE) para sustituir cámaras externas mediante propiocepción en el borde bajo presupuestos sub-milijulio."
+    },
+    "focusTags": ["ai", "infra"]
+  },
+  "1yRjjG-IZXBfNt4P3zIFXEHwEttqRZ3xu": {
+    "slug": "post-quantum-lattice-6g-2026",
+    "categoryId": "post-quantum-security",
+    "category": {
+      "en": "Post-Quantum Cryptography & 6G",
+      "es": "Criptografía Post-Cuántica y 6G"
+    },
+    "title_en": "Module-Lattice Post-Quantum Cryptography and Hybrid Physical-Quantum Security for Open Interfaces and Constrained 6G-IoT Nodes",
+    "guideTitle_en": "Conceptual Guide: Lattice-Based Post-Quantum Cryptography and Hybrid Physical-Quantum Security in 6G-IoT Networks",
+    "summary": {
+      "en": "Evaluates integrating ML-KEM (FIPS 203) and ML-DSA (FIPS 204) into disaggregated Open RAN, V2X, and constrained IoT nodes. Addresses packet fragmentation overhead and electromagnetic side-channel vulnerability in Fujisaki-Okamoto verification.",
+      "es": "Evalúa la integración de ML-KEM (FIPS 203) y ML-DSA (FIPS 204) en arquitecturas Open RAN, V2X y nodos IoT restringidos. Aborda la fragmentación de paquetes y las vulnerabilidades físicas de canal lateral en la verificación Fujisaki-Okamoto."
+    },
+    "focusTags": ["infra"]
+  },
+  "1kOlHsCzmSnJ1rBBBcobRtScfifXbXZa2": {
+    "slug": "thermodynamic-pbits-6g-2026",
+    "categoryId": "thermodynamic-computing",
+    "category": {
+      "en": "Thermodynamic Computing & 6G",
+      "es": "Computación Termodinámica y 6G"
+    },
+    "title_en": "Non-Equilibrium Thermodynamic Computing and Distributed Probabilistic-Bit Ising Machines for Bayesian Inference and Decoding in 6G-IoT at the Landauer Limit",
+    "guideTitle_en": "Conceptual Guide: Thermodynamic Computing and Stochastic Inference with p-bits in 6G-IoT Networks",
+    "summary": {
+      "en": "Investigates stochastic processing units (SPUs), distributed probabilistic-bit (p-bit) Ising machines, and non-equilibrium mismatch cost bounds to run Bayesian edge inference closer to the Landauer thermodynamic limit than deterministic CMOS.",
+      "es": "Investiga unidades de procesamiento estocástico (SPU), máquinas de Ising distribuidas con bits probabilísticos (p-bits) y cotas de costo de desajuste para ejecutar inferencia bayesiana en el borde más cerca del límite termodinámico de Landauer."
+    },
+    "focusTags": ["ai", "infra"]
+  },
+  "1E6xgJYMVnD-DWEK93rDwHs0-EtVC-T8q": {
+    "slug": "6g-diffractive-photonics-2026",
+    "categoryId": "telecom-photonics",
+    "category": {
+      "en": "Telecommunications & 6G Photonics",
+      "es": "Telecomunicaciones y Fotónica 6G"
+    },
+    "title_en": "Diffractive Photonic Computing and Light-Speed Optical Inference in Zero-Latency 6G Terahertz Networks",
+    "guideTitle_en": "Conceptual Guide: Photonic Computing and Diffractive Inference in 6G Terahertz Networks",
+    "summary": {
+      "en": "Investigates how analog photonic computing and Stacked Intelligent Metasurfaces (SIM) based on Diffractive Deep Neural Networks (D²NN) overcome the Von Neumann bottleneck in 0.1–1.0 THz 6G channels. Formulates three falsifiable hypotheses for 3D spin-multiplexed aperture orthogonalization, FBG-assisted optical LTI equalization, and saturable-graphene all-optical nonlinear activation.",
+      "es": "Investiga cómo la computación fotónica analógica y las metasuperficies inteligentes apiladas (SIM) basadas en Redes Neuronales Profundas Difractivas (D²NN) superan el cuello de botella de Von Neumann en canales 6G de 0.1–1.0 THz. Formula tres hipótesis falsables para ortogonalización de apertura 3D espín-multiplexada, ecualización óptica LTI asistida por FBG y activación no lineal todo-óptica en grafeno saturable."
+    },
+    "focusTags": ["ai", "infra"]
+  },
+  "14XTygIFMGywMFCQRVK88jL9w-Y49RgWk": {
+    "slug": "iobnt-molecular-dna-2026",
+    "categoryId": "molecular-computing",
+    "category": {
+      "en": "Molecular Computing & Data Storage",
+      "es": "Computación Molecular y Almacenamiento de Datos"
+    },
+    "title_en": "Semantic Diffusive Molecular Communications and DNA Data Storage Assisted by Biochemical Neural Networks for the Zero-Energy Internet of Bio-Nano-Things",
+    "guideTitle_en": "Conceptual Guide: Semantic Molecular Communications and DNA Data Storage for the IoBNT",
+    "summary": {
+      "en": "Unifies identification theory over diffusive Poisson channels, semantic biomedical sensing, and error-correcting coding over insertion-deletion-substitution (IDS) DNA storage channels. Proposes analytical models and experimental falsification thresholds for closed-loop intersymbol interference mitigation and mass-action Chemical Reaction Network (CRN) decoders.",
+      "es": "Unifica la teoría de identificación sobre canales difusivos de Poisson, el aprendizaje semántico orientado a diagnóstico biomédico y la codificación correctora sobre canales de almacenamiento en ADN sujetos a errores de inserción, deleción y sustitución (IDS). Propone modelos analíticos y umbrales de falsación experimental para mitigación de interferencia intersímbolo y decodificadores basados en redes de reacciones químicas (CRN)."
+    },
+    "focusTags": ["ai", "data"]
+  },
+  "1GuH6Op6iSUKXhKaBDLBmGamLg-bVXFua": {
+    "slug": "6g-neuromorphic-isac-2026",
+    "categoryId": "neuromorphic-wireless",
+    "category": {
+      "en": "Neuromorphic AI & 6G-IoT Systems",
+      "es": "IA Neuromórfica y Sistemas 6G-IoT"
+    },
+    "title_en": "Over-the-Air Neuromorphic Inference and Goal-Oriented Semantic Communications in Dispersive Metasurface-Assisted ISAC Systems for Zero-Energy 6G-IoT Networks",
+    "guideTitle_en": "Conceptual Guide: Over-the-Air Neuromorphic Inference and RIS-Assisted Semantic ISAC in 6G-IoT Networks",
+    "summary": {
+      "en": "Examines the convergence of Neuromorphic Integrated Sensing and Communications (N-ISAC), Reconfigurable Intelligent Surface (RIS)-assisted Over-the-Air Computation (OAC), and goal-oriented semantic spike streams under microjoule energy budgets. Addresses Lorentzian chromatic dispersion, Cramér-Rao Bound (CRB) degradation under symbol uncertainty, and non-stationary channel phase drift.",
+      "es": "Examina la convergencia entre el sensado y comunicación integrados neuromórficos (N-ISAC), la computación analógica en el aire (OAC) asistida por superficies inteligentes reconfigurables (RIS) y los trenes de impulsos semánticos bajo presupuestos de microjulios. Aborda la dispersión cromática Lorentziana, la degradación de la cota de Cramér-Rao (CRB) y la deriva de fase en canales no estacionarios."
+    },
+    "focusTags": ["ai", "infra"]
+  }
+}
